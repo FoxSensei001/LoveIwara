@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "rev": "c10ad171af98a605",
-  "builtAt": "2026-11-01T19:17:47.335990Z",
-  "count": 666,
+  "rev": "38dbe3697f797804",
+  "builtAt": "2026-11-29T19:18:05.987395Z",
+  "count": 697,
   "upstream": {
     "source": "CherryHQ/cherry-studio @ packages/provider-registry (MIT)",
-    "providers": "e1952ef3858002a8",
-    "models": "14baeedb14bc2134"
+    "providers": "5179a16fddc562d9",
+    "models": "36cb08a3f0bb47ba"
   },
   "providers": {
     "silicon": {
@@ -177,7 +177,7 @@
       "u": "https://api.ppinfra.com/v3/openai",
       "w": {
         "k": "https://ppio.com/settings/key-management",
-        "d": "https://docs.cherry-ai.com/pre-basic/providers/ppio",
+        "d": "https://cherryai.com/docs/en/pre-basic/providers/",
         "h": "https://ppio.com/"
       }
     },
@@ -217,7 +217,7 @@
       "k": "openai",
       "u": "https://developer.amd.com.cn/radeon/v1",
       "w": {
-        "k": "https://developer.amd.com.cn/radeon/tokenfactory?source=cherry-studio",
+        "k": "https://developer.amd.com.cn/radeon/tokenfactory",
         "d": "https://developer.amd.com.cn/radeon/",
         "h": "https://developer.amd.com.cn/radeon/"
       }
@@ -276,11 +276,11 @@
         "claude-3-haiku",
         "claude-fable-5",
         "claude-fable-5-1",
+        "claude-fable-5-2",
         "claude-fable-latest",
         "claude-haiku-4-5",
         "claude-haiku-5-5",
-        "claude-haiku-latest",
-        "claude-opus-4"
+        "claude-haiku-latest"
       ]
     },
     "omlx": {
@@ -292,6 +292,16 @@
       "w": {
         "d": "https://github.com/jundot/omlx",
         "h": "https://omlx.ai"
+      }
+    },
+    "rapid-mlx": {
+      "n": "Rapid-MLX",
+      "k": "openai",
+      "u": "http://localhost:8000/v1",
+      "nk": 1,
+      "w": {
+        "d": "https://github.com/raullenchai/Rapid-MLX",
+        "h": "https://rapidmlx.com"
       }
     },
     "openai": {
@@ -351,9 +361,9 @@
         "kimi-k2-6",
         "kimi-k2-7-code",
         "kimi-k2-7-code-highspeed",
+        "kimi-k2-8-preview",
         "kimi-k2-instruct",
-        "kimi-k2-thinking-maas",
-        "kimi-k3"
+        "kimi-k2-thinking-maas"
       ]
     },
     "moonshot-global": {
@@ -387,9 +397,9 @@
       }
     },
     "qwencloud": {
-      "n": "QwenCloud",
+      "n": "Qwen Cloud",
       "k": "openai",
-      "u": "https://ap-southeast-1.maas.qwencloudapi.com/compatible-mode/v1",
+      "u": "https://maas.qwencloudapi.com/compatible-mode/v1",
       "w": {
         "k": "https://home.qwencloud.com/api-keys",
         "d": "https://docs.qwencloud.com/developer-guides/getting-started/introduction",
@@ -410,6 +420,7 @@
         "step-2-16k",
         "step-3-5-flash",
         "step-3-7-flash",
+        "step-5-preview",
         "stepaudio-2-5-asr"
       ]
     },
@@ -1658,6 +1669,18 @@
       "w": 1000000,
       "o": 128000
     },
+    "claude-fable-5-2": {
+      "n": "Claude Fable 5.2",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1000000,
+      "o": 128000
+    },
     "claude-fable-latest": {
       "n": "Anthropic: Claude Fable Latest",
       "c": [
@@ -2049,29 +2072,6 @@
       ],
       "w": 32768
     },
-    "inkling": {
-      "n": "Inkling",
-      "c": [
-        "fc",
-        "fi",
-        "rs",
-        "so",
-        "vi"
-      ],
-      "w": 1048576,
-      "o": 256000
-    },
-    "inkling-small": {
-      "n": "Inkling Small",
-      "c": [
-        "fc",
-        "fi",
-        "rs",
-        "vi"
-      ],
-      "w": 1048576,
-      "o": 1000000
-    },
     "ling-1t": {
       "n": "Ling-1T",
       "c": [
@@ -2386,6 +2386,48 @@
       "w": 262000,
       "o": 262000
     },
+    "swe-1-6": {
+      "n": "SWE-1.6",
+      "c": [
+        "fc",
+        "rs"
+      ]
+    },
+    "swe-1-7": {
+      "n": "SWE-1.7",
+      "c": [
+        "fc",
+        "rs"
+      ]
+    },
+    "swe-2": {
+      "n": "SWE-2",
+      "c": [
+        "fc",
+        "rs"
+      ]
+    },
+    "swe-2-1": {
+      "n": "SWE-2.1",
+      "c": [
+        "fc",
+        "rs"
+      ]
+    },
+    "swe-2-1-ultrafast": {
+      "n": "SWE-2.1 Ultrafast",
+      "c": [
+        "fc",
+        "rs"
+      ]
+    },
+    "swe-2-flash": {
+      "n": "SWE-2 Flash",
+      "c": [
+        "fc",
+        "rs"
+      ]
+    },
     "c4ai-aya-expanse-32b": {
       "n": "Aya Expanse 32B",
       "c": [
@@ -2583,6 +2625,20 @@
       "w": 8192,
       "o": 8192
     },
+    "composer-2-5": {
+      "n": "Composer 2.5",
+      "c": [
+        "fc"
+      ],
+      "w": 200000
+    },
+    "composer-2-5-fast": {
+      "n": "Composer 2.5 Fast",
+      "c": [
+        "fc"
+      ],
+      "w": 200000
+    },
     "deepseek-chat": {
       "n": "DeepSeek: DeepSeek V3",
       "c": [
@@ -2616,7 +2672,7 @@
         "so",
         "vi"
       ],
-      "w": 1000000,
+      "w": 1048576,
       "o": 393216
     },
     "deepseek-r1": {
@@ -2752,14 +2808,15 @@
       "o": 65536
     },
     "deepseek-v4-1-flash": {
-      "n": "DeepSeek: DeepSeek V4.1 Flash",
+      "n": "DeepSeek V4.1 Flash",
       "c": [
         "fc",
         "rs",
         "so",
         "vi"
       ],
-      "w": 1048576
+      "w": 1048576,
+      "o": 393216
     },
     "deepseek-v4-1-flash-beta": {
       "n": "DeepSeek V4.1 Flash Beta",
@@ -3021,6 +3078,42 @@
       "w": 1048576,
       "o": 1048576
     },
+    "gemini-4-carbon": {
+      "n": "Gemini 4 Carbon",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1048576,
+      "o": 1048576
+    },
+    "gemini-4-hydrogen": {
+      "n": "Gemini 4 Hydrogen",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1048576,
+      "o": 1048576
+    },
+    "gemini-4-neon": {
+      "n": "Gemini 4 Neon",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1048576,
+      "o": 1048576
+    },
     "gemini-flash-latest": {
       "n": "Gemini Flash Latest",
       "c": [
@@ -3204,6 +3297,16 @@
       ],
       "w": 1048576,
       "o": 131072
+    },
+    "longcat-2-5": {
+      "n": "LongCat-2.5",
+      "c": [
+        "fc",
+        "rs",
+        "vi"
+      ],
+      "w": 1048576,
+      "o": 262144
     },
     "llama-3-1-70b": {
       "n": "Llama 3.1 70B Instruct",
@@ -3815,6 +3918,16 @@
       "w": 262144,
       "o": 262144
     },
+    "mistral-large-4-0": {
+      "n": "Mistral: Mistral Large 4",
+      "c": [
+        "fc",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1048576
+    },
     "mistral-large-latest": {
       "n": "Mistral Large (latest)",
       "c": [
@@ -4119,7 +4232,7 @@
       "o": 262144
     },
     "kimi-k2-7-code-highspeed": {
-      "n": "Kimi K2.7 Code High Speed",
+      "n": "Kimi K2.7 Code HighSpeed",
       "c": [
         "fc",
         "fi",
@@ -4129,6 +4242,17 @@
       ],
       "w": 262144,
       "o": 262144
+    },
+    "kimi-k2-8-preview": {
+      "n": "Kimi K2.8 Preview",
+      "c": [
+        "fc",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1048576,
+      "o": 131072
     },
     "kimi-k2-instruct": {
       "n": "Kimi K2 0905",
@@ -5056,6 +5180,28 @@
       "w": 1050000,
       "o": 128000
     },
+    "gpt-6-2-astra": {
+      "n": "GPT-6.2 Astra",
+      "c": [
+        "fc",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1050000,
+      "o": 128000
+    },
+    "gpt-6-2-sol": {
+      "n": "GPT-6.2 Sol",
+      "c": [
+        "fc",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1050000,
+      "o": 128000
+    },
     "gpt-6-astra": {
       "n": "GPT-6 Astra",
       "c": [
@@ -5304,6 +5450,26 @@
       "w": 128000,
       "o": 8000
     },
+    "flint-v1-0": {
+      "n": "Flint",
+      "c": [
+        "fc",
+        "rs",
+        "so"
+      ],
+      "w": 262144,
+      "o": 262144
+    },
+    "beam": {
+      "n": "Beam 1.0",
+      "c": [
+        "fc",
+        "rs",
+        "so"
+      ],
+      "w": 1048576,
+      "o": 131072
+    },
     "reka-edge": {
       "n": "Reka Edge",
       "c": [
@@ -5320,6 +5486,67 @@
         "so"
       ],
       "w": 65536
+    },
+    "fugu-max": {
+      "n": "Fugu Max",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1000000,
+      "o": 128000
+    },
+    "fugu-ultra": {
+      "n": "Fugu Ultra",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1000000,
+      "o": 1000000
+    },
+    "fugu-ultra-v2": {
+      "n": "Fugu Ultra v2",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1000000,
+      "o": 128000
+    },
+    "namazu": {
+      "n": "Sakana Namazu",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 262144,
+      "o": 65536
+    },
+    "scaledown-extract-1": {
+      "n": "Extract-1",
+      "c": [
+        "so"
+      ],
+      "w": 1000000,
+      "o": 1000000
+    },
+    "scaledown-summarize-1": {
+      "n": "Summarize-1",
+      "w": 1000000,
+      "o": 1000
     },
     "step-1-32k": {
       "n": "Step 1 (32K)",
@@ -5358,6 +5585,16 @@
       ],
       "w": 262144,
       "o": 256000
+    },
+    "step-5-preview": {
+      "n": "Step 5 Preview",
+      "c": [
+        "fc",
+        "rs",
+        "vi"
+      ],
+      "w": 1048576,
+      "o": 1048576
     },
     "stepaudio-2-5-asr": {
       "n": "StepAudio 2.5 ASR"
@@ -5426,6 +5663,11 @@
       ],
       "w": 262144,
       "o": 32768
+    },
+    "hunyuan-role-latest": {
+      "n": "Hunyuan Role Latest",
+      "w": 32768,
+      "o": 4096
     },
     "hunyuan-t1": {
       "n": "Hunyuan T1",
@@ -5496,6 +5738,28 @@
       "w": 262144,
       "o": 131072
     },
+    "hy4": {
+      "n": "Hunyuan 4",
+      "c": [
+        "fc",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1048576,
+      "o": 65536
+    },
+    "hy4-flash": {
+      "n": "Hunyuan 4 Flash",
+      "c": [
+        "fc",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1048576,
+      "o": 65536
+    },
     "hy4-preview": {
       "n": "Hunyuan 4 Preview",
       "c": [
@@ -5511,6 +5775,53 @@
       "c": [
         "fc"
       ]
+    },
+    "inkling": {
+      "n": "Inkling",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1048576,
+      "o": 256000
+    },
+    "inkling-2-mini": {
+      "n": "Inkling 2 Mini",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1048576,
+      "o": 65536
+    },
+    "inkling-2-small": {
+      "n": "Inkling 2 Small",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1048576,
+      "o": 262144
+    },
+    "inkling-small": {
+      "n": "Inkling Small",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "vi"
+      ],
+      "w": 1048576,
+      "o": 1000000
     },
     "solar-10-7b-instruct": {
       "n": "solar-10.7b-instruct",
@@ -5564,18 +5875,6 @@
       ],
       "w": 524288,
       "o": 131072
-    },
-    "fugu-ultra": {
-      "n": "Fugu Ultra",
-      "c": [
-        "fc",
-        "fi",
-        "rs",
-        "so",
-        "vi"
-      ],
-      "w": 1000000,
-      "o": 1000000
     },
     "interfaze-beta": {
       "n": "Interfaze Beta",
@@ -5655,18 +5954,6 @@
       ],
       "w": 1048576,
       "o": 1048576
-    },
-    "namazu": {
-      "n": "Sakana Namazu",
-      "c": [
-        "fc",
-        "fi",
-        "rs",
-        "so",
-        "vi"
-      ],
-      "w": 262144,
-      "o": 256000
     },
     "transcribe-1": {
       "n": "Transcribe-1"
@@ -5966,13 +6253,13 @@
       "o": 131072
     },
     "mimo-v2-5-pro": {
-      "n": "MiMo V2.5 Pro",
+      "n": "MiMo-V2.5-Pro",
       "c": [
         "fc",
         "rs",
         "so"
       ],
-      "w": 1050000,
+      "w": 1048576,
       "o": 131072
     },
     "mimo-v2-5-pro-ultraspeed": {
@@ -6283,7 +6570,7 @@
         "rs",
         "so"
       ],
-      "w": 1310720,
+      "w": 1048576,
       "o": 131072
     },
     "glm-5-3-fast": {
@@ -6298,6 +6585,18 @@
     },
     "glm-5-3-flash": {
       "n": "GLM-5.3-Flash",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1000000,
+      "o": 131072
+    },
+    "glm-5-3-flashx": {
+      "n": "GLM-5.3-FlashX",
       "c": [
         "fc",
         "fi",
