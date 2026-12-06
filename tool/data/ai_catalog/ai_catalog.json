@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "rev": "38dbe3697f797804",
-  "builtAt": "2026-11-29T19:18:05.987395Z",
-  "count": 697,
+  "rev": "7f7df7fd541bd2dc",
+  "builtAt": "2026-12-06T19:17:51.697529Z",
+  "count": 700,
   "upstream": {
     "source": "CherryHQ/cherry-studio @ packages/provider-registry (MIT)",
-    "providers": "5179a16fddc562d9",
-    "models": "36cb08a3f0bb47ba"
+    "providers": "838dd44dfad6e333",
+    "models": "1121b27f7dcbe7d2"
   },
   "providers": {
     "silicon": {
@@ -676,6 +676,16 @@
         "k": "https://platform.minimax.io/user-center/basic-information/interface-key",
         "d": "https://platform.minimax.io/docs/api-reference/text-openai-api",
         "h": "https://platform.minimax.io/"
+      }
+    },
+    "commandcode": {
+      "n": "Command Code",
+      "k": "openai",
+      "u": "https://api.commandcode.ai/provider/v1",
+      "w": {
+        "k": "https://commandcode.ai/settings/keys",
+        "d": "https://commandcode.ai/docs/provider",
+        "h": "https://commandcode.ai"
       }
     }
   },
@@ -3686,6 +3696,16 @@
       "w": 1000000,
       "o": 524288
     },
+    "minimax-m4": {
+      "n": "MiniMax-M4",
+      "c": [
+        "fc",
+        "rs",
+        "vi"
+      ],
+      "w": 1000000,
+      "o": 262144
+    },
     "codestral": {
       "n": "Codestral (latest)",
       "c": [
@@ -6605,6 +6625,18 @@
         "vi"
       ],
       "w": 1000000,
+      "o": 131072
+    },
+    "glm-5-4": {
+      "n": "GLM-5.4",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1048576,
       "o": 131072
     },
     "glm-5-maas": {
