@@ -17,7 +17,12 @@
     horizonos:minSdkVersion="69"
     horizonos:targetSdkVersion="69" />
 
-  <uses-feature android:name="android.hardware.vr.headtracking" android:required="true" />
+  <!-- ⛔ required="false"（issue #143，2026-12-07 用户决定）：写 true 时，暗光 / 关灯只剩 3DoF，
+       系统的 Requires6dofModeLaunchInterceptor 会直接拦下沉浸式入口，应用根本打不开。
+       代价：Meta 商店规范要求沉浸式应用写 true（publish-mobile-manifest），本应用走侧载发布，
+       不受这条审核约束；哪天要上架商店，这里要重新权衡。
+       3DoF 下面板摆放的兜底见 ImmersiveActivity.trackedHeadPose（超时后放行只有朝向的位姿）。 -->
+  <uses-feature android:name="android.hardware.vr.headtracking" android:required="false" />
   <uses-feature android:glEsVersion="0x00030001" />
 
   <!-- ── 纯手势沉浸体验（2026-08-29 用户定的方向）────────────────────────────────
