@@ -77,9 +77,13 @@
       android:value="quest2|questpro|quest3|quest3s" />
     <uses-native-library android:name="libossdk.oculus.so" android:required="true" />
 
-    <!-- 手部追踪的采样率与版本。HIGH 给的是更跟手的手部姿态（代价是功耗），
-         对「捏合拖进度条」这种连续手势是必要的；V2.0 是当前的手部骨架版本。 -->
-    <meta-data android:name="com.oculus.handtracking.frequency" android:value="HIGH" />
+    <!-- 手部骨架版本。
+
+         ⛔ 不要加 `com.oculus.handtracking.frequency` = HIGH。HIGH = Fast Motion Mode
+         （60Hz），是给健身 / 节奏类快速挥手用的；官方写明它会削弱时间平滑、增加抖动，
+         影响需要精度的交互，暗光下追踪质量还会更差（靠短曝光）。这里原来就写着 HIGH：
+         裸手捏合拖动时手的模型和光标会抽一下、指到别处再回来，列表跟着滑走（手柄不受影响）。
+         本应用只有指向、捏合、拖动，不写这一项 = 默认档（30Hz，系统平滑完整）。 -->
     <meta-data android:name="com.oculus.handtracking.version" android:value="V2.0" />
 
     <!-- 官方 quest manifest 模板里有这一行（此前漏抄）：应用在系统覆盖层（Universal Menu、
