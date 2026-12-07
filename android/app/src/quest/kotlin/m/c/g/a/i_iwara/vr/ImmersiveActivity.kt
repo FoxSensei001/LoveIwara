@@ -94,6 +94,7 @@ import m.c.g.a.i_iwara.xr.ImmersiveVideoRequest
 import m.c.g.a.i_iwara.xr.ImmersiveVideoPresentation
 import m.c.g.a.i_iwara.xr.LaunchDiagnostics
 import kotlin.math.abs
+import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
@@ -419,6 +420,18 @@ class ImmersiveActivity : AppSystemActivity(), PlaybackEngine.Listener {
     private var stageSwipeLastAt = 0L
     private var stageSwipeVelocity = 0f
     private var stageSwipeDragging = false
+
+    /**
+     * **视频**幕布上的单手拖动（见 [beginScreenGesture]）：横拖 = 预览式调进度（松手才 seek），
+     * 竖拖 = 调系统音量。正在拖的那只手（-1 = 没有）、按下 / 锁定方向时的面内坐标（米）、锁定的方向。
+     */
+    private var screenGestureHand = -1
+    private var screenGestureMode = ScreenGestureMode.NONE
+    private var screenGestureStartX = 0f
+    private var screenGestureStartY = 0f
+    private var screenGestureVolume0 = 0f
+    /** 这次拖动最后一次写进系统的音量（落档前的目标值）；同一档不重复写。 */
+    private var screenGestureVolumeSent = -1f
 
     private val inGallery: Boolean get() = gallery != null
 
@@ -1465,6 +1478,7 @@ class ImmersiveActivity : AppSystemActivity(), PlaybackEngine.Listener {
         endSphereGrab(hideControls = false)
         twoHandScaling = false
         cancelStageSwipe()
+        cancelScreenGesture()
         // 两块幕布共用同一个实例（见 onCreate 那句 `stage.swipe = bufferingState.swipe`），写一次即可。
         bufferingState.swipe.blocked = false
         viewDistanceDirection = 0
@@ -1833,7 +1847,8 @@ class ImmersiveActivity : AppSystemActivity(), PlaybackEngine.Listener {
             bufferingSince = 0L
         }
         // 同一块叠层也给摇杆拖动进度的预览用：拖动一开始就露面，不等缓冲那 350ms。
-        val want = (scrubbing && onScreen) || (buffering && now - bufferingSince >= BUFFERING_SHOW_DELAY_MS)
+        val want = ((scrubbing || bufferingState.volumeLevel != null) && onScreen) ||
+            (buffering && now - bufferingSince >= BUFFERING_SHOW_DELAY_MS)
         // 横拖翻片的预示光轮也画在这块叠层上，但它**不点亮** [BufferingState.visible]
         //（那是转圈 / 进度预览那一层的闸门）—— 只是把实体留住，别在拖到一半时被销毁。
         // ⛔ 判据用状态机自己的 `active` 而不是 [stageSwipeDragging]：后者只是**视频幕布**那条
@@ -2326,6 +2341,8 @@ class ImmersiveActivity : AppSystemActivity(), PlaybackEngine.Listener {
         bufferingState.swipe.blocked = twoHandScaling
         // 按在**视频**画面上横拖 = 攒「上一条 / 下一条」的幅度（画面不动，只浮预示）。
         updateStageSwipe(now)
+        // 按在**视频**画面上拖 = 横着预览进度 / 竖着调音量（只有视频详情进来的幕布有，画廊没有）。
+        updateScreenGesture(now)
         for (i in 0..1) {
             val bit = 1 shl i
             if ((e.gripDown and bit) != 0 && !twoHandScaling && !manipulator.isBusy(i) && screenEntity != null && sphereGrabHand < 0) {
@@ -2343,8 +2360,10 @@ class ImmersiveActivity : AppSystemActivity(), PlaybackEngine.Listener {
             handleGalleryStick(now, stick)
         } else {
             when {
-                stick.left != stick.right -> updateScrub(now, forward = stick.right)
-                scrubbing -> commitScrub()
+                // 画面横拖进度期间目标点归射线管：摇杆再加一步会被下一帧盖掉，只剩一帧闪动。
+                stick.left != stick.right -> if (screenGestureMode != ScreenGestureMode.SEEK) updateScrub(now, forward = stick.right)
+                // 画面横拖也借用同一套拖动态：手还按着时摇杆回中不算「松开」。
+                scrubbing && screenGestureMode != ScreenGestureMode.SEEK -> commitScrub()
             }
         }
         if (e.menu) {
@@ -2427,6 +2446,7 @@ class ImmersiveActivity : AppSystemActivity(), PlaybackEngine.Listener {
         tapDownAt[hand] = now
         tapDownPos[hand] = input.handPositions[hand]
         beginStageSwipe(hand, now)
+        beginScreenGesture(hand)
     }
 
     /**
@@ -2498,6 +2518,7 @@ class ImmersiveActivity : AppSystemActivity(), PlaybackEngine.Listener {
     private fun onSelectUp(hand: Int, now: Long) {
         // ⛔ 在 tapCandidate 那道早退**之前**：真拖过的那一次已经把 tapCandidate 清了。
         endStageSwipe(hand)
+        endScreenGesture(hand)
         if (!tapCandidate[hand]) return
         tapCandidate[hand] = false
         val held = now - tapDownAt[hand]
@@ -2899,6 +2920,8 @@ class ImmersiveActivity : AppSystemActivity(), PlaybackEngine.Listener {
 
     /** 收起幕布与控制面板，把 UI 面板还回来。 */
     private fun backToApp() {
+        cancelScreenGesture()
+        cancelStageSwipe()
         endScrub()
         endSphereGrab(hideControls = false)
         playback.cancelPreload()
@@ -3760,6 +3783,180 @@ class ImmersiveActivity : AppSystemActivity(), PlaybackEngine.Listener {
         playFromQueue(queueId, item.id)
     }
 
+    // ================================================================ 幕布拖动：进度 / 音量（视频）
+
+    /**
+     * 按在**视频**画面上拖（用户 2026-12-07）：
+     * - **横拖** = 调进度，但**画面不跟着跳**：拖动期间只动进度预览（幕布正中的目标时间 + 细进度条、
+     *   控制面板上的进度条），松手那一刻才 seek —— 与手机版拖进度条一样。手感按「微调」给：
+     *   整块幕布宽 = [SCREEN_SEEK_SPAN_MS]（片子更短就是整片），线性、不加速。
+     * - **竖拖** = 调系统音量，往上大。整块幕布高 = 0 → 100%。
+     *   ⛔ 用户原本想要「右半竖拖音量、左半竖拖亮度」，但 Horizon OS 没有给应用调屏幕亮度的接口
+     *   （Meta 文档只开放刷新率 / 省电模式这一类），按用户给的备选：整块画面竖拖都是音量。
+     * - **贴边一圈不起手**（[screenGestureGuard]）：四边 / 四角是窗框的挪动与缩放把手，
+     *   瞄着把手按下却差一点落进画面时，不能变成调进度 / 音量。
+     *
+     * 方向在拖过 [SCREEN_GESTURE_SLOP] 之后按横竖大小锁定一次，之后不再换；锁定点就是起算点，
+     * 过阈值那一下不会让进度 / 音量跳一格。
+     *
+     * ⛔ 只在视频详情进来的平面幕布上：画廊里横拖是翻页（[beginStageSwipe]），两条路一起跑会
+     * 一次拖动又翻页又调进度。曲面 / 球幕没有 [screenHost] 的命中面，自然不触发。
+     */
+    private fun screenGestureAvailable(): Boolean =
+        !inGallery && controls.format.isFlat && screenEntity != null && !screenIsImage &&
+            screenEntityIsFlat && playback.isAlive && !controls.switching
+
+    /** 这只手的射线此刻打在幕布上的面内坐标（米，面心为原点、x 向右、y 向上）；没打到为 null。 */
+    private fun screenGestureHit(hand: Int): Vector2? {
+        val surface = screenHost.surfacePose() ?: return null
+        return manipulator.surfaceHit(hand, input, surface, screenHost.size(), screenHost.arcDegrees())
+    }
+
+    /**
+     * 离边多近不起手（米）：至少盖住窗框角把手伸进画面的那一截（角把手 14cm、其中 5cm 在画面外），
+     * 大幕布按比例放宽，但不超过这一边的 30%（竖屏小幕布也得留出能拖的中间区）。
+     */
+    private fun screenGestureGuard(extent: Float): Float =
+        max(SCREEN_GESTURE_EDGE_M, extent * SCREEN_GESTURE_EDGE_FRACTION).coerceAtMost(extent * 0.3f)
+
+    private fun beginScreenGesture(hand: Int) {
+        if (screenGestureHand >= 0 || twoHandScaling || !screenGestureAvailable()) return
+        // 按在操作栏上：面板浮在幕布前面，射线打穿它照样与幕布平面有交点。
+        if (pointerOnControls(hand)) return
+        val hit = screenGestureHit(hand) ?: return
+        val size = screenHost.size()
+        if (abs(hit.x) > size.x / 2f - screenGestureGuard(size.x) ||
+            abs(hit.y) > size.y / 2f - screenGestureGuard(size.y)
+        ) return
+        screenGestureHand = hand
+        screenGestureMode = ScreenGestureMode.NONE
+        screenGestureStartX = hit.x
+        screenGestureStartY = hit.y
+    }
+
+    private fun updateScreenGesture(now: Long) {
+        val hand = screenGestureHand
+        if (hand < 0) return
+        // ⛔ 另一只手在抓窗 / 拉角 / 拖球幕也得停：幕布一动，这只手射线不动、面内坐标照样在变，
+        // 音量会被一档档改掉、进度预览跟着漂。
+        if (!input.selectHeld[hand] || twoHandScaling || manipulator.isBusy(0) || manipulator.isBusy(1) ||
+            sphereGrabHand >= 0 || !screenGestureAvailable()
+        ) {
+            cancelScreenGesture()
+            return
+        }
+        // 这一次按下落在面板上（操作栏、弹层、窗框）：拖进度条不能顺手调到幕布上来。
+        if (screenGestureMode == ScreenGestureMode.NONE && lastPanelTouchAt >= tapDownAt[hand] - 60L) {
+            cancelScreenGesture()
+            return
+        }
+        // 射线滑出幕布：停在上一帧的值（不跳回、也不当成松手）。
+        val hit = screenGestureHit(hand) ?: return
+        val size = screenHost.size()
+        val width = size.x.coerceAtLeast(0.01f)
+        val height = size.y.coerceAtLeast(0.01f)
+        val dx = hit.x - screenGestureStartX
+        val dy = hit.y - screenGestureStartY
+        if (screenGestureMode == ScreenGestureMode.NONE) {
+            val slop = SCREEN_GESTURE_SLOP * width
+            if (abs(dx) < slop && abs(dy) < slop) return
+            // 拖起来了就不是「点一下」：射线拖动几乎不挪手，按手位移判的那条路够不着，必须显式清。
+            tapCandidate[hand] = false
+            screenGestureStartX = hit.x
+            screenGestureStartY = hit.y
+            if (abs(dx) >= abs(dy)) beginScreenSeek() else beginScreenVolume()
+            Log.i(TAG, "IMMERSIVE screen drag -> ${screenGestureMode.name.lowercase()}")
+            return
+        }
+        when (screenGestureMode) {
+            ScreenGestureMode.SEEK -> updateScreenSeek(dx / width)
+            ScreenGestureMode.VOLUME -> updateScreenVolume(dy / height)
+            ScreenGestureMode.NONE, ScreenGestureMode.IGNORED -> Unit
+        }
+        lastInteractionAt = now
+    }
+
+    private fun beginScreenSeek() {
+        if (playback.durationMs <= 0L) {
+            screenGestureMode = ScreenGestureMode.IGNORED
+            return
+        }
+        screenGestureMode = ScreenGestureMode.SEEK
+        // 摇杆可能正推着：从它此刻的目标点接着拖，别把那一截丢掉。
+        if (!scrubbing) {
+            scrubbing = true
+            scrubBaseMs = playback.positionMs
+            scrubTargetMs = scrubBaseMs
+            scrubDir = 0
+            seeking = true
+        }
+        screenSeekFromMs = scrubTargetMs
+        touched()
+        updateScreenSeek(0f)
+    }
+
+    /** 拖到哪就预览到哪；⛔ 不 seek（松手才跳，见 [endScreenGesture]）。[fraction] = 横向位移 ÷ 幕宽，右为正。 */
+    private fun updateScreenSeek(fraction: Float) {
+        val dur = playback.durationMs
+        if (!scrubbing || dur <= 0L) return
+        val span = min(dur, SCREEN_SEEK_SPAN_MS)
+        scrubTargetMs = (screenSeekFromMs + (fraction * span).toLong()).coerceIn(0L, dur)
+        val delta = scrubTargetMs - scrubBaseMs
+        controls.progress = (scrubTargetMs.toFloat() / dur).coerceIn(0f, 1f)
+        controls.seekPreviewText = formatMs(scrubTargetMs)
+        bufferingState.scrubText = formatMs(scrubTargetMs)
+        bufferingState.scrubDeltaText = (if (delta >= 0) "+" else "−") + formatMs(abs(delta))
+        bufferingState.scrubProgress = controls.progress
+    }
+
+    private fun beginScreenVolume() {
+        screenGestureMode = ScreenGestureMode.VOLUME
+        screenGestureVolume0 = systemVolume.level()
+        screenGestureVolumeSent = -1f
+        bufferingState.volumeMuted = controls.muted
+        bufferingState.volumeLevel = screenGestureVolume0
+        touched()
+    }
+
+    /** [fraction] = 竖向位移 ÷ 幕高，上为正。系统只有十几档：落到同一档就不重复写。 */
+    private fun updateScreenVolume(fraction: Float) {
+        val target = (screenGestureVolume0 + fraction).coerceIn(0f, 1f)
+        val steps = systemVolume.steps.coerceAtLeast(1)
+        val quantized = (target * steps).roundToInt().toFloat() / steps
+        if (quantized != screenGestureVolumeSent) {
+            screenGestureVolumeSent = quantized
+            controlsCallbacks.onVolume(quantized)
+        }
+        bufferingState.volumeMuted = controls.muted
+        bufferingState.volumeLevel = controls.volume
+    }
+
+    private fun endScreenGesture(hand: Int) {
+        if (screenGestureHand != hand) return
+        val mode = screenGestureMode
+        resetScreenGesture()
+        if (mode == ScreenGestureMode.SEEK) commitScrub()
+    }
+
+    /** 打断（两手缩放、抓窗、换片…）：进度预览收掉不 seek；音量已经写进系统的照旧。 */
+    private fun cancelScreenGesture() {
+        if (screenGestureHand < 0) return
+        val mode = screenGestureMode
+        resetScreenGesture()
+        if (mode == ScreenGestureMode.SEEK) endScrub()
+    }
+
+    private fun resetScreenGesture() {
+        screenGestureHand = -1
+        screenGestureMode = ScreenGestureMode.NONE
+        bufferingState.volumeLevel = null
+    }
+
+    /** 画面横拖开始时的目标点（ms）：之后的位移都从这里算。 */
+    private var screenSeekFromMs = 0L
+
+    private enum class ScreenGestureMode { NONE, SEEK, VOLUME, IGNORED }
+
     // ================================================================ 两手抓取缩放
 
     /**
@@ -4256,6 +4453,16 @@ class ImmersiveActivity : AppSystemActivity(), PlaybackEngine.Listener {
 
         /** 幕布上横拖起算的阈值（幕宽比例）：射线抖一下不算拖。 */
         private const val STAGE_SWIPE_SLOP = 0.02f
+
+        /** 视频幕布上拖动起算的阈值（幕宽比例），过了才按横 / 竖锁定方向。 */
+        private const val SCREEN_GESTURE_SLOP = 0.03f
+
+        /** 视频幕布横拖调进度：整块幕布宽对应这么长（ms），片子更短就是整片。按「微调」给，线性不加速。 */
+        private const val SCREEN_SEEK_SPAN_MS = 60_000L
+
+        /** 幕布贴边多宽不起拖动手势（米 / 边长比例，取大）：让给窗框的挪动与缩放把手。 */
+        private const val SCREEN_GESTURE_EDGE_M = 0.15f
+        private const val SCREEN_GESTURE_EDGE_FRACTION = 0.1f
 
         /** 抓着窗时摇杆每帧推远 / 拉近的比例。 */
         private const val NUDGE_STEP = 0.02f
