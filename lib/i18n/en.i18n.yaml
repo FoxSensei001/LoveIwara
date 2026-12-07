@@ -2790,6 +2790,10 @@ displaySettings:
   navigationOrderSettings: Navigation Order Settings
   customNavigationOrder: Custom Navigation Order
   customNavigationOrderDesc: Adjust the display order of pages in the bottom navigation bar and sidebar
+  mediaCardSettings: 'Media cards'
+  followingMarkTitle: 'Mark followed creators'
+  followingMarkDesc: 'In media lists, followed creators'' names are highlighted with a "Following" tag (not shown on the subscriptions page or creator pages)'
+  followingMarkTag: 'Following'
 
 # Layout Settings
 layoutSettings:

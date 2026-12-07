@@ -2289,6 +2289,10 @@ class _TranslationsDisplaySettingsZhCn extends TranslationsDisplaySettingsEn {
 	@override String get navigationOrderSettings => '导航排序设置';
 	@override String get customNavigationOrder => '自定义导航顺序';
 	@override String get customNavigationOrderDesc => '调整底部导航栏和侧边栏中页面的显示顺序';
+	@override String get mediaCardSettings => '媒体卡片';
+	@override String get followingMarkTitle => '标记已关注的作者';
+	@override String get followingMarkDesc => '作品列表里，已关注作者的名字变色并带上「已关注」小标签（订阅页和作者页里不显示）';
+	@override String get followingMarkTag => '已关注';
 }
 
 // Path: layoutSettings
@@ -8233,6 +8237,10 @@ extension on TranslationsZhCn {
 			'displaySettings.navigationOrderSettings' => '导航排序设置',
 			'displaySettings.customNavigationOrder' => '自定义导航顺序',
 			'displaySettings.customNavigationOrderDesc' => '调整底部导航栏和侧边栏中页面的显示顺序',
+			'displaySettings.mediaCardSettings' => '媒体卡片',
+			'displaySettings.followingMarkTitle' => '标记已关注的作者',
+			'displaySettings.followingMarkDesc' => '作品列表里，已关注作者的名字变色并带上「已关注」小标签（订阅页和作者页里不显示）',
+			'displaySettings.followingMarkTag' => '已关注',
 			'layoutSettings.title' => '布局设置',
 			'layoutSettings.descriptionTitle' => '布局配置说明',
 			'layoutSettings.descriptionContent' => '这里的配置将决定视频、图库列表页面中显示的列数。您可以选择自动模式让系统根据屏幕宽度自动调整，或选择手动模式固定列数。',
@@ -8418,12 +8426,12 @@ extension on TranslationsZhCn {
 			'firstTimeSetup.completion.checkboxSubtitle' => '不同意将无法使用本应用',
 			'firstTimeSetup.common.settingsChangeableTip' => '这些设置都可以在应用设置中随时修改',
 			'firstTimeSetup.common.previousStep' => '上一步',
+			_ => null,
+		} ?? switch (path) {
 			'firstTimeSetup.common.nextStep' => '下一步',
 			'firstTimeSetup.common.finishSetup' => '完成设置',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => '请先同意用户协议和社区规则',
 			'proxyHelper.systemProxyDetected' => '检测到系统代理',
-			_ => null,
-		} ?? switch (path) {
 			'proxyHelper.copied' => '已复制',
 			'proxyHelper.copy' => '复制',
 			'tagSelector.selectTags' => '选择标签',
@@ -8932,12 +8940,12 @@ extension on TranslationsZhCn {
 			'localMedia.webdav.addressHint' => '例如 192.168.1.10:5005',
 			'localMedia.webdav.username' => '用户名',
 			'localMedia.webdav.password' => '密码',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.displayName' => '名称（可选）',
 			'localMedia.webdav.connect' => '连接',
 			'localMedia.webdav.invalidAddress' => '地址格式不对',
 			'localMedia.webdav.errorAuth' => '用户名或密码不对',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.errorUnreachable' => '连不上服务器：检查地址和端口，以及设备和 NAS 是否在同一网络',
 			'localMedia.webdav.errorNotWebdav' => '这个地址不是 WebDAV 服务',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => '连接失败（${code}）',

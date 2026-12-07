@@ -3049,6 +3049,10 @@ displaySettings:
   navigationOrderSettings: ナビゲーション順序設定
   customNavigationOrder: カスタムナビゲーション順序
   customNavigationOrderDesc: ボトムナビゲーションバーとサイドバーのページ表示順序を調整
+  mediaCardSettings: 'メディアカード'
+  followingMarkTitle: 'フォロー中の作者を表示'
+  followingMarkDesc: '作品一覧で、フォロー中の作者名を色付けし「フォロー中」タグを付けます（購読ページと作者ページでは表示しません）'
+  followingMarkTag: 'フォロー中'
 
 # レイアウト設定
 layoutSettings:

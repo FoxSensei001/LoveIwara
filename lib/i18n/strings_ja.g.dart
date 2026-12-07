@@ -2289,6 +2289,10 @@ class _TranslationsDisplaySettingsJa extends TranslationsDisplaySettingsEn {
 	@override String get navigationOrderSettings => 'ナビゲーション順序設定';
 	@override String get customNavigationOrder => 'カスタムナビゲーション順序';
 	@override String get customNavigationOrderDesc => 'ボトムナビゲーションバーとサイドバーのページ表示順序を調整';
+	@override String get mediaCardSettings => 'メディアカード';
+	@override String get followingMarkTitle => 'フォロー中の作者を表示';
+	@override String get followingMarkDesc => '作品一覧で、フォロー中の作者名を色付けし「フォロー中」タグを付けます（購読ページと作者ページでは表示しません）';
+	@override String get followingMarkTag => 'フォロー中';
 }
 
 // Path: layoutSettings
@@ -8233,6 +8237,10 @@ extension on TranslationsJa {
 			'displaySettings.navigationOrderSettings' => 'ナビゲーション順序設定',
 			'displaySettings.customNavigationOrder' => 'カスタムナビゲーション順序',
 			'displaySettings.customNavigationOrderDesc' => 'ボトムナビゲーションバーとサイドバーのページ表示順序を調整',
+			'displaySettings.mediaCardSettings' => 'メディアカード',
+			'displaySettings.followingMarkTitle' => 'フォロー中の作者を表示',
+			'displaySettings.followingMarkDesc' => '作品一覧で、フォロー中の作者名を色付けし「フォロー中」タグを付けます（購読ページと作者ページでは表示しません）',
+			'displaySettings.followingMarkTag' => 'フォロー中',
 			'layoutSettings.title' => 'レイアウト設定',
 			'layoutSettings.descriptionTitle' => 'レイアウト設定の説明',
 			'layoutSettings.descriptionContent' => 'ここでの設定は、動画とギャラリーリストページで表示されるカラム数を決定します。自動モードを選択して画面幅に基づいて自動調整するか、手動モードを選択してカラム数を固定できます。',
@@ -8418,12 +8426,12 @@ extension on TranslationsJa {
 			'firstTimeSetup.completion.checkboxSubtitle' => '不同意の場合、アプリを利用できません',
 			'firstTimeSetup.common.settingsChangeableTip' => 'これらの設定はいつでも設定画面で変更できます',
 			'firstTimeSetup.common.previousStep' => '前のステップ',
+			_ => null,
+		} ?? switch (path) {
 			'firstTimeSetup.common.nextStep' => '次のステップ',
 			'firstTimeSetup.common.finishSetup' => '設定を完了',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => 'まず利用規約とコミュニティルールに同意してください',
 			'proxyHelper.systemProxyDetected' => 'システムプロキシを検出',
-			_ => null,
-		} ?? switch (path) {
 			'proxyHelper.copied' => 'コピーしました',
 			'proxyHelper.copy' => 'コピー',
 			'tagSelector.selectTags' => 'タグを選択',
@@ -8932,12 +8940,12 @@ extension on TranslationsJa {
 			'localMedia.webdav.addressHint' => '例：192.168.1.10:5005',
 			'localMedia.webdav.username' => 'ユーザー名',
 			'localMedia.webdav.password' => 'パスワード',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.displayName' => '名前（任意）',
 			'localMedia.webdav.connect' => '接続',
 			'localMedia.webdav.invalidAddress' => 'アドレスの形式が正しくありません',
 			'localMedia.webdav.errorAuth' => 'ユーザー名またはパスワードが違います',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.errorUnreachable' => 'サーバーに接続できません。アドレスとポート、端末と NAS が同じネットワークにあるか確認してください',
 			'localMedia.webdav.errorNotWebdav' => 'このアドレスは WebDAV サービスではありません',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => '接続に失敗しました（${code}）',

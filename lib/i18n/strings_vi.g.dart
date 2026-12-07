@@ -2034,6 +2034,10 @@ class _TranslationsDisplaySettingsVi extends TranslationsDisplaySettingsEn {
 	@override String get navigationOrderSettings => 'Cài đặt thứ tự điều hướng';
 	@override String get customNavigationOrder => 'Thứ tự điều hướng tùy chỉnh';
 	@override String get customNavigationOrderDesc => 'Điều chỉnh thứ tự hiển thị của các trang trong thanh điều hướng dưới và thanh bên';
+	@override String get mediaCardSettings => 'Thẻ nội dung';
+	@override String get followingMarkTitle => 'Đánh dấu tác giả đang theo dõi';
+	@override String get followingMarkDesc => 'Trong danh sách, tên tác giả bạn đang theo dõi được tô màu kèm nhãn "Đang theo dõi" (không hiển thị ở trang đăng ký và trang tác giả)';
+	@override String get followingMarkTag => 'Đang theo dõi';
 }
 
 // Path: layoutSettings
@@ -7990,6 +7994,10 @@ extension on TranslationsVi {
 			'displaySettings.navigationOrderSettings' => 'Cài đặt thứ tự điều hướng',
 			'displaySettings.customNavigationOrder' => 'Thứ tự điều hướng tùy chỉnh',
 			'displaySettings.customNavigationOrderDesc' => 'Điều chỉnh thứ tự hiển thị của các trang trong thanh điều hướng dưới và thanh bên',
+			'displaySettings.mediaCardSettings' => 'Thẻ nội dung',
+			'displaySettings.followingMarkTitle' => 'Đánh dấu tác giả đang theo dõi',
+			'displaySettings.followingMarkDesc' => 'Trong danh sách, tên tác giả bạn đang theo dõi được tô màu kèm nhãn "Đang theo dõi" (không hiển thị ở trang đăng ký và trang tác giả)',
+			'displaySettings.followingMarkTag' => 'Đang theo dõi',
 			'layoutSettings.title' => 'Cài đặt bố cục',
 			'layoutSettings.descriptionTitle' => 'Mô tả cấu hình bố cục',
 			'layoutSettings.descriptionContent' => 'Cấu hình tại đây quyết định số cột hiển thị trong trang danh sách video và thư viện. Có thể chọn chế độ tự động để hệ thống tự điều chỉnh theo chiều rộng màn hình, hoặc chọn chế độ thủ công để cố định số cột.',
@@ -8418,12 +8426,12 @@ extension on TranslationsVi {
 			'firstTimeSetup.completion.checkboxSubtitle' => 'Không đồng ý thì không thể dùng ứng dụng',
 			'firstTimeSetup.common.settingsChangeableTip' => 'Các cài đặt này có thể thay đổi bất cứ lúc nào trong Cài đặt',
 			'firstTimeSetup.common.previousStep' => 'Bước trước',
+			_ => null,
+		} ?? switch (path) {
 			'firstTimeSetup.common.nextStep' => 'Bước tiếp theo',
 			'firstTimeSetup.common.finishSetup' => 'Hoàn tất thiết lập',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => 'Vui lòng đồng ý với thỏa thuận người dùng và quy tắc cộng đồng trước',
 			'proxyHelper.systemProxyDetected' => 'Đã phát hiện proxy hệ thống',
-			_ => null,
-		} ?? switch (path) {
 			'proxyHelper.copied' => 'Đã sao chép',
 			'proxyHelper.copy' => 'Sao chép',
 			'tagSelector.selectTags' => 'Chọn thẻ',
@@ -8932,12 +8940,12 @@ extension on TranslationsVi {
 			'localMedia.webdav.addressHint' => 'e.g. 192.168.1.10:5005',
 			'localMedia.webdav.username' => 'Username',
 			'localMedia.webdav.password' => 'Password',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.displayName' => 'Name (optional)',
 			'localMedia.webdav.connect' => 'Connect',
 			'localMedia.webdav.invalidAddress' => 'Invalid address',
 			'localMedia.webdav.errorAuth' => 'Wrong username or password',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.errorUnreachable' => 'Can\'t reach the server. Check the address and port, and that this device is on the same network as the NAS',
 			'localMedia.webdav.errorNotWebdav' => 'This address is not a WebDAV service',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => 'Connection failed (${code})',

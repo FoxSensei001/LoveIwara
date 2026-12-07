@@ -2034,6 +2034,10 @@ class _TranslationsDisplaySettingsDe extends TranslationsDisplaySettingsEn {
 	@override String get navigationOrderSettings => 'Navigationsreihenfolge';
 	@override String get customNavigationOrder => 'Benutzerdefinierte Navigationsreihenfolge';
 	@override String get customNavigationOrderDesc => 'Passen Sie die Anzeigereihenfolge der Seiten in der unteren Navigationsleiste und der Seitenleiste an';
+	@override String get mediaCardSettings => 'Medienkarten';
+	@override String get followingMarkTitle => 'Gefolgte Ersteller markieren';
+	@override String get followingMarkDesc => 'In Medienlisten werden Namen gefolgter Ersteller hervorgehoben und mit „Folge ich" markiert (nicht auf der Abo-Seite oder Erstellerseiten)';
+	@override String get followingMarkTag => 'Folge ich';
 }
 
 // Path: layoutSettings
@@ -7990,6 +7994,10 @@ extension on TranslationsDe {
 			'displaySettings.navigationOrderSettings' => 'Navigationsreihenfolge',
 			'displaySettings.customNavigationOrder' => 'Benutzerdefinierte Navigationsreihenfolge',
 			'displaySettings.customNavigationOrderDesc' => 'Passen Sie die Anzeigereihenfolge der Seiten in der unteren Navigationsleiste und der Seitenleiste an',
+			'displaySettings.mediaCardSettings' => 'Medienkarten',
+			'displaySettings.followingMarkTitle' => 'Gefolgte Ersteller markieren',
+			'displaySettings.followingMarkDesc' => 'In Medienlisten werden Namen gefolgter Ersteller hervorgehoben und mit „Folge ich" markiert (nicht auf der Abo-Seite oder Erstellerseiten)',
+			'displaySettings.followingMarkTag' => 'Folge ich',
 			'layoutSettings.title' => 'Layout-Einstellungen',
 			'layoutSettings.descriptionTitle' => 'Beschreibung der Layout-Konfiguration',
 			'layoutSettings.descriptionContent' => 'Die Konfiguration hier bestimmt die Anzahl der Spalten, die in den Video- und Galerielisten angezeigt werden. Sie können den automatischen Modus wählen, damit das System anhand der Bildschirmbreite automatisch anpasst, oder den manuellen Modus, um die Spaltenzahl festzulegen.',
@@ -8418,12 +8426,12 @@ extension on TranslationsDe {
 			'firstTimeSetup.completion.checkboxSubtitle' => 'Wenn Sie nicht zustimmen, können Sie die App nicht verwenden',
 			'firstTimeSetup.common.settingsChangeableTip' => 'Diese Einstellungen können jederzeit in den Einstellungen geändert werden',
 			'firstTimeSetup.common.previousStep' => 'Vorheriger Schritt',
+			_ => null,
+		} ?? switch (path) {
 			'firstTimeSetup.common.nextStep' => 'Nächster Schritt',
 			'firstTimeSetup.common.finishSetup' => 'Einrichtung abschließen',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => 'Bitte stimmen Sie zuerst der Nutzungsvereinbarung und den Community-Regeln zu',
 			'proxyHelper.systemProxyDetected' => 'Systemproxy erkannt',
-			_ => null,
-		} ?? switch (path) {
 			'proxyHelper.copied' => 'Kopiert',
 			'proxyHelper.copy' => 'Kopieren',
 			'tagSelector.selectTags' => 'Tags auswählen',
@@ -8932,12 +8940,12 @@ extension on TranslationsDe {
 			'localMedia.webdav.addressHint' => 'e.g. 192.168.1.10:5005',
 			'localMedia.webdav.username' => 'Username',
 			'localMedia.webdav.password' => 'Password',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.displayName' => 'Name (optional)',
 			'localMedia.webdav.connect' => 'Connect',
 			'localMedia.webdav.invalidAddress' => 'Invalid address',
 			'localMedia.webdav.errorAuth' => 'Wrong username or password',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.errorUnreachable' => 'Can\'t reach the server. Check the address and port, and that this device is on the same network as the NAS',
 			'localMedia.webdav.errorNotWebdav' => 'This address is not a WebDAV service',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => 'Connection failed (${code})',

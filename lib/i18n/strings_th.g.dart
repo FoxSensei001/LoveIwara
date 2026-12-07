@@ -2034,6 +2034,10 @@ class _TranslationsDisplaySettingsTh extends TranslationsDisplaySettingsEn {
 	@override String get navigationOrderSettings => 'การตั้งค่าลำดับการนำทาง';
 	@override String get customNavigationOrder => 'กำหนดลำดับการนำทางเอง';
 	@override String get customNavigationOrderDesc => 'ปรับลำดับการแสดงผลของหน้าต่างๆ ในแถบนำทางด้านล่างและแถบด้านข้าง';
+	@override String get mediaCardSettings => 'การ์ดสื่อ';
+	@override String get followingMarkTitle => 'ทำเครื่องหมายผู้สร้างที่ติดตาม';
+	@override String get followingMarkDesc => 'ในรายการผลงาน ชื่อผู้สร้างที่คุณติดตามจะถูกเน้นพร้อมป้าย "กำลังติดตาม" (ไม่แสดงในหน้าการติดตามและหน้าผู้สร้าง)';
+	@override String get followingMarkTag => 'กำลังติดตาม';
 }
 
 // Path: layoutSettings
@@ -7990,6 +7994,10 @@ extension on TranslationsTh {
 			'displaySettings.navigationOrderSettings' => 'การตั้งค่าลำดับการนำทาง',
 			'displaySettings.customNavigationOrder' => 'กำหนดลำดับการนำทางเอง',
 			'displaySettings.customNavigationOrderDesc' => 'ปรับลำดับการแสดงผลของหน้าต่างๆ ในแถบนำทางด้านล่างและแถบด้านข้าง',
+			'displaySettings.mediaCardSettings' => 'การ์ดสื่อ',
+			'displaySettings.followingMarkTitle' => 'ทำเครื่องหมายผู้สร้างที่ติดตาม',
+			'displaySettings.followingMarkDesc' => 'ในรายการผลงาน ชื่อผู้สร้างที่คุณติดตามจะถูกเน้นพร้อมป้าย "กำลังติดตาม" (ไม่แสดงในหน้าการติดตามและหน้าผู้สร้าง)',
+			'displaySettings.followingMarkTag' => 'กำลังติดตาม',
 			'layoutSettings.title' => 'การตั้งค่าเลย์เอาต์',
 			'layoutSettings.descriptionTitle' => 'คำอธิบายการกำหนดค่าเลย์เอาต์',
 			'layoutSettings.descriptionContent' => 'การกำหนดค่าที่นี่จะเป็นตัวกำหนดจำนวนคอลัมน์ที่แสดงในหน้ารายการวิดีโอและแกลเลอรี คุณสามารถเลือกโหมดอัตโนมัติเพื่อให้ระบบปรับตามความกว้างหน้าจอโดยอัตโนมัติ หรือเลือกโหมดกำหนดเองเพื่อกำหนดจำนวนคอลัมน์แบบคงที่',
@@ -8418,12 +8426,12 @@ extension on TranslationsTh {
 			'firstTimeSetup.completion.checkboxSubtitle' => 'หากไม่ยอมรับจะไม่สามารถใช้แอปได้',
 			'firstTimeSetup.common.settingsChangeableTip' => 'การตั้งค่าเหล่านี้เปลี่ยนได้ทุกเมื่อในการตั้งค่า',
 			'firstTimeSetup.common.previousStep' => 'ขั้นตอนก่อนหน้า',
+			_ => null,
+		} ?? switch (path) {
 			'firstTimeSetup.common.nextStep' => 'ขั้นตอนถัดไป',
 			'firstTimeSetup.common.finishSetup' => 'เสร็จสิ้นการตั้งค่า',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => 'โปรดยอมรับข้อตกลงผู้ใช้และกฎของชุมชนก่อน',
 			'proxyHelper.systemProxyDetected' => 'ตรวจพบพร็อกซีของระบบ',
-			_ => null,
-		} ?? switch (path) {
 			'proxyHelper.copied' => 'คัดลอกแล้ว',
 			'proxyHelper.copy' => 'คัดลอก',
 			'tagSelector.selectTags' => 'เลือกแท็ก',
@@ -8932,12 +8940,12 @@ extension on TranslationsTh {
 			'localMedia.webdav.addressHint' => 'e.g. 192.168.1.10:5005',
 			'localMedia.webdav.username' => 'Username',
 			'localMedia.webdav.password' => 'Password',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.displayName' => 'Name (optional)',
 			'localMedia.webdav.connect' => 'Connect',
 			'localMedia.webdav.invalidAddress' => 'Invalid address',
 			'localMedia.webdav.errorAuth' => 'Wrong username or password',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.errorUnreachable' => 'Can\'t reach the server. Check the address and port, and that this device is on the same network as the NAS',
 			'localMedia.webdav.errorNotWebdav' => 'This address is not a WebDAV service',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => 'Connection failed (${code})',

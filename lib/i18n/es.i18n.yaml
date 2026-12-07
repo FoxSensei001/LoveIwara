@@ -2788,6 +2788,10 @@ displaySettings:
   navigationOrderSettings: Ajustes del orden de navegación
   customNavigationOrder: Orden de navegación personalizado
   customNavigationOrderDesc: Ajuste el orden de visualización de las páginas en la barra de navegación inferior y la barra lateral
+  mediaCardSettings: 'Tarjetas multimedia'
+  followingMarkTitle: 'Marcar creadores seguidos'
+  followingMarkDesc: 'En las listas, los nombres de los creadores que sigues se resaltan con la etiqueta «Siguiendo» (no en la página de suscripciones ni en las de creadores)'
+  followingMarkTag: 'Siguiendo'
 
 # Layout Settings
 layoutSettings:

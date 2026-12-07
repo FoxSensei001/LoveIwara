@@ -2788,6 +2788,10 @@ displaySettings:
   navigationOrderSettings: Pengaturan Urutan Navigasi
   customNavigationOrder: Urutan Navigasi Kustom
   customNavigationOrderDesc: Sesuaikan urutan tampilan halaman pada bilah navigasi bawah dan bilah samping
+  mediaCardSettings: 'Kartu media'
+  followingMarkTitle: 'Tandai kreator yang diikuti'
+  followingMarkDesc: 'Di daftar media, nama kreator yang Anda ikuti disorot dengan label "Mengikuti" (tidak ditampilkan di halaman langganan atau halaman kreator)'
+  followingMarkTag: 'Mengikuti'
 
 # Layout Settings
 layoutSettings:

@@ -2034,6 +2034,10 @@ class _TranslationsDisplaySettingsId extends TranslationsDisplaySettingsEn {
 	@override String get navigationOrderSettings => 'Pengaturan Urutan Navigasi';
 	@override String get customNavigationOrder => 'Urutan Navigasi Kustom';
 	@override String get customNavigationOrderDesc => 'Sesuaikan urutan tampilan halaman pada bilah navigasi bawah dan bilah samping';
+	@override String get mediaCardSettings => 'Kartu media';
+	@override String get followingMarkTitle => 'Tandai kreator yang diikuti';
+	@override String get followingMarkDesc => 'Di daftar media, nama kreator yang Anda ikuti disorot dengan label "Mengikuti" (tidak ditampilkan di halaman langganan atau halaman kreator)';
+	@override String get followingMarkTag => 'Mengikuti';
 }
 
 // Path: layoutSettings
@@ -7990,6 +7994,10 @@ extension on TranslationsId {
 			'displaySettings.navigationOrderSettings' => 'Pengaturan Urutan Navigasi',
 			'displaySettings.customNavigationOrder' => 'Urutan Navigasi Kustom',
 			'displaySettings.customNavigationOrderDesc' => 'Sesuaikan urutan tampilan halaman pada bilah navigasi bawah dan bilah samping',
+			'displaySettings.mediaCardSettings' => 'Kartu media',
+			'displaySettings.followingMarkTitle' => 'Tandai kreator yang diikuti',
+			'displaySettings.followingMarkDesc' => 'Di daftar media, nama kreator yang Anda ikuti disorot dengan label "Mengikuti" (tidak ditampilkan di halaman langganan atau halaman kreator)',
+			'displaySettings.followingMarkTag' => 'Mengikuti',
 			'layoutSettings.title' => 'Pengaturan Tata Letak',
 			'layoutSettings.descriptionTitle' => 'Penjelasan Konfigurasi Tata Letak',
 			'layoutSettings.descriptionContent' => 'Konfigurasi di sini akan menentukan jumlah kolom yang ditampilkan pada halaman daftar video dan galeri. Anda dapat memilih mode otomatis agar sistem menyesuaikan secara otomatis berdasarkan lebar layar, atau memilih mode manual untuk menetapkan jumlah kolom.',
@@ -8418,12 +8426,12 @@ extension on TranslationsId {
 			'firstTimeSetup.completion.checkboxSubtitle' => 'Anda tidak dapat menggunakan aplikasi jika tidak setuju',
 			'firstTimeSetup.common.settingsChangeableTip' => 'Pengaturan ini dapat diubah kapan saja di Pengaturan',
 			'firstTimeSetup.common.previousStep' => 'Langkah sebelumnya',
+			_ => null,
+		} ?? switch (path) {
 			'firstTimeSetup.common.nextStep' => 'Langkah berikutnya',
 			'firstTimeSetup.common.finishSetup' => 'Selesaikan penyiapan',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => 'Silakan setujui perjanjian pengguna dan aturan komunitas terlebih dahulu',
 			'proxyHelper.systemProxyDetected' => 'Proksi sistem terdeteksi',
-			_ => null,
-		} ?? switch (path) {
 			'proxyHelper.copied' => 'Disalin',
 			'proxyHelper.copy' => 'Salin',
 			'tagSelector.selectTags' => 'Pilih Tag',
@@ -8932,12 +8940,12 @@ extension on TranslationsId {
 			'localMedia.webdav.addressHint' => 'e.g. 192.168.1.10:5005',
 			'localMedia.webdav.username' => 'Username',
 			'localMedia.webdav.password' => 'Password',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.displayName' => 'Name (optional)',
 			'localMedia.webdav.connect' => 'Connect',
 			'localMedia.webdav.invalidAddress' => 'Invalid address',
 			'localMedia.webdav.errorAuth' => 'Wrong username or password',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.errorUnreachable' => 'Can\'t reach the server. Check the address and port, and that this device is on the same network as the NAS',
 			'localMedia.webdav.errorNotWebdav' => 'This address is not a WebDAV service',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => 'Connection failed (${code})',

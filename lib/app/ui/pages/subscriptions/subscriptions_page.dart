@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
+import 'package:i_iwara/app/ui/widgets/media_card_meta.dart';
 import 'package:i_iwara/app/models/iwara_site.dart';
 
 import 'package:i_iwara/app/services/user_preference_service.dart';
@@ -592,13 +593,17 @@ class SubscriptionsPageState extends State<SubscriptionsPage>
 
   @override
   Widget build(BuildContext context) {
-    return Obx(() {
-      if (userService.isAuthenticated) {
-        return _buildLoggedInView(context);
-      } else {
-        return _buildNotLoggedIn(context);
-      }
-    });
+    // 这里的作品全是关注的人发的，卡片上不再标「已关注」。
+    return FollowingMarkScope(
+      enabled: false,
+      child: Obx(() {
+        if (userService.isAuthenticated) {
+          return _buildLoggedInView(context);
+        } else {
+          return _buildNotLoggedIn(context);
+        }
+      }),
+    );
   }
 
   Widget _buildContent(BuildContext context) {

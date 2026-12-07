@@ -2034,6 +2034,10 @@ class _TranslationsDisplaySettingsKo extends TranslationsDisplaySettingsEn {
 	@override String get navigationOrderSettings => '내비게이션 순서 설정';
 	@override String get customNavigationOrder => '내비게이션 순서 사용자 지정';
 	@override String get customNavigationOrderDesc => '하단 내비게이션 바와 사이드바에서 페이지 표시 순서를 조정합니다';
+	@override String get mediaCardSettings => '미디어 카드';
+	@override String get followingMarkTitle => '팔로우한 작성자 표시';
+	@override String get followingMarkDesc => '작품 목록에서 팔로우한 작성자의 이름을 강조하고 「팔로잉」 태그를 붙입니다 (구독 페이지와 작성자 페이지에서는 표시하지 않음)';
+	@override String get followingMarkTag => '팔로잉';
 }
 
 // Path: layoutSettings
@@ -7990,6 +7994,10 @@ extension on TranslationsKo {
 			'displaySettings.navigationOrderSettings' => '내비게이션 순서 설정',
 			'displaySettings.customNavigationOrder' => '내비게이션 순서 사용자 지정',
 			'displaySettings.customNavigationOrderDesc' => '하단 내비게이션 바와 사이드바에서 페이지 표시 순서를 조정합니다',
+			'displaySettings.mediaCardSettings' => '미디어 카드',
+			'displaySettings.followingMarkTitle' => '팔로우한 작성자 표시',
+			'displaySettings.followingMarkDesc' => '작품 목록에서 팔로우한 작성자의 이름을 강조하고 「팔로잉」 태그를 붙입니다 (구독 페이지와 작성자 페이지에서는 표시하지 않음)',
+			'displaySettings.followingMarkTag' => '팔로잉',
 			'layoutSettings.title' => '레이아웃 설정',
 			'layoutSettings.descriptionTitle' => '레이아웃 구성 설명',
 			'layoutSettings.descriptionContent' => '여기서의 구성은 동영상 및 갤러리 목록 페이지에 표시되는 열 수를 결정합니다. 자동 모드를 선택하면 시스템이 화면 너비에 따라 자동으로 조정하고, 수동 모드를 선택하면 열 수를 고정할 수 있습니다.',
@@ -8418,12 +8426,12 @@ extension on TranslationsKo {
 			'firstTimeSetup.completion.checkboxSubtitle' => '동의하지 않으면 앱을 사용할 수 없습니다',
 			'firstTimeSetup.common.settingsChangeableTip' => '이 설정은 언제든지 설정에서 변경할 수 있습니다',
 			'firstTimeSetup.common.previousStep' => '이전 단계',
+			_ => null,
+		} ?? switch (path) {
 			'firstTimeSetup.common.nextStep' => '다음 단계',
 			'firstTimeSetup.common.finishSetup' => '설정 완료',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => '먼저 사용자 약관과 커뮤니티 규칙에 동의해 주세요',
 			'proxyHelper.systemProxyDetected' => '시스템 프록시 감지됨',
-			_ => null,
-		} ?? switch (path) {
 			'proxyHelper.copied' => '복사됨',
 			'proxyHelper.copy' => '복사',
 			'tagSelector.selectTags' => '태그 선택',
@@ -8932,12 +8940,12 @@ extension on TranslationsKo {
 			'localMedia.webdav.addressHint' => 'e.g. 192.168.1.10:5005',
 			'localMedia.webdav.username' => 'Username',
 			'localMedia.webdav.password' => 'Password',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.displayName' => 'Name (optional)',
 			'localMedia.webdav.connect' => 'Connect',
 			'localMedia.webdav.invalidAddress' => 'Invalid address',
 			'localMedia.webdav.errorAuth' => 'Wrong username or password',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.errorUnreachable' => 'Can\'t reach the server. Check the address and port, and that this device is on the same network as the NAS',
 			'localMedia.webdav.errorNotWebdav' => 'This address is not a WebDAV service',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => 'Connection failed (${code})',

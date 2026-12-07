@@ -2788,6 +2788,10 @@ displaySettings:
   navigationOrderSettings: การตั้งค่าลำดับการนำทาง
   customNavigationOrder: กำหนดลำดับการนำทางเอง
   customNavigationOrderDesc: ปรับลำดับการแสดงผลของหน้าต่างๆ ในแถบนำทางด้านล่างและแถบด้านข้าง
+  mediaCardSettings: 'การ์ดสื่อ'
+  followingMarkTitle: 'ทำเครื่องหมายผู้สร้างที่ติดตาม'
+  followingMarkDesc: 'ในรายการผลงาน ชื่อผู้สร้างที่คุณติดตามจะถูกเน้นพร้อมป้าย "กำลังติดตาม" (ไม่แสดงในหน้าการติดตามและหน้าผู้สร้าง)'
+  followingMarkTag: 'กำลังติดตาม'
 
 # Layout Settings
 layoutSettings:

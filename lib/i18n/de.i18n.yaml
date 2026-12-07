@@ -2788,6 +2788,10 @@ displaySettings:
   navigationOrderSettings: Navigationsreihenfolge
   customNavigationOrder: Benutzerdefinierte Navigationsreihenfolge
   customNavigationOrderDesc: Passen Sie die Anzeigereihenfolge der Seiten in der unteren Navigationsleiste und der Seitenleiste an
+  mediaCardSettings: 'Medienkarten'
+  followingMarkTitle: 'Gefolgte Ersteller markieren'
+  followingMarkDesc: 'In Medienlisten werden Namen gefolgter Ersteller hervorgehoben und mit „Folge ich" markiert (nicht auf der Abo-Seite oder Erstellerseiten)'
+  followingMarkTag: 'Folge ich'
 
 # Layout Settings
 layoutSettings:

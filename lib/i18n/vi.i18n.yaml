@@ -2788,6 +2788,10 @@ displaySettings:
   navigationOrderSettings: Cài đặt thứ tự điều hướng
   customNavigationOrder: Thứ tự điều hướng tùy chỉnh
   customNavigationOrderDesc: Điều chỉnh thứ tự hiển thị của các trang trong thanh điều hướng dưới và thanh bên
+  mediaCardSettings: 'Thẻ nội dung'
+  followingMarkTitle: 'Đánh dấu tác giả đang theo dõi'
+  followingMarkDesc: 'Trong danh sách, tên tác giả bạn đang theo dõi được tô màu kèm nhãn "Đang theo dõi" (không hiển thị ở trang đăng ký và trang tác giả)'
+  followingMarkTag: 'Đang theo dõi'
 
 # Layout Settings
 layoutSettings:

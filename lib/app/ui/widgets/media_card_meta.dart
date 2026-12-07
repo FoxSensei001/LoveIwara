@@ -1,10 +1,14 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:get/get.dart';
+import 'package:i_iwara/app/services/media_state_overrides.dart';
 import 'package:i_iwara/app/models/user.model.dart';
 import 'package:i_iwara/app/services/app_service.dart';
+import 'package:i_iwara/app/services/config_service.dart';
 import 'package:i_iwara/app/ui/widgets/avatar_widget.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_morph.dart';
 import 'package:i_iwara/app/ui/widgets/media_card_action_slot.dart';
 import 'package:i_iwara/app/ui/widgets/user_name_widget.dart';
+import 'package:i_iwara/i18n/strings.g.dart' as slang;
 import 'package:i_iwara/utils/common_utils.dart';
 
 /// 视频卡片与图库卡片共用的那几块「统计 / 作者 / 时间」积木。
@@ -244,6 +248,31 @@ class MediaCardMetaRow extends StatelessWidget {
   }
 }
 
+/// 卡片作者行上「已关注」标记的开关域（issue #141）。
+///
+/// 订阅页、作者页里每张卡的作者本来就是关注的人，再标一遍只是噪音：这两页在
+/// 外层套一层 `FollowingMarkScope(enabled: false)`，底下所有卡片一起不标，
+/// 不用把参数一路传进每种卡片。没有这层时默认标（再受设置开关约束）。
+class FollowingMarkScope extends InheritedWidget {
+  const FollowingMarkScope({
+    super.key,
+    required this.enabled,
+    required super.child,
+  });
+
+  final bool enabled;
+
+  static bool enabledOf(BuildContext context) =>
+      context
+          .dependOnInheritedWidgetOfExactType<FollowingMarkScope>()
+          ?.enabled ??
+      true;
+
+  @override
+  bool updateShouldNotify(FollowingMarkScope oldWidget) =>
+      oldWidget.enabled != enabled;
+}
+
 /// 卡片最下面那一行：头像 + 作者名，右侧给三点钮留位。
 class MediaCardAuthorLine extends StatelessWidget {
   const MediaCardAuthorLine({
@@ -273,25 +302,86 @@ class MediaCardAuthorLine extends StatelessWidget {
                       );
                     }
                   },
-            child: Row(
-              children: [
-                AvatarWidget(user: user, size: 22),
-                const SizedBox(width: 6),
-                Expanded(
-                  child: buildUserName(
-                    context,
-                    user,
-                    bold: true,
-                    fontSize: 12.5,
-                  ),
-                ),
-              ],
+            // 关注 / 取关之后，列表里同一作者的卡片要跟着变（见 MediaStateOverrides）。
+            child: ValueListenableBuilder<int>(
+              valueListenable: MediaStateOverrides.instance.followRevision,
+              builder: (context, _, _) => _maybeFollowing(context),
             ),
           ),
         ),
         // 三点钮压在卡片右下角，不留这一段作者名会滑到它底下。
         const SizedBox(width: kMediaCardActionReserve),
       ],
+    );
+  }
+
+  /// 列表接口登录后给的 user 自带 `following`，不用额外请求。只有被关注的作者
+  /// 才挂 Obx 读设置，绝大多数卡片走不到这里。
+  ///
+  /// 本次运行里亲手关注 / 取关过的作者以全局覆盖表为准：列表数据是进页面那一刻
+  /// 的快照，不会自己变。
+  Widget _maybeFollowing(BuildContext context) {
+    final following =
+        MediaStateOverrides.instance.followingOf(user?.id) ?? user?.following;
+    if (following != true ||
+        !FollowingMarkScope.enabledOf(context) ||
+        !Get.isRegistered<ConfigService>()) {
+      return _row(context, false);
+    }
+    final config = Get.find<ConfigService>();
+    return Obx(
+      () => _row(context, config[ConfigKey.SHOW_FOLLOWING_MARK] == true),
+    );
+  }
+
+  Widget _row(BuildContext context, bool following) {
+    final scheme = Theme.of(context).colorScheme;
+    final name = buildUserName(
+      context,
+      user,
+      bold: true,
+      fontSize: 12.5,
+      defaultNameColor: following ? scheme.primary : null,
+    );
+    return Row(
+      children: [
+        AvatarWidget(user: user, size: 22),
+        const SizedBox(width: 6),
+        if (!following)
+          Expanded(child: name)
+        else ...[
+          Flexible(child: name),
+          const SizedBox(width: 4),
+          const _FollowingTag(),
+        ],
+      ],
+    );
+  }
+}
+
+/// 作者名后面那枚「已关注」小标签。高度比 22 的头像矮，作者行不会因此变高。
+class _FollowingTag extends StatelessWidget {
+  const _FollowingTag();
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1.5),
+      decoration: BoxDecoration(
+        color: scheme.primaryContainer,
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: Text(
+        slang.t.displaySettings.followingMarkTag,
+        maxLines: 1,
+        style: TextStyle(
+          fontSize: 10,
+          height: 1.2,
+          fontWeight: FontWeight.w600,
+          color: scheme.onPrimaryContainer,
+        ),
+      ),
     );
   }
 }

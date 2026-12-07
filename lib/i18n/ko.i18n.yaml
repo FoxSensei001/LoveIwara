@@ -2788,6 +2788,10 @@ displaySettings:
   navigationOrderSettings: 내비게이션 순서 설정
   customNavigationOrder: 내비게이션 순서 사용자 지정
   customNavigationOrderDesc: 하단 내비게이션 바와 사이드바에서 페이지 표시 순서를 조정합니다
+  mediaCardSettings: '미디어 카드'
+  followingMarkTitle: '팔로우한 작성자 표시'
+  followingMarkDesc: '작품 목록에서 팔로우한 작성자의 이름을 강조하고 「팔로잉」 태그를 붙입니다 (구독 페이지와 작성자 페이지에서는 표시하지 않음)'
+  followingMarkTag: '팔로잉'
 
 # Layout Settings
 layoutSettings:

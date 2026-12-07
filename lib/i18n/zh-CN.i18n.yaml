@@ -3049,6 +3049,10 @@ displaySettings:
   navigationOrderSettings: 导航排序设置
   customNavigationOrder: 自定义导航顺序
   customNavigationOrderDesc: 调整底部导航栏和侧边栏中页面的显示顺序
+  mediaCardSettings: '媒体卡片'
+  followingMarkTitle: '标记已关注的作者'
+  followingMarkDesc: '作品列表里，已关注作者的名字变色并带上「已关注」小标签（订阅页和作者页里不显示）'
+  followingMarkTag: '已关注'
 
 # 布局设置
 layoutSettings:

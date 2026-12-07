@@ -2034,6 +2034,10 @@ class _TranslationsDisplaySettingsEs extends TranslationsDisplaySettingsEn {
 	@override String get navigationOrderSettings => 'Ajustes del orden de navegación';
 	@override String get customNavigationOrder => 'Orden de navegación personalizado';
 	@override String get customNavigationOrderDesc => 'Ajuste el orden de visualización de las páginas en la barra de navegación inferior y la barra lateral';
+	@override String get mediaCardSettings => 'Tarjetas multimedia';
+	@override String get followingMarkTitle => 'Marcar creadores seguidos';
+	@override String get followingMarkDesc => 'En las listas, los nombres de los creadores que sigues se resaltan con la etiqueta «Siguiendo» (no en la página de suscripciones ni en las de creadores)';
+	@override String get followingMarkTag => 'Siguiendo';
 }
 
 // Path: layoutSettings
@@ -7990,6 +7994,10 @@ extension on TranslationsEs {
 			'displaySettings.navigationOrderSettings' => 'Ajustes del orden de navegación',
 			'displaySettings.customNavigationOrder' => 'Orden de navegación personalizado',
 			'displaySettings.customNavigationOrderDesc' => 'Ajuste el orden de visualización de las páginas en la barra de navegación inferior y la barra lateral',
+			'displaySettings.mediaCardSettings' => 'Tarjetas multimedia',
+			'displaySettings.followingMarkTitle' => 'Marcar creadores seguidos',
+			'displaySettings.followingMarkDesc' => 'En las listas, los nombres de los creadores que sigues se resaltan con la etiqueta «Siguiendo» (no en la página de suscripciones ni en las de creadores)',
+			'displaySettings.followingMarkTag' => 'Siguiendo',
 			'layoutSettings.title' => 'Ajustes de diseño',
 			'layoutSettings.descriptionTitle' => 'Descripción de la configuración de diseño',
 			'layoutSettings.descriptionContent' => 'La configuración de aquí determina el número de columnas que se muestran en las páginas de lista de vídeos y galerías. Puede elegir el modo automático para que el sistema se ajuste según el ancho de pantalla, o el modo manual para fijar el número de columnas.',
@@ -8418,12 +8426,12 @@ extension on TranslationsEs {
 			'firstTimeSetup.completion.checkboxSubtitle' => 'No podrá usar la aplicación si no está de acuerdo',
 			'firstTimeSetup.common.settingsChangeableTip' => 'Estos ajustes se pueden cambiar en cualquier momento en Ajustes',
 			'firstTimeSetup.common.previousStep' => 'Paso anterior',
+			_ => null,
+		} ?? switch (path) {
 			'firstTimeSetup.common.nextStep' => 'Siguiente paso',
 			'firstTimeSetup.common.finishSetup' => 'Finalizar configuración',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => 'Acepte primero el acuerdo de usuario y las normas de la comunidad',
 			'proxyHelper.systemProxyDetected' => 'Proxy del sistema detectado',
-			_ => null,
-		} ?? switch (path) {
 			'proxyHelper.copied' => 'Copiado',
 			'proxyHelper.copy' => 'Copiar',
 			'tagSelector.selectTags' => 'Seleccionar etiquetas',
@@ -8932,12 +8940,12 @@ extension on TranslationsEs {
 			'localMedia.webdav.addressHint' => 'e.g. 192.168.1.10:5005',
 			'localMedia.webdav.username' => 'Username',
 			'localMedia.webdav.password' => 'Password',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.displayName' => 'Name (optional)',
 			'localMedia.webdav.connect' => 'Connect',
 			'localMedia.webdav.invalidAddress' => 'Invalid address',
 			'localMedia.webdav.errorAuth' => 'Wrong username or password',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.errorUnreachable' => 'Can\'t reach the server. Check the address and port, and that this device is on the same network as the NAS',
 			'localMedia.webdav.errorNotWebdav' => 'This address is not a WebDAV service',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => 'Connection failed (${code})',

@@ -2788,6 +2788,10 @@ displaySettings:
   navigationOrderSettings: Réglages de l'ordre de navigation
   customNavigationOrder: Ordre de navigation personnalisé
   customNavigationOrderDesc: Ajustez l'ordre d'affichage des pages dans la barre de navigation inférieure et la barre latérale
+  mediaCardSettings: 'Cartes médias'
+  followingMarkTitle: 'Signaler les créateurs suivis'
+  followingMarkDesc: 'Dans les listes, le nom des créateurs que vous suivez est mis en évidence avec un badge « Suivi » (pas sur la page des abonnements ni sur les pages de créateurs)'
+  followingMarkTag: 'Suivi'
 
 # Layout Settings
 layoutSettings:

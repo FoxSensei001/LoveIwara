@@ -2034,6 +2034,10 @@ class _TranslationsDisplaySettingsFr extends TranslationsDisplaySettingsEn {
 	@override String get navigationOrderSettings => 'Réglages de l\'ordre de navigation';
 	@override String get customNavigationOrder => 'Ordre de navigation personnalisé';
 	@override String get customNavigationOrderDesc => 'Ajustez l\'ordre d\'affichage des pages dans la barre de navigation inférieure et la barre latérale';
+	@override String get mediaCardSettings => 'Cartes médias';
+	@override String get followingMarkTitle => 'Signaler les créateurs suivis';
+	@override String get followingMarkDesc => 'Dans les listes, le nom des créateurs que vous suivez est mis en évidence avec un badge « Suivi » (pas sur la page des abonnements ni sur les pages de créateurs)';
+	@override String get followingMarkTag => 'Suivi';
 }
 
 // Path: layoutSettings
@@ -7990,6 +7994,10 @@ extension on TranslationsFr {
 			'displaySettings.navigationOrderSettings' => 'Réglages de l\'ordre de navigation',
 			'displaySettings.customNavigationOrder' => 'Ordre de navigation personnalisé',
 			'displaySettings.customNavigationOrderDesc' => 'Ajustez l\'ordre d\'affichage des pages dans la barre de navigation inférieure et la barre latérale',
+			'displaySettings.mediaCardSettings' => 'Cartes médias',
+			'displaySettings.followingMarkTitle' => 'Signaler les créateurs suivis',
+			'displaySettings.followingMarkDesc' => 'Dans les listes, le nom des créateurs que vous suivez est mis en évidence avec un badge « Suivi » (pas sur la page des abonnements ni sur les pages de créateurs)',
+			'displaySettings.followingMarkTag' => 'Suivi',
 			'layoutSettings.title' => 'Réglages de disposition',
 			'layoutSettings.descriptionTitle' => 'Description de la configuration de disposition',
 			'layoutSettings.descriptionContent' => 'La configuration ici détermine le nombre de colonnes affichées dans les pages de liste de vidéos et de galeries. Vous pouvez choisir le mode automatique pour laisser le système s\'ajuster selon la largeur de l\'écran, ou le mode manuel pour fixer le nombre de colonnes.',
@@ -8418,12 +8426,12 @@ extension on TranslationsFr {
 			'firstTimeSetup.completion.checkboxSubtitle' => 'Vous ne pouvez pas utiliser l\'application si vous refusez',
 			'firstTimeSetup.common.settingsChangeableTip' => 'Ces réglages peuvent être modifiés à tout moment dans Réglages',
 			'firstTimeSetup.common.previousStep' => 'Étape précédente',
+			_ => null,
+		} ?? switch (path) {
 			'firstTimeSetup.common.nextStep' => 'Étape suivante',
 			'firstTimeSetup.common.finishSetup' => 'Terminer la configuration',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => 'Veuillez d\'abord accepter le contrat d\'utilisation et les règles de la communauté',
 			'proxyHelper.systemProxyDetected' => 'Proxy système détecté',
-			_ => null,
-		} ?? switch (path) {
 			'proxyHelper.copied' => 'Copié',
 			'proxyHelper.copy' => 'Copier',
 			'tagSelector.selectTags' => 'Sélectionner des tags',
@@ -8932,12 +8940,12 @@ extension on TranslationsFr {
 			'localMedia.webdav.addressHint' => 'e.g. 192.168.1.10:5005',
 			'localMedia.webdav.username' => 'Username',
 			'localMedia.webdav.password' => 'Password',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.displayName' => 'Name (optional)',
 			'localMedia.webdav.connect' => 'Connect',
 			'localMedia.webdav.invalidAddress' => 'Invalid address',
 			'localMedia.webdav.errorAuth' => 'Wrong username or password',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.errorUnreachable' => 'Can\'t reach the server. Check the address and port, and that this device is on the same network as the NAS',
 			'localMedia.webdav.errorNotWebdav' => 'This address is not a WebDAV service',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => 'Connection failed (${code})',

@@ -30,6 +30,7 @@ class DisplaySettingsPage extends StatelessWidget {
               _buildNavigationOrderCard(context),
               _buildLayoutSettingsCard(context),
               _buildPaginationModeCard(context, configService),
+              _buildMediaCardCard(context, configService),
             ]),
           ),
         ),
@@ -77,6 +78,42 @@ class DisplaySettingsPage extends StatelessWidget {
                   configService[ConfigKey.DEFAULT_PAGINATION_MODE],
                 ),
               ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildMediaCardCard(
+    BuildContext context,
+    ConfigService configService,
+  ) {
+    return Card(
+      elevation: 2,
+      clipBehavior: Clip.hardEdge,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Text(
+              slang.t.displaySettings.mediaCardSettings,
+              style: Theme.of(
+                context,
+              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+            ),
+          ),
+          const Divider(height: 1),
+          Obx(
+            () => GlassSwitchItem(
+              title: Text(slang.t.displaySettings.followingMarkTitle),
+              subtitle: Text(slang.t.displaySettings.followingMarkDesc),
+              value: configService[ConfigKey.SHOW_FOLLOWING_MARK] == true,
+              onChanged: (value) {
+                configService[ConfigKey.SHOW_FOLLOWING_MARK] = value;
+              },
             ),
           ),
         ],

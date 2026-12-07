@@ -2788,6 +2788,10 @@ displaySettings:
   navigationOrderSettings: Настройки порядка навигации
   customNavigationOrder: Свой порядок навигации
   customNavigationOrderDesc: Настройте порядок отображения страниц на нижней панели навигации и в боковом меню
+  mediaCardSettings: 'Карточки медиа'
+  followingMarkTitle: 'Отмечать авторов, на которых вы подписаны'
+  followingMarkDesc: 'В списках имена авторов, на которых вы подписаны, выделяются меткой «Подписка» (кроме страницы подписок и страниц авторов)'
+  followingMarkTag: 'Подписка'
 
 # Layout Settings
 layoutSettings:

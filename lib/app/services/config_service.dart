@@ -531,6 +531,7 @@ enum ConfigKey {
   GALLERY_COLOR_VISION_FILTER_ID, // 图库色觉辅助滤镜 ID（与播放器独立），空字符串表示关闭
   // 教程指导相关配置
   SHOW_SUBSCRIPTION_TUTORIAL, // 是否显示订阅页面教程指导
+  SHOW_FOLLOWING_MARK, // 媒体卡片上标记已关注的作者（issue #141）
   // 下载相关配置
   LAST_DOWNLOAD_QUALITY, // 上次下载的视频清晰度
   LAST_DOWNLOAD_CATEGORY_ID, // 上次下载选择的分类 ID（空字符串表示未分类）
@@ -872,6 +873,8 @@ extension ConfigKeyExtension on ConfigKey {
         return 'gallery_color_vision_filter_id';
       case ConfigKey.SHOW_SUBSCRIPTION_TUTORIAL:
         return 'show_subscription_tutorial';
+      case ConfigKey.SHOW_FOLLOWING_MARK:
+        return 'show_following_mark';
       case ConfigKey.LAST_DOWNLOAD_QUALITY:
         return 'last_download_quality';
       case ConfigKey.LAST_DOWNLOAD_CATEGORY_ID:
@@ -1273,6 +1276,8 @@ extension ConfigKeyExtension on ConfigKey {
         return ''; // 默认关闭图库色觉辅助滤镜（空字符串表示关闭）
       case ConfigKey.SHOW_SUBSCRIPTION_TUTORIAL:
         return true; // 默认显示订阅页面教程指导
+      case ConfigKey.SHOW_FOLLOWING_MARK:
+        return true;
       case ConfigKey.LAST_DOWNLOAD_QUALITY:
         return 'source'; // 默认清晰度为 source
       case ConfigKey.LAST_DOWNLOAD_CATEGORY_ID:

@@ -2318,6 +2318,10 @@ class _TranslationsDisplaySettingsZhTw extends TranslationsDisplaySettingsEn {
 	@override String get navigationOrderSettings => '導航排序設定';
 	@override String get customNavigationOrder => '自訂導航順序';
 	@override String get customNavigationOrderDesc => '調整底部導航欄和側邊欄中頁面的顯示順序';
+	@override String get mediaCardSettings => '媒體卡片';
+	@override String get followingMarkTitle => '標記已關注的作者';
+	@override String get followingMarkDesc => '作品列表中，已關注作者的名稱變色並附上「已關注」小標籤（訂閱頁與作者頁內不顯示）';
+	@override String get followingMarkTag => '已關注';
 }
 
 // Path: layoutSettings
@@ -8267,6 +8271,10 @@ extension on TranslationsZhTw {
 			'displaySettings.navigationOrderSettings' => '導航排序設定',
 			'displaySettings.customNavigationOrder' => '自訂導航順序',
 			'displaySettings.customNavigationOrderDesc' => '調整底部導航欄和側邊欄中頁面的顯示順序',
+			'displaySettings.mediaCardSettings' => '媒體卡片',
+			'displaySettings.followingMarkTitle' => '標記已關注的作者',
+			'displaySettings.followingMarkDesc' => '作品列表中，已關注作者的名稱變色並附上「已關注」小標籤（訂閱頁與作者頁內不顯示）',
+			'displaySettings.followingMarkTag' => '已關注',
 			'layoutSettings.title' => '版面配置設定',
 			'layoutSettings.descriptionTitle' => '版面配置說明',
 			'layoutSettings.descriptionContent' => '這裡的配置將決定影片、圖庫列表頁面中顯示的欄數。您可以選擇自動模式讓系統根據螢幕寬度自動調整，或選擇手動模式固定欄數。',
@@ -8418,12 +8426,12 @@ extension on TranslationsZhTw {
 			'searchFilter.posts' => '貼文',
 			'searchFilter.forumThreads' => '論壇主題',
 			'searchFilter.forumPosts' => '論壇貼文',
+			_ => null,
+		} ?? switch (path) {
 			'searchFilter.playlists' => '播放清單',
 			'searchFilter.sortTypes.relevance' => '相關性',
 			'searchFilter.sortTypes.latest' => '最新',
 			'searchFilter.sortTypes.views' => '觀看次數',
-			_ => null,
-		} ?? switch (path) {
 			'searchFilter.sortTypes.likes' => '按讚數',
 			'searchFilter.drawerSubtitle' => '變更即時生效',
 			'tagSelector.selectTags' => '選擇標籤',
@@ -8932,12 +8940,12 @@ extension on TranslationsZhTw {
 			'localMedia.webdav.addressHint' => '例如 192.168.1.10:5005',
 			'localMedia.webdav.username' => '使用者名稱',
 			'localMedia.webdav.password' => '密碼',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.displayName' => '名稱（可選）',
 			'localMedia.webdav.connect' => '連接',
 			'localMedia.webdav.invalidAddress' => '位址格式不對',
 			'localMedia.webdav.errorAuth' => '使用者名稱或密碼不對',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.errorUnreachable' => '連不上伺服器：檢查位址和連接埠，以及裝置和 NAS 是否在同一網路',
 			'localMedia.webdav.errorNotWebdav' => '這個位址不是 WebDAV 服務',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => '連接失敗（${code}）',

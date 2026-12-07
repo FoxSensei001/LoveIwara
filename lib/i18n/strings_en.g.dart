@@ -5222,6 +5222,18 @@ class TranslationsDisplaySettingsEn {
 
 	/// en: 'Adjust the display order of pages in the bottom navigation bar and sidebar'
 	String get customNavigationOrderDesc => 'Adjust the display order of pages in the bottom navigation bar and sidebar';
+
+	/// en: 'Media cards'
+	String get mediaCardSettings => 'Media cards';
+
+	/// en: 'Mark followed creators'
+	String get followingMarkTitle => 'Mark followed creators';
+
+	/// en: 'In media lists, followed creators' names are highlighted with a "Following" tag (not shown on the subscriptions page or creator pages)'
+	String get followingMarkDesc => 'In media lists, followed creators\' names are highlighted with a "Following" tag (not shown on the subscriptions page or creator pages)';
+
+	/// en: 'Following'
+	String get followingMarkTag => 'Following';
 }
 
 // Path: layoutSettings
@@ -15846,6 +15858,10 @@ extension on Translations {
 			'displaySettings.navigationOrderSettings' => 'Navigation Order Settings',
 			'displaySettings.customNavigationOrder' => 'Custom Navigation Order',
 			'displaySettings.customNavigationOrderDesc' => 'Adjust the display order of pages in the bottom navigation bar and sidebar',
+			'displaySettings.mediaCardSettings' => 'Media cards',
+			'displaySettings.followingMarkTitle' => 'Mark followed creators',
+			'displaySettings.followingMarkDesc' => 'In media lists, followed creators\' names are highlighted with a "Following" tag (not shown on the subscriptions page or creator pages)',
+			'displaySettings.followingMarkTag' => 'Following',
 			'layoutSettings.title' => 'Layout Settings',
 			'layoutSettings.descriptionTitle' => 'Layout Configuration Description',
 			'layoutSettings.descriptionContent' => 'The configuration here will determine the number of columns displayed in video and gallery list pages. You can choose auto mode to let the system automatically adjust based on screen width, or choose manual mode to fix the column count.',
@@ -16274,12 +16290,12 @@ extension on Translations {
 			'firstTimeSetup.completion.checkboxSubtitle' => 'You cannot use the app if you disagree',
 			'firstTimeSetup.common.settingsChangeableTip' => 'These settings can be changed anytime in Settings',
 			'firstTimeSetup.common.previousStep' => 'Previous step',
+			_ => null,
+		} ?? switch (path) {
 			'firstTimeSetup.common.nextStep' => 'Next step',
 			'firstTimeSetup.common.finishSetup' => 'Finish setup',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => 'Please agree to the user agreement and community rules first',
 			'proxyHelper.systemProxyDetected' => 'System proxy detected',
-			_ => null,
-		} ?? switch (path) {
 			'proxyHelper.copied' => 'Copied',
 			'proxyHelper.copy' => 'Copy',
 			'tagSelector.selectTags' => 'Select Tags',
@@ -16788,12 +16804,12 @@ extension on Translations {
 			'localMedia.webdav.addressHint' => 'e.g. 192.168.1.10:5005',
 			'localMedia.webdav.username' => 'Username',
 			'localMedia.webdav.password' => 'Password',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.displayName' => 'Name (optional)',
 			'localMedia.webdav.connect' => 'Connect',
 			'localMedia.webdav.invalidAddress' => 'Invalid address',
 			'localMedia.webdav.errorAuth' => 'Wrong username or password',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.errorUnreachable' => 'Can\'t reach the server. Check the address and port, and that this device is on the same network as the NAS',
 			'localMedia.webdav.errorNotWebdav' => 'This address is not a WebDAV service',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => 'Connection failed (${code})',

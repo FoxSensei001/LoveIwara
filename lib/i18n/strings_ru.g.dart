@@ -2034,6 +2034,10 @@ class _TranslationsDisplaySettingsRu extends TranslationsDisplaySettingsEn {
 	@override String get navigationOrderSettings => 'Настройки порядка навигации';
 	@override String get customNavigationOrder => 'Свой порядок навигации';
 	@override String get customNavigationOrderDesc => 'Настройте порядок отображения страниц на нижней панели навигации и в боковом меню';
+	@override String get mediaCardSettings => 'Карточки медиа';
+	@override String get followingMarkTitle => 'Отмечать авторов, на которых вы подписаны';
+	@override String get followingMarkDesc => 'В списках имена авторов, на которых вы подписаны, выделяются меткой «Подписка» (кроме страницы подписок и страниц авторов)';
+	@override String get followingMarkTag => 'Подписка';
 }
 
 // Path: layoutSettings
@@ -7990,6 +7994,10 @@ extension on TranslationsRu {
 			'displaySettings.navigationOrderSettings' => 'Настройки порядка навигации',
 			'displaySettings.customNavigationOrder' => 'Свой порядок навигации',
 			'displaySettings.customNavigationOrderDesc' => 'Настройте порядок отображения страниц на нижней панели навигации и в боковом меню',
+			'displaySettings.mediaCardSettings' => 'Карточки медиа',
+			'displaySettings.followingMarkTitle' => 'Отмечать авторов, на которых вы подписаны',
+			'displaySettings.followingMarkDesc' => 'В списках имена авторов, на которых вы подписаны, выделяются меткой «Подписка» (кроме страницы подписок и страниц авторов)',
+			'displaySettings.followingMarkTag' => 'Подписка',
 			'layoutSettings.title' => 'Настройки макета',
 			'layoutSettings.descriptionTitle' => 'Описание настройки макета',
 			'layoutSettings.descriptionContent' => 'Настроенная здесь конфигурация определяет число столбцов на страницах списков видео и галерей. Выберите автоматический режим, чтобы система подстраивалась под ширину экрана, или ручной режим, чтобы зафиксировать число столбцов.',
@@ -8418,12 +8426,12 @@ extension on TranslationsRu {
 			'firstTimeSetup.completion.checkboxSubtitle' => 'При несогласии использовать приложение нельзя',
 			'firstTimeSetup.common.settingsChangeableTip' => 'Эти настройки можно изменить в любое время в разделе «Настройки»',
 			'firstTimeSetup.common.previousStep' => 'Назад',
+			_ => null,
+		} ?? switch (path) {
 			'firstTimeSetup.common.nextStep' => 'Далее',
 			'firstTimeSetup.common.finishSetup' => 'Завершить настройку',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => 'Сначала примите пользовательское соглашение и правила сообщества',
 			'proxyHelper.systemProxyDetected' => 'Обнаружен системный прокси',
-			_ => null,
-		} ?? switch (path) {
 			'proxyHelper.copied' => 'Скопировано',
 			'proxyHelper.copy' => 'Копировать',
 			'tagSelector.selectTags' => 'Выбрать теги',
@@ -8932,12 +8940,12 @@ extension on TranslationsRu {
 			'localMedia.webdav.addressHint' => 'e.g. 192.168.1.10:5005',
 			'localMedia.webdav.username' => 'Username',
 			'localMedia.webdav.password' => 'Password',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.displayName' => 'Name (optional)',
 			'localMedia.webdav.connect' => 'Connect',
 			'localMedia.webdav.invalidAddress' => 'Invalid address',
 			'localMedia.webdav.errorAuth' => 'Wrong username or password',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.errorUnreachable' => 'Can\'t reach the server. Check the address and port, and that this device is on the same network as the NAS',
 			'localMedia.webdav.errorNotWebdav' => 'This address is not a WebDAV service',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => 'Connection failed (${code})',
