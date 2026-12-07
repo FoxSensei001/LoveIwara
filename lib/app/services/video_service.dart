@@ -6,6 +6,9 @@ import 'package:i_iwara/app/models/page_data.model.dart';
 import 'package:i_iwara/app/models/user.model.dart';
 import 'package:i_iwara/app/models/iwara_site.dart';
 import 'package:i_iwara/app/models/video.model.dart';
+import 'package:i_iwara/app/models/favorite/favorite_item.model.dart';
+import 'package:i_iwara/app/services/favorite_service.dart';
+import 'package:i_iwara/app/services/media_state_overrides.dart';
 import 'package:i_iwara/app/models/video_source.model.dart';
 import 'package:i_iwara/utils/logger_utils.dart';
 import 'package:i_iwara/utils/common_utils.dart';
@@ -206,6 +209,7 @@ class VideoService extends GetxService {
   Future<ApiResult<void>> cancelFavoriteVideo(String mediaId) async {
     try {
       await _apiService.delete(ApiConstants.likeVideo(mediaId));
+      _syncFavoriteLike(mediaId, false);
       return ApiResult.success();
     } catch (e) {
       LogUtils.e('取消最爱视频失败', tag: 'VideoService', error: e);
@@ -218,6 +222,7 @@ class VideoService extends GetxService {
   Future<ApiResult<void>> setFavoriteVideo(String mediaId) async {
     try {
       await _apiService.post(ApiConstants.likeVideo(mediaId));
+      _syncFavoriteLike(mediaId, true);
       return ApiResult.success();
     } catch (e) {
       LogUtils.e('设为最爱视频失败', tag: 'VideoService', error: e);
@@ -229,13 +234,27 @@ class VideoService extends GetxService {
   /// 点赞视频
   Future<ApiResult<void>> likeVideo(String mediaId) async {
     await _apiService.post(ApiConstants.likeVideo(mediaId));
+    _syncFavoriteLike(mediaId, true);
     return ApiResult.success();
   }
 
   /// 取消点赞视频
   Future<ApiResult<void>> unlikeVideo(String mediaId) async {
     await _apiService.delete(ApiConstants.likeVideo(mediaId));
+    _syncFavoriteLike(mediaId, false);
     return ApiResult.success();
+  }
+
+  /// 全应用的视频点赞（含「我的最爱」页的设为 / 取消最爱，同一个接口）都经过这里，本地收藏的快照和全局覆盖表在这一处跟上。
+  void _syncFavoriteLike(String mediaId, bool liked) {
+    // 列表卡片、浏览历史按它显示（见 MediaStateOverrides）。
+    MediaStateOverrides.instance.setLiked(MediaStateKind.video, mediaId, liked);
+    if (!Get.isRegistered<FavoriteService>()) return;
+    FavoriteService.to.syncLikeState(
+      type: FavoriteItemType.video,
+      itemId: mediaId,
+      liked: liked,
+    );
   }
 
   /// 获取视频详情

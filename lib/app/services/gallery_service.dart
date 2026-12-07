@@ -3,6 +3,9 @@ import 'package:get/get.dart';
 import 'package:i_iwara/app/models/api_result.model.dart';
 import 'package:i_iwara/app/models/api_request_access.model.dart';
 import 'package:i_iwara/app/models/image.model.dart';
+import 'package:i_iwara/app/models/favorite/favorite_item.model.dart';
+import 'package:i_iwara/app/services/favorite_service.dart';
+import 'package:i_iwara/app/services/media_state_overrides.dart';
 import 'package:i_iwara/app/models/user.model.dart';
 import 'package:i_iwara/app/services/api_service.dart';
 import 'package:i_iwara/common/constants.dart';
@@ -218,6 +221,7 @@ class GalleryService extends GetxService {
   Future<ApiResult<void>> cancelFavoriteImage(String mediaId) async {
     try {
       await _apiService.delete(ApiConstants.likeImage(mediaId));
+      _syncFavoriteLike(mediaId, false);
       return ApiResult.success();
     } catch (e) {
       LogUtils.e('取消最爱图库失败', tag: 'ImageModelService', error: e);
@@ -230,6 +234,7 @@ class GalleryService extends GetxService {
   Future<ApiResult<void>> setFavoriteImage(String mediaId) async {
     try {
       await _apiService.post(ApiConstants.likeImage(mediaId));
+      _syncFavoriteLike(mediaId, true);
       return ApiResult.success();
     } catch (e) {
       LogUtils.e('设为最爱图库失败', tag: 'ImageModelService', error: e);
@@ -242,6 +247,7 @@ class GalleryService extends GetxService {
   Future<ApiResult<void>> likeImage(String mediaId) async {
     try {
       await _apiService.post(ApiConstants.likeImage(mediaId));
+      _syncFavoriteLike(mediaId, true);
       return ApiResult.success();
     } catch (e) {
       LogUtils.e('点赞图库失败', tag: 'GalleryService', error: e);
@@ -254,11 +260,24 @@ class GalleryService extends GetxService {
   Future<ApiResult<void>> unlikeImage(String mediaId) async {
     try {
       await _apiService.delete(ApiConstants.likeImage(mediaId));
+      _syncFavoriteLike(mediaId, false);
       return ApiResult.success();
     } catch (e) {
       LogUtils.e('取消点赞图库失败', tag: 'GalleryService', error: e);
       final errorMessage = CommonUtils.parseExceptionMessage(e);
       return ApiResult.fail(errorMessage, exception: e);
     }
+  }
+
+  /// 全应用的图库点赞（含「我的最爱」页的设为 / 取消最爱，同一个接口）都经过这里，本地收藏的快照和全局覆盖表在这一处跟上。
+  void _syncFavoriteLike(String mediaId, bool liked) {
+    // 列表卡片、浏览历史按它显示（见 MediaStateOverrides）。
+    MediaStateOverrides.instance.setLiked(MediaStateKind.image, mediaId, liked);
+    if (!Get.isRegistered<FavoriteService>()) return;
+    FavoriteService.to.syncLikeState(
+      type: FavoriteItemType.image,
+      itemId: mediaId,
+      liked: liked,
+    );
   }
 }

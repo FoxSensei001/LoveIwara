@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:i_iwara/app/models/image.model.dart';
 import 'package:i_iwara/app/models/video.model.dart';
 import 'package:i_iwara/app/services/app_service.dart';
+import 'package:i_iwara/app/services/media_state_overrides.dart';
 import 'package:i_iwara/app/ui/pages/popular_media_list/widgets/media_like_override_utils.dart';
 import 'package:i_iwara/app/ui/pages/video_detail/services/video_detail_prefetcher.dart';
 import 'package:i_iwara/app/ui/widgets/media_preview_dialog.dart';
@@ -73,16 +74,64 @@ mixin MediaCardActionState<T extends StatefulWidget> on State<T> {
   late bool _lastBaseLiked;
   late int _lastBaseLikeCount;
 
-  /// 显示用的点赞态：本地覆盖优先。
-  bool get effectiveLiked => _likedOverride ?? baseLiked;
+  /// 这张卡片在全局覆盖表里的类别；既不是视频也不是图库（帖子等）就没有。
+  MediaStateKind? get _overrideKind => actionVideo != null
+      ? MediaStateKind.video
+      : actionGallery != null
+      ? MediaStateKind.image
+      : null;
 
-  /// 显示用的赞数：本地覆盖优先。
-  int get effectiveLikeCount => _likeCountOverride ?? baseLikeCount;
+  /// 本次运行里在任何地方改过的点赞态（见 [MediaStateOverrides]）。
+  ///
+  /// ⛔ 卡片自己那份 [_likedOverride] 只活在这只 State 里：列表不保活，卡片滑出
+  /// 屏幕再滑回来就重建、覆盖跟着丢。全局这份不随卡片走，重建后照样读得到。
+  bool? get _globalLiked {
+    final kind = _overrideKind;
+    if (kind == null) return null;
+    return MediaStateOverrides.instance.likedOf(kind, actionMediaId);
+  }
+
+  /// 显示用的点赞态：卡片自己的覆盖 → 全局覆盖 → 数据源。
+  bool get effectiveLiked => _likedOverride ?? _globalLiked ?? baseLiked;
+
+  /// 显示用的赞数：卡片自己的覆盖优先；否则按全局点赞态把数据源的赞数挪一格。
+  int get effectiveLikeCount {
+    final local = _likeCountOverride;
+    if (local != null) return local;
+    final global = _globalLiked;
+    if (global == null) return baseLikeCount;
+    return MediaStateOverrides.adjustLikeCount(
+      baseCount: baseLikeCount,
+      baseLiked: baseLiked,
+      liked: global,
+    );
+  }
 
   @override
   void initState() {
     super.initState();
     _snapshotSource();
+    _seenGlobalLiked = _globalLiked;
+    MediaStateOverrides.instance.likeRevision.addListener(_onGlobalLikeChanged);
+  }
+
+  /// 上一次看到的全局点赞态。拿它判断「这一条」在全局表里是不是真变了——
+  /// 不能拿 [effectiveLiked] 比：它读的已经是变过之后的全局值。
+  bool? _seenGlobalLiked;
+
+  /// 全局点赞表变了：只有这张卡片那一条的点赞态真变了才重画。
+  ///
+  /// 变了就丢掉卡片自己那份覆盖，以全局为准——别处（详情页、另一个 tab 里的
+  /// 同一条）后点的那一下才是最新的。
+  void _onGlobalLikeChanged() {
+    if (!mounted) return;
+    final global = _globalLiked;
+    if (global == _seenGlobalLiked) return;
+    _seenGlobalLiked = global;
+    setState(() {
+      _likedOverride = null;
+      _likeCountOverride = null;
+    });
   }
 
   @override
@@ -100,6 +149,7 @@ mixin MediaCardActionState<T extends StatefulWidget> on State<T> {
       _likeCountOverride = null;
     }
     _snapshotSource();
+    _seenGlobalLiked = _globalLiked;
   }
 
   void _snapshotSource() {
@@ -172,6 +222,9 @@ mixin MediaCardActionState<T extends StatefulWidget> on State<T> {
   @override
   void dispose() {
     _hoverPrefetchTimer?.cancel();
+    MediaStateOverrides.instance.likeRevision.removeListener(
+      _onGlobalLikeChanged,
+    );
     super.dispose();
   }
 
@@ -216,9 +269,14 @@ mixin MediaCardActionState<T extends StatefulWidget> on State<T> {
     final videoId = actionVideo?.id;
     if (videoId != null) VideoDetailPrefetcher.instance.markStale(videoId);
     if (!mounted) return;
+    // 接口方法成功时已经写了全局覆盖表、[_onGlobalLikeChanged] 可能已经把赞数
+    // 挪过一格；点赞态已经是 [liked] 就别再挪，否则一次点赞加两。
+    final count = effectiveLiked == liked
+        ? effectiveLikeCount
+        : effectiveLikeCount + (liked ? 1 : -1);
     setState(() {
       _likedOverride = liked;
-      _likeCountOverride = effectiveLikeCount + (liked ? 1 : -1);
+      _likeCountOverride = count < 0 ? 0 : count;
     });
   }
 

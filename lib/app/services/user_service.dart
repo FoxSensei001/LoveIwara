@@ -18,6 +18,7 @@ import '../models/user.model.dart';
 import '../models/tag.model.dart';
 import 'default_tag_blacklist_reminder.dart';
 import 'login_service.dart';
+import 'media_state_overrides.dart';
 import 'api_service.dart';
 import 'auth_service.dart';
 import 'storage_service.dart';
@@ -370,6 +371,8 @@ class UserService extends GetxService {
 
     try {
       await _apiService.post(ApiConstants.userFollowOrUnfollow(userId));
+      // 列表卡片的「已关注」标记按它显示（见 MediaStateOverrides）。
+      MediaStateOverrides.instance.setFollowing(userId, true);
       return ApiResult.success();
     } catch (e) {
       LogUtils.e('关注失败', error: e);
@@ -392,6 +395,8 @@ class UserService extends GetxService {
 
     try {
       await _apiService.delete(ApiConstants.userFollowOrUnfollow(userId));
+      // 列表卡片的「已关注」标记按它显示（见 MediaStateOverrides）。
+      MediaStateOverrides.instance.setFollowing(userId, false);
       return ApiResult.success();
     } catch (e) {
       LogUtils.e('取消关注失败', error: e);

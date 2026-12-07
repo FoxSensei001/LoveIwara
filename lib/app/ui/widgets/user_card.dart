@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:i_iwara/app/services/media_state_overrides.dart';
 import 'package:i_iwara/app/models/user.model.dart';
 import 'package:i_iwara/app/services/app_service.dart';
 import 'package:i_iwara/app/ui/widgets/avatar_widget.dart';
@@ -150,14 +151,34 @@ class _UserCardState extends State<UserCard> {
   @override
   void initState() {
     super.initState();
-    user = widget.user;
+    user = MediaStateOverrides.instance.applyFollow(widget.user);
+    MediaStateOverrides.instance.followRevision.addListener(_onFollowChanged);
   }
 
   @override
   void didUpdateWidget(UserCard oldWidget) {
     super.didUpdateWidget(oldWidget);
     // 列表刷新后同一个位置换了人：不同步就会一直显示旧用户
-    if (oldWidget.user != widget.user) user = widget.user;
+    if (oldWidget.user != widget.user) {
+      user = MediaStateOverrides.instance.applyFollow(widget.user);
+    }
+  }
+
+  @override
+  void dispose() {
+    MediaStateOverrides.instance.followRevision.removeListener(
+      _onFollowChanged,
+    );
+    super.dispose();
+  }
+
+  /// 在别处（作者页、另一张卡）关注 / 取关了这个人：「已关注」「好友」标签跟上。
+  /// 列表数据是进页面那一刻的快照（见 MediaStateOverrides）。
+  void _onFollowChanged() {
+    if (!mounted) return;
+    final next = MediaStateOverrides.instance.applyFollow(user);
+    if (identical(next, user)) return;
+    setState(() => user = next);
   }
 
   @override

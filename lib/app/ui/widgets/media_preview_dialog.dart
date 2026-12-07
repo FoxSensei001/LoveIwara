@@ -122,6 +122,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart'
     show KeyDownEvent, KeyEvent, KeyRepeatEvent, LogicalKeyboardKey;
 import 'package:get/get.dart';
+import 'package:i_iwara/app/services/media_state_overrides.dart';
 import 'package:i_iwara/app/models/image.model.dart';
 import 'package:i_iwara/app/models/media_file.model.dart';
 import 'package:i_iwara/app/models/tag.model.dart';
@@ -525,8 +526,28 @@ class _MediaPreviewDialogState extends State<MediaPreviewDialog>
   List<MediaFile>? _galleryImagesSource;
   List<MediaFile>? _galleryImagesCache;
 
-  bool get _sourceLiked => _video?.liked ?? _gallery?.liked ?? false;
-  int get _sourceLikeCount => _video?.numLikes ?? _gallery?.numLikes ?? 0;
+  /// 快照里的点赞态 / 赞数（不含全局覆盖）。
+  bool get _snapshotLiked => _video?.liked ?? _gallery?.liked ?? false;
+  int get _snapshotLikeCount => _video?.numLikes ?? _gallery?.numLikes ?? 0;
+
+  /// 本次运行里在别处改过的点赞态（见 MediaStateOverrides）。播放队列抽屉、
+  /// 历史等调用点手里只有快照、也不传 likedOverride，在这里统一兜住——否则对
+  /// 已赞的视频还显示未赞，再按一下会重复点赞。
+  bool? get _globalLiked => MediaStateOverrides.instance.likedOf(
+    _video != null ? MediaStateKind.video : MediaStateKind.image,
+    _mediaId,
+  );
+
+  bool get _sourceLiked => _globalLiked ?? _snapshotLiked;
+  int get _sourceLikeCount {
+    final global = _globalLiked;
+    if (global == null) return _snapshotLikeCount;
+    return MediaStateOverrides.adjustLikeCount(
+      baseCount: _snapshotLikeCount,
+      baseLiked: _snapshotLiked,
+      liked: global,
+    );
+  }
 
   WatchLaterItemType get _watchLaterType =>
       _video != null ? WatchLaterItemType.video : WatchLaterItemType.image;

@@ -6,6 +6,7 @@ import 'package:i_iwara/app/models/dto/user_dto.dart';
 import 'package:i_iwara/app/models/user.model.dart';
 
 import 'package:i_iwara/app/services/config_service.dart';
+import 'package:i_iwara/app/services/media_state_overrides.dart';
 import 'package:i_iwara/app/services/user_preference_service.dart';
 import 'package:i_iwara/app/services/user_service.dart';
 import 'package:i_iwara/app/services/login_service.dart';
@@ -43,15 +44,36 @@ class _FollowButtonWidgetState extends State<FollowButtonWidget> {
   @override
   void initState() {
     super.initState();
-    _currentUser = widget.user;
+    _currentUser = _withFollowOverride(widget.user);
+    MediaStateOverrides.instance.followRevision.addListener(_onFollowChanged);
   }
 
   @override
   void didUpdateWidget(covariant FollowButtonWidget oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (_shouldSyncUser(oldWidget.user, widget.user)) {
-      _currentUser = widget.user;
+      _currentUser = _withFollowOverride(widget.user);
     }
+  }
+
+  @override
+  void dispose() {
+    MediaStateOverrides.instance.followRevision.removeListener(
+      _onFollowChanged,
+    );
+    super.dispose();
+  }
+
+  /// 传进来的 user 是列表 / 页面某一刻的快照；本次运行里在别处关注 / 取关过
+  /// 这位作者的话，以全局覆盖表为准（见 [MediaStateOverrides]）。
+  User _withFollowOverride(User user) =>
+      MediaStateOverrides.instance.applyFollow(user);
+
+  void _onFollowChanged() {
+    if (!mounted) return;
+    final next = _withFollowOverride(_currentUser);
+    if (identical(next, _currentUser)) return;
+    setState(() => _currentUser = next);
   }
 
   bool _shouldSyncUser(User oldUser, User newUser) {

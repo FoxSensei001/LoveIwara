@@ -7,6 +7,7 @@ import 'dart:ui';
 import 'package:dio/dio.dart' as dio;
 import 'package:dio/io.dart';
 import 'package:get/get.dart';
+import 'package:i_iwara/app/services/media_state_overrides.dart';
 import 'package:i_iwara/app/services/user_service.dart';
 import 'package:i_iwara/app/services/iwara_site_headers.dart';
 import 'package:i_iwara/app/ui/widgets/app_toast.dart';
@@ -93,6 +94,11 @@ class AuthService extends GetxService {
         next == AuthSessionState.refreshing;
     if (_isAuthenticated.value != boolAuth) {
       _isAuthenticated.value = boolAuth;
+    }
+    // 掉回未登录（退出登录、换号前、令牌失效）：上一个账号本次运行里点过的赞、
+    // 关注过的作者不能带给下一个身份（见 MediaStateOverrides）。
+    if (next == AuthSessionState.unauthenticated) {
+      MediaStateOverrides.instance.clear();
     }
   }
 

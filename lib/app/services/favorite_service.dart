@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:get/get.dart';
 import 'package:i_iwara/app/models/favorite/favorite_folder.model.dart';
 import 'package:i_iwara/app/models/favorite/favorite_item.model.dart';
@@ -314,6 +315,46 @@ class FavoriteService extends GetxService {
     } catch (e) {
       LogUtils.e('检查项目是否在收藏夹中失败', tag: 'FavoriteService', error: e);
       return false;
+    }
+  }
+
+  /// 点赞 / 取消点赞成功后，把本地收藏里这条的快照跟上（issue #144）。
+  ///
+  /// 收藏时存的是那一刻的整份 `Video` / `ImageModel` JSON，夹内卡片直接拿它渲染。
+  /// 不回写的话，之后在任何地方点了赞，收藏夹列表一重建（翻页、筛选、重进）就
+  /// 又显示收藏那一刻的点赞态。同一条可能在多个夹子里各存一份，逐行改。
+  ///
+  /// 赞数只在快照里的点赞态真的翻转时才 ±1，重复调用不会把数字越加越大。
+  /// 不 bump [favoriteChangedNotifier]：这不是增删，没有页面需要因此整页重查。
+  void syncLikeState({
+    required FavoriteItemType type,
+    required String itemId,
+    required bool liked,
+  }) {
+    try {
+      final rows = _db.select(
+        'SELECT id, ext_data FROM favorite_items '
+        'WHERE item_type = ? AND item_id = ? AND ext_data IS NOT NULL',
+        [type.name, itemId],
+      );
+      for (final row in rows) {
+        final decoded = jsonDecode(row['ext_data'] as String);
+        if (decoded is! Map<String, dynamic>) continue;
+        final wasLiked = decoded['liked'] == true;
+        if (wasLiked == liked) continue;
+        decoded['liked'] = liked;
+        final count = decoded['numLikes'];
+        if (count is num) {
+          final next = count.toInt() + (liked ? 1 : -1);
+          decoded['numLikes'] = next < 0 ? 0 : next;
+        }
+        _db.execute('UPDATE favorite_items SET ext_data = ? WHERE id = ?', [
+          jsonEncode(decoded),
+          row['id'],
+        ]);
+      }
+    } catch (e) {
+      LogUtils.e('同步收藏项点赞态失败', tag: 'FavoriteService', error: e);
     }
   }
 
