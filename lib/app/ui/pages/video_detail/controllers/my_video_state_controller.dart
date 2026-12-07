@@ -7216,32 +7216,28 @@ class MyVideoStateController extends GetxController
 
     try {
       final userService = Get.find<UserService>();
-      // 只在用户已登录时检查状态
-      if (!userService.isAuthenticated) {
-        isInAnyFavorite.value = false;
-        isInAnyPlaylist.value = false;
-        return;
-      }
-
-      // 并行检查收藏和播放列表状态
       final favoriteService = Get.find<FavoriteService>();
       final playListService = Get.find<PlayListService>();
 
-      // 两个请求互不依赖：一起发，等时只算较慢的那一个（原来是一个等完再发另一个）。
-      // 用 record 的 `.wait`：任一个失败都会被下面的 catch 接住，不会漏成
-      // 未处理的异步异常。
-      final (favoriteFolders, playlistsResult) = await (
-        favoriteService.getItemFolders(videoId!),
-        playListService.getLightPlaylists(videoId: videoId!),
-      ).wait;
+      // ⛔ 收藏夹是**本地库**，不需要登录、未登录也能加——不能跟着登录态一起
+      // 短路，否则未登录用户收藏了星标也永远不亮。只有播放列表（站点上的）才
+      // 要登录。两路互不依赖，一起发。
+      final favoriteFuture = favoriteService.getItemFolders(videoId!);
+      final playlistsFuture = userService.isAuthenticated
+          ? playListService.getLightPlaylists(videoId: videoId!)
+          : null;
 
+      final favoriteFolders = await favoriteFuture;
       if (_isDisposed) return;
-
-      // 检查收藏状态
       isInAnyFavorite.value = favoriteFolders.isNotEmpty;
 
+      final playlistsResult = await playlistsFuture;
+      if (_isDisposed) return;
+
       // 检查播放列表状态
-      if (playlistsResult.isSuccess && playlistsResult.data != null) {
+      if (playlistsResult != null &&
+          playlistsResult.isSuccess &&
+          playlistsResult.data != null) {
         final playlists = playlistsResult.data!;
         // 检查是否有任何播放列表的 added 字段为 true
         isInAnyPlaylist.value = playlists.any(

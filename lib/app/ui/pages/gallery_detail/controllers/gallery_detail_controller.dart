@@ -6,7 +6,6 @@ import 'package:i_iwara/app/repositories/history_repository.dart';
 import 'package:i_iwara/app/services/app_service.dart';
 import 'package:i_iwara/app/services/gallery_service.dart';
 import 'package:i_iwara/app/services/favorite_service.dart';
-import 'package:i_iwara/app/services/user_service.dart';
 import 'package:i_iwara/app/services/download_service.dart';
 import 'package:i_iwara/app/ui/pages/gallery_detail/widgets/horizontal_image_list_controller.dart';
 import 'package:i_iwara/app/ui/widgets/app_toast.dart';
@@ -178,13 +177,7 @@ class GalleryDetailController extends GetxController {
     if (imageModelId.isEmpty) return;
 
     try {
-      final userService = Get.find<UserService>();
-      // 只在用户已登录时检查状态
-      if (!userService.isAuthenticated) {
-        isInAnyFavorite.value = false;
-        return;
-      }
-
+      // ⛔ 收藏夹是本地库，不需要登录、未登录也能加：不看登录态。
       final favoriteService = Get.find<FavoriteService>();
       final favoriteFolders = await favoriteService.getItemFolders(
         imageModelId,
