@@ -3416,6 +3416,20 @@ defaultBlacklistReminder:
   goManage: Kelola
   dismiss: Nanti saja
 
+# 「隐藏敏感内容」开关（账号设置，与标签黑名单无关）
+hideSensitiveReminder:
+  contentFilter: "Penyaringan konten"
+  desc: "Jika aktif, semua video dan gambar dengan tag sensitif disembunyikan dari pencarian dan daftar. Ini terpisah dari daftar hitam tag Anda: meskipun tag tersebut tidak ada di daftar hitam, kontennya tetap tersembunyi. Disinkronkan dengan pengaturan akun iwara Anda."
+  blacklistHint: "Hanya menyembunyikan tag yang Anda tambahkan sendiri"
+  turnedOff: "\"Sembunyikan Konten Sensitif\" dimatikan. Muat ulang daftar untuk melihat perubahannya."
+  turnedOn: "\"Sembunyikan Konten Sensitif\" dinyalakan"
+  updateFailed: "Gagal mengubah \"Sembunyikan Konten Sensitif\": ${error}"
+  reminderTitle: "\"Sembunyikan Konten Sensitif\" sedang aktif"
+  reminderContent: "Akun iwara Anda mengaktifkan \"Sembunyikan Konten Sensitif\". Opsi ini menyembunyikan semua video dan gambar dengan tag sensitif dari pencarian dan daftar. Ini terpisah dari daftar hitam tag: meskipun tag tersebut tidak ada di daftar hitam Anda, kontennya tetap tersembunyi selama opsi ini aktif.\n\nKami hanya mengingatkan sekali. Anda bisa mengubahnya kapan saja di halaman daftar hitam tag atau halaman profil."
+  keepOn: "Biarkan aktif"
+  goSettings: "Pengaturan"
+  turnOff: "Matikan"
+
 # Color Vision Assist (colorblind filter)
 colorVisionAssist:
   title: "Bantuan Penglihatan Warna"

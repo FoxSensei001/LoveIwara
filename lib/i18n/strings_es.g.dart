@@ -88,6 +88,7 @@ class TranslationsEs extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsSavedSearchConfigEs savedSearchConfig = _TranslationsSavedSearchConfigEs._(_root);
 	@override late final _TranslationsSavedSearchEs savedSearch = _TranslationsSavedSearchEs._(_root);
 	@override late final _TranslationsDefaultBlacklistReminderEs defaultBlacklistReminder = _TranslationsDefaultBlacklistReminderEs._(_root);
+	@override late final _TranslationsHideSensitiveReminderEs hideSensitiveReminder = _TranslationsHideSensitiveReminderEs._(_root);
 	@override late final _TranslationsColorVisionAssistEs colorVisionAssist = _TranslationsColorVisionAssistEs._(_root);
 	@override late final _TranslationsExternalPlayerEs externalPlayer = _TranslationsExternalPlayerEs._(_root);
 	@override late final _TranslationsWatchLaterEs watchLater = _TranslationsWatchLaterEs._(_root);
@@ -2643,6 +2644,26 @@ class _TranslationsDefaultBlacklistReminderEs extends TranslationsDefaultBlackli
 	@override String get content => 'Su cuenta sigue usando la lista negra de etiquetas que el sitio web aplica automáticamente a cada cuenta nueva. ¿Quiere revisarla y gestionarla?';
 	@override String get goManage => 'Gestionar';
 	@override String get dismiss => 'Ahora no';
+}
+
+// Path: hideSensitiveReminder
+class _TranslationsHideSensitiveReminderEs extends TranslationsHideSensitiveReminderEn {
+	_TranslationsHideSensitiveReminderEs._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get contentFilter => 'Filtro de contenido';
+	@override String get desc => 'Si está activado, todos los videos e imágenes con etiquetas sensibles se ocultan de la búsqueda y las listas. Es independiente de tu lista negra de etiquetas: aunque esas etiquetas no estén en ella, el contenido sigue oculto. Se sincroniza con la configuración de tu cuenta de iwara.';
+	@override String get blacklistHint => 'Oculta solo las etiquetas que añadiste tú';
+	@override String get turnedOff => '«Ocultar contenido sensible» desactivado. Actualiza una lista para ver el cambio.';
+	@override String get turnedOn => '«Ocultar contenido sensible» activado';
+	@override String updateFailed({required Object error}) => 'No se pudo cambiar «Ocultar contenido sensible»: ${error}';
+	@override String get reminderTitle => '«Ocultar contenido sensible» está activado';
+	@override String get reminderContent => 'Tu cuenta de iwara tiene activado «Ocultar contenido sensible». Oculta de la búsqueda y las listas todos los videos e imágenes con etiquetas sensibles. Es independiente de la lista negra de etiquetas: aunque esas etiquetas no estén en tu lista negra, el contenido sigue oculto mientras esté activado.\n\nSolo te lo recordaremos una vez. Puedes cambiarlo cuando quieras en la página de la lista negra de etiquetas o en tu perfil.';
+	@override String get keepOn => 'Mantener activado';
+	@override String get goSettings => 'Ajustes';
+	@override String get turnOff => 'Desactivar';
 }
 
 // Path: colorVisionAssist
@@ -8518,6 +8539,17 @@ extension on TranslationsEs {
 			'defaultBlacklistReminder.content' => 'Su cuenta sigue usando la lista negra de etiquetas que el sitio web aplica automáticamente a cada cuenta nueva. ¿Quiere revisarla y gestionarla?',
 			'defaultBlacklistReminder.goManage' => 'Gestionar',
 			'defaultBlacklistReminder.dismiss' => 'Ahora no',
+			'hideSensitiveReminder.contentFilter' => 'Filtro de contenido',
+			'hideSensitiveReminder.desc' => 'Si está activado, todos los videos e imágenes con etiquetas sensibles se ocultan de la búsqueda y las listas. Es independiente de tu lista negra de etiquetas: aunque esas etiquetas no estén en ella, el contenido sigue oculto. Se sincroniza con la configuración de tu cuenta de iwara.',
+			'hideSensitiveReminder.blacklistHint' => 'Oculta solo las etiquetas que añadiste tú',
+			'hideSensitiveReminder.turnedOff' => '«Ocultar contenido sensible» desactivado. Actualiza una lista para ver el cambio.',
+			'hideSensitiveReminder.turnedOn' => '«Ocultar contenido sensible» activado',
+			'hideSensitiveReminder.updateFailed' => ({required Object error}) => 'No se pudo cambiar «Ocultar contenido sensible»: ${error}',
+			'hideSensitiveReminder.reminderTitle' => '«Ocultar contenido sensible» está activado',
+			'hideSensitiveReminder.reminderContent' => 'Tu cuenta de iwara tiene activado «Ocultar contenido sensible». Oculta de la búsqueda y las listas todos los videos e imágenes con etiquetas sensibles. Es independiente de la lista negra de etiquetas: aunque esas etiquetas no estén en tu lista negra, el contenido sigue oculto mientras esté activado.\n\nSolo te lo recordaremos una vez. Puedes cambiarlo cuando quieras en la página de la lista negra de etiquetas o en tu perfil.',
+			'hideSensitiveReminder.keepOn' => 'Mantener activado',
+			'hideSensitiveReminder.goSettings' => 'Ajustes',
+			'hideSensitiveReminder.turnOff' => 'Desactivar',
 			'colorVisionAssist.title' => 'Asistencia de visión del color',
 			'colorVisionAssist.description' => 'Corrige los colores del vídeo para personas con deficiencia en la visión del color; puede usarse junto con Anime4K',
 			'colorVisionAssist.galleryDescription' => 'Corrige los colores de las imágenes de la galería para personas con deficiencia en la visión del color (independiente del interruptor del reproductor)',
@@ -8904,6 +8936,8 @@ extension on TranslationsEs {
 			'localMedia.webdav.connect' => 'Connect',
 			'localMedia.webdav.invalidAddress' => 'Invalid address',
 			'localMedia.webdav.errorAuth' => 'Wrong username or password',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.errorUnreachable' => 'Can\'t reach the server. Check the address and port, and that this device is on the same network as the NAS',
 			'localMedia.webdav.errorNotWebdav' => 'This address is not a WebDAV service',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => 'Connection failed (${code})',
@@ -8915,8 +8949,6 @@ extension on TranslationsEs {
 			'localMedia.webdav.pickRootTitle' => 'Choose a folder to add',
 			'localMedia.webdav.serverRoot' => 'Root',
 			'localMedia.webdav.alreadyAdded' => 'This NAS folder has already been added',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.relogin' => 'Sign in again',
 			'localMedia.webdav.stateAuthFailed' => 'Sign-in required',
 			'localMedia.webdav.stateCertUntrusted' => 'Server certificate changed',

@@ -3416,6 +3416,20 @@ defaultBlacklistReminder:
   goManage: 관리
   dismiss: 나중에
 
+# 「隐藏敏感内容」开关（账号设置，与标签黑名单无关）
+hideSensitiveReminder:
+  contentFilter: "콘텐츠 필터"
+  desc: "켜면 민감한 태그가 붙은 모든 동영상과 이미지가 검색과 목록에서 숨겨집니다. 태그 블랙리스트와는 별개입니다. 블랙리스트에 해당 태그가 없어도 계속 보이지 않습니다. iwara 계정 설정과 동기화됩니다."
+  blacklistHint: "직접 추가한 태그만 숨깁니다"
+  turnedOff: "'민감한 콘텐츠 숨기기'를 껐습니다. 목록을 새로고침하면 반영됩니다."
+  turnedOn: "'민감한 콘텐츠 숨기기'를 켰습니다"
+  updateFailed: "'민감한 콘텐츠 숨기기'를 변경하지 못했습니다: ${error}"
+  reminderTitle: "'민감한 콘텐츠 숨기기'가 켜져 있습니다"
+  reminderContent: "iwara 계정에서 '민감한 콘텐츠 숨기기'가 켜져 있습니다. 민감한 태그가 붙은 모든 동영상과 이미지를 검색과 목록에서 숨기는 설정입니다. 태그 블랙리스트와는 별개라서, 블랙리스트에 해당 태그가 없어도 켜져 있는 동안에는 보이지 않습니다.\n\n이 알림은 한 번만 표시됩니다. 태그 블랙리스트 페이지나 프로필 페이지에서 언제든지 바꿀 수 있습니다."
+  keepOn: "켜 둔 채로 두기"
+  goSettings: "설정 열기"
+  turnOff: "끄기"
+
 # Color Vision Assist (colorblind filter)
 colorVisionAssist:
   title: "색각 보조"

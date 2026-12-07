@@ -88,6 +88,7 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsSavedSearchConfigJa savedSearchConfig = _TranslationsSavedSearchConfigJa._(_root);
 	@override late final _TranslationsSavedSearchJa savedSearch = _TranslationsSavedSearchJa._(_root);
 	@override late final _TranslationsDefaultBlacklistReminderJa defaultBlacklistReminder = _TranslationsDefaultBlacklistReminderJa._(_root);
+	@override late final _TranslationsHideSensitiveReminderJa hideSensitiveReminder = _TranslationsHideSensitiveReminderJa._(_root);
 	@override late final _TranslationsColorVisionAssistJa colorVisionAssist = _TranslationsColorVisionAssistJa._(_root);
 	@override late final _TranslationsExternalPlayerJa externalPlayer = _TranslationsExternalPlayerJa._(_root);
 	@override late final _TranslationsWatchLaterJa watchLater = _TranslationsWatchLaterJa._(_root);
@@ -2643,6 +2644,26 @@ class _TranslationsDefaultBlacklistReminderJa extends TranslationsDefaultBlackli
 	@override String get content => 'お使いのアカウントは、サイトが新規ユーザーごとに自動設定するデフォルトのタグブラックリストをそのまま使用しています。管理ページで確認・変更しますか？';
 	@override String get goManage => '管理する';
 	@override String get dismiss => '後で';
+}
+
+// Path: hideSensitiveReminder
+class _TranslationsHideSensitiveReminderJa extends TranslationsHideSensitiveReminderEn {
+	_TranslationsHideSensitiveReminderJa._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get contentFilter => 'コンテンツの絞り込み';
+	@override String get desc => 'オンにすると、センシティブなタグが付いた動画や画像はすべて検索と一覧に表示されなくなります。タグのブラックリストとは別物で、ブラックリストにそのタグがなくても表示されません。iwara のアカウント設定と同期します。';
+	@override String get blacklistHint => '自分で追加したタグだけを隠します';
+	@override String get turnedOff => '「センシティブな内容を非表示」をオフにしました。一覧を再読み込みすると反映されます';
+	@override String get turnedOn => '「センシティブな内容を非表示」をオンにしました';
+	@override String updateFailed({required Object error}) => '「センシティブな内容を非表示」を変更できませんでした：${error}';
+	@override String get reminderTitle => '「センシティブな内容を非表示」がオンになっています';
+	@override String get reminderContent => 'お使いの iwara アカウントでは「センシティブな内容を非表示」がオンになっています。センシティブなタグが付いた動画や画像を、検索と一覧からまとめて隠す設定です。タグのブラックリストとは別物で、ブラックリストにそのタグがなくても、オンの間は表示されません。\n\nお知らせは今回だけです。タグのブラックリストのページやプロフィールページでいつでも切り替えられます。';
+	@override String get keepOn => 'オンのままにする';
+	@override String get goSettings => '設定を開く';
+	@override String get turnOff => 'オフにする';
 }
 
 // Path: colorVisionAssist
@@ -8518,6 +8539,17 @@ extension on TranslationsJa {
 			'defaultBlacklistReminder.content' => 'お使いのアカウントは、サイトが新規ユーザーごとに自動設定するデフォルトのタグブラックリストをそのまま使用しています。管理ページで確認・変更しますか？',
 			'defaultBlacklistReminder.goManage' => '管理する',
 			'defaultBlacklistReminder.dismiss' => '後で',
+			'hideSensitiveReminder.contentFilter' => 'コンテンツの絞り込み',
+			'hideSensitiveReminder.desc' => 'オンにすると、センシティブなタグが付いた動画や画像はすべて検索と一覧に表示されなくなります。タグのブラックリストとは別物で、ブラックリストにそのタグがなくても表示されません。iwara のアカウント設定と同期します。',
+			'hideSensitiveReminder.blacklistHint' => '自分で追加したタグだけを隠します',
+			'hideSensitiveReminder.turnedOff' => '「センシティブな内容を非表示」をオフにしました。一覧を再読み込みすると反映されます',
+			'hideSensitiveReminder.turnedOn' => '「センシティブな内容を非表示」をオンにしました',
+			'hideSensitiveReminder.updateFailed' => ({required Object error}) => '「センシティブな内容を非表示」を変更できませんでした：${error}',
+			'hideSensitiveReminder.reminderTitle' => '「センシティブな内容を非表示」がオンになっています',
+			'hideSensitiveReminder.reminderContent' => 'お使いの iwara アカウントでは「センシティブな内容を非表示」がオンになっています。センシティブなタグが付いた動画や画像を、検索と一覧からまとめて隠す設定です。タグのブラックリストとは別物で、ブラックリストにそのタグがなくても、オンの間は表示されません。\n\nお知らせは今回だけです。タグのブラックリストのページやプロフィールページでいつでも切り替えられます。',
+			'hideSensitiveReminder.keepOn' => 'オンのままにする',
+			'hideSensitiveReminder.goSettings' => '設定を開く',
+			'hideSensitiveReminder.turnOff' => 'オフにする',
 			'colorVisionAssist.title' => '色覚アシスト',
 			'colorVisionAssist.description' => '色覚障がいのあるユーザー向けに動画の色を補正します。Anime4K と併用できます',
 			'colorVisionAssist.galleryDescription' => '色覚障がいのあるユーザー向けにギャラリー画像の色を補正します（プレイヤーの設定とは独立）',
@@ -8904,6 +8936,8 @@ extension on TranslationsJa {
 			'localMedia.webdav.connect' => '接続',
 			'localMedia.webdav.invalidAddress' => 'アドレスの形式が正しくありません',
 			'localMedia.webdav.errorAuth' => 'ユーザー名またはパスワードが違います',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.errorUnreachable' => 'サーバーに接続できません。アドレスとポート、端末と NAS が同じネットワークにあるか確認してください',
 			'localMedia.webdav.errorNotWebdav' => 'このアドレスは WebDAV サービスではありません',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => '接続に失敗しました（${code}）',
@@ -8915,8 +8949,6 @@ extension on TranslationsJa {
 			'localMedia.webdav.pickRootTitle' => '追加するフォルダーを選択',
 			'localMedia.webdav.serverRoot' => 'ルート',
 			'localMedia.webdav.alreadyAdded' => 'この NAS フォルダーは追加済みです',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.relogin' => '再ログイン',
 			'localMedia.webdav.stateAuthFailed' => '再ログインが必要',
 			'localMedia.webdav.stateCertUntrusted' => 'サーバー証明書が変更されました',

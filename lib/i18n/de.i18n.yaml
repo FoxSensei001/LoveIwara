@@ -3416,6 +3416,20 @@ defaultBlacklistReminder:
   goManage: Verwalten
   dismiss: Nicht jetzt
 
+# 「隐藏敏感内容」开关（账号设置，与标签黑名单无关）
+hideSensitiveReminder:
+  contentFilter: "Inhaltsfilter"
+  desc: "Wenn aktiviert, werden alle Videos und Bilder mit sensiblen Tags in Suche und Listen ausgeblendet. Das ist unabhängig von deiner Tag-Blacklist: Auch wenn diese Tags nicht auf der Blacklist stehen, bleiben die Inhalte verborgen. Wird mit deinen iwara-Kontoeinstellungen synchronisiert."
+  blacklistHint: "Blendet nur die Tags aus, die du selbst hinzugefügt hast"
+  turnedOff: "„Sensible Inhalte ausblenden“ ist aus. Aktualisiere eine Liste, um die Änderung zu sehen."
+  turnedOn: "„Sensible Inhalte ausblenden“ ist an"
+  updateFailed: "„Sensible Inhalte ausblenden“ konnte nicht geändert werden: ${error}"
+  reminderTitle: "„Sensible Inhalte ausblenden“ ist aktiviert"
+  reminderContent: "In deinem iwara-Konto ist „Sensible Inhalte ausblenden“ aktiviert. Damit werden alle Videos und Bilder mit sensiblen Tags in Suche und Listen ausgeblendet. Das ist unabhängig von der Tag-Blacklist: Auch wenn diese Tags nicht auf deiner Blacklist stehen, bleiben die Inhalte verborgen, solange die Option aktiv ist.\n\nWir erinnern dich nur einmal daran. Du kannst es jederzeit auf der Tag-Blacklist-Seite oder deiner Profilseite ändern."
+  keepOn: "Aktiviert lassen"
+  goSettings: "Einstellungen"
+  turnOff: "Deaktivieren"
+
 # Color Vision Assist (colorblind filter)
 colorVisionAssist:
   title: "Farbseh-Unterstützung"

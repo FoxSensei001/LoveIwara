@@ -3421,6 +3421,20 @@ defaultBlacklistReminder:
   goManage: 去管理
   dismiss: 暫不處理
 
+# 「隐藏敏感内容」开关（账号设置，与标签黑名单无关）
+hideSensitiveReminder:
+  contentFilter: "內容過濾"
+  desc: "開啟後，所有帶敏感標籤的影片和圖片都不會出現在搜尋和列表裡。這和標籤黑名單無關：即使黑名單裡沒有這些標籤，也照樣看不到。與 iwara 網站的帳號設定同步。"
+  blacklistHint: "只隱藏你自己加進去的標籤"
+  turnedOff: "已關閉「隱藏敏感內容」，重新整理列表後生效"
+  turnedOn: "已開啟「隱藏敏感內容」"
+  updateFailed: "更新「隱藏敏感內容」失敗：${error}"
+  reminderTitle: "「隱藏敏感內容」是開著的"
+  reminderContent: "你的 iwara 帳號開著「隱藏敏感內容」，它會把所有帶敏感標籤的影片和圖片從搜尋和列表裡整個藏起來。這和標籤黑名單是兩回事：就算黑名單裡沒有這些標籤，開著它也照樣搜不到、看不到。\n\n只提醒這一次，之後可以在標籤黑名單頁或個人資料頁隨時開關。"
+  keepOn: "保持開啟"
+  goSettings: "前往設定"
+  turnOff: "關閉它"
+
 # 色覺輔助（色盲濾鏡）
 colorVisionAssist:
   title: "色覺輔助"

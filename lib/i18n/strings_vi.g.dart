@@ -88,6 +88,7 @@ class TranslationsVi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsSavedSearchConfigVi savedSearchConfig = _TranslationsSavedSearchConfigVi._(_root);
 	@override late final _TranslationsSavedSearchVi savedSearch = _TranslationsSavedSearchVi._(_root);
 	@override late final _TranslationsDefaultBlacklistReminderVi defaultBlacklistReminder = _TranslationsDefaultBlacklistReminderVi._(_root);
+	@override late final _TranslationsHideSensitiveReminderVi hideSensitiveReminder = _TranslationsHideSensitiveReminderVi._(_root);
 	@override late final _TranslationsColorVisionAssistVi colorVisionAssist = _TranslationsColorVisionAssistVi._(_root);
 	@override late final _TranslationsExternalPlayerVi externalPlayer = _TranslationsExternalPlayerVi._(_root);
 	@override late final _TranslationsWatchLaterVi watchLater = _TranslationsWatchLaterVi._(_root);
@@ -2643,6 +2644,26 @@ class _TranslationsDefaultBlacklistReminderVi extends TranslationsDefaultBlackli
 	@override String get content => 'Tài khoản của bạn vẫn đang dùng danh sách thẻ chặn mà trang web tự động áp dụng cho mọi tài khoản mới. Bạn có muốn xem lại và quản lý không?';
 	@override String get goManage => 'Quản lý';
 	@override String get dismiss => 'Để sau';
+}
+
+// Path: hideSensitiveReminder
+class _TranslationsHideSensitiveReminderVi extends TranslationsHideSensitiveReminderEn {
+	_TranslationsHideSensitiveReminderVi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get contentFilter => 'Lọc nội dung';
+	@override String get desc => 'Khi bật, mọi video và hình ảnh có thẻ nhạy cảm sẽ bị ẩn khỏi tìm kiếm và danh sách. Tùy chọn này tách biệt với danh sách đen thẻ: dù các thẻ đó không nằm trong danh sách đen, nội dung vẫn bị ẩn. Được đồng bộ với cài đặt tài khoản iwara của bạn.';
+	@override String get blacklistHint => 'Chỉ ẩn những thẻ bạn tự thêm vào';
+	@override String get turnedOff => 'Đã tắt "Ẩn nội dung nhạy cảm". Làm mới danh sách để thấy thay đổi.';
+	@override String get turnedOn => 'Đã bật "Ẩn nội dung nhạy cảm"';
+	@override String updateFailed({required Object error}) => 'Không thể thay đổi "Ẩn nội dung nhạy cảm": ${error}';
+	@override String get reminderTitle => '"Ẩn nội dung nhạy cảm" đang bật';
+	@override String get reminderContent => 'Tài khoản iwara của bạn đang bật "Ẩn nội dung nhạy cảm". Tùy chọn này ẩn mọi video và hình ảnh có thẻ nhạy cảm khỏi tìm kiếm và danh sách. Nó tách biệt với danh sách đen thẻ: dù các thẻ đó không nằm trong danh sách đen của bạn, nội dung vẫn bị ẩn khi tùy chọn đang bật.\n\nChúng tôi chỉ nhắc một lần. Bạn có thể thay đổi bất cứ lúc nào ở trang danh sách đen thẻ hoặc trang hồ sơ.';
+	@override String get keepOn => 'Giữ bật';
+	@override String get goSettings => 'Cài đặt';
+	@override String get turnOff => 'Tắt';
 }
 
 // Path: colorVisionAssist
@@ -8518,6 +8539,17 @@ extension on TranslationsVi {
 			'defaultBlacklistReminder.content' => 'Tài khoản của bạn vẫn đang dùng danh sách thẻ chặn mà trang web tự động áp dụng cho mọi tài khoản mới. Bạn có muốn xem lại và quản lý không?',
 			'defaultBlacklistReminder.goManage' => 'Quản lý',
 			'defaultBlacklistReminder.dismiss' => 'Để sau',
+			'hideSensitiveReminder.contentFilter' => 'Lọc nội dung',
+			'hideSensitiveReminder.desc' => 'Khi bật, mọi video và hình ảnh có thẻ nhạy cảm sẽ bị ẩn khỏi tìm kiếm và danh sách. Tùy chọn này tách biệt với danh sách đen thẻ: dù các thẻ đó không nằm trong danh sách đen, nội dung vẫn bị ẩn. Được đồng bộ với cài đặt tài khoản iwara của bạn.',
+			'hideSensitiveReminder.blacklistHint' => 'Chỉ ẩn những thẻ bạn tự thêm vào',
+			'hideSensitiveReminder.turnedOff' => 'Đã tắt "Ẩn nội dung nhạy cảm". Làm mới danh sách để thấy thay đổi.',
+			'hideSensitiveReminder.turnedOn' => 'Đã bật "Ẩn nội dung nhạy cảm"',
+			'hideSensitiveReminder.updateFailed' => ({required Object error}) => 'Không thể thay đổi "Ẩn nội dung nhạy cảm": ${error}',
+			'hideSensitiveReminder.reminderTitle' => '"Ẩn nội dung nhạy cảm" đang bật',
+			'hideSensitiveReminder.reminderContent' => 'Tài khoản iwara của bạn đang bật "Ẩn nội dung nhạy cảm". Tùy chọn này ẩn mọi video và hình ảnh có thẻ nhạy cảm khỏi tìm kiếm và danh sách. Nó tách biệt với danh sách đen thẻ: dù các thẻ đó không nằm trong danh sách đen của bạn, nội dung vẫn bị ẩn khi tùy chọn đang bật.\n\nChúng tôi chỉ nhắc một lần. Bạn có thể thay đổi bất cứ lúc nào ở trang danh sách đen thẻ hoặc trang hồ sơ.',
+			'hideSensitiveReminder.keepOn' => 'Giữ bật',
+			'hideSensitiveReminder.goSettings' => 'Cài đặt',
+			'hideSensitiveReminder.turnOff' => 'Tắt',
 			'colorVisionAssist.title' => 'Hỗ trợ phân biệt màu',
 			'colorVisionAssist.description' => 'Hiệu chỉnh màu video cho người mắc chứng khó phân biệt màu, có thể dùng cùng Anime4K',
 			'colorVisionAssist.galleryDescription' => 'Hiệu chỉnh màu ảnh trong thư viện cho người mắc chứng khó phân biệt màu (độc lập với công tắc của trình phát)',
@@ -8904,6 +8936,8 @@ extension on TranslationsVi {
 			'localMedia.webdav.connect' => 'Connect',
 			'localMedia.webdav.invalidAddress' => 'Invalid address',
 			'localMedia.webdav.errorAuth' => 'Wrong username or password',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.errorUnreachable' => 'Can\'t reach the server. Check the address and port, and that this device is on the same network as the NAS',
 			'localMedia.webdav.errorNotWebdav' => 'This address is not a WebDAV service',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => 'Connection failed (${code})',
@@ -8915,8 +8949,6 @@ extension on TranslationsVi {
 			'localMedia.webdav.pickRootTitle' => 'Choose a folder to add',
 			'localMedia.webdav.serverRoot' => 'Root',
 			'localMedia.webdav.alreadyAdded' => 'This NAS folder has already been added',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.relogin' => 'Sign in again',
 			'localMedia.webdav.stateAuthFailed' => 'Sign-in required',
 			'localMedia.webdav.stateCertUntrusted' => 'Server certificate changed',

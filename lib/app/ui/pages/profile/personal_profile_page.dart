@@ -27,6 +27,7 @@ import 'package:i_iwara/i18n/strings.g.dart' as slang;
 import 'package:i_iwara/app/utils/show_app_dialog.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_alert_dialog.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_composer.dart';
+import 'package:i_iwara/app/ui/widgets/hide_sensitive_switch_tile.dart';
 
 class PersonalProfilePage extends StatefulWidget {
   const PersonalProfilePage({super.key});
@@ -395,6 +396,22 @@ class _PersonalProfilePageState extends State<PersonalProfilePage> {
                   value: user.notifications?.mention ?? false,
                   onChanged: (bool value) =>
                       _handleToggleNotification('mention', value),
+                ),
+              ],
+            ),
+
+            // 内容过滤分组：账号的「隐藏敏感内容」开关 + 去标签黑名单
+            _buildSectionCard(
+              context,
+              title: slang.t.hideSensitiveReminder.contentFilter,
+              children: [
+                const HideSensitiveSwitchTile(),
+                ListTile(
+                  leading: const Icon(Icons.block_outlined),
+                  title: Text(slang.t.common.tagBlacklist),
+                  subtitle: Text(slang.t.hideSensitiveReminder.blacklistHint),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: NaviService.navigateToTagBlacklistPage,
                 ),
               ],
             ),

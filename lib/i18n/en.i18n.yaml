@@ -3418,6 +3418,20 @@ defaultBlacklistReminder:
   goManage: Manage
   dismiss: Not now
 
+# 「隐藏敏感内容」开关（账号设置，与标签黑名单无关）
+hideSensitiveReminder:
+  contentFilter: "Content filtering"
+  desc: "When on, every video and image with a sensitive tag is hidden from search and lists. This is separate from your tag blacklist: even if those tags are not blacklisted, the content stays hidden. Synced with your iwara account settings."
+  blacklistHint: "Hides only the tags you added yourself"
+  turnedOff: "“Hide Sensitive Content” is off. Refresh a list to see the change."
+  turnedOn: "“Hide Sensitive Content” is on"
+  updateFailed: "Failed to update “Hide Sensitive Content”: ${error}"
+  reminderTitle: "“Hide Sensitive Content” is on"
+  reminderContent: "Your iwara account has “Hide Sensitive Content” turned on. It hides every video and image with a sensitive tag from search and lists. This is separate from the tag blacklist: even if those tags are not on your blacklist, the content stays hidden while it is on.\n\nWe will only remind you once. You can change it any time on the Tag Blacklist page or your profile page."
+  keepOn: "Keep it on"
+  goSettings: "Settings"
+  turnOff: "Turn off"
+
 # Color Vision Assist (colorblind filter)
 colorVisionAssist:
   title: "Color Vision Assist"

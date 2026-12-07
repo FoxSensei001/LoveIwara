@@ -88,6 +88,7 @@ class TranslationsTh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsSavedSearchConfigTh savedSearchConfig = _TranslationsSavedSearchConfigTh._(_root);
 	@override late final _TranslationsSavedSearchTh savedSearch = _TranslationsSavedSearchTh._(_root);
 	@override late final _TranslationsDefaultBlacklistReminderTh defaultBlacklistReminder = _TranslationsDefaultBlacklistReminderTh._(_root);
+	@override late final _TranslationsHideSensitiveReminderTh hideSensitiveReminder = _TranslationsHideSensitiveReminderTh._(_root);
 	@override late final _TranslationsColorVisionAssistTh colorVisionAssist = _TranslationsColorVisionAssistTh._(_root);
 	@override late final _TranslationsExternalPlayerTh externalPlayer = _TranslationsExternalPlayerTh._(_root);
 	@override late final _TranslationsWatchLaterTh watchLater = _TranslationsWatchLaterTh._(_root);
@@ -2643,6 +2644,26 @@ class _TranslationsDefaultBlacklistReminderTh extends TranslationsDefaultBlackli
 	@override String get content => 'บัญชีของคุณยังใช้บัญชีดำแท็กที่เว็บไซต์ตั้งให้อัตโนมัติกับทุกบัญชีใหม่ ต้องการตรวจสอบและจัดการหรือไม่';
 	@override String get goManage => 'จัดการ';
 	@override String get dismiss => 'ไว้ก่อน';
+}
+
+// Path: hideSensitiveReminder
+class _TranslationsHideSensitiveReminderTh extends TranslationsHideSensitiveReminderEn {
+	_TranslationsHideSensitiveReminderTh._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get contentFilter => 'การกรองเนื้อหา';
+	@override String get desc => 'เมื่อเปิด วิดีโอและรูปภาพทั้งหมดที่มีแท็กละเอียดอ่อนจะถูกซ่อนจากการค้นหาและรายการ ซึ่งแยกจากบัญชีดำแท็กของคุณ แม้แท็กเหล่านั้นจะไม่อยู่ในบัญชีดำ เนื้อหาก็ยังถูกซ่อนอยู่ ซิงก์กับการตั้งค่าบัญชี iwara ของคุณ';
+	@override String get blacklistHint => 'ซ่อนเฉพาะแท็กที่คุณเพิ่มเอง';
+	@override String get turnedOff => 'ปิด "ซ่อนเนื้อหาที่ละเอียดอ่อน" แล้ว รีเฟรชรายการเพื่อดูการเปลี่ยนแปลง';
+	@override String get turnedOn => 'เปิด "ซ่อนเนื้อหาที่ละเอียดอ่อน" แล้ว';
+	@override String updateFailed({required Object error}) => 'เปลี่ยน "ซ่อนเนื้อหาที่ละเอียดอ่อน" ไม่สำเร็จ: ${error}';
+	@override String get reminderTitle => '"ซ่อนเนื้อหาที่ละเอียดอ่อน" เปิดอยู่';
+	@override String get reminderContent => 'บัญชี iwara ของคุณเปิด "ซ่อนเนื้อหาที่ละเอียดอ่อน" ไว้ ซึ่งจะซ่อนวิดีโอและรูปภาพทั้งหมดที่มีแท็กละเอียดอ่อนจากการค้นหาและรายการ การตั้งค่านี้แยกจากบัญชีดำแท็ก แม้แท็กเหล่านั้นจะไม่อยู่ในบัญชีดำของคุณ เนื้อหาก็ยังถูกซ่อนตราบที่เปิดอยู่\n\nเราจะเตือนเพียงครั้งเดียว คุณเปลี่ยนได้ทุกเมื่อที่หน้าบัญชีดำแท็กหรือหน้าโปรไฟล์';
+	@override String get keepOn => 'เปิดไว้ต่อ';
+	@override String get goSettings => 'การตั้งค่า';
+	@override String get turnOff => 'ปิด';
 }
 
 // Path: colorVisionAssist
@@ -8518,6 +8539,17 @@ extension on TranslationsTh {
 			'defaultBlacklistReminder.content' => 'บัญชีของคุณยังใช้บัญชีดำแท็กที่เว็บไซต์ตั้งให้อัตโนมัติกับทุกบัญชีใหม่ ต้องการตรวจสอบและจัดการหรือไม่',
 			'defaultBlacklistReminder.goManage' => 'จัดการ',
 			'defaultBlacklistReminder.dismiss' => 'ไว้ก่อน',
+			'hideSensitiveReminder.contentFilter' => 'การกรองเนื้อหา',
+			'hideSensitiveReminder.desc' => 'เมื่อเปิด วิดีโอและรูปภาพทั้งหมดที่มีแท็กละเอียดอ่อนจะถูกซ่อนจากการค้นหาและรายการ ซึ่งแยกจากบัญชีดำแท็กของคุณ แม้แท็กเหล่านั้นจะไม่อยู่ในบัญชีดำ เนื้อหาก็ยังถูกซ่อนอยู่ ซิงก์กับการตั้งค่าบัญชี iwara ของคุณ',
+			'hideSensitiveReminder.blacklistHint' => 'ซ่อนเฉพาะแท็กที่คุณเพิ่มเอง',
+			'hideSensitiveReminder.turnedOff' => 'ปิด "ซ่อนเนื้อหาที่ละเอียดอ่อน" แล้ว รีเฟรชรายการเพื่อดูการเปลี่ยนแปลง',
+			'hideSensitiveReminder.turnedOn' => 'เปิด "ซ่อนเนื้อหาที่ละเอียดอ่อน" แล้ว',
+			'hideSensitiveReminder.updateFailed' => ({required Object error}) => 'เปลี่ยน "ซ่อนเนื้อหาที่ละเอียดอ่อน" ไม่สำเร็จ: ${error}',
+			'hideSensitiveReminder.reminderTitle' => '"ซ่อนเนื้อหาที่ละเอียดอ่อน" เปิดอยู่',
+			'hideSensitiveReminder.reminderContent' => 'บัญชี iwara ของคุณเปิด "ซ่อนเนื้อหาที่ละเอียดอ่อน" ไว้ ซึ่งจะซ่อนวิดีโอและรูปภาพทั้งหมดที่มีแท็กละเอียดอ่อนจากการค้นหาและรายการ การตั้งค่านี้แยกจากบัญชีดำแท็ก แม้แท็กเหล่านั้นจะไม่อยู่ในบัญชีดำของคุณ เนื้อหาก็ยังถูกซ่อนตราบที่เปิดอยู่\n\nเราจะเตือนเพียงครั้งเดียว คุณเปลี่ยนได้ทุกเมื่อที่หน้าบัญชีดำแท็กหรือหน้าโปรไฟล์',
+			'hideSensitiveReminder.keepOn' => 'เปิดไว้ต่อ',
+			'hideSensitiveReminder.goSettings' => 'การตั้งค่า',
+			'hideSensitiveReminder.turnOff' => 'ปิด',
 			'colorVisionAssist.title' => 'ช่วยการมองเห็นสี',
 			'colorVisionAssist.description' => 'ปรับสีวิดีโอให้ผู้ชมที่มีความบกพร่องทางการมองเห็นสี ใช้ร่วมกับ Anime4K ได้',
 			'colorVisionAssist.galleryDescription' => 'ปรับสีภาพในแกลเลอรีให้ผู้ชมที่มีความบกพร่องทางการมองเห็นสี (ทำงานอิสระจากสวิตช์ของโปรแกรมเล่น)',
@@ -8904,6 +8936,8 @@ extension on TranslationsTh {
 			'localMedia.webdav.connect' => 'Connect',
 			'localMedia.webdav.invalidAddress' => 'Invalid address',
 			'localMedia.webdav.errorAuth' => 'Wrong username or password',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.errorUnreachable' => 'Can\'t reach the server. Check the address and port, and that this device is on the same network as the NAS',
 			'localMedia.webdav.errorNotWebdav' => 'This address is not a WebDAV service',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => 'Connection failed (${code})',
@@ -8915,8 +8949,6 @@ extension on TranslationsTh {
 			'localMedia.webdav.pickRootTitle' => 'Choose a folder to add',
 			'localMedia.webdav.serverRoot' => 'Root',
 			'localMedia.webdav.alreadyAdded' => 'This NAS folder has already been added',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.relogin' => 'Sign in again',
 			'localMedia.webdav.stateAuthFailed' => 'Sign-in required',
 			'localMedia.webdav.stateCertUntrusted' => 'Server certificate changed',

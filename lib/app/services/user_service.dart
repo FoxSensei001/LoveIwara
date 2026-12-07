@@ -16,7 +16,7 @@ import '../models/user_notifications.model.dart';
 import '../models/api_result.model.dart';
 import '../models/user.model.dart';
 import '../models/tag.model.dart';
-import 'default_tag_blacklist_reminder.dart';
+import 'hide_sensitive_reminder.dart';
 import 'login_service.dart';
 import 'media_state_overrides.dart';
 import 'api_service.dart';
@@ -697,6 +697,14 @@ class UserService extends GetxService {
 
             // 智能修复：兼容扁平对象和嵌套对象结构
             final responseData = response.data;
+            // 响应里到底有没有 hideSensitive：没有时 User.fromJson 会把它解析成
+            // false，下面要保留本地值，否则改个昵称 / 通知开关就把「隐藏敏感
+            // 内容」开关冲成关。
+            final rawUser = responseData is Map
+                ? (responseData['user'] ?? responseData)
+                : null;
+            final responseHasHideSensitive =
+                rawUser is Map && rawUser.containsKey('hideSensitive');
             if (responseData != null) {
               if (responseData['user'] != null) {
                 // 嵌套结构: {"user": {...}, "notifications": {...}}
@@ -723,6 +731,9 @@ class UserService extends GetxService {
                 notifications:
                     updatedUser.notifications ??
                     currentUser.value?.notifications,
+                hideSensitive: responseHasHideSensitive
+                    ? updatedUser.hideSensitive
+                    : currentUser.value?.hideSensitive,
               );
 
               currentUser.value = updatedUser;
@@ -738,6 +749,52 @@ class UserService extends GetxService {
       }
       return ApiResult.fail(t.errors.invalidParameter);
     });
+  }
+
+  /// 「隐藏敏感内容」开关正在写回账号（黑名单页、个人资料页、提醒弹窗共用）。
+  final RxBool hideSensitiveUpdating = RxBool(false);
+
+  /// 切换账号的「隐藏敏感内容」（GET /user → user.hideSensitive；
+  /// PUT /user/{id} { hideSensitive }，与网站设置页同一个接口）。
+  ///
+  /// 开着时，所有带敏感标签的视频 / 图片都会被服务端从搜索和列表里滤掉，
+  /// 与标签黑名单无关。乐观更新 [currentUser]，失败回滚。
+  Future<ApiResult<void>> setHideSensitive(bool value) async {
+    final user = currentUser.value;
+    if (user == null) return ApiResult.fail(t.errors.invalidParameter);
+    if (hideSensitiveUpdating.value) {
+      return ApiResult.fail(t.errors.failedToOperate);
+    }
+    final previous = user.hideSensitive;
+    hideSensitiveUpdating.value = true;
+    currentUser.value = user.copyWith(hideSensitive: value);
+    try {
+      final result = await updateUserProfile(hideSensitive: value);
+      final current = currentUser.value;
+      // 请求途中退出 / 换了号：回滚或纠正都不能写到别的账号上。
+      final latest = current?.id == user.id ? current : null;
+      if (!result.isSuccess) {
+        if (latest != null) {
+          currentUser.value = latest.copyWith(hideSensitive: previous);
+        }
+        return ApiResult.fail(result.message);
+      }
+      // PUT 的响应体不一定带 hideSensitive（缺省会被解析成 false），以本次写入值为准。
+      if (latest != null && latest.hideSensitive != value) {
+        currentUser.value = latest.copyWith(hideSensitive: value);
+        await _saveCachedUserData(currentUser.value!);
+      }
+      return ApiResult.success();
+    } finally {
+      hideSensitiveUpdating.value = false;
+    }
+  }
+
+  /// 用一次 /user 响应里的 hideSensitive 刷新本地（黑名单页拉资料时顺带同步）。
+  void syncHideSensitive(bool value) {
+    final user = currentUser.value;
+    if (user == null || user.hideSensitive == value) return;
+    currentUser.value = user.copyWith(hideSensitive: value);
   }
 
   /// 标记消息已读(单个)
@@ -1016,8 +1073,12 @@ class UserService extends GetxService {
                   .map((e) => Tag.fromJson(e as Map<String, dynamic>))
                   .toList()
             : <Tag>[];
+        // 同一份响应里的 user.hideSensitive 也顺带检查「隐藏敏感内容」，两张弹窗排队。
         unawaited(
-          DefaultTagBlacklistReminder.checkAndRemind(blacklist: blacklist),
+          HideSensitiveReminder.runAccountFilterReminders(
+            blacklist: blacklist,
+            hideSensitive: user.hideSensitive,
+          ),
         );
 
         // 获取到用户资料后启动通知计数定时器

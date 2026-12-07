@@ -42,6 +42,11 @@ class TagBlacklistController extends GetxController {
       final result = await _userService.fetchProfileUser();
       if (result.isSuccess && result.data != null) {
         blacklistTags.value = result.data!.tagBlacklist ?? [];
+        // 顺带把账号的「隐藏敏感内容」同步到本地，页面顶部的开关读的是它
+        final hideSensitive = result.data!.user?.hideSensitive;
+        if (hideSensitive != null) {
+          _userService.syncHideSensitive(hideSensitive);
+        }
         // 记录初始的 tag 列表状态
         initialTagIds.value = blacklistTags.map((tag) => tag.id).toList();
       } else {

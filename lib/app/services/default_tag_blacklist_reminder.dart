@@ -55,14 +55,16 @@ class DefaultTagBlacklistReminder {
   /// [blacklist] 若调用方已持有当前账号的标签黑名单（如启动静默刷新时
   /// /user 响应里已带 tagBlacklist），可直接传入以省去一次额外请求；
   /// 不传则内部自行调用 [UserService.fetchProfileUser] 拉取。
-  static Future<void> checkAndRemind({List<Tag>? blacklist}) async {
+  ///
+  /// 返回 true 表示弹了提醒且用户选了「去管理」（已跳到黑名单页）。
+  static Future<bool> checkAndRemind({List<Tag>? blacklist}) async {
     try {
       final userService = Get.find<UserService>();
       final username = userService.currentUser.value?.username;
-      if (username == null || username.isEmpty) return;
+      if (username == null || username.isEmpty) return false;
 
       // 本次运行已处理过则跳过（同步判断，避免登录/启动并发双弹窗）。
-      if (_handledUsernames.contains(username)) return;
+      if (_handledUsernames.contains(username)) return false;
 
       final configService = Get.find<ConfigService>();
       final seenUsers = List<String>.from(
@@ -73,7 +75,7 @@ class DefaultTagBlacklistReminder {
       // 该用户名已经见过这个提醒，不再打扰。
       if (seenUsers.contains(username)) {
         _handledUsernames.add(username);
-        return;
+        return false;
       }
 
       // 在首个 await 之前同步占位，确保并发触发只有一条路径继续往下走。
@@ -85,11 +87,11 @@ class DefaultTagBlacklistReminder {
       } else {
         // 拉取包含 tagBlacklist 的完整资料（fetchUserProfile 不解析该字段）。
         final result = await userService.fetchProfileUser();
-        if (!result.isSuccess || result.data == null) return;
+        if (!result.isSuccess || result.data == null) return false;
         tags = result.data!.tagBlacklist ?? const <Tag>[];
       }
 
-      if (!isDefaultBlacklist(tags)) return;
+      if (!isDefaultBlacklist(tags)) return false;
 
       // 先记录「已提醒」，避免重复触发；无论用户选择去管理还是关闭，都只提醒一次。
       seenUsers.add(username);
@@ -98,13 +100,15 @@ class DefaultTagBlacklistReminder {
         seenUsers,
       );
 
-      await _showReminderDialog();
+      return await _showReminderDialog();
     } catch (e, s) {
       LogUtils.e('默认标签黑名单提醒检查失败', tag: _tag, error: e, stackTrace: s);
+      return false;
     }
   }
 
-  static Future<void> _showReminderDialog() async {
+  static Future<bool> _showReminderDialog() async {
+    var wentToManage = false;
     await showAppDialog(
       GlassAlertDialog(
         title: t.defaultBlacklistReminder.title,
@@ -118,6 +122,7 @@ class DefaultTagBlacklistReminder {
           GlassDialogAction(
             label: t.defaultBlacklistReminder.goManage,
             onPressed: () {
+              wentToManage = true;
               AppService.tryPop();
               NaviService.navigateToTagBlacklistPage();
             },
@@ -126,5 +131,6 @@ class DefaultTagBlacklistReminder {
       ),
       barrierDismissible: false,
     );
+    return wentToManage;
   }
 }

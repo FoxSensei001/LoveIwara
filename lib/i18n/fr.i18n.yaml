@@ -3416,6 +3416,20 @@ defaultBlacklistReminder:
   goManage: Gérer
   dismiss: Plus tard
 
+# 「隐藏敏感内容」开关（账号设置，与标签黑名单无关）
+hideSensitiveReminder:
+  contentFilter: "Filtrage du contenu"
+  desc: "Lorsque cette option est activée, toutes les vidéos et images comportant des tags sensibles sont masquées de la recherche et des listes. C’est indépendant de votre liste noire de tags : même si ces tags n’y figurent pas, le contenu reste masqué. Synchronisé avec les paramètres de votre compte iwara."
+  blacklistHint: "Masque uniquement les tags que vous avez ajoutés"
+  turnedOff: "« Masquer le contenu sensible » est désactivé. Actualisez une liste pour voir le changement."
+  turnedOn: "« Masquer le contenu sensible » est activé"
+  updateFailed: "Impossible de modifier « Masquer le contenu sensible » : ${error}"
+  reminderTitle: "« Masquer le contenu sensible » est activé"
+  reminderContent: "Votre compte iwara a l’option « Masquer le contenu sensible » activée. Elle masque de la recherche et des listes toutes les vidéos et images comportant des tags sensibles. C’est indépendant de la liste noire de tags : même si ces tags n’y figurent pas, le contenu reste masqué tant que l’option est active.\n\nCe rappel ne s’affiche qu’une fois. Vous pouvez la modifier à tout moment depuis la page de la liste noire de tags ou votre profil."
+  keepOn: "Laisser activé"
+  goSettings: "Paramètres"
+  turnOff: "Désactiver"
+
 # Color Vision Assist (colorblind filter)
 colorVisionAssist:
   title: "Aide à la vision des couleurs"

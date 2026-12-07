@@ -88,6 +88,7 @@ class TranslationsId extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsSavedSearchConfigId savedSearchConfig = _TranslationsSavedSearchConfigId._(_root);
 	@override late final _TranslationsSavedSearchId savedSearch = _TranslationsSavedSearchId._(_root);
 	@override late final _TranslationsDefaultBlacklistReminderId defaultBlacklistReminder = _TranslationsDefaultBlacklistReminderId._(_root);
+	@override late final _TranslationsHideSensitiveReminderId hideSensitiveReminder = _TranslationsHideSensitiveReminderId._(_root);
 	@override late final _TranslationsColorVisionAssistId colorVisionAssist = _TranslationsColorVisionAssistId._(_root);
 	@override late final _TranslationsExternalPlayerId externalPlayer = _TranslationsExternalPlayerId._(_root);
 	@override late final _TranslationsWatchLaterId watchLater = _TranslationsWatchLaterId._(_root);
@@ -2643,6 +2644,26 @@ class _TranslationsDefaultBlacklistReminderId extends TranslationsDefaultBlackli
 	@override String get content => 'Akun Anda masih menggunakan daftar hitam tag yang diterapkan situs web secara otomatis ke setiap akun baru. Ingin meninjau dan mengelolanya?';
 	@override String get goManage => 'Kelola';
 	@override String get dismiss => 'Nanti saja';
+}
+
+// Path: hideSensitiveReminder
+class _TranslationsHideSensitiveReminderId extends TranslationsHideSensitiveReminderEn {
+	_TranslationsHideSensitiveReminderId._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get contentFilter => 'Penyaringan konten';
+	@override String get desc => 'Jika aktif, semua video dan gambar dengan tag sensitif disembunyikan dari pencarian dan daftar. Ini terpisah dari daftar hitam tag Anda: meskipun tag tersebut tidak ada di daftar hitam, kontennya tetap tersembunyi. Disinkronkan dengan pengaturan akun iwara Anda.';
+	@override String get blacklistHint => 'Hanya menyembunyikan tag yang Anda tambahkan sendiri';
+	@override String get turnedOff => '"Sembunyikan Konten Sensitif" dimatikan. Muat ulang daftar untuk melihat perubahannya.';
+	@override String get turnedOn => '"Sembunyikan Konten Sensitif" dinyalakan';
+	@override String updateFailed({required Object error}) => 'Gagal mengubah "Sembunyikan Konten Sensitif": ${error}';
+	@override String get reminderTitle => '"Sembunyikan Konten Sensitif" sedang aktif';
+	@override String get reminderContent => 'Akun iwara Anda mengaktifkan "Sembunyikan Konten Sensitif". Opsi ini menyembunyikan semua video dan gambar dengan tag sensitif dari pencarian dan daftar. Ini terpisah dari daftar hitam tag: meskipun tag tersebut tidak ada di daftar hitam Anda, kontennya tetap tersembunyi selama opsi ini aktif.\n\nKami hanya mengingatkan sekali. Anda bisa mengubahnya kapan saja di halaman daftar hitam tag atau halaman profil.';
+	@override String get keepOn => 'Biarkan aktif';
+	@override String get goSettings => 'Pengaturan';
+	@override String get turnOff => 'Matikan';
 }
 
 // Path: colorVisionAssist
@@ -8518,6 +8539,17 @@ extension on TranslationsId {
 			'defaultBlacklistReminder.content' => 'Akun Anda masih menggunakan daftar hitam tag yang diterapkan situs web secara otomatis ke setiap akun baru. Ingin meninjau dan mengelolanya?',
 			'defaultBlacklistReminder.goManage' => 'Kelola',
 			'defaultBlacklistReminder.dismiss' => 'Nanti saja',
+			'hideSensitiveReminder.contentFilter' => 'Penyaringan konten',
+			'hideSensitiveReminder.desc' => 'Jika aktif, semua video dan gambar dengan tag sensitif disembunyikan dari pencarian dan daftar. Ini terpisah dari daftar hitam tag Anda: meskipun tag tersebut tidak ada di daftar hitam, kontennya tetap tersembunyi. Disinkronkan dengan pengaturan akun iwara Anda.',
+			'hideSensitiveReminder.blacklistHint' => 'Hanya menyembunyikan tag yang Anda tambahkan sendiri',
+			'hideSensitiveReminder.turnedOff' => '"Sembunyikan Konten Sensitif" dimatikan. Muat ulang daftar untuk melihat perubahannya.',
+			'hideSensitiveReminder.turnedOn' => '"Sembunyikan Konten Sensitif" dinyalakan',
+			'hideSensitiveReminder.updateFailed' => ({required Object error}) => 'Gagal mengubah "Sembunyikan Konten Sensitif": ${error}',
+			'hideSensitiveReminder.reminderTitle' => '"Sembunyikan Konten Sensitif" sedang aktif',
+			'hideSensitiveReminder.reminderContent' => 'Akun iwara Anda mengaktifkan "Sembunyikan Konten Sensitif". Opsi ini menyembunyikan semua video dan gambar dengan tag sensitif dari pencarian dan daftar. Ini terpisah dari daftar hitam tag: meskipun tag tersebut tidak ada di daftar hitam Anda, kontennya tetap tersembunyi selama opsi ini aktif.\n\nKami hanya mengingatkan sekali. Anda bisa mengubahnya kapan saja di halaman daftar hitam tag atau halaman profil.',
+			'hideSensitiveReminder.keepOn' => 'Biarkan aktif',
+			'hideSensitiveReminder.goSettings' => 'Pengaturan',
+			'hideSensitiveReminder.turnOff' => 'Matikan',
 			'colorVisionAssist.title' => 'Bantuan Penglihatan Warna',
 			'colorVisionAssist.description' => 'Mengoreksi warna video bagi penonton dengan defisiensi penglihatan warna, dapat digunakan bersama Anime4K',
 			'colorVisionAssist.galleryDescription' => 'Mengoreksi warna gambar galeri bagi penonton dengan defisiensi penglihatan warna (terlepas dari sakelar pemutar)',
@@ -8904,6 +8936,8 @@ extension on TranslationsId {
 			'localMedia.webdav.connect' => 'Connect',
 			'localMedia.webdav.invalidAddress' => 'Invalid address',
 			'localMedia.webdav.errorAuth' => 'Wrong username or password',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.errorUnreachable' => 'Can\'t reach the server. Check the address and port, and that this device is on the same network as the NAS',
 			'localMedia.webdav.errorNotWebdav' => 'This address is not a WebDAV service',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => 'Connection failed (${code})',
@@ -8915,8 +8949,6 @@ extension on TranslationsId {
 			'localMedia.webdav.pickRootTitle' => 'Choose a folder to add',
 			'localMedia.webdav.serverRoot' => 'Root',
 			'localMedia.webdav.alreadyAdded' => 'This NAS folder has already been added',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.relogin' => 'Sign in again',
 			'localMedia.webdav.stateAuthFailed' => 'Sign-in required',
 			'localMedia.webdav.stateCertUntrusted' => 'Server certificate changed',

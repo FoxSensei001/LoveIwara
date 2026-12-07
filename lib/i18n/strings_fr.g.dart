@@ -88,6 +88,7 @@ class TranslationsFr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsSavedSearchConfigFr savedSearchConfig = _TranslationsSavedSearchConfigFr._(_root);
 	@override late final _TranslationsSavedSearchFr savedSearch = _TranslationsSavedSearchFr._(_root);
 	@override late final _TranslationsDefaultBlacklistReminderFr defaultBlacklistReminder = _TranslationsDefaultBlacklistReminderFr._(_root);
+	@override late final _TranslationsHideSensitiveReminderFr hideSensitiveReminder = _TranslationsHideSensitiveReminderFr._(_root);
 	@override late final _TranslationsColorVisionAssistFr colorVisionAssist = _TranslationsColorVisionAssistFr._(_root);
 	@override late final _TranslationsExternalPlayerFr externalPlayer = _TranslationsExternalPlayerFr._(_root);
 	@override late final _TranslationsWatchLaterFr watchLater = _TranslationsWatchLaterFr._(_root);
@@ -2643,6 +2644,26 @@ class _TranslationsDefaultBlacklistReminderFr extends TranslationsDefaultBlackli
 	@override String get content => 'Votre compte utilise toujours la liste noire de tags appliquée automatiquement par le site à chaque nouveau compte. Voulez-vous la consulter et la gérer ?';
 	@override String get goManage => 'Gérer';
 	@override String get dismiss => 'Plus tard';
+}
+
+// Path: hideSensitiveReminder
+class _TranslationsHideSensitiveReminderFr extends TranslationsHideSensitiveReminderEn {
+	_TranslationsHideSensitiveReminderFr._(TranslationsFr root) : this._root = root, super.internal(root);
+
+	final TranslationsFr _root; // ignore: unused_field
+
+	// Translations
+	@override String get contentFilter => 'Filtrage du contenu';
+	@override String get desc => 'Lorsque cette option est activée, toutes les vidéos et images comportant des tags sensibles sont masquées de la recherche et des listes. C’est indépendant de votre liste noire de tags : même si ces tags n’y figurent pas, le contenu reste masqué. Synchronisé avec les paramètres de votre compte iwara.';
+	@override String get blacklistHint => 'Masque uniquement les tags que vous avez ajoutés';
+	@override String get turnedOff => '« Masquer le contenu sensible » est désactivé. Actualisez une liste pour voir le changement.';
+	@override String get turnedOn => '« Masquer le contenu sensible » est activé';
+	@override String updateFailed({required Object error}) => 'Impossible de modifier « Masquer le contenu sensible » : ${error}';
+	@override String get reminderTitle => '« Masquer le contenu sensible » est activé';
+	@override String get reminderContent => 'Votre compte iwara a l’option « Masquer le contenu sensible » activée. Elle masque de la recherche et des listes toutes les vidéos et images comportant des tags sensibles. C’est indépendant de la liste noire de tags : même si ces tags n’y figurent pas, le contenu reste masqué tant que l’option est active.\n\nCe rappel ne s’affiche qu’une fois. Vous pouvez la modifier à tout moment depuis la page de la liste noire de tags ou votre profil.';
+	@override String get keepOn => 'Laisser activé';
+	@override String get goSettings => 'Paramètres';
+	@override String get turnOff => 'Désactiver';
 }
 
 // Path: colorVisionAssist
@@ -8518,6 +8539,17 @@ extension on TranslationsFr {
 			'defaultBlacklistReminder.content' => 'Votre compte utilise toujours la liste noire de tags appliquée automatiquement par le site à chaque nouveau compte. Voulez-vous la consulter et la gérer ?',
 			'defaultBlacklistReminder.goManage' => 'Gérer',
 			'defaultBlacklistReminder.dismiss' => 'Plus tard',
+			'hideSensitiveReminder.contentFilter' => 'Filtrage du contenu',
+			'hideSensitiveReminder.desc' => 'Lorsque cette option est activée, toutes les vidéos et images comportant des tags sensibles sont masquées de la recherche et des listes. C’est indépendant de votre liste noire de tags : même si ces tags n’y figurent pas, le contenu reste masqué. Synchronisé avec les paramètres de votre compte iwara.',
+			'hideSensitiveReminder.blacklistHint' => 'Masque uniquement les tags que vous avez ajoutés',
+			'hideSensitiveReminder.turnedOff' => '« Masquer le contenu sensible » est désactivé. Actualisez une liste pour voir le changement.',
+			'hideSensitiveReminder.turnedOn' => '« Masquer le contenu sensible » est activé',
+			'hideSensitiveReminder.updateFailed' => ({required Object error}) => 'Impossible de modifier « Masquer le contenu sensible » : ${error}',
+			'hideSensitiveReminder.reminderTitle' => '« Masquer le contenu sensible » est activé',
+			'hideSensitiveReminder.reminderContent' => 'Votre compte iwara a l’option « Masquer le contenu sensible » activée. Elle masque de la recherche et des listes toutes les vidéos et images comportant des tags sensibles. C’est indépendant de la liste noire de tags : même si ces tags n’y figurent pas, le contenu reste masqué tant que l’option est active.\n\nCe rappel ne s’affiche qu’une fois. Vous pouvez la modifier à tout moment depuis la page de la liste noire de tags ou votre profil.',
+			'hideSensitiveReminder.keepOn' => 'Laisser activé',
+			'hideSensitiveReminder.goSettings' => 'Paramètres',
+			'hideSensitiveReminder.turnOff' => 'Désactiver',
 			'colorVisionAssist.title' => 'Aide à la vision des couleurs',
 			'colorVisionAssist.description' => 'Corrige les couleurs des vidéos pour les personnes daltoniennes ; utilisable avec Anime4K',
 			'colorVisionAssist.galleryDescription' => 'Corrige les couleurs des images de la galerie pour les personnes daltoniennes (indépendamment du réglage du lecteur)',
@@ -8904,6 +8936,8 @@ extension on TranslationsFr {
 			'localMedia.webdav.connect' => 'Connect',
 			'localMedia.webdav.invalidAddress' => 'Invalid address',
 			'localMedia.webdav.errorAuth' => 'Wrong username or password',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.errorUnreachable' => 'Can\'t reach the server. Check the address and port, and that this device is on the same network as the NAS',
 			'localMedia.webdav.errorNotWebdav' => 'This address is not a WebDAV service',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => 'Connection failed (${code})',
@@ -8915,8 +8949,6 @@ extension on TranslationsFr {
 			'localMedia.webdav.pickRootTitle' => 'Choose a folder to add',
 			'localMedia.webdav.serverRoot' => 'Root',
 			'localMedia.webdav.alreadyAdded' => 'This NAS folder has already been added',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.relogin' => 'Sign in again',
 			'localMedia.webdav.stateAuthFailed' => 'Sign-in required',
 			'localMedia.webdav.stateCertUntrusted' => 'Server certificate changed',

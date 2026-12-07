@@ -88,6 +88,7 @@ class TranslationsDe extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsSavedSearchConfigDe savedSearchConfig = _TranslationsSavedSearchConfigDe._(_root);
 	@override late final _TranslationsSavedSearchDe savedSearch = _TranslationsSavedSearchDe._(_root);
 	@override late final _TranslationsDefaultBlacklistReminderDe defaultBlacklistReminder = _TranslationsDefaultBlacklistReminderDe._(_root);
+	@override late final _TranslationsHideSensitiveReminderDe hideSensitiveReminder = _TranslationsHideSensitiveReminderDe._(_root);
 	@override late final _TranslationsColorVisionAssistDe colorVisionAssist = _TranslationsColorVisionAssistDe._(_root);
 	@override late final _TranslationsExternalPlayerDe externalPlayer = _TranslationsExternalPlayerDe._(_root);
 	@override late final _TranslationsWatchLaterDe watchLater = _TranslationsWatchLaterDe._(_root);
@@ -2643,6 +2644,26 @@ class _TranslationsDefaultBlacklistReminderDe extends TranslationsDefaultBlackli
 	@override String get content => 'Ihr Konto verwendet noch die Tag-Sperrliste, die die Website automatisch auf jedes neue Konto anwendet. Möchten Sie sie überprüfen und verwalten?';
 	@override String get goManage => 'Verwalten';
 	@override String get dismiss => 'Nicht jetzt';
+}
+
+// Path: hideSensitiveReminder
+class _TranslationsHideSensitiveReminderDe extends TranslationsHideSensitiveReminderEn {
+	_TranslationsHideSensitiveReminderDe._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get contentFilter => 'Inhaltsfilter';
+	@override String get desc => 'Wenn aktiviert, werden alle Videos und Bilder mit sensiblen Tags in Suche und Listen ausgeblendet. Das ist unabhängig von deiner Tag-Blacklist: Auch wenn diese Tags nicht auf der Blacklist stehen, bleiben die Inhalte verborgen. Wird mit deinen iwara-Kontoeinstellungen synchronisiert.';
+	@override String get blacklistHint => 'Blendet nur die Tags aus, die du selbst hinzugefügt hast';
+	@override String get turnedOff => '„Sensible Inhalte ausblenden“ ist aus. Aktualisiere eine Liste, um die Änderung zu sehen.';
+	@override String get turnedOn => '„Sensible Inhalte ausblenden“ ist an';
+	@override String updateFailed({required Object error}) => '„Sensible Inhalte ausblenden“ konnte nicht geändert werden: ${error}';
+	@override String get reminderTitle => '„Sensible Inhalte ausblenden“ ist aktiviert';
+	@override String get reminderContent => 'In deinem iwara-Konto ist „Sensible Inhalte ausblenden“ aktiviert. Damit werden alle Videos und Bilder mit sensiblen Tags in Suche und Listen ausgeblendet. Das ist unabhängig von der Tag-Blacklist: Auch wenn diese Tags nicht auf deiner Blacklist stehen, bleiben die Inhalte verborgen, solange die Option aktiv ist.\n\nWir erinnern dich nur einmal daran. Du kannst es jederzeit auf der Tag-Blacklist-Seite oder deiner Profilseite ändern.';
+	@override String get keepOn => 'Aktiviert lassen';
+	@override String get goSettings => 'Einstellungen';
+	@override String get turnOff => 'Deaktivieren';
 }
 
 // Path: colorVisionAssist
@@ -8518,6 +8539,17 @@ extension on TranslationsDe {
 			'defaultBlacklistReminder.content' => 'Ihr Konto verwendet noch die Tag-Sperrliste, die die Website automatisch auf jedes neue Konto anwendet. Möchten Sie sie überprüfen und verwalten?',
 			'defaultBlacklistReminder.goManage' => 'Verwalten',
 			'defaultBlacklistReminder.dismiss' => 'Nicht jetzt',
+			'hideSensitiveReminder.contentFilter' => 'Inhaltsfilter',
+			'hideSensitiveReminder.desc' => 'Wenn aktiviert, werden alle Videos und Bilder mit sensiblen Tags in Suche und Listen ausgeblendet. Das ist unabhängig von deiner Tag-Blacklist: Auch wenn diese Tags nicht auf der Blacklist stehen, bleiben die Inhalte verborgen. Wird mit deinen iwara-Kontoeinstellungen synchronisiert.',
+			'hideSensitiveReminder.blacklistHint' => 'Blendet nur die Tags aus, die du selbst hinzugefügt hast',
+			'hideSensitiveReminder.turnedOff' => '„Sensible Inhalte ausblenden“ ist aus. Aktualisiere eine Liste, um die Änderung zu sehen.',
+			'hideSensitiveReminder.turnedOn' => '„Sensible Inhalte ausblenden“ ist an',
+			'hideSensitiveReminder.updateFailed' => ({required Object error}) => '„Sensible Inhalte ausblenden“ konnte nicht geändert werden: ${error}',
+			'hideSensitiveReminder.reminderTitle' => '„Sensible Inhalte ausblenden“ ist aktiviert',
+			'hideSensitiveReminder.reminderContent' => 'In deinem iwara-Konto ist „Sensible Inhalte ausblenden“ aktiviert. Damit werden alle Videos und Bilder mit sensiblen Tags in Suche und Listen ausgeblendet. Das ist unabhängig von der Tag-Blacklist: Auch wenn diese Tags nicht auf deiner Blacklist stehen, bleiben die Inhalte verborgen, solange die Option aktiv ist.\n\nWir erinnern dich nur einmal daran. Du kannst es jederzeit auf der Tag-Blacklist-Seite oder deiner Profilseite ändern.',
+			'hideSensitiveReminder.keepOn' => 'Aktiviert lassen',
+			'hideSensitiveReminder.goSettings' => 'Einstellungen',
+			'hideSensitiveReminder.turnOff' => 'Deaktivieren',
 			'colorVisionAssist.title' => 'Farbseh-Unterstützung',
 			'colorVisionAssist.description' => 'Korrigiert Videofarben für farbenblindheitsbeeinträchtigte Zuschauer, kann zusammen mit Anime4K verwendet werden',
 			'colorVisionAssist.galleryDescription' => 'Korrigiert die Bildfarben der Galerie für farbenblindheitsbeeinträchtigte Zuschauer (unabhängig vom Player-Schalter)',
@@ -8904,6 +8936,8 @@ extension on TranslationsDe {
 			'localMedia.webdav.connect' => 'Connect',
 			'localMedia.webdav.invalidAddress' => 'Invalid address',
 			'localMedia.webdav.errorAuth' => 'Wrong username or password',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.errorUnreachable' => 'Can\'t reach the server. Check the address and port, and that this device is on the same network as the NAS',
 			'localMedia.webdav.errorNotWebdav' => 'This address is not a WebDAV service',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => 'Connection failed (${code})',
@@ -8915,8 +8949,6 @@ extension on TranslationsDe {
 			'localMedia.webdav.pickRootTitle' => 'Choose a folder to add',
 			'localMedia.webdav.serverRoot' => 'Root',
 			'localMedia.webdav.alreadyAdded' => 'This NAS folder has already been added',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.relogin' => 'Sign in again',
 			'localMedia.webdav.stateAuthFailed' => 'Sign-in required',
 			'localMedia.webdav.stateCertUntrusted' => 'Server certificate changed',

@@ -9,7 +9,7 @@ import 'package:i_iwara/app/models/api_result.model.dart';
 import 'package:i_iwara/app/models/iwara_site.dart';
 import 'package:i_iwara/app/services/auth_service.dart';
 import 'package:i_iwara/app/services/config_service.dart';
-import 'package:i_iwara/app/services/default_tag_blacklist_reminder.dart';
+import 'package:i_iwara/app/services/hide_sensitive_reminder.dart';
 import 'package:i_iwara/app/services/iwara_site_headers.dart';
 import 'package:i_iwara/app/services/storage_service.dart';
 import 'package:i_iwara/app/services/user_service.dart';
@@ -165,8 +165,9 @@ class _LoginDialogState extends State<LoginDialog> {
         if (mounted) {
           Navigator.of(context).pop(true);
         }
-        // 手动登录成功后，检测是否处于网站默认标签黑名单并按需提醒（不阻塞登录流程）。
-        unawaited(DefaultTagBlacklistReminder.checkAndRemind());
+        // 手动登录成功后，按需提醒「网站默认标签黑名单」和「隐藏敏感内容」
+        // （两张弹窗排队，不阻塞登录流程）。
+        unawaited(HideSensitiveReminder.runAccountFilterReminders());
       } else {
         LogUtils.w('登录失败（业务返回）: ${result.message}', 'LoginDialogV2');
         showAppToast(

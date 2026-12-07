@@ -559,6 +559,8 @@ enum ConfigKey {
   SEARCH_TAG_EXPANSION,
   // 已提醒过"处于网站默认标签黑名单"的用户名列表，存为 JSON：[username, ...]
   DEFAULT_BLACKLIST_REMINDER_SEEN_USERS,
+  // 已提醒过"账号开着「隐藏敏感内容」"的用户名列表，存为 JSON：[username, ...]
+  HIDE_SENSITIVE_REMINDER_SEEN_USERS,
   // AI 供应商多档案存储与用途绑定（P1 数据层）
   AI_PROVIDER_PROFILES,
   AI_PROVIDER_KEYS,
@@ -908,6 +910,8 @@ extension ConfigKeyExtension on ConfigKey {
         return 'search_tag_expansion';
       case ConfigKey.DEFAULT_BLACKLIST_REMINDER_SEEN_USERS:
         return 'default_blacklist_reminder_seen_users';
+      case ConfigKey.HIDE_SENSITIVE_REMINDER_SEEN_USERS:
+        return 'hide_sensitive_reminder_seen_users';
       case ConfigKey.AI_PROVIDER_PROFILES:
         return 'ai_provider_profiles';
       case ConfigKey.AI_PROVIDER_KEYS:
@@ -1306,6 +1310,8 @@ extension ConfigKeyExtension on ConfigKey {
       case ConfigKey.SEARCH_TAG_EXPANSION:
         return true;
       case ConfigKey.DEFAULT_BLACKLIST_REMINDER_SEEN_USERS:
+        return <String>[];
+      case ConfigKey.HIDE_SENSITIVE_REMINDER_SEEN_USERS:
         return <String>[];
       case ConfigKey.AI_PROVIDER_PROFILES:
         return '';

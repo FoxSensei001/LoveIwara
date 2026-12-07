@@ -7,6 +7,7 @@ import 'package:i_iwara/app/services/tag_localization_service.dart';
 import 'package:i_iwara/app/ui/pages/tag_blacklist/widgets/black_list_search_tag_dialog.dart';
 import 'package:i_iwara/app/ui/pages/tag_blacklist/controllers/tag_blacklist_controller.dart';
 import 'package:i_iwara/app/ui/widgets/empty_widget.dart';
+import 'package:i_iwara/app/ui/widgets/hide_sensitive_switch_tile.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_header_overlay.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_surface.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_title_pill.dart';
@@ -179,6 +180,7 @@ class _TagBlacklistPageState extends State<TagBlacklistPage> {
         padding: padding,
         physics: const AlwaysScrollableScrollPhysics(),
         children: [
+          _buildHideSensitiveCard(context),
           if (controller.hasUnsavedChanges) _buildUnsavedChangesBanner(context),
           const SizedBox(height: 48),
           MyEmptyWidget(message: t.common.noData),
@@ -198,6 +200,7 @@ class _TagBlacklistPageState extends State<TagBlacklistPage> {
       padding: padding,
       physics: const AlwaysScrollableScrollPhysics(),
       children: [
+        _buildHideSensitiveCard(context),
         if (controller.hasUnsavedChanges) _buildUnsavedChangesBanner(context),
         Text(
           '${t.common.tagLimit}: ${controller.blacklistTags.length}/${controller.tagLimit}',
@@ -222,6 +225,38 @@ class _TagBlacklistPageState extends State<TagBlacklistPage> {
           }).toList(),
         ),
       ],
+    );
+  }
+
+  /// 账号「隐藏敏感内容」开关卡片：它和标签黑名单是两回事，但效果都是「搜不到、
+  /// 看不到」，放在黑名单页顶部，免得用户删光黑名单仍以为没生效。
+  /// 拨动即写回账号，不走右上角的「保存」。
+  Widget _buildHideSensitiveCard(BuildContext context) {
+    final theme = Theme.of(context);
+    return Card(
+      elevation: 0,
+      margin: const EdgeInsets.only(bottom: 16),
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: theme.dividerColor.withValues(alpha: 0.12)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+            child: Text(
+              t.hideSensitiveReminder.contentFilter,
+              style: theme.textTheme.labelMedium?.copyWith(
+                fontWeight: FontWeight.w600,
+                color: theme.colorScheme.primary,
+              ),
+            ),
+          ),
+          const HideSensitiveSwitchTile(),
+        ],
+      ),
     );
   }
 

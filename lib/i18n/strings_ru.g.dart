@@ -88,6 +88,7 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsSavedSearchConfigRu savedSearchConfig = _TranslationsSavedSearchConfigRu._(_root);
 	@override late final _TranslationsSavedSearchRu savedSearch = _TranslationsSavedSearchRu._(_root);
 	@override late final _TranslationsDefaultBlacklistReminderRu defaultBlacklistReminder = _TranslationsDefaultBlacklistReminderRu._(_root);
+	@override late final _TranslationsHideSensitiveReminderRu hideSensitiveReminder = _TranslationsHideSensitiveReminderRu._(_root);
 	@override late final _TranslationsColorVisionAssistRu colorVisionAssist = _TranslationsColorVisionAssistRu._(_root);
 	@override late final _TranslationsExternalPlayerRu externalPlayer = _TranslationsExternalPlayerRu._(_root);
 	@override late final _TranslationsWatchLaterRu watchLater = _TranslationsWatchLaterRu._(_root);
@@ -2643,6 +2644,26 @@ class _TranslationsDefaultBlacklistReminderRu extends TranslationsDefaultBlackli
 	@override String get content => 'В вашем аккаунте всё ещё используется чёрный список тегов, который сайт автоматически применяет ко всем новым аккаунтам. Хотите просмотреть и настроить его?';
 	@override String get goManage => 'Управлять';
 	@override String get dismiss => 'Не сейчас';
+}
+
+// Path: hideSensitiveReminder
+class _TranslationsHideSensitiveReminderRu extends TranslationsHideSensitiveReminderEn {
+	_TranslationsHideSensitiveReminderRu._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get contentFilter => 'Фильтрация контента';
+	@override String get desc => 'Когда включено, все видео и изображения с деликатными тегами скрываются из поиска и списков. Это не связано с чёрным списком тегов: даже если этих тегов в нём нет, контент всё равно скрыт. Синхронизируется с настройками вашего аккаунта iwara.';
+	@override String get blacklistHint => 'Скрывает только теги, которые вы добавили сами';
+	@override String get turnedOff => '«Скрывать деликатный контент» выключено. Обновите список, чтобы увидеть изменения.';
+	@override String get turnedOn => '«Скрывать деликатный контент» включено';
+	@override String updateFailed({required Object error}) => 'Не удалось изменить «Скрывать деликатный контент»: ${error}';
+	@override String get reminderTitle => '«Скрывать деликатный контент» включено';
+	@override String get reminderContent => 'В вашем аккаунте iwara включено «Скрывать деликатный контент». Эта настройка скрывает из поиска и списков все видео и изображения с деликатными тегами. Она не связана с чёрным списком тегов: даже если этих тегов нет в вашем чёрном списке, контент остаётся скрытым, пока настройка включена.\n\nМы напомним только один раз. Изменить её можно в любой момент на странице чёрного списка тегов или в профиле.';
+	@override String get keepOn => 'Оставить включённым';
+	@override String get goSettings => 'Настройки';
+	@override String get turnOff => 'Выключить';
 }
 
 // Path: colorVisionAssist
@@ -8518,6 +8539,17 @@ extension on TranslationsRu {
 			'defaultBlacklistReminder.content' => 'В вашем аккаунте всё ещё используется чёрный список тегов, который сайт автоматически применяет ко всем новым аккаунтам. Хотите просмотреть и настроить его?',
 			'defaultBlacklistReminder.goManage' => 'Управлять',
 			'defaultBlacklistReminder.dismiss' => 'Не сейчас',
+			'hideSensitiveReminder.contentFilter' => 'Фильтрация контента',
+			'hideSensitiveReminder.desc' => 'Когда включено, все видео и изображения с деликатными тегами скрываются из поиска и списков. Это не связано с чёрным списком тегов: даже если этих тегов в нём нет, контент всё равно скрыт. Синхронизируется с настройками вашего аккаунта iwara.',
+			'hideSensitiveReminder.blacklistHint' => 'Скрывает только теги, которые вы добавили сами',
+			'hideSensitiveReminder.turnedOff' => '«Скрывать деликатный контент» выключено. Обновите список, чтобы увидеть изменения.',
+			'hideSensitiveReminder.turnedOn' => '«Скрывать деликатный контент» включено',
+			'hideSensitiveReminder.updateFailed' => ({required Object error}) => 'Не удалось изменить «Скрывать деликатный контент»: ${error}',
+			'hideSensitiveReminder.reminderTitle' => '«Скрывать деликатный контент» включено',
+			'hideSensitiveReminder.reminderContent' => 'В вашем аккаунте iwara включено «Скрывать деликатный контент». Эта настройка скрывает из поиска и списков все видео и изображения с деликатными тегами. Она не связана с чёрным списком тегов: даже если этих тегов нет в вашем чёрном списке, контент остаётся скрытым, пока настройка включена.\n\nМы напомним только один раз. Изменить её можно в любой момент на странице чёрного списка тегов или в профиле.',
+			'hideSensitiveReminder.keepOn' => 'Оставить включённым',
+			'hideSensitiveReminder.goSettings' => 'Настройки',
+			'hideSensitiveReminder.turnOff' => 'Выключить',
 			'colorVisionAssist.title' => 'Помощь цветовосприятию',
 			'colorVisionAssist.description' => 'Корректирует цвета видео для пользователей с нарушениями цветовосприятия; можно использовать вместе с Anime4K',
 			'colorVisionAssist.galleryDescription' => 'Корректирует цвета изображений в галерее для пользователей с нарушениями цветовосприятия (независимо от переключателя плеера)',
@@ -8904,6 +8936,8 @@ extension on TranslationsRu {
 			'localMedia.webdav.connect' => 'Connect',
 			'localMedia.webdav.invalidAddress' => 'Invalid address',
 			'localMedia.webdav.errorAuth' => 'Wrong username or password',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.errorUnreachable' => 'Can\'t reach the server. Check the address and port, and that this device is on the same network as the NAS',
 			'localMedia.webdav.errorNotWebdav' => 'This address is not a WebDAV service',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => 'Connection failed (${code})',
@@ -8915,8 +8949,6 @@ extension on TranslationsRu {
 			'localMedia.webdav.pickRootTitle' => 'Choose a folder to add',
 			'localMedia.webdav.serverRoot' => 'Root',
 			'localMedia.webdav.alreadyAdded' => 'This NAS folder has already been added',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.relogin' => 'Sign in again',
 			'localMedia.webdav.stateAuthFailed' => 'Sign-in required',
 			'localMedia.webdav.stateCertUntrusted' => 'Server certificate changed',

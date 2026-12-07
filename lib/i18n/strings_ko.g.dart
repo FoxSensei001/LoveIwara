@@ -88,6 +88,7 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsSavedSearchConfigKo savedSearchConfig = _TranslationsSavedSearchConfigKo._(_root);
 	@override late final _TranslationsSavedSearchKo savedSearch = _TranslationsSavedSearchKo._(_root);
 	@override late final _TranslationsDefaultBlacklistReminderKo defaultBlacklistReminder = _TranslationsDefaultBlacklistReminderKo._(_root);
+	@override late final _TranslationsHideSensitiveReminderKo hideSensitiveReminder = _TranslationsHideSensitiveReminderKo._(_root);
 	@override late final _TranslationsColorVisionAssistKo colorVisionAssist = _TranslationsColorVisionAssistKo._(_root);
 	@override late final _TranslationsExternalPlayerKo externalPlayer = _TranslationsExternalPlayerKo._(_root);
 	@override late final _TranslationsWatchLaterKo watchLater = _TranslationsWatchLaterKo._(_root);
@@ -2643,6 +2644,26 @@ class _TranslationsDefaultBlacklistReminderKo extends TranslationsDefaultBlackli
 	@override String get content => '계정에 웹사이트가 모든 신규 계정에 자동 적용하는 태그 블랙리스트가 아직 사용 중입니다. 검토하고 관리하시겠습니까?';
 	@override String get goManage => '관리';
 	@override String get dismiss => '나중에';
+}
+
+// Path: hideSensitiveReminder
+class _TranslationsHideSensitiveReminderKo extends TranslationsHideSensitiveReminderEn {
+	_TranslationsHideSensitiveReminderKo._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get contentFilter => '콘텐츠 필터';
+	@override String get desc => '켜면 민감한 태그가 붙은 모든 동영상과 이미지가 검색과 목록에서 숨겨집니다. 태그 블랙리스트와는 별개입니다. 블랙리스트에 해당 태그가 없어도 계속 보이지 않습니다. iwara 계정 설정과 동기화됩니다.';
+	@override String get blacklistHint => '직접 추가한 태그만 숨깁니다';
+	@override String get turnedOff => '\'민감한 콘텐츠 숨기기\'를 껐습니다. 목록을 새로고침하면 반영됩니다.';
+	@override String get turnedOn => '\'민감한 콘텐츠 숨기기\'를 켰습니다';
+	@override String updateFailed({required Object error}) => '\'민감한 콘텐츠 숨기기\'를 변경하지 못했습니다: ${error}';
+	@override String get reminderTitle => '\'민감한 콘텐츠 숨기기\'가 켜져 있습니다';
+	@override String get reminderContent => 'iwara 계정에서 \'민감한 콘텐츠 숨기기\'가 켜져 있습니다. 민감한 태그가 붙은 모든 동영상과 이미지를 검색과 목록에서 숨기는 설정입니다. 태그 블랙리스트와는 별개라서, 블랙리스트에 해당 태그가 없어도 켜져 있는 동안에는 보이지 않습니다.\n\n이 알림은 한 번만 표시됩니다. 태그 블랙리스트 페이지나 프로필 페이지에서 언제든지 바꿀 수 있습니다.';
+	@override String get keepOn => '켜 둔 채로 두기';
+	@override String get goSettings => '설정 열기';
+	@override String get turnOff => '끄기';
 }
 
 // Path: colorVisionAssist
@@ -8518,6 +8539,17 @@ extension on TranslationsKo {
 			'defaultBlacklistReminder.content' => '계정에 웹사이트가 모든 신규 계정에 자동 적용하는 태그 블랙리스트가 아직 사용 중입니다. 검토하고 관리하시겠습니까?',
 			'defaultBlacklistReminder.goManage' => '관리',
 			'defaultBlacklistReminder.dismiss' => '나중에',
+			'hideSensitiveReminder.contentFilter' => '콘텐츠 필터',
+			'hideSensitiveReminder.desc' => '켜면 민감한 태그가 붙은 모든 동영상과 이미지가 검색과 목록에서 숨겨집니다. 태그 블랙리스트와는 별개입니다. 블랙리스트에 해당 태그가 없어도 계속 보이지 않습니다. iwara 계정 설정과 동기화됩니다.',
+			'hideSensitiveReminder.blacklistHint' => '직접 추가한 태그만 숨깁니다',
+			'hideSensitiveReminder.turnedOff' => '\'민감한 콘텐츠 숨기기\'를 껐습니다. 목록을 새로고침하면 반영됩니다.',
+			'hideSensitiveReminder.turnedOn' => '\'민감한 콘텐츠 숨기기\'를 켰습니다',
+			'hideSensitiveReminder.updateFailed' => ({required Object error}) => '\'민감한 콘텐츠 숨기기\'를 변경하지 못했습니다: ${error}',
+			'hideSensitiveReminder.reminderTitle' => '\'민감한 콘텐츠 숨기기\'가 켜져 있습니다',
+			'hideSensitiveReminder.reminderContent' => 'iwara 계정에서 \'민감한 콘텐츠 숨기기\'가 켜져 있습니다. 민감한 태그가 붙은 모든 동영상과 이미지를 검색과 목록에서 숨기는 설정입니다. 태그 블랙리스트와는 별개라서, 블랙리스트에 해당 태그가 없어도 켜져 있는 동안에는 보이지 않습니다.\n\n이 알림은 한 번만 표시됩니다. 태그 블랙리스트 페이지나 프로필 페이지에서 언제든지 바꿀 수 있습니다.',
+			'hideSensitiveReminder.keepOn' => '켜 둔 채로 두기',
+			'hideSensitiveReminder.goSettings' => '설정 열기',
+			'hideSensitiveReminder.turnOff' => '끄기',
 			'colorVisionAssist.title' => '색각 보조',
 			'colorVisionAssist.description' => '색각 이상 시청자를 위해 영상 색상을 보정하며, Anime4K와 함께 사용할 수 있습니다',
 			'colorVisionAssist.galleryDescription' => '색각 이상 시청자를 위해 갤러리 이미지 색상을 보정합니다(플레이어 스위치와 무관)',
@@ -8904,6 +8936,8 @@ extension on TranslationsKo {
 			'localMedia.webdav.connect' => 'Connect',
 			'localMedia.webdav.invalidAddress' => 'Invalid address',
 			'localMedia.webdav.errorAuth' => 'Wrong username or password',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.errorUnreachable' => 'Can\'t reach the server. Check the address and port, and that this device is on the same network as the NAS',
 			'localMedia.webdav.errorNotWebdav' => 'This address is not a WebDAV service',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => 'Connection failed (${code})',
@@ -8915,8 +8949,6 @@ extension on TranslationsKo {
 			'localMedia.webdav.pickRootTitle' => 'Choose a folder to add',
 			'localMedia.webdav.serverRoot' => 'Root',
 			'localMedia.webdav.alreadyAdded' => 'This NAS folder has already been added',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.relogin' => 'Sign in again',
 			'localMedia.webdav.stateAuthFailed' => 'Sign-in required',
 			'localMedia.webdav.stateCertUntrusted' => 'Server certificate changed',

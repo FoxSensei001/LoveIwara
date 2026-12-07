@@ -88,6 +88,7 @@ class TranslationsZhCn extends Translations with BaseTranslations<AppLocale, Tra
 	@override late final _TranslationsSavedSearchConfigZhCn savedSearchConfig = _TranslationsSavedSearchConfigZhCn._(_root);
 	@override late final _TranslationsSavedSearchZhCn savedSearch = _TranslationsSavedSearchZhCn._(_root);
 	@override late final _TranslationsDefaultBlacklistReminderZhCn defaultBlacklistReminder = _TranslationsDefaultBlacklistReminderZhCn._(_root);
+	@override late final _TranslationsHideSensitiveReminderZhCn hideSensitiveReminder = _TranslationsHideSensitiveReminderZhCn._(_root);
 	@override late final _TranslationsColorVisionAssistZhCn colorVisionAssist = _TranslationsColorVisionAssistZhCn._(_root);
 	@override late final _TranslationsExternalPlayerZhCn externalPlayer = _TranslationsExternalPlayerZhCn._(_root);
 	@override late final _TranslationsWatchLaterZhCn watchLater = _TranslationsWatchLaterZhCn._(_root);
@@ -2643,6 +2644,26 @@ class _TranslationsDefaultBlacklistReminderZhCn extends TranslationsDefaultBlack
 	@override String get content => '你的账号当前仍在使用网站为每个新用户自动设置的默认标签黑名单。是否前往黑名单管理页查看并调整？';
 	@override String get goManage => '去管理';
 	@override String get dismiss => '暂不处理';
+}
+
+// Path: hideSensitiveReminder
+class _TranslationsHideSensitiveReminderZhCn extends TranslationsHideSensitiveReminderEn {
+	_TranslationsHideSensitiveReminderZhCn._(TranslationsZhCn root) : this._root = root, super.internal(root);
+
+	final TranslationsZhCn _root; // ignore: unused_field
+
+	// Translations
+	@override String get contentFilter => '内容过滤';
+	@override String get desc => '开启后，所有带敏感标签的视频和图片都不会出现在搜索和列表里。这和标签黑名单无关：即使黑名单里没有这些标签，也照样看不到。与 iwara 网站的账号设置同步。';
+	@override String get blacklistHint => '只隐藏你自己加进去的标签';
+	@override String get turnedOff => '已关闭「隐藏敏感内容」，刷新列表后生效';
+	@override String get turnedOn => '已开启「隐藏敏感内容」';
+	@override String updateFailed({required Object error}) => '更新「隐藏敏感内容」失败：${error}';
+	@override String get reminderTitle => '「隐藏敏感内容」是开着的';
+	@override String get reminderContent => '你的 iwara 账号开着「隐藏敏感内容」，它会把所有带敏感标签的视频和图片从搜索和列表里整个藏起来。这和标签黑名单是两回事：就算黑名单里没有这些标签，开着它也照样搜不到、看不到。\n\n只提醒这一次，之后可以在标签黑名单页或个人资料页随时开关。';
+	@override String get keepOn => '保持开启';
+	@override String get goSettings => '去设置';
+	@override String get turnOff => '关闭它';
 }
 
 // Path: colorVisionAssist
@@ -8518,6 +8539,17 @@ extension on TranslationsZhCn {
 			'defaultBlacklistReminder.content' => '你的账号当前仍在使用网站为每个新用户自动设置的默认标签黑名单。是否前往黑名单管理页查看并调整？',
 			'defaultBlacklistReminder.goManage' => '去管理',
 			'defaultBlacklistReminder.dismiss' => '暂不处理',
+			'hideSensitiveReminder.contentFilter' => '内容过滤',
+			'hideSensitiveReminder.desc' => '开启后，所有带敏感标签的视频和图片都不会出现在搜索和列表里。这和标签黑名单无关：即使黑名单里没有这些标签，也照样看不到。与 iwara 网站的账号设置同步。',
+			'hideSensitiveReminder.blacklistHint' => '只隐藏你自己加进去的标签',
+			'hideSensitiveReminder.turnedOff' => '已关闭「隐藏敏感内容」，刷新列表后生效',
+			'hideSensitiveReminder.turnedOn' => '已开启「隐藏敏感内容」',
+			'hideSensitiveReminder.updateFailed' => ({required Object error}) => '更新「隐藏敏感内容」失败：${error}',
+			'hideSensitiveReminder.reminderTitle' => '「隐藏敏感内容」是开着的',
+			'hideSensitiveReminder.reminderContent' => '你的 iwara 账号开着「隐藏敏感内容」，它会把所有带敏感标签的视频和图片从搜索和列表里整个藏起来。这和标签黑名单是两回事：就算黑名单里没有这些标签，开着它也照样搜不到、看不到。\n\n只提醒这一次，之后可以在标签黑名单页或个人资料页随时开关。',
+			'hideSensitiveReminder.keepOn' => '保持开启',
+			'hideSensitiveReminder.goSettings' => '去设置',
+			'hideSensitiveReminder.turnOff' => '关闭它',
 			'colorVisionAssist.title' => '色觉辅助',
 			'colorVisionAssist.description' => '为色觉障碍用户矫正视频画面色彩，可与 Anime4K 同时开启',
 			'colorVisionAssist.galleryDescription' => '为色觉障碍用户矫正图库图片色彩（与播放器开关相互独立）',
@@ -8904,6 +8936,8 @@ extension on TranslationsZhCn {
 			'localMedia.webdav.connect' => '连接',
 			'localMedia.webdav.invalidAddress' => '地址格式不对',
 			'localMedia.webdav.errorAuth' => '用户名或密码不对',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.errorUnreachable' => '连不上服务器：检查地址和端口，以及设备和 NAS 是否在同一网络',
 			'localMedia.webdav.errorNotWebdav' => '这个地址不是 WebDAV 服务',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => '连接失败（${code}）',
@@ -8915,8 +8949,6 @@ extension on TranslationsZhCn {
 			'localMedia.webdav.pickRootTitle' => '选择要添加的文件夹',
 			'localMedia.webdav.serverRoot' => '根目录',
 			'localMedia.webdav.alreadyAdded' => '这个 NAS 文件夹已经添加过了',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.relogin' => '重新登录',
 			'localMedia.webdav.stateAuthFailed' => '需要重新登录',
 			'localMedia.webdav.stateCertUntrusted' => '服务器证书已变化',

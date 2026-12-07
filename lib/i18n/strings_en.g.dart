@@ -89,6 +89,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final TranslationsSavedSearchConfigEn savedSearchConfig = TranslationsSavedSearchConfigEn.internal(_root);
 	late final TranslationsSavedSearchEn savedSearch = TranslationsSavedSearchEn.internal(_root);
 	late final TranslationsDefaultBlacklistReminderEn defaultBlacklistReminder = TranslationsDefaultBlacklistReminderEn.internal(_root);
+	late final TranslationsHideSensitiveReminderEn hideSensitiveReminder = TranslationsHideSensitiveReminderEn.internal(_root);
 	late final TranslationsColorVisionAssistEn colorVisionAssist = TranslationsColorVisionAssistEn.internal(_root);
 	late final TranslationsExternalPlayerEn externalPlayer = TranslationsExternalPlayerEn.internal(_root);
 	late final TranslationsWatchLaterEn watchLater = TranslationsWatchLaterEn.internal(_root);
@@ -6719,6 +6720,48 @@ class TranslationsDefaultBlacklistReminderEn {
 
 	/// en: 'Not now'
 	String get dismiss => 'Not now';
+}
+
+// Path: hideSensitiveReminder
+class TranslationsHideSensitiveReminderEn {
+	TranslationsHideSensitiveReminderEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Content filtering'
+	String get contentFilter => 'Content filtering';
+
+	/// en: 'When on, every video and image with a sensitive tag is hidden from search and lists. This is separate from your tag blacklist: even if those tags are not blacklisted, the content stays hidden. Synced with your iwara account settings.'
+	String get desc => 'When on, every video and image with a sensitive tag is hidden from search and lists. This is separate from your tag blacklist: even if those tags are not blacklisted, the content stays hidden. Synced with your iwara account settings.';
+
+	/// en: 'Hides only the tags you added yourself'
+	String get blacklistHint => 'Hides only the tags you added yourself';
+
+	/// en: '“Hide Sensitive Content” is off. Refresh a list to see the change.'
+	String get turnedOff => '“Hide Sensitive Content” is off. Refresh a list to see the change.';
+
+	/// en: '“Hide Sensitive Content” is on'
+	String get turnedOn => '“Hide Sensitive Content” is on';
+
+	/// en: 'Failed to update “Hide Sensitive Content”: ${error}'
+	String updateFailed({required Object error}) => 'Failed to update “Hide Sensitive Content”: ${error}';
+
+	/// en: '“Hide Sensitive Content” is on'
+	String get reminderTitle => '“Hide Sensitive Content” is on';
+
+	/// en: 'Your iwara account has “Hide Sensitive Content” turned on. It hides every video and image with a sensitive tag from search and lists. This is separate from the tag blacklist: even if those tags are not on your blacklist, the content stays hidden while it is on. We will only remind you once. You can change it any time on the Tag Blacklist page or your profile page.'
+	String get reminderContent => 'Your iwara account has “Hide Sensitive Content” turned on. It hides every video and image with a sensitive tag from search and lists. This is separate from the tag blacklist: even if those tags are not on your blacklist, the content stays hidden while it is on.\n\nWe will only remind you once. You can change it any time on the Tag Blacklist page or your profile page.';
+
+	/// en: 'Keep it on'
+	String get keepOn => 'Keep it on';
+
+	/// en: 'Settings'
+	String get goSettings => 'Settings';
+
+	/// en: 'Turn off'
+	String get turnOff => 'Turn off';
 }
 
 // Path: colorVisionAssist
@@ -16352,6 +16395,17 @@ extension on Translations {
 			'defaultBlacklistReminder.content' => 'Your account is still using the tag blacklist that the website automatically applies to every new account. Would you like to review and manage it?',
 			'defaultBlacklistReminder.goManage' => 'Manage',
 			'defaultBlacklistReminder.dismiss' => 'Not now',
+			'hideSensitiveReminder.contentFilter' => 'Content filtering',
+			'hideSensitiveReminder.desc' => 'When on, every video and image with a sensitive tag is hidden from search and lists. This is separate from your tag blacklist: even if those tags are not blacklisted, the content stays hidden. Synced with your iwara account settings.',
+			'hideSensitiveReminder.blacklistHint' => 'Hides only the tags you added yourself',
+			'hideSensitiveReminder.turnedOff' => '“Hide Sensitive Content” is off. Refresh a list to see the change.',
+			'hideSensitiveReminder.turnedOn' => '“Hide Sensitive Content” is on',
+			'hideSensitiveReminder.updateFailed' => ({required Object error}) => 'Failed to update “Hide Sensitive Content”: ${error}',
+			'hideSensitiveReminder.reminderTitle' => '“Hide Sensitive Content” is on',
+			'hideSensitiveReminder.reminderContent' => 'Your iwara account has “Hide Sensitive Content” turned on. It hides every video and image with a sensitive tag from search and lists. This is separate from the tag blacklist: even if those tags are not on your blacklist, the content stays hidden while it is on.\n\nWe will only remind you once. You can change it any time on the Tag Blacklist page or your profile page.',
+			'hideSensitiveReminder.keepOn' => 'Keep it on',
+			'hideSensitiveReminder.goSettings' => 'Settings',
+			'hideSensitiveReminder.turnOff' => 'Turn off',
 			'colorVisionAssist.title' => 'Color Vision Assist',
 			'colorVisionAssist.description' => 'Corrects video colors for color-vision-deficient viewers, can be used together with Anime4K',
 			'colorVisionAssist.galleryDescription' => 'Corrects gallery image colors for color-vision-deficient viewers (independent of the player switch)',
@@ -16738,6 +16792,8 @@ extension on Translations {
 			'localMedia.webdav.connect' => 'Connect',
 			'localMedia.webdav.invalidAddress' => 'Invalid address',
 			'localMedia.webdav.errorAuth' => 'Wrong username or password',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.errorUnreachable' => 'Can\'t reach the server. Check the address and port, and that this device is on the same network as the NAS',
 			'localMedia.webdav.errorNotWebdav' => 'This address is not a WebDAV service',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => 'Connection failed (${code})',
@@ -16749,8 +16805,6 @@ extension on Translations {
 			'localMedia.webdav.pickRootTitle' => 'Choose a folder to add',
 			'localMedia.webdav.serverRoot' => 'Root',
 			'localMedia.webdav.alreadyAdded' => 'This NAS folder has already been added',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.relogin' => 'Sign in again',
 			'localMedia.webdav.stateAuthFailed' => 'Sign-in required',
 			'localMedia.webdav.stateCertUntrusted' => 'Server certificate changed',

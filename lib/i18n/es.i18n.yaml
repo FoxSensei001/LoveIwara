@@ -3416,6 +3416,20 @@ defaultBlacklistReminder:
   goManage: Gestionar
   dismiss: Ahora no
 
+# 「隐藏敏感内容」开关（账号设置，与标签黑名单无关）
+hideSensitiveReminder:
+  contentFilter: "Filtro de contenido"
+  desc: "Si está activado, todos los videos e imágenes con etiquetas sensibles se ocultan de la búsqueda y las listas. Es independiente de tu lista negra de etiquetas: aunque esas etiquetas no estén en ella, el contenido sigue oculto. Se sincroniza con la configuración de tu cuenta de iwara."
+  blacklistHint: "Oculta solo las etiquetas que añadiste tú"
+  turnedOff: "«Ocultar contenido sensible» desactivado. Actualiza una lista para ver el cambio."
+  turnedOn: "«Ocultar contenido sensible» activado"
+  updateFailed: "No se pudo cambiar «Ocultar contenido sensible»: ${error}"
+  reminderTitle: "«Ocultar contenido sensible» está activado"
+  reminderContent: "Tu cuenta de iwara tiene activado «Ocultar contenido sensible». Oculta de la búsqueda y las listas todos los videos e imágenes con etiquetas sensibles. Es independiente de la lista negra de etiquetas: aunque esas etiquetas no estén en tu lista negra, el contenido sigue oculto mientras esté activado.\n\nSolo te lo recordaremos una vez. Puedes cambiarlo cuando quieras en la página de la lista negra de etiquetas o en tu perfil."
+  keepOn: "Mantener activado"
+  goSettings: "Ajustes"
+  turnOff: "Desactivar"
+
 # Color Vision Assist (colorblind filter)
 colorVisionAssist:
   title: "Asistencia de visión del color"

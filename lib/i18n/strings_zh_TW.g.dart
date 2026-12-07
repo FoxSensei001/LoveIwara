@@ -88,6 +88,7 @@ class TranslationsZhTw extends Translations with BaseTranslations<AppLocale, Tra
 	@override late final _TranslationsSavedSearchConfigZhTw savedSearchConfig = _TranslationsSavedSearchConfigZhTw._(_root);
 	@override late final _TranslationsSavedSearchZhTw savedSearch = _TranslationsSavedSearchZhTw._(_root);
 	@override late final _TranslationsDefaultBlacklistReminderZhTw defaultBlacklistReminder = _TranslationsDefaultBlacklistReminderZhTw._(_root);
+	@override late final _TranslationsHideSensitiveReminderZhTw hideSensitiveReminder = _TranslationsHideSensitiveReminderZhTw._(_root);
 	@override late final _TranslationsColorVisionAssistZhTw colorVisionAssist = _TranslationsColorVisionAssistZhTw._(_root);
 	@override late final _TranslationsExternalPlayerZhTw externalPlayer = _TranslationsExternalPlayerZhTw._(_root);
 	@override late final _TranslationsWatchLaterZhTw watchLater = _TranslationsWatchLaterZhTw._(_root);
@@ -2643,6 +2644,26 @@ class _TranslationsDefaultBlacklistReminderZhTw extends TranslationsDefaultBlack
 	@override String get content => '你的帳號目前仍在使用網站為每個新使用者自動設定的預設標籤黑名單。是否前往黑名單管理頁查看並調整？';
 	@override String get goManage => '去管理';
 	@override String get dismiss => '暫不處理';
+}
+
+// Path: hideSensitiveReminder
+class _TranslationsHideSensitiveReminderZhTw extends TranslationsHideSensitiveReminderEn {
+	_TranslationsHideSensitiveReminderZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get contentFilter => '內容過濾';
+	@override String get desc => '開啟後，所有帶敏感標籤的影片和圖片都不會出現在搜尋和列表裡。這和標籤黑名單無關：即使黑名單裡沒有這些標籤，也照樣看不到。與 iwara 網站的帳號設定同步。';
+	@override String get blacklistHint => '只隱藏你自己加進去的標籤';
+	@override String get turnedOff => '已關閉「隱藏敏感內容」，重新整理列表後生效';
+	@override String get turnedOn => '已開啟「隱藏敏感內容」';
+	@override String updateFailed({required Object error}) => '更新「隱藏敏感內容」失敗：${error}';
+	@override String get reminderTitle => '「隱藏敏感內容」是開著的';
+	@override String get reminderContent => '你的 iwara 帳號開著「隱藏敏感內容」，它會把所有帶敏感標籤的影片和圖片從搜尋和列表裡整個藏起來。這和標籤黑名單是兩回事：就算黑名單裡沒有這些標籤，開著它也照樣搜不到、看不到。\n\n只提醒這一次，之後可以在標籤黑名單頁或個人資料頁隨時開關。';
+	@override String get keepOn => '保持開啟';
+	@override String get goSettings => '前往設定';
+	@override String get turnOff => '關閉它';
 }
 
 // Path: colorVisionAssist
@@ -8518,6 +8539,17 @@ extension on TranslationsZhTw {
 			'defaultBlacklistReminder.content' => '你的帳號目前仍在使用網站為每個新使用者自動設定的預設標籤黑名單。是否前往黑名單管理頁查看並調整？',
 			'defaultBlacklistReminder.goManage' => '去管理',
 			'defaultBlacklistReminder.dismiss' => '暫不處理',
+			'hideSensitiveReminder.contentFilter' => '內容過濾',
+			'hideSensitiveReminder.desc' => '開啟後，所有帶敏感標籤的影片和圖片都不會出現在搜尋和列表裡。這和標籤黑名單無關：即使黑名單裡沒有這些標籤，也照樣看不到。與 iwara 網站的帳號設定同步。',
+			'hideSensitiveReminder.blacklistHint' => '只隱藏你自己加進去的標籤',
+			'hideSensitiveReminder.turnedOff' => '已關閉「隱藏敏感內容」，重新整理列表後生效',
+			'hideSensitiveReminder.turnedOn' => '已開啟「隱藏敏感內容」',
+			'hideSensitiveReminder.updateFailed' => ({required Object error}) => '更新「隱藏敏感內容」失敗：${error}',
+			'hideSensitiveReminder.reminderTitle' => '「隱藏敏感內容」是開著的',
+			'hideSensitiveReminder.reminderContent' => '你的 iwara 帳號開著「隱藏敏感內容」，它會把所有帶敏感標籤的影片和圖片從搜尋和列表裡整個藏起來。這和標籤黑名單是兩回事：就算黑名單裡沒有這些標籤，開著它也照樣搜不到、看不到。\n\n只提醒這一次，之後可以在標籤黑名單頁或個人資料頁隨時開關。',
+			'hideSensitiveReminder.keepOn' => '保持開啟',
+			'hideSensitiveReminder.goSettings' => '前往設定',
+			'hideSensitiveReminder.turnOff' => '關閉它',
 			'colorVisionAssist.title' => '色覺輔助',
 			'colorVisionAssist.description' => '為色覺障礙使用者矯正影片畫面色彩，可與 Anime4K 同時開啟',
 			'colorVisionAssist.galleryDescription' => '為色覺障礙使用者矯正圖庫圖片色彩（與播放器開關相互獨立）',
@@ -8904,6 +8936,8 @@ extension on TranslationsZhTw {
 			'localMedia.webdav.connect' => '連接',
 			'localMedia.webdav.invalidAddress' => '位址格式不對',
 			'localMedia.webdav.errorAuth' => '使用者名稱或密碼不對',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.errorUnreachable' => '連不上伺服器：檢查位址和連接埠，以及裝置和 NAS 是否在同一網路',
 			'localMedia.webdav.errorNotWebdav' => '這個位址不是 WebDAV 服務',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => '連接失敗（${code}）',
@@ -8915,8 +8949,6 @@ extension on TranslationsZhTw {
 			'localMedia.webdav.pickRootTitle' => '選擇要加入的資料夾',
 			'localMedia.webdav.serverRoot' => '根目錄',
 			'localMedia.webdav.alreadyAdded' => '這個 NAS 資料夾已經加入過了',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.relogin' => '重新登入',
 			'localMedia.webdav.stateAuthFailed' => '需要重新登入',
 			'localMedia.webdav.stateCertUntrusted' => '伺服器憑證已變更',

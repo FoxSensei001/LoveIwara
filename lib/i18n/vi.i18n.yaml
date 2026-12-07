@@ -3416,6 +3416,20 @@ defaultBlacklistReminder:
   goManage: Quản lý
   dismiss: Để sau
 
+# 「隐藏敏感内容」开关（账号设置，与标签黑名单无关）
+hideSensitiveReminder:
+  contentFilter: "Lọc nội dung"
+  desc: "Khi bật, mọi video và hình ảnh có thẻ nhạy cảm sẽ bị ẩn khỏi tìm kiếm và danh sách. Tùy chọn này tách biệt với danh sách đen thẻ: dù các thẻ đó không nằm trong danh sách đen, nội dung vẫn bị ẩn. Được đồng bộ với cài đặt tài khoản iwara của bạn."
+  blacklistHint: "Chỉ ẩn những thẻ bạn tự thêm vào"
+  turnedOff: "Đã tắt \"Ẩn nội dung nhạy cảm\". Làm mới danh sách để thấy thay đổi."
+  turnedOn: "Đã bật \"Ẩn nội dung nhạy cảm\""
+  updateFailed: "Không thể thay đổi \"Ẩn nội dung nhạy cảm\": ${error}"
+  reminderTitle: "\"Ẩn nội dung nhạy cảm\" đang bật"
+  reminderContent: "Tài khoản iwara của bạn đang bật \"Ẩn nội dung nhạy cảm\". Tùy chọn này ẩn mọi video và hình ảnh có thẻ nhạy cảm khỏi tìm kiếm và danh sách. Nó tách biệt với danh sách đen thẻ: dù các thẻ đó không nằm trong danh sách đen của bạn, nội dung vẫn bị ẩn khi tùy chọn đang bật.\n\nChúng tôi chỉ nhắc một lần. Bạn có thể thay đổi bất cứ lúc nào ở trang danh sách đen thẻ hoặc trang hồ sơ."
+  keepOn: "Giữ bật"
+  goSettings: "Cài đặt"
+  turnOff: "Tắt"
+
 # Color Vision Assist (colorblind filter)
 colorVisionAssist:
   title: "Hỗ trợ phân biệt màu"
