@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:i_iwara/app/models/frame_interp/frame_interp_task.model.dart';
 import 'package:i_iwara/app/services/app_service.dart';
 import 'package:i_iwara/app/services/frame_interp/frame_interp_service.dart';
+import 'package:i_iwara/app/services/frame_interp/remote/frame_interp_remote_client.dart';
 import 'package:i_iwara/app/ui/pages/download/widgets/download_scale.dart';
 import 'package:i_iwara/app/ui/pages/download/widgets/download_task_tile.dart'
     show formatDownloadBytes;
@@ -296,12 +297,18 @@ class FrameInterpTaskTile extends StatelessWidget {
                       const Spacer(),
                       LocalCardText.metaText(
                         context,
-                        ft.specLine(
-                          width: task.width,
-                          height: task.height,
-                          from: formatFrameRate(task.sourceFps),
-                          to: formatFrameRate(task.outputFps),
-                        ),
+                        [
+                          ft.specLine(
+                            width: task.width,
+                            height: task.height,
+                            from: formatFrameRate(task.sourceFps),
+                            to: formatFrameRate(task.outputFps),
+                          ),
+                          // 电脑上：手机交过来的任务标出是哪台手机的。
+                          if (service.remoteHost.originOf(task.id)
+                              case final origin?)
+                            ft.remote.fromDevice(name: origin),
+                        ].join(' · '),
                       ),
                       const SizedBox(height: _gap),
                       _buildStatus(context),
@@ -423,6 +430,10 @@ class _RunningProgress extends StatelessWidget {
     final ft = slang.Translations.of(context).frameInterp;
     return Obx(() {
       final live = service.activeProgress.value;
+      final remote = live != null && live.taskId == taskId
+          ? live.remotePhase
+          : null;
+      if (remote != null) return _buildRemote(context, live!, remote);
       // 第一帧落盘之前引擎在加载模型、建 GPU 实例，进度恒为 0；这时显示
       // 「0% · 0.0 帧/秒」像是卡死了，所以按「准备中」算。
       final shown =
@@ -455,6 +466,57 @@ class _RunningProgress extends StatelessWidget {
       );
     });
   }
+}
+
+/// 交给电脑跑的那条：传上去 → 电脑排队 / 处理 → 取回来，每一步各有自己的
+/// 进度。排队、电脑还没出第一帧时进度条走不确定态。
+Widget _buildRemote(
+  BuildContext context,
+  FrameInterpProgress live,
+  FrameInterpRemotePhase phase,
+) {
+  final cs = Theme.of(context).colorScheme;
+  final rt = slang.Translations.of(context).frameInterp.remote;
+  final percent = (live.progress * 100).floor();
+  final (String text, double? value) = switch (phase) {
+    FrameInterpRemotePhase.uploading => (
+      rt.uploading(percent: percent),
+      live.progress,
+    ),
+    FrameInterpRemotePhase.queued =>
+      live.queueAhead > 0
+          ? (rt.queued(count: live.queueAhead), null)
+          : (rt.remotePreparing, null),
+    FrameInterpRemotePhase.processing =>
+      live.framesWritten > 0
+          ? (
+              rt.processing(
+                percent: percent,
+                speed: live.framesPerSecond.toStringAsFixed(1),
+              ),
+              live.progress,
+            )
+          : (rt.remotePreparing, null),
+    FrameInterpRemotePhase.downloading => (
+      rt.downloading(percent: percent),
+      live.progress,
+    ),
+  };
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      LocalCardText.metaText(context, text, color: cs.primary),
+      const SizedBox(height: FrameInterpTaskTile._gap),
+      ClipRRect(
+        borderRadius: BorderRadius.circular(FrameInterpTaskTile._barHeight),
+        child: LinearProgressIndicator(
+          value: value,
+          minHeight: FrameInterpTaskTile._barHeight,
+        ),
+      ),
+    ],
+  );
 }
 
 class _DeleteContent extends StatelessWidget {

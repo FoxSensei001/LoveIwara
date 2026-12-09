@@ -3,8 +3,11 @@ import 'dart:io';
 import 'package:i_iwara/app/models/frame_interp/frame_interp_task.model.dart';
 import 'package:i_iwara/app/services/app_service.dart';
 import 'package:i_iwara/app/services/frame_interp/frame_interp_service.dart';
+import 'package:i_iwara/app/services/frame_interp/remote/frame_interp_remote_host.dart';
 import 'package:i_iwara/app/ui/widgets/app_toast.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_alert_dialog.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_segmented_control.dart';
+import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 
@@ -32,6 +35,7 @@ Future<void> requestFrameInterpolation({
     showAppToast(t.component.unsupported, type: AppToastType.warning);
     return;
   }
+  if (!await _firstUseLanPrompt(service)) return;
   final result = await service.enqueue(
     sourcePath: sourcePath,
     title: title,
@@ -61,6 +65,51 @@ Future<void> requestFrameInterpolation({
         ? NaviService.navigateToFrameInterpTaskListPage
         : null,
   );
+}
+
+/// 第一次补帧前问一句局域网补帧（只问一次，见
+/// [FrameInterpService.takeFirstUseLanPrompt]）：
+///
+/// * 电脑：要不要打开「局域网补帧服务」，让手机也能用这台电脑补帧。不管选
+///   什么，这次补帧照常往下走。
+/// * 手机：本机补帧很慢，要不要交给电脑。选「连接电脑」就去配对页，这次先
+///   不排队（配上之后再点一次就会交给电脑）。
+///
+/// 返回 false 表示这次补帧不往下走了。
+Future<bool> _firstUseLanPrompt(FrameInterpService service) async {
+  if (!await service.takeFirstUseLanPrompt()) return true;
+  final t = slang.t.frameInterp.remote;
+  if (FrameInterpRemoteHostServer.isDesktop) {
+    final enable = await showGlassAlertDialog<bool>(
+      title: t.firstUseHostTitle,
+      content: Text(t.firstUseHostBody),
+      actions: [
+        GlassDialogAction.pop(label: t.firstUseNotNow, emphasized: false),
+        GlassDialogAction.pop(label: t.firstUseHostAction, result: true),
+      ],
+    );
+    if (enable == true) await service.setHostEnabled(true);
+    return true;
+  }
+  final connect = await showGlassAlertDialog<bool>(
+    title: t.firstUseClientTitle,
+    content: Text(t.firstUseClientBody),
+    actions: [
+      GlassDialogAction.pop(
+        label: t.firstUseClientLocal,
+        result: false,
+        emphasized: false,
+      ),
+      GlassDialogAction.pop(label: t.firstUseClientConnect, result: true),
+    ],
+  );
+  // 点弹窗外面关掉：当作没决定，这次也不排队。
+  if (connect == null) return false;
+  if (connect) {
+    NaviService.navigateToFrameInterpRemotePage();
+    return false;
+  }
+  return true;
 }
 
 /// 卡片 ⋮ 菜单里的「删除补帧版本」：确认后只删 [sourcePath] 的补帧成品（文件 +
@@ -124,6 +173,18 @@ class _FrameInterpPlanContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final service = FrameInterpService.maybe;
+    if (service == null || !FrameInterpService.canUseRemote) {
+      return _buildWith(context, remote: false);
+    }
+    // 弹窗里能切「本机 / 电脑」，切了下面的提示块跟着变。
+    return Obx(() {
+      service.remoteRevision.value;
+      return _buildWith(context, remote: service.usesRemote);
+    });
+  }
+
+  Widget _buildWith(BuildContext context, {required bool remote}) {
     final t = slang.Translations.of(context).frameInterp.confirm;
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
@@ -136,8 +197,9 @@ class _FrameInterpPlanContent extends StatelessWidget {
     ].join(' · ');
     final resetCases = [
       // iOS 切后台系统就不让用显卡了，任务被停下（FrameInterpError.backgrounded）；
-      // 安卓 / 桌面有前台保活，切走照样跑，不该吓唬那边的用户。
-      if (Platform.isIOS) t.resetBackground,
+      // 安卓 / 桌面有前台保活，切走照样跑，不该吓唬那边的用户。交给电脑跑的
+      // 不用本机显卡，切后台只是暂停传输，回来接着来。
+      if (Platform.isIOS && !remote) t.resetBackground,
       t.resetClosed,
     ];
     return Column(
@@ -172,6 +234,10 @@ class _FrameInterpPlanContent extends StatelessWidget {
         const SizedBox(height: 4),
         Text(spec, style: muted),
         Text(t.saveNote, style: muted),
+        if (FrameInterpService.canUseRemote) ...[
+          const SizedBox(height: 12),
+          const _ProcessTargetPicker(),
+        ],
         const SizedBox(height: 12),
         DecoratedBox(
           decoration: BoxDecoration(
@@ -225,6 +291,47 @@ class _FrameInterpPlanContent extends StatelessWidget {
   }
 }
 
+/// 确认弹窗里「在哪儿算」：配过对就是「本机 / 电脑」两段，直接切
+/// 「交给电脑」开关；没配对就是一枚「交给电脑补帧」胶囊，点了去配对。
+class _ProcessTargetPicker extends StatelessWidget {
+  const _ProcessTargetPicker();
+
+  @override
+  Widget build(BuildContext context) {
+    final service = FrameInterpService.maybe;
+    if (service == null) return const SizedBox.shrink();
+    final t = slang.Translations.of(context).frameInterp.remote;
+    return Obx(() {
+      service.remoteRevision.value;
+      final host = service.remoteStore.host;
+      if (host == null) {
+        return Align(
+          alignment: Alignment.centerLeft,
+          child: ActionChip(
+            avatar: const Icon(Icons.lan_outlined, size: 18),
+            label: Text(t.entry),
+            onPressed: () {
+              Navigator.of(context, rootNavigator: true).pop(false);
+              NaviService.navigateToFrameInterpRemotePage();
+            },
+          ),
+        );
+      }
+      return GlassSegmentedControl(
+        items: [
+          GlassSegmentItem(
+            label: t.thisDevice,
+            icon: const Icon(Icons.smartphone),
+          ),
+          GlassSegmentItem(label: host.name, icon: const Icon(Icons.computer)),
+        ],
+        selectedIndex: service.usesRemote ? 1 : 0,
+        onChanged: (index) => service.setPreferRemote(index == 1),
+      );
+    });
+  }
+}
+
 String frameInterpRejectText(FrameInterpReject reject) {
   final t = slang.t.frameInterp.reject;
   return switch (reject) {
@@ -260,6 +367,10 @@ String frameInterpErrorText(int code) {
     FrameInterpError.finalizeFailed => t.finalizeFailed,
     FrameInterpError.sourceMissing => t.sourceMissing,
     FrameInterpError.backgrounded => t.backgrounded,
+    FrameInterpError.remoteUnreachable => t.remoteUnreachable,
+    FrameInterpError.remoteUnauthorized => t.remoteUnauthorized,
+    FrameInterpError.remoteRejected => t.remoteRejected,
+    FrameInterpError.remoteCancelled => t.remoteCancelled,
     _ => t.unknown,
   };
 }

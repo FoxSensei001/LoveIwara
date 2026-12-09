@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
+import 'package:i_iwara/app/services/frame_interp/frame_interp_component.dart';
+import 'package:i_iwara/app/ui/pages/frame_interp/frame_interp_remote_page.dart';
 import 'package:i_iwara/utils/proxy/proxy_util.dart';
 
 import 'about_page.dart';
@@ -39,6 +41,7 @@ enum SettingsSection {
   keybinding,
   app,
   download,
+  frameInterpLan,
   chat,
   player,
   theme,
@@ -61,6 +64,7 @@ enum SettingsSection {
     SettingsSection.keybinding => 'keybinding',
     SettingsSection.app => 'app',
     SettingsSection.download => 'download',
+    SettingsSection.frameInterpLan => 'frame_interp_lan',
     SettingsSection.chat => 'chat',
     SettingsSection.player => 'player',
     SettingsSection.theme => 'theme',
@@ -74,6 +78,8 @@ enum SettingsSection {
   /// 当前平台是否提供该分区。
   bool get isAvailable => switch (this) {
     SettingsSection.network => ProxyUtil.isSupportedPlatform(),
+    // 有补帧组件构建的平台才有：电脑上是「开放服务」，手机上是「交给电脑」。
+    SettingsSection.frameInterpLan => FrameInterpComponent.platformKey != null,
     _ => true,
   };
 
@@ -85,6 +91,7 @@ enum SettingsSection {
     SettingsSection.app => t.settings.appSettings,
     SettingsSection.download =>
       t.settings.downloadSettings.downloadSettingsTitle,
+    SettingsSection.frameInterpLan => t.frameInterp.remote.title,
     SettingsSection.chat => t.settings.chatSettings.name,
     SettingsSection.player => t.settings.playerSettings,
     SettingsSection.theme => t.settings.themeSettings,
@@ -102,6 +109,7 @@ enum SettingsSection {
     SettingsSection.keybinding => Icons.keyboard,
     SettingsSection.app => Icons.settings,
     SettingsSection.download => Icons.download,
+    SettingsSection.frameInterpLan => Icons.lan_outlined,
     SettingsSection.chat => Icons.forum,
     SettingsSection.player => Icons.play_circle_outline,
     SettingsSection.theme => Icons.color_lens,
@@ -129,6 +137,9 @@ enum SettingsSection {
     SettingsSection.app => AppSettingsPage(isWideScreen: isWideScreen),
     SettingsSection.download => DownloadSettingsPage(
       isWideScreen: isWideScreen,
+    ),
+    SettingsSection.frameInterpLan => const FrameInterpRemotePage(
+      inSettings: true,
     ),
     SettingsSection.chat => const ForumSettingsPage(),
     SettingsSection.player => PlayerSettingsPage(isWideScreen: isWideScreen),
@@ -205,6 +216,7 @@ const List<SettingsSectionGroup> settingsSectionGroups = [
       SettingsSection.keybinding,
       SettingsSection.app,
       SettingsSection.download,
+      SettingsSection.frameInterpLan,
     ],
   ),
   SettingsSectionGroup(

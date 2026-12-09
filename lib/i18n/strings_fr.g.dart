@@ -3308,6 +3308,7 @@ class _TranslationsFrameInterpFr extends TranslationsFrameInterpEn {
 	@override late final _TranslationsFrameInterpErrorFr error = _TranslationsFrameInterpErrorFr._(_root);
 	@override late final _TranslationsFrameInterpNotificationFr notification = _TranslationsFrameInterpNotificationFr._(_root);
 	@override late final _TranslationsFrameInterpComponentFr component = _TranslationsFrameInterpComponentFr._(_root);
+	@override late final _TranslationsFrameInterpRemoteFr remote = _TranslationsFrameInterpRemoteFr._(_root);
 }
 
 // Path: common.pagination
@@ -5124,6 +5125,10 @@ class _TranslationsFrameInterpErrorFr extends TranslationsFrameInterpErrorEn {
 	@override String get finalizeFailed => 'Impossible d\'enregistrer le fichier terminé';
 	@override String get sourceMissing => 'Le fichier vidéo n\'existe plus';
 	@override String get backgrounded => 'Interrompu car l\'app est passée en arrière-plan ; redémarre à votre retour';
+	@override String get remoteUnreachable => 'Impossible de joindre l\'ordinateur qui interpole';
+	@override String get remoteUnauthorized => 'L\'ordinateur a révoqué l\'association. Associez-le à nouveau.';
+	@override String get remoteRejected => 'L\'ordinateur n\'a pas pu traiter cette vidéo';
+	@override String get remoteCancelled => 'Annulé sur l\'ordinateur';
 }
 
 // Path: frameInterp.notification
@@ -5146,6 +5151,62 @@ class _TranslationsFrameInterpComponentFr extends TranslationsFrameInterpCompone
 
 	// Translations
 	@override String get unsupported => 'L\'interpolation d\'images n\'est pas disponible sur cet appareil';
+}
+
+// Path: frameInterp.remote
+class _TranslationsFrameInterpRemoteFr extends TranslationsFrameInterpRemoteEn {
+	_TranslationsFrameInterpRemoteFr._(TranslationsFr root) : this._root = root, super.internal(root);
+
+	final TranslationsFr _root; // ignore: unused_field
+
+	// Translations
+	@override String get entry => 'Interpoler sur un ordinateur';
+	@override String get title => 'Interpolation d\'images en réseau local';
+	@override String get preferRemote => 'Utiliser l\'ordinateur';
+	@override String get unpair => 'Dissocier';
+	@override String unpairConfirm({required Object name}) => 'Dissocier « ${name} » ? L\'interpolation se fera sur cet appareil.';
+	@override String get myComputer => 'Mon ordinateur';
+	@override String get address => 'Adresse';
+	@override String get nearby => 'Ordinateurs à proximité';
+	@override String get manualAdd => 'Saisir une adresse';
+	@override String get addressHint => 'ex. 192.168.1.5:47821';
+	@override String get addressInvalid => 'Adresse non valide';
+	@override String get probeFailed => 'Aucun service d\'interpolation à cette adresse';
+	@override String get pairTooMany => 'Trop de tentatives. Patientez un peu et utilisez le nouveau code affiché sur l\'ordinateur.';
+	@override String get pairUnreachable => 'Impossible de joindre cet ordinateur';
+	@override String get pairError => 'Échec de l\'association';
+	@override String get hostTitle => 'Service d\'interpolation en réseau local';
+	@override String hostStartFailed({required Object error}) => 'Le service n\'a pas pu démarrer : ${error}';
+	@override String get pairingCode => 'Code d\'association';
+	@override String get firewallHint => 'Si les téléphones ne trouvent pas cet ordinateur, vérifiez que le pare-feu autorise cette appli, ou saisissez une des adresses ci-dessus sur le téléphone.';
+	@override String get pairedDevices => 'Téléphones associés';
+	@override String get revoke => 'Révoquer';
+	@override String revokeConfirm({required Object name}) => '« ${name} » ne pourra plus envoyer de tâches à cet ordinateur avant une nouvelle association.';
+	@override String get thisDevice => 'Cet appareil';
+	@override String get online => 'En ligne';
+	@override String get offline => 'Injoignable';
+	@override String get troubleshoot => 'Ordinateur introuvable ?';
+	@override String get checkSameWifi => 'Téléphone et ordinateur sur le même Wi-Fi';
+	@override String get checkVpn => 'VPN ou proxy désactivé sur le téléphone';
+	@override String get checkFirewall => 'Le pare-feu de l\'ordinateur autorise cette app';
+	@override String get checkRouter => 'Routeur : pas d\'isolation AP, pas de réseau invité';
+	@override String pairedAt({required Object time}) => 'Associé le ${time}';
+	@override String get copyAddress => 'Copier l\'adresse';
+	@override String get firstUseHostTitle => 'Permettre aux téléphones d\'utiliser cet ordinateur pour l\'interpolation ?';
+	@override String get firstUseHostBody => 'Avec le Service d\'interpolation en réseau local activé, les téléphones du même Wi-Fi peuvent confier l\'interpolation à cet ordinateur, bien plus rapide que le téléphone. Vous pouvez le désactiver à tout moment dans Réglages › Interpolation d\'images en réseau local.';
+	@override String get firstUseHostAction => 'Activer';
+	@override String get firstUseNotNow => 'Pas maintenant';
+	@override String get firstUseClientTitle => 'Utiliser un ordinateur pour l\'interpolation ?';
+	@override String get firstUseClientBody => 'L\'interpolation sur téléphone est lente : une vidéo peut prendre longtemps. Si un ordinateur du même Wi-Fi a cette app, il peut s\'en charger.';
+	@override String get firstUseClientLocal => 'Sur ce téléphone';
+	@override String get firstUseClientConnect => 'Connecter un ordinateur';
+	@override String get checkDesktopService => 'Sur l\'ordinateur, ouvrez cette app, allez dans Réglages › Interpolation d\'images en réseau local et activez le Service d\'interpolation en réseau local';
+	@override String fromDevice({required Object name}) => 'De ${name}';
+	@override String uploading({required Object percent}) => 'Envoi vers l\'ordinateur · ${percent}%';
+	@override String queued({required Object count}) => 'En file sur l\'ordinateur · ${count} avant';
+	@override String get remotePreparing => 'L\'ordinateur se prépare…';
+	@override String processing({required Object percent, required Object speed}) => 'Traitement sur l\'ordinateur · ${percent}% · ${speed} i/s';
+	@override String downloading({required Object percent}) => 'Récupération · ${percent}%';
 }
 
 // Path: settings.downloadSettings.pathTemplateEditor
@@ -9271,10 +9332,61 @@ extension on TranslationsFr {
 			'frameInterp.error.finalizeFailed' => 'Impossible d\'enregistrer le fichier terminé',
 			'frameInterp.error.sourceMissing' => 'Le fichier vidéo n\'existe plus',
 			'frameInterp.error.backgrounded' => 'Interrompu car l\'app est passée en arrière-plan ; redémarre à votre retour',
+			'frameInterp.error.remoteUnreachable' => 'Impossible de joindre l\'ordinateur qui interpole',
+			'frameInterp.error.remoteUnauthorized' => 'L\'ordinateur a révoqué l\'association. Associez-le à nouveau.',
+			'frameInterp.error.remoteRejected' => 'L\'ordinateur n\'a pas pu traiter cette vidéo',
+			'frameInterp.error.remoteCancelled' => 'Annulé sur l\'ordinateur',
 			'frameInterp.notification.title' => 'Interpolation d\'images en cours',
 			'frameInterp.notification.titleWithQueue' => ({required Object count}) => 'Interpolation d\'images en cours · ${count} en attente',
 			'frameInterp.notification.waiting' => 'En attente de démarrage',
 			'frameInterp.component.unsupported' => 'L\'interpolation d\'images n\'est pas disponible sur cet appareil',
+			'frameInterp.remote.entry' => 'Interpoler sur un ordinateur',
+			'frameInterp.remote.title' => 'Interpolation d\'images en réseau local',
+			'frameInterp.remote.preferRemote' => 'Utiliser l\'ordinateur',
+			'frameInterp.remote.unpair' => 'Dissocier',
+			'frameInterp.remote.unpairConfirm' => ({required Object name}) => 'Dissocier « ${name} » ? L\'interpolation se fera sur cet appareil.',
+			'frameInterp.remote.myComputer' => 'Mon ordinateur',
+			'frameInterp.remote.address' => 'Adresse',
+			'frameInterp.remote.nearby' => 'Ordinateurs à proximité',
+			'frameInterp.remote.manualAdd' => 'Saisir une adresse',
+			'frameInterp.remote.addressHint' => 'ex. 192.168.1.5:47821',
+			'frameInterp.remote.addressInvalid' => 'Adresse non valide',
+			'frameInterp.remote.probeFailed' => 'Aucun service d\'interpolation à cette adresse',
+			'frameInterp.remote.pairTooMany' => 'Trop de tentatives. Patientez un peu et utilisez le nouveau code affiché sur l\'ordinateur.',
+			'frameInterp.remote.pairUnreachable' => 'Impossible de joindre cet ordinateur',
+			'frameInterp.remote.pairError' => 'Échec de l\'association',
+			'frameInterp.remote.hostTitle' => 'Service d\'interpolation en réseau local',
+			'frameInterp.remote.hostStartFailed' => ({required Object error}) => 'Le service n\'a pas pu démarrer : ${error}',
+			'frameInterp.remote.pairingCode' => 'Code d\'association',
+			'frameInterp.remote.firewallHint' => 'Si les téléphones ne trouvent pas cet ordinateur, vérifiez que le pare-feu autorise cette appli, ou saisissez une des adresses ci-dessus sur le téléphone.',
+			'frameInterp.remote.pairedDevices' => 'Téléphones associés',
+			'frameInterp.remote.revoke' => 'Révoquer',
+			'frameInterp.remote.revokeConfirm' => ({required Object name}) => '« ${name} » ne pourra plus envoyer de tâches à cet ordinateur avant une nouvelle association.',
+			'frameInterp.remote.thisDevice' => 'Cet appareil',
+			'frameInterp.remote.online' => 'En ligne',
+			'frameInterp.remote.offline' => 'Injoignable',
+			'frameInterp.remote.troubleshoot' => 'Ordinateur introuvable ?',
+			'frameInterp.remote.checkSameWifi' => 'Téléphone et ordinateur sur le même Wi-Fi',
+			'frameInterp.remote.checkVpn' => 'VPN ou proxy désactivé sur le téléphone',
+			'frameInterp.remote.checkFirewall' => 'Le pare-feu de l\'ordinateur autorise cette app',
+			'frameInterp.remote.checkRouter' => 'Routeur : pas d\'isolation AP, pas de réseau invité',
+			'frameInterp.remote.pairedAt' => ({required Object time}) => 'Associé le ${time}',
+			'frameInterp.remote.copyAddress' => 'Copier l\'adresse',
+			'frameInterp.remote.firstUseHostTitle' => 'Permettre aux téléphones d\'utiliser cet ordinateur pour l\'interpolation ?',
+			'frameInterp.remote.firstUseHostBody' => 'Avec le Service d\'interpolation en réseau local activé, les téléphones du même Wi-Fi peuvent confier l\'interpolation à cet ordinateur, bien plus rapide que le téléphone. Vous pouvez le désactiver à tout moment dans Réglages › Interpolation d\'images en réseau local.',
+			'frameInterp.remote.firstUseHostAction' => 'Activer',
+			'frameInterp.remote.firstUseNotNow' => 'Pas maintenant',
+			'frameInterp.remote.firstUseClientTitle' => 'Utiliser un ordinateur pour l\'interpolation ?',
+			'frameInterp.remote.firstUseClientBody' => 'L\'interpolation sur téléphone est lente : une vidéo peut prendre longtemps. Si un ordinateur du même Wi-Fi a cette app, il peut s\'en charger.',
+			'frameInterp.remote.firstUseClientLocal' => 'Sur ce téléphone',
+			'frameInterp.remote.firstUseClientConnect' => 'Connecter un ordinateur',
+			'frameInterp.remote.checkDesktopService' => 'Sur l\'ordinateur, ouvrez cette app, allez dans Réglages › Interpolation d\'images en réseau local et activez le Service d\'interpolation en réseau local',
+			'frameInterp.remote.fromDevice' => ({required Object name}) => 'De ${name}',
+			'frameInterp.remote.uploading' => ({required Object percent}) => 'Envoi vers l\'ordinateur · ${percent}%',
+			'frameInterp.remote.queued' => ({required Object count}) => 'En file sur l\'ordinateur · ${count} avant',
+			'frameInterp.remote.remotePreparing' => 'L\'ordinateur se prépare…',
+			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => 'Traitement sur l\'ordinateur · ${percent}% · ${speed} i/s',
+			'frameInterp.remote.downloading' => ({required Object percent}) => 'Récupération · ${percent}%',
 			_ => null,
 		};
 	}

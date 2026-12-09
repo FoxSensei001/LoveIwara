@@ -3308,6 +3308,7 @@ class _TranslationsFrameInterpJa extends TranslationsFrameInterpEn {
 	@override late final _TranslationsFrameInterpErrorJa error = _TranslationsFrameInterpErrorJa._(_root);
 	@override late final _TranslationsFrameInterpNotificationJa notification = _TranslationsFrameInterpNotificationJa._(_root);
 	@override late final _TranslationsFrameInterpComponentJa component = _TranslationsFrameInterpComponentJa._(_root);
+	@override late final _TranslationsFrameInterpRemoteJa remote = _TranslationsFrameInterpRemoteJa._(_root);
 }
 
 // Path: common.pagination
@@ -5124,6 +5125,10 @@ class _TranslationsFrameInterpErrorJa extends TranslationsFrameInterpErrorEn {
 	@override String get finalizeFailed => '完成したファイルを保存できませんでした';
 	@override String get sourceMissing => '動画ファイルが見つかりません';
 	@override String get backgrounded => 'アプリがバックグラウンドに移ったため中断しました。戻ると自動で再開します';
+	@override String get remoteUnreachable => '補間を処理する PC に接続できません';
+	@override String get remoteUnauthorized => 'PC 側でペアリングが取り消されました。再度ペアリングしてください';
+	@override String get remoteRejected => 'PC でこの動画を処理できませんでした';
+	@override String get remoteCancelled => 'PC 側でキャンセルされました';
 }
 
 // Path: frameInterp.notification
@@ -5146,6 +5151,62 @@ class _TranslationsFrameInterpComponentJa extends TranslationsFrameInterpCompone
 
 	// Translations
 	@override String get unsupported => 'このデバイスではフレーム補間を利用できません';
+}
+
+// Path: frameInterp.remote
+class _TranslationsFrameInterpRemoteJa extends TranslationsFrameInterpRemoteEn {
+	_TranslationsFrameInterpRemoteJa._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get entry => 'PC でフレーム補間';
+	@override String get title => 'LAN フレーム補間';
+	@override String get preferRemote => 'PC で補間する';
+	@override String get unpair => 'ペアリング解除';
+	@override String unpairConfirm({required Object name}) => '「${name}」とのペアリングを解除しますか？ 補間はこの端末で処理されます。';
+	@override String get myComputer => 'マイコンピュータ';
+	@override String get address => 'アドレス';
+	@override String get nearby => '近くの PC';
+	@override String get manualAdd => 'アドレスを入力';
+	@override String get addressHint => '例：192.168.1.5:47821';
+	@override String get addressInvalid => 'アドレスの形式が正しくありません';
+	@override String get probeFailed => 'このアドレスに補間サービスが見つかりません';
+	@override String get pairTooMany => '試行回数が多すぎます。少し待ってから PC に表示された新しいコードで試してください。';
+	@override String get pairUnreachable => 'この PC に接続できません';
+	@override String get pairError => 'ペアリングに失敗しました';
+	@override String get hostTitle => 'LAN フレーム補間サービス';
+	@override String hostStartFailed({required Object error}) => 'サービスを開始できませんでした：${error}';
+	@override String get pairingCode => 'ペアリングコード';
+	@override String get firewallHint => 'スマホからこの PC が見つからない場合は、ファイアウォールでこのアプリが許可されているか確認するか、上のアドレスをスマホで手動入力してください。';
+	@override String get pairedDevices => 'ペアリング済みのスマホ';
+	@override String get revoke => '取り消す';
+	@override String revokeConfirm({required Object name}) => '取り消すと「${name}」はこの PC に補間を依頼できなくなり、再ペアリングが必要になります。';
+	@override String get thisDevice => 'この端末';
+	@override String get online => 'オンライン';
+	@override String get offline => '接続できません';
+	@override String get troubleshoot => 'パソコンが見つからない？';
+	@override String get checkSameWifi => 'スマホとパソコンを同じ Wi-Fi に接続';
+	@override String get checkVpn => 'スマホの VPN・プロキシをオフ';
+	@override String get checkFirewall => 'パソコンのファイアウォールでこのアプリを許可';
+	@override String get checkRouter => 'ルーターの AP アイソレーションがオフ、ゲストネットワークではない';
+	@override String pairedAt({required Object time}) => '${time} にペアリング';
+	@override String get copyAddress => 'アドレスをコピー';
+	@override String get firstUseHostTitle => 'スマホからこのPCで補間できるようにしますか？';
+	@override String get firstUseHostBody => '「LAN フレーム補間サービス」をオンにすると、同じWi-Fiのスマホが補間をこのPCに任せられます。スマホで処理するよりずっと速くなります。「設定 › LAN フレーム補間」でいつでもオフにできます。';
+	@override String get firstUseHostAction => 'オンにする';
+	@override String get firstUseNotNow => '今はしない';
+	@override String get firstUseClientTitle => 'PCで補間しますか？';
+	@override String get firstUseClientBody => 'スマホでの補間は遅く、動画1本に長い時間がかかることがあります。同じWi-Fiにこのアプリを入れたPCがあれば、そちらで処理できます。';
+	@override String get firstUseClientLocal => 'このスマホで補間';
+	@override String get firstUseClientConnect => 'PCに接続';
+	@override String get checkDesktopService => 'PCでこのアプリを開き、「設定 › LAN フレーム補間」で「LAN フレーム補間サービス」をオンにします';
+	@override String fromDevice({required Object name}) => '${name} から';
+	@override String uploading({required Object percent}) => 'PC に送信中 · ${percent}%';
+	@override String queued({required Object count}) => 'PC で待機中 · 前に ${count} 件';
+	@override String get remotePreparing => 'PC で準備中…';
+	@override String processing({required Object percent, required Object speed}) => 'PC で処理中 · ${percent}% · ${speed} fps';
+	@override String downloading({required Object percent}) => '受信中 · ${percent}%';
 }
 
 // Path: settings.downloadSettings.pathTemplateEditor
@@ -9271,10 +9332,61 @@ extension on TranslationsJa {
 			'frameInterp.error.finalizeFailed' => '完成したファイルを保存できませんでした',
 			'frameInterp.error.sourceMissing' => '動画ファイルが見つかりません',
 			'frameInterp.error.backgrounded' => 'アプリがバックグラウンドに移ったため中断しました。戻ると自動で再開します',
+			'frameInterp.error.remoteUnreachable' => '補間を処理する PC に接続できません',
+			'frameInterp.error.remoteUnauthorized' => 'PC 側でペアリングが取り消されました。再度ペアリングしてください',
+			'frameInterp.error.remoteRejected' => 'PC でこの動画を処理できませんでした',
+			'frameInterp.error.remoteCancelled' => 'PC 側でキャンセルされました',
 			'frameInterp.notification.title' => 'フレーム補間中',
 			'frameInterp.notification.titleWithQueue' => ({required Object count}) => 'フレーム補間中 · 待機 ${count} 件',
 			'frameInterp.notification.waiting' => '開始待ち',
 			'frameInterp.component.unsupported' => 'このデバイスではフレーム補間を利用できません',
+			'frameInterp.remote.entry' => 'PC でフレーム補間',
+			'frameInterp.remote.title' => 'LAN フレーム補間',
+			'frameInterp.remote.preferRemote' => 'PC で補間する',
+			'frameInterp.remote.unpair' => 'ペアリング解除',
+			'frameInterp.remote.unpairConfirm' => ({required Object name}) => '「${name}」とのペアリングを解除しますか？ 補間はこの端末で処理されます。',
+			'frameInterp.remote.myComputer' => 'マイコンピュータ',
+			'frameInterp.remote.address' => 'アドレス',
+			'frameInterp.remote.nearby' => '近くの PC',
+			'frameInterp.remote.manualAdd' => 'アドレスを入力',
+			'frameInterp.remote.addressHint' => '例：192.168.1.5:47821',
+			'frameInterp.remote.addressInvalid' => 'アドレスの形式が正しくありません',
+			'frameInterp.remote.probeFailed' => 'このアドレスに補間サービスが見つかりません',
+			'frameInterp.remote.pairTooMany' => '試行回数が多すぎます。少し待ってから PC に表示された新しいコードで試してください。',
+			'frameInterp.remote.pairUnreachable' => 'この PC に接続できません',
+			'frameInterp.remote.pairError' => 'ペアリングに失敗しました',
+			'frameInterp.remote.hostTitle' => 'LAN フレーム補間サービス',
+			'frameInterp.remote.hostStartFailed' => ({required Object error}) => 'サービスを開始できませんでした：${error}',
+			'frameInterp.remote.pairingCode' => 'ペアリングコード',
+			'frameInterp.remote.firewallHint' => 'スマホからこの PC が見つからない場合は、ファイアウォールでこのアプリが許可されているか確認するか、上のアドレスをスマホで手動入力してください。',
+			'frameInterp.remote.pairedDevices' => 'ペアリング済みのスマホ',
+			'frameInterp.remote.revoke' => '取り消す',
+			'frameInterp.remote.revokeConfirm' => ({required Object name}) => '取り消すと「${name}」はこの PC に補間を依頼できなくなり、再ペアリングが必要になります。',
+			'frameInterp.remote.thisDevice' => 'この端末',
+			'frameInterp.remote.online' => 'オンライン',
+			'frameInterp.remote.offline' => '接続できません',
+			'frameInterp.remote.troubleshoot' => 'パソコンが見つからない？',
+			'frameInterp.remote.checkSameWifi' => 'スマホとパソコンを同じ Wi-Fi に接続',
+			'frameInterp.remote.checkVpn' => 'スマホの VPN・プロキシをオフ',
+			'frameInterp.remote.checkFirewall' => 'パソコンのファイアウォールでこのアプリを許可',
+			'frameInterp.remote.checkRouter' => 'ルーターの AP アイソレーションがオフ、ゲストネットワークではない',
+			'frameInterp.remote.pairedAt' => ({required Object time}) => '${time} にペアリング',
+			'frameInterp.remote.copyAddress' => 'アドレスをコピー',
+			'frameInterp.remote.firstUseHostTitle' => 'スマホからこのPCで補間できるようにしますか？',
+			'frameInterp.remote.firstUseHostBody' => '「LAN フレーム補間サービス」をオンにすると、同じWi-Fiのスマホが補間をこのPCに任せられます。スマホで処理するよりずっと速くなります。「設定 › LAN フレーム補間」でいつでもオフにできます。',
+			'frameInterp.remote.firstUseHostAction' => 'オンにする',
+			'frameInterp.remote.firstUseNotNow' => '今はしない',
+			'frameInterp.remote.firstUseClientTitle' => 'PCで補間しますか？',
+			'frameInterp.remote.firstUseClientBody' => 'スマホでの補間は遅く、動画1本に長い時間がかかることがあります。同じWi-Fiにこのアプリを入れたPCがあれば、そちらで処理できます。',
+			'frameInterp.remote.firstUseClientLocal' => 'このスマホで補間',
+			'frameInterp.remote.firstUseClientConnect' => 'PCに接続',
+			'frameInterp.remote.checkDesktopService' => 'PCでこのアプリを開き、「設定 › LAN フレーム補間」で「LAN フレーム補間サービス」をオンにします',
+			'frameInterp.remote.fromDevice' => ({required Object name}) => '${name} から',
+			'frameInterp.remote.uploading' => ({required Object percent}) => 'PC に送信中 · ${percent}%',
+			'frameInterp.remote.queued' => ({required Object count}) => 'PC で待機中 · 前に ${count} 件',
+			'frameInterp.remote.remotePreparing' => 'PC で準備中…',
+			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => 'PC で処理中 · ${percent}% · ${speed} fps',
+			'frameInterp.remote.downloading' => ({required Object percent}) => '受信中 · ${percent}%',
 			_ => null,
 		};
 	}

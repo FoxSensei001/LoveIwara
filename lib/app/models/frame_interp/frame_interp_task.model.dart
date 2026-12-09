@@ -57,6 +57,18 @@ abstract final class FrameInterpError {
 
   /// iOS：应用切到后台，系统不让再用显卡，任务被停下。回到前台会自动重来。
   static const int backgrounded = 104;
+
+  /// 局域网补帧：连不上那台电脑（关机了、不在同一个网里、防火墙拦了）。
+  static const int remoteUnreachable = 105;
+
+  /// 局域网补帧：电脑不认这台手机了（在电脑上撤销了配对），要重新配对。
+  static const int remoteUnauthorized = 106;
+
+  /// 局域网补帧：电脑收下了片源却不肯跑（电脑上的补帧组件不可用、片源它读不了等）。
+  static const int remoteRejected = 107;
+
+  /// 局域网补帧：有人在电脑的任务页里把这条取消或删掉了。
+  static const int remoteCancelled = 108;
 }
 
 class FrameInterpTask {

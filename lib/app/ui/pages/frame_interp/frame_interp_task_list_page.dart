@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:i_iwara/app/services/app_service.dart';
 import 'package:i_iwara/app/services/frame_interp/frame_interp_service.dart';
+import 'package:i_iwara/app/services/frame_interp/remote/frame_interp_remote_host.dart';
 import 'package:i_iwara/app/ui/pages/frame_interp/widgets/frame_interp_task_tile.dart';
 import 'package:i_iwara/app/ui/pages/local_media/widgets/local_grid_metrics.dart';
 import 'package:i_iwara/app/ui/widgets/empty_widget.dart';
@@ -57,6 +58,9 @@ class FrameInterpTaskListPage extends StatelessWidget {
               const SizedBox(width: 8),
               GlassButtonGroup(
                 children: [
+                  if (FrameInterpService.canUseRemote ||
+                      FrameInterpRemoteHostServer.isDesktop)
+                    const _RemoteEntryButton(),
                   Builder(
                     builder: (anchorContext) => GlassIconButton(
                       icon: const Icon(Icons.more_vert),
@@ -186,5 +190,35 @@ class FrameInterpTaskListPage extends StatelessWidget {
         );
       },
     );
+  }
+}
+
+/// 头部常驻的局域网入口。颜色就是状态：
+/// - 手机：配过对且「交给电脑」开着 → 主题色实心图标；否则描边图标；
+/// - 电脑：服务开着 → 主题色实心图标；否则描边图标。
+class _RemoteEntryButton extends StatelessWidget {
+  const _RemoteEntryButton();
+
+  @override
+  Widget build(BuildContext context) {
+    final service = FrameInterpService.maybe;
+    if (service == null) return const SizedBox.shrink();
+    final t = slang.Translations.of(context).frameInterp.remote;
+    final cs = Theme.of(context).colorScheme;
+    final desktop = FrameInterpRemoteHostServer.isDesktop;
+    return Obx(() {
+      service.remoteRevision.value;
+      final active = desktop
+          ? service.remoteHost.running.value
+          : service.usesRemote;
+      return GlassIconButton(
+        icon: Icon(
+          active ? Icons.lan : Icons.lan_outlined,
+          color: active ? cs.primary : null,
+        ),
+        tooltip: desktop ? t.hostTitle : t.entry,
+        onPressed: NaviService.navigateToFrameInterpRemotePage,
+      );
+    });
   }
 }

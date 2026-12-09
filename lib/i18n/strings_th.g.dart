@@ -3308,6 +3308,7 @@ class _TranslationsFrameInterpTh extends TranslationsFrameInterpEn {
 	@override late final _TranslationsFrameInterpErrorTh error = _TranslationsFrameInterpErrorTh._(_root);
 	@override late final _TranslationsFrameInterpNotificationTh notification = _TranslationsFrameInterpNotificationTh._(_root);
 	@override late final _TranslationsFrameInterpComponentTh component = _TranslationsFrameInterpComponentTh._(_root);
+	@override late final _TranslationsFrameInterpRemoteTh remote = _TranslationsFrameInterpRemoteTh._(_root);
 }
 
 // Path: common.pagination
@@ -5124,6 +5125,10 @@ class _TranslationsFrameInterpErrorTh extends TranslationsFrameInterpErrorEn {
 	@override String get finalizeFailed => 'บันทึกไฟล์ที่เสร็จแล้วไม่สำเร็จ';
 	@override String get sourceMissing => 'ไม่พบไฟล์วิดีโอ';
 	@override String get backgrounded => 'หยุดเพราะแอปเข้าสู่เบื้องหลัง จะเริ่มใหม่อัตโนมัติเมื่อกลับมา';
+	@override String get remoteUnreachable => 'เชื่อมต่อคอมพิวเตอร์ที่ประมวลผลไม่ได้';
+	@override String get remoteUnauthorized => 'คอมพิวเตอร์เพิกถอนการจับคู่แล้ว กรุณาจับคู่ใหม่';
+	@override String get remoteRejected => 'คอมพิวเตอร์ประมวลผลวิดีโอนี้ไม่ได้';
+	@override String get remoteCancelled => 'ถูกยกเลิกบนคอมพิวเตอร์';
 }
 
 // Path: frameInterp.notification
@@ -5146,6 +5151,62 @@ class _TranslationsFrameInterpComponentTh extends TranslationsFrameInterpCompone
 
 	// Translations
 	@override String get unsupported => 'อุปกรณ์นี้ไม่รองรับการเพิ่มเฟรม';
+}
+
+// Path: frameInterp.remote
+class _TranslationsFrameInterpRemoteTh extends TranslationsFrameInterpRemoteEn {
+	_TranslationsFrameInterpRemoteTh._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get entry => 'ประมวลผลเฟรมบนคอมพิวเตอร์';
+	@override String get title => 'เพิ่มเฟรมผ่าน LAN';
+	@override String get preferRemote => 'ใช้คอมพิวเตอร์';
+	@override String get unpair => 'ยกเลิกการจับคู่';
+	@override String unpairConfirm({required Object name}) => 'ยกเลิกการจับคู่กับ "${name}" หรือไม่? งานเพิ่มเฟรมจะทำบนอุปกรณ์นี้';
+	@override String get myComputer => 'คอมพิวเตอร์ของฉัน';
+	@override String get address => 'ที่อยู่';
+	@override String get nearby => 'คอมพิวเตอร์ใกล้เคียง';
+	@override String get manualAdd => 'ป้อนที่อยู่';
+	@override String get addressHint => 'เช่น 192.168.1.5:47821';
+	@override String get addressInvalid => 'ที่อยู่ไม่ถูกต้อง';
+	@override String get probeFailed => 'ไม่พบบริการเพิ่มเฟรมที่ที่อยู่นี้';
+	@override String get pairTooMany => 'ลองผิดหลายครั้งเกินไป รอสักครู่แล้วใช้รหัสใหม่บนคอมพิวเตอร์';
+	@override String get pairUnreachable => 'เชื่อมต่อคอมพิวเตอร์นี้ไม่ได้';
+	@override String get pairError => 'จับคู่ไม่สำเร็จ';
+	@override String get hostTitle => 'บริการเพิ่มเฟรมผ่าน LAN';
+	@override String hostStartFailed({required Object error}) => 'เริ่มบริการไม่ได้: ${error}';
+	@override String get pairingCode => 'รหัสจับคู่';
+	@override String get firewallHint => 'หากมือถือหาคอมพิวเตอร์นี้ไม่เจอ ให้ตรวจสอบว่าไฟร์วอลล์อนุญาตแอปนี้ หรือป้อนที่อยู่ด้านบนในมือถือ';
+	@override String get pairedDevices => 'มือถือที่จับคู่แล้ว';
+	@override String get revoke => 'เพิกถอน';
+	@override String revokeConfirm({required Object name}) => '"${name}" จะส่งงานมายังคอมพิวเตอร์นี้ไม่ได้จนกว่าจะจับคู่ใหม่';
+	@override String get thisDevice => 'อุปกรณ์นี้';
+	@override String get online => 'ออนไลน์';
+	@override String get offline => 'เชื่อมต่อไม่ได้';
+	@override String get troubleshoot => 'หาคอมพิวเตอร์ไม่เจอ?';
+	@override String get checkSameWifi => 'โทรศัพท์และคอมพิวเตอร์ใช้ Wi-Fi เดียวกัน';
+	@override String get checkVpn => 'ปิด VPN หรือพร็อกซีบนโทรศัพท์';
+	@override String get checkFirewall => 'ไฟร์วอลล์ของคอมพิวเตอร์อนุญาตแอปนี้';
+	@override String get checkRouter => 'เราเตอร์: ไม่เปิด AP isolation และไม่ใช่เครือข่ายแขก';
+	@override String pairedAt({required Object time}) => 'จับคู่เมื่อ ${time}';
+	@override String get copyAddress => 'คัดลอกที่อยู่';
+	@override String get firstUseHostTitle => 'ให้โทรศัพท์ใช้คอมพิวเตอร์เครื่องนี้แทรกเฟรมไหม';
+	@override String get firstUseHostBody => 'เมื่อเปิดบริการเพิ่มเฟรมผ่าน LAN โทรศัพท์ใน Wi-Fi เดียวกันจะส่งงานแทรกเฟรมมาให้คอมพิวเตอร์เครื่องนี้ได้ เร็วกว่าทำบนโทรศัพท์มาก ปิดได้ทุกเมื่อที่ การตั้งค่า › เพิ่มเฟรมผ่าน LAN';
+	@override String get firstUseHostAction => 'เปิด';
+	@override String get firstUseNotNow => 'ไว้ทีหลัง';
+	@override String get firstUseClientTitle => 'ใช้คอมพิวเตอร์แทรกเฟรมไหม';
+	@override String get firstUseClientBody => 'การแทรกเฟรมบนโทรศัพท์ช้า วิดีโอหนึ่งเรื่องอาจใช้เวลานาน ถ้ามีคอมพิวเตอร์ที่ติดตั้งแอปนี้อยู่ใน Wi-Fi เดียวกัน ก็ให้คอมพิวเตอร์ทำแทนได้';
+	@override String get firstUseClientLocal => 'ใช้โทรศัพท์นี้';
+	@override String get firstUseClientConnect => 'เชื่อมต่อคอมพิวเตอร์';
+	@override String get checkDesktopService => 'บนคอมพิวเตอร์ เปิดแอปนี้ ไปที่ การตั้งค่า › เพิ่มเฟรมผ่าน LAN แล้วเปิดบริการเพิ่มเฟรมผ่าน LAN';
+	@override String fromDevice({required Object name}) => 'จาก ${name}';
+	@override String uploading({required Object percent}) => 'กำลังส่งไปคอมพิวเตอร์ · ${percent}%';
+	@override String queued({required Object count}) => 'รอคิวบนคอมพิวเตอร์ · ข้างหน้า ${count} งาน';
+	@override String get remotePreparing => 'คอมพิวเตอร์กำลังเตรียม…';
+	@override String processing({required Object percent, required Object speed}) => 'กำลังประมวลผลบนคอมพิวเตอร์ · ${percent}% · ${speed} fps';
+	@override String downloading({required Object percent}) => 'กำลังรับผลลัพธ์ · ${percent}%';
 }
 
 // Path: settings.downloadSettings.pathTemplateEditor
@@ -9271,10 +9332,61 @@ extension on TranslationsTh {
 			'frameInterp.error.finalizeFailed' => 'บันทึกไฟล์ที่เสร็จแล้วไม่สำเร็จ',
 			'frameInterp.error.sourceMissing' => 'ไม่พบไฟล์วิดีโอ',
 			'frameInterp.error.backgrounded' => 'หยุดเพราะแอปเข้าสู่เบื้องหลัง จะเริ่มใหม่อัตโนมัติเมื่อกลับมา',
+			'frameInterp.error.remoteUnreachable' => 'เชื่อมต่อคอมพิวเตอร์ที่ประมวลผลไม่ได้',
+			'frameInterp.error.remoteUnauthorized' => 'คอมพิวเตอร์เพิกถอนการจับคู่แล้ว กรุณาจับคู่ใหม่',
+			'frameInterp.error.remoteRejected' => 'คอมพิวเตอร์ประมวลผลวิดีโอนี้ไม่ได้',
+			'frameInterp.error.remoteCancelled' => 'ถูกยกเลิกบนคอมพิวเตอร์',
 			'frameInterp.notification.title' => 'กำลังแทรกเฟรม',
 			'frameInterp.notification.titleWithQueue' => ({required Object count}) => 'กำลังแทรกเฟรม · รอคิว ${count} รายการ',
 			'frameInterp.notification.waiting' => 'รอเริ่ม',
 			'frameInterp.component.unsupported' => 'อุปกรณ์นี้ไม่รองรับการเพิ่มเฟรม',
+			'frameInterp.remote.entry' => 'ประมวลผลเฟรมบนคอมพิวเตอร์',
+			'frameInterp.remote.title' => 'เพิ่มเฟรมผ่าน LAN',
+			'frameInterp.remote.preferRemote' => 'ใช้คอมพิวเตอร์',
+			'frameInterp.remote.unpair' => 'ยกเลิกการจับคู่',
+			'frameInterp.remote.unpairConfirm' => ({required Object name}) => 'ยกเลิกการจับคู่กับ "${name}" หรือไม่? งานเพิ่มเฟรมจะทำบนอุปกรณ์นี้',
+			'frameInterp.remote.myComputer' => 'คอมพิวเตอร์ของฉัน',
+			'frameInterp.remote.address' => 'ที่อยู่',
+			'frameInterp.remote.nearby' => 'คอมพิวเตอร์ใกล้เคียง',
+			'frameInterp.remote.manualAdd' => 'ป้อนที่อยู่',
+			'frameInterp.remote.addressHint' => 'เช่น 192.168.1.5:47821',
+			'frameInterp.remote.addressInvalid' => 'ที่อยู่ไม่ถูกต้อง',
+			'frameInterp.remote.probeFailed' => 'ไม่พบบริการเพิ่มเฟรมที่ที่อยู่นี้',
+			'frameInterp.remote.pairTooMany' => 'ลองผิดหลายครั้งเกินไป รอสักครู่แล้วใช้รหัสใหม่บนคอมพิวเตอร์',
+			'frameInterp.remote.pairUnreachable' => 'เชื่อมต่อคอมพิวเตอร์นี้ไม่ได้',
+			'frameInterp.remote.pairError' => 'จับคู่ไม่สำเร็จ',
+			'frameInterp.remote.hostTitle' => 'บริการเพิ่มเฟรมผ่าน LAN',
+			'frameInterp.remote.hostStartFailed' => ({required Object error}) => 'เริ่มบริการไม่ได้: ${error}',
+			'frameInterp.remote.pairingCode' => 'รหัสจับคู่',
+			'frameInterp.remote.firewallHint' => 'หากมือถือหาคอมพิวเตอร์นี้ไม่เจอ ให้ตรวจสอบว่าไฟร์วอลล์อนุญาตแอปนี้ หรือป้อนที่อยู่ด้านบนในมือถือ',
+			'frameInterp.remote.pairedDevices' => 'มือถือที่จับคู่แล้ว',
+			'frameInterp.remote.revoke' => 'เพิกถอน',
+			'frameInterp.remote.revokeConfirm' => ({required Object name}) => '"${name}" จะส่งงานมายังคอมพิวเตอร์นี้ไม่ได้จนกว่าจะจับคู่ใหม่',
+			'frameInterp.remote.thisDevice' => 'อุปกรณ์นี้',
+			'frameInterp.remote.online' => 'ออนไลน์',
+			'frameInterp.remote.offline' => 'เชื่อมต่อไม่ได้',
+			'frameInterp.remote.troubleshoot' => 'หาคอมพิวเตอร์ไม่เจอ?',
+			'frameInterp.remote.checkSameWifi' => 'โทรศัพท์และคอมพิวเตอร์ใช้ Wi-Fi เดียวกัน',
+			'frameInterp.remote.checkVpn' => 'ปิด VPN หรือพร็อกซีบนโทรศัพท์',
+			'frameInterp.remote.checkFirewall' => 'ไฟร์วอลล์ของคอมพิวเตอร์อนุญาตแอปนี้',
+			'frameInterp.remote.checkRouter' => 'เราเตอร์: ไม่เปิด AP isolation และไม่ใช่เครือข่ายแขก',
+			'frameInterp.remote.pairedAt' => ({required Object time}) => 'จับคู่เมื่อ ${time}',
+			'frameInterp.remote.copyAddress' => 'คัดลอกที่อยู่',
+			'frameInterp.remote.firstUseHostTitle' => 'ให้โทรศัพท์ใช้คอมพิวเตอร์เครื่องนี้แทรกเฟรมไหม',
+			'frameInterp.remote.firstUseHostBody' => 'เมื่อเปิดบริการเพิ่มเฟรมผ่าน LAN โทรศัพท์ใน Wi-Fi เดียวกันจะส่งงานแทรกเฟรมมาให้คอมพิวเตอร์เครื่องนี้ได้ เร็วกว่าทำบนโทรศัพท์มาก ปิดได้ทุกเมื่อที่ การตั้งค่า › เพิ่มเฟรมผ่าน LAN',
+			'frameInterp.remote.firstUseHostAction' => 'เปิด',
+			'frameInterp.remote.firstUseNotNow' => 'ไว้ทีหลัง',
+			'frameInterp.remote.firstUseClientTitle' => 'ใช้คอมพิวเตอร์แทรกเฟรมไหม',
+			'frameInterp.remote.firstUseClientBody' => 'การแทรกเฟรมบนโทรศัพท์ช้า วิดีโอหนึ่งเรื่องอาจใช้เวลานาน ถ้ามีคอมพิวเตอร์ที่ติดตั้งแอปนี้อยู่ใน Wi-Fi เดียวกัน ก็ให้คอมพิวเตอร์ทำแทนได้',
+			'frameInterp.remote.firstUseClientLocal' => 'ใช้โทรศัพท์นี้',
+			'frameInterp.remote.firstUseClientConnect' => 'เชื่อมต่อคอมพิวเตอร์',
+			'frameInterp.remote.checkDesktopService' => 'บนคอมพิวเตอร์ เปิดแอปนี้ ไปที่ การตั้งค่า › เพิ่มเฟรมผ่าน LAN แล้วเปิดบริการเพิ่มเฟรมผ่าน LAN',
+			'frameInterp.remote.fromDevice' => ({required Object name}) => 'จาก ${name}',
+			'frameInterp.remote.uploading' => ({required Object percent}) => 'กำลังส่งไปคอมพิวเตอร์ · ${percent}%',
+			'frameInterp.remote.queued' => ({required Object count}) => 'รอคิวบนคอมพิวเตอร์ · ข้างหน้า ${count} งาน',
+			'frameInterp.remote.remotePreparing' => 'คอมพิวเตอร์กำลังเตรียม…',
+			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => 'กำลังประมวลผลบนคอมพิวเตอร์ · ${percent}% · ${speed} fps',
+			'frameInterp.remote.downloading' => ({required Object percent}) => 'กำลังรับผลลัพธ์ · ${percent}%',
 			_ => null,
 		};
 	}

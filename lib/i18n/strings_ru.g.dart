@@ -3308,6 +3308,7 @@ class _TranslationsFrameInterpRu extends TranslationsFrameInterpEn {
 	@override late final _TranslationsFrameInterpErrorRu error = _TranslationsFrameInterpErrorRu._(_root);
 	@override late final _TranslationsFrameInterpNotificationRu notification = _TranslationsFrameInterpNotificationRu._(_root);
 	@override late final _TranslationsFrameInterpComponentRu component = _TranslationsFrameInterpComponentRu._(_root);
+	@override late final _TranslationsFrameInterpRemoteRu remote = _TranslationsFrameInterpRemoteRu._(_root);
 }
 
 // Path: common.pagination
@@ -5124,6 +5125,10 @@ class _TranslationsFrameInterpErrorRu extends TranslationsFrameInterpErrorEn {
 	@override String get finalizeFailed => 'Не удалось сохранить готовый файл';
 	@override String get sourceMissing => 'Видеофайл больше не существует';
 	@override String get backgrounded => 'Прервано: приложение ушло в фон. Запустится заново, когда вы вернётесь';
+	@override String get remoteUnreachable => 'Не удаётся подключиться к компьютеру, выполняющему интерполяцию';
+	@override String get remoteUnauthorized => 'Компьютер отозвал сопряжение. Выполните его снова.';
+	@override String get remoteRejected => 'Компьютер не смог обработать это видео';
+	@override String get remoteCancelled => 'Отменено на компьютере';
 }
 
 // Path: frameInterp.notification
@@ -5146,6 +5151,62 @@ class _TranslationsFrameInterpComponentRu extends TranslationsFrameInterpCompone
 
 	// Translations
 	@override String get unsupported => 'Интерполяция кадров недоступна на этом устройстве';
+}
+
+// Path: frameInterp.remote
+class _TranslationsFrameInterpRemoteRu extends TranslationsFrameInterpRemoteEn {
+	_TranslationsFrameInterpRemoteRu._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get entry => 'Интерполяция на компьютере';
+	@override String get title => 'Интерполяция кадров по локальной сети';
+	@override String get preferRemote => 'Использовать компьютер';
+	@override String get unpair => 'Отменить сопряжение';
+	@override String unpairConfirm({required Object name}) => 'Отменить сопряжение с «${name}»? Интерполяция будет выполняться на этом устройстве.';
+	@override String get myComputer => 'Мой компьютер';
+	@override String get address => 'Адрес';
+	@override String get nearby => 'Компьютеры рядом';
+	@override String get manualAdd => 'Ввести адрес';
+	@override String get addressHint => 'например, 192.168.1.5:47821';
+	@override String get addressInvalid => 'Неверный адрес';
+	@override String get probeFailed => 'По этому адресу сервис интерполяции не найден';
+	@override String get pairTooMany => 'Слишком много попыток. Подождите и используйте новый код с компьютера.';
+	@override String get pairUnreachable => 'Не удаётся подключиться к компьютеру';
+	@override String get pairError => 'Не удалось выполнить сопряжение';
+	@override String get hostTitle => 'Сервис интерполяции по локальной сети';
+	@override String hostStartFailed({required Object error}) => 'Не удалось запустить сервис: ${error}';
+	@override String get pairingCode => 'Код сопряжения';
+	@override String get firewallHint => 'Если телефоны не находят этот компьютер, проверьте, что брандмауэр разрешает это приложение, или введите на телефоне один из адресов выше.';
+	@override String get pairedDevices => 'Сопряжённые телефоны';
+	@override String get revoke => 'Отозвать';
+	@override String revokeConfirm({required Object name}) => '«${name}» не сможет отправлять задачи на этот компьютер, пока не выполнит сопряжение снова.';
+	@override String get thisDevice => 'Это устройство';
+	@override String get online => 'В сети';
+	@override String get offline => 'Недоступен';
+	@override String get troubleshoot => 'Не находится компьютер?';
+	@override String get checkSameWifi => 'Телефон и компьютер в одной сети Wi-Fi';
+	@override String get checkVpn => 'VPN или прокси на телефоне выключены';
+	@override String get checkFirewall => 'Брандмауэр компьютера разрешает это приложение';
+	@override String get checkRouter => 'Роутер: без изоляции AP, не гостевая сеть';
+	@override String pairedAt({required Object time}) => 'Сопряжено ${time}';
+	@override String get copyAddress => 'Скопировать адрес';
+	@override String get firstUseHostTitle => 'Разрешить телефонам использовать этот компьютер для интерполяции?';
+	@override String get firstUseHostBody => 'Со службой «Сервис интерполяции по локальной сети» телефоны в той же сети Wi-Fi смогут передавать интерполяцию этому компьютеру — намного быстрее, чем на телефоне. Выключить можно в любой момент: Настройки › Интерполяция кадров по локальной сети.';
+	@override String get firstUseHostAction => 'Включить';
+	@override String get firstUseNotNow => 'Не сейчас';
+	@override String get firstUseClientTitle => 'Интерполировать на компьютере?';
+	@override String get firstUseClientBody => 'На телефоне интерполяция идёт медленно, одно видео может занять много времени. Если в той же сети Wi-Fi есть компьютер с этим приложением, он сделает это быстрее.';
+	@override String get firstUseClientLocal => 'На этом телефоне';
+	@override String get firstUseClientConnect => 'Подключить компьютер';
+	@override String get checkDesktopService => 'На компьютере откройте это приложение, перейдите в Настройки › Интерполяция кадров по локальной сети и включите службу «Сервис интерполяции по локальной сети»';
+	@override String fromDevice({required Object name}) => 'От ${name}';
+	@override String uploading({required Object percent}) => 'Отправка на компьютер · ${percent}%';
+	@override String queued({required Object count}) => 'В очереди на компьютере · впереди ${count}';
+	@override String get remotePreparing => 'Компьютер готовится…';
+	@override String processing({required Object percent, required Object speed}) => 'Обработка на компьютере · ${percent}% · ${speed} к/с';
+	@override String downloading({required Object percent}) => 'Получение результата · ${percent}%';
 }
 
 // Path: settings.downloadSettings.pathTemplateEditor
@@ -9271,10 +9332,61 @@ extension on TranslationsRu {
 			'frameInterp.error.finalizeFailed' => 'Не удалось сохранить готовый файл',
 			'frameInterp.error.sourceMissing' => 'Видеофайл больше не существует',
 			'frameInterp.error.backgrounded' => 'Прервано: приложение ушло в фон. Запустится заново, когда вы вернётесь',
+			'frameInterp.error.remoteUnreachable' => 'Не удаётся подключиться к компьютеру, выполняющему интерполяцию',
+			'frameInterp.error.remoteUnauthorized' => 'Компьютер отозвал сопряжение. Выполните его снова.',
+			'frameInterp.error.remoteRejected' => 'Компьютер не смог обработать это видео',
+			'frameInterp.error.remoteCancelled' => 'Отменено на компьютере',
 			'frameInterp.notification.title' => 'Интерполяция кадров',
 			'frameInterp.notification.titleWithQueue' => ({required Object count}) => 'Интерполяция кадров · в очереди: ${count}',
 			'frameInterp.notification.waiting' => 'Ожидание запуска',
 			'frameInterp.component.unsupported' => 'Интерполяция кадров недоступна на этом устройстве',
+			'frameInterp.remote.entry' => 'Интерполяция на компьютере',
+			'frameInterp.remote.title' => 'Интерполяция кадров по локальной сети',
+			'frameInterp.remote.preferRemote' => 'Использовать компьютер',
+			'frameInterp.remote.unpair' => 'Отменить сопряжение',
+			'frameInterp.remote.unpairConfirm' => ({required Object name}) => 'Отменить сопряжение с «${name}»? Интерполяция будет выполняться на этом устройстве.',
+			'frameInterp.remote.myComputer' => 'Мой компьютер',
+			'frameInterp.remote.address' => 'Адрес',
+			'frameInterp.remote.nearby' => 'Компьютеры рядом',
+			'frameInterp.remote.manualAdd' => 'Ввести адрес',
+			'frameInterp.remote.addressHint' => 'например, 192.168.1.5:47821',
+			'frameInterp.remote.addressInvalid' => 'Неверный адрес',
+			'frameInterp.remote.probeFailed' => 'По этому адресу сервис интерполяции не найден',
+			'frameInterp.remote.pairTooMany' => 'Слишком много попыток. Подождите и используйте новый код с компьютера.',
+			'frameInterp.remote.pairUnreachable' => 'Не удаётся подключиться к компьютеру',
+			'frameInterp.remote.pairError' => 'Не удалось выполнить сопряжение',
+			'frameInterp.remote.hostTitle' => 'Сервис интерполяции по локальной сети',
+			'frameInterp.remote.hostStartFailed' => ({required Object error}) => 'Не удалось запустить сервис: ${error}',
+			'frameInterp.remote.pairingCode' => 'Код сопряжения',
+			'frameInterp.remote.firewallHint' => 'Если телефоны не находят этот компьютер, проверьте, что брандмауэр разрешает это приложение, или введите на телефоне один из адресов выше.',
+			'frameInterp.remote.pairedDevices' => 'Сопряжённые телефоны',
+			'frameInterp.remote.revoke' => 'Отозвать',
+			'frameInterp.remote.revokeConfirm' => ({required Object name}) => '«${name}» не сможет отправлять задачи на этот компьютер, пока не выполнит сопряжение снова.',
+			'frameInterp.remote.thisDevice' => 'Это устройство',
+			'frameInterp.remote.online' => 'В сети',
+			'frameInterp.remote.offline' => 'Недоступен',
+			'frameInterp.remote.troubleshoot' => 'Не находится компьютер?',
+			'frameInterp.remote.checkSameWifi' => 'Телефон и компьютер в одной сети Wi-Fi',
+			'frameInterp.remote.checkVpn' => 'VPN или прокси на телефоне выключены',
+			'frameInterp.remote.checkFirewall' => 'Брандмауэр компьютера разрешает это приложение',
+			'frameInterp.remote.checkRouter' => 'Роутер: без изоляции AP, не гостевая сеть',
+			'frameInterp.remote.pairedAt' => ({required Object time}) => 'Сопряжено ${time}',
+			'frameInterp.remote.copyAddress' => 'Скопировать адрес',
+			'frameInterp.remote.firstUseHostTitle' => 'Разрешить телефонам использовать этот компьютер для интерполяции?',
+			'frameInterp.remote.firstUseHostBody' => 'Со службой «Сервис интерполяции по локальной сети» телефоны в той же сети Wi-Fi смогут передавать интерполяцию этому компьютеру — намного быстрее, чем на телефоне. Выключить можно в любой момент: Настройки › Интерполяция кадров по локальной сети.',
+			'frameInterp.remote.firstUseHostAction' => 'Включить',
+			'frameInterp.remote.firstUseNotNow' => 'Не сейчас',
+			'frameInterp.remote.firstUseClientTitle' => 'Интерполировать на компьютере?',
+			'frameInterp.remote.firstUseClientBody' => 'На телефоне интерполяция идёт медленно, одно видео может занять много времени. Если в той же сети Wi-Fi есть компьютер с этим приложением, он сделает это быстрее.',
+			'frameInterp.remote.firstUseClientLocal' => 'На этом телефоне',
+			'frameInterp.remote.firstUseClientConnect' => 'Подключить компьютер',
+			'frameInterp.remote.checkDesktopService' => 'На компьютере откройте это приложение, перейдите в Настройки › Интерполяция кадров по локальной сети и включите службу «Сервис интерполяции по локальной сети»',
+			'frameInterp.remote.fromDevice' => ({required Object name}) => 'От ${name}',
+			'frameInterp.remote.uploading' => ({required Object percent}) => 'Отправка на компьютер · ${percent}%',
+			'frameInterp.remote.queued' => ({required Object count}) => 'В очереди на компьютере · впереди ${count}',
+			'frameInterp.remote.remotePreparing' => 'Компьютер готовится…',
+			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => 'Обработка на компьютере · ${percent}% · ${speed} к/с',
+			'frameInterp.remote.downloading' => ({required Object percent}) => 'Получение результата · ${percent}%',
 			_ => null,
 		};
 	}

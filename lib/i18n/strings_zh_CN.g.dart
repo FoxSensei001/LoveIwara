@@ -3308,6 +3308,7 @@ class _TranslationsFrameInterpZhCn extends TranslationsFrameInterpEn {
 	@override late final _TranslationsFrameInterpErrorZhCn error = _TranslationsFrameInterpErrorZhCn._(_root);
 	@override late final _TranslationsFrameInterpNotificationZhCn notification = _TranslationsFrameInterpNotificationZhCn._(_root);
 	@override late final _TranslationsFrameInterpComponentZhCn component = _TranslationsFrameInterpComponentZhCn._(_root);
+	@override late final _TranslationsFrameInterpRemoteZhCn remote = _TranslationsFrameInterpRemoteZhCn._(_root);
 }
 
 // Path: common.pagination
@@ -5124,6 +5125,10 @@ class _TranslationsFrameInterpErrorZhCn extends TranslationsFrameInterpErrorEn {
 	@override String get finalizeFailed => '成品文件保存失败';
 	@override String get sourceMissing => '视频文件已不存在';
 	@override String get backgrounded => '应用切到了后台，回到前台后会自动重新开始';
+	@override String get remoteUnreachable => '连不上处理补帧的电脑';
+	@override String get remoteUnauthorized => '电脑已撤销配对，请重新配对';
+	@override String get remoteRejected => '电脑没能处理这个视频';
+	@override String get remoteCancelled => '在电脑上被取消了';
 }
 
 // Path: frameInterp.notification
@@ -5146,6 +5151,62 @@ class _TranslationsFrameInterpComponentZhCn extends TranslationsFrameInterpCompo
 
 	// Translations
 	@override String get unsupported => '此设备暂不支持补帧';
+}
+
+// Path: frameInterp.remote
+class _TranslationsFrameInterpRemoteZhCn extends TranslationsFrameInterpRemoteEn {
+	_TranslationsFrameInterpRemoteZhCn._(TranslationsZhCn root) : this._root = root, super.internal(root);
+
+	final TranslationsZhCn _root; // ignore: unused_field
+
+	// Translations
+	@override String get entry => '交给电脑补帧';
+	@override String get title => '局域网补帧';
+	@override String get preferRemote => '补帧交给电脑';
+	@override String get unpair => '取消配对';
+	@override String unpairConfirm({required Object name}) => '取消与「${name}」的配对？之后的补帧会在本机处理。';
+	@override String get myComputer => '我的电脑';
+	@override String get address => '地址';
+	@override String get nearby => '附近的电脑';
+	@override String get manualAdd => '手动输入地址';
+	@override String get addressHint => '例如 192.168.1.5:47821';
+	@override String get addressInvalid => '地址格式不对';
+	@override String get probeFailed => '这个地址上没有找到补帧服务';
+	@override String get pairTooMany => '试错次数太多，请稍等片刻，用电脑上新的配对码再试';
+	@override String get pairUnreachable => '连不上这台电脑';
+	@override String get pairError => '配对失败';
+	@override String get hostTitle => '局域网补帧服务';
+	@override String hostStartFailed({required Object error}) => '服务没能启动：${error}';
+	@override String get pairingCode => '配对码';
+	@override String get firewallHint => '手机搜不到这台电脑时，检查系统防火墙是否放行了本应用，或在手机上手动输入上面的地址。';
+	@override String get pairedDevices => '已配对的手机';
+	@override String get revoke => '撤销';
+	@override String revokeConfirm({required Object name}) => '撤销后「${name}」不能再把补帧交给这台电脑，需要重新配对。';
+	@override String get thisDevice => '本机';
+	@override String get online => '在线';
+	@override String get offline => '连不上';
+	@override String get troubleshoot => '搜不到电脑？';
+	@override String get checkSameWifi => '手机和电脑连同一个 Wi-Fi';
+	@override String get checkVpn => '关掉手机上的 VPN 或代理';
+	@override String get checkFirewall => '电脑防火墙放行本应用';
+	@override String get checkRouter => '路由器没开 AP 隔离，不是访客网络';
+	@override String pairedAt({required Object time}) => '配对于 ${time}';
+	@override String get copyAddress => '复制地址';
+	@override String get firstUseHostTitle => '让手机也能用这台电脑补帧？';
+	@override String get firstUseHostBody => '打开「局域网补帧服务」后，同一 Wi-Fi 下的手机可以把补帧交给这台电脑来算，比在手机上快得多。之后可以在「设置 › 局域网补帧」里随时关掉。';
+	@override String get firstUseHostAction => '打开服务';
+	@override String get firstUseNotNow => '暂不';
+	@override String get firstUseClientTitle => '交给电脑补帧？';
+	@override String get firstUseClientBody => '在手机上补帧很慢，一段视频可能要算很久。如果同一 Wi-Fi 下有一台装了本应用的电脑，可以让它来算。';
+	@override String get firstUseClientLocal => '在手机上补帧';
+	@override String get firstUseClientConnect => '连接电脑';
+	@override String get checkDesktopService => '在电脑上打开本应用，进入「设置 › 局域网补帧」，打开「局域网补帧服务」';
+	@override String fromDevice({required Object name}) => '来自 ${name}';
+	@override String uploading({required Object percent}) => '正在传到电脑 · ${percent}%';
+	@override String queued({required Object count}) => '在电脑上排队 · 前面还有 ${count} 个';
+	@override String get remotePreparing => '电脑准备中…';
+	@override String processing({required Object percent, required Object speed}) => '电脑处理中 · ${percent}% · ${speed} 帧/秒';
+	@override String downloading({required Object percent}) => '正在取回 · ${percent}%';
 }
 
 // Path: settings.downloadSettings.pathTemplateEditor
@@ -9271,10 +9332,61 @@ extension on TranslationsZhCn {
 			'frameInterp.error.finalizeFailed' => '成品文件保存失败',
 			'frameInterp.error.sourceMissing' => '视频文件已不存在',
 			'frameInterp.error.backgrounded' => '应用切到了后台，回到前台后会自动重新开始',
+			'frameInterp.error.remoteUnreachable' => '连不上处理补帧的电脑',
+			'frameInterp.error.remoteUnauthorized' => '电脑已撤销配对，请重新配对',
+			'frameInterp.error.remoteRejected' => '电脑没能处理这个视频',
+			'frameInterp.error.remoteCancelled' => '在电脑上被取消了',
 			'frameInterp.notification.title' => '正在补帧',
 			'frameInterp.notification.titleWithQueue' => ({required Object count}) => '正在补帧 · ${count} 个排队',
 			'frameInterp.notification.waiting' => '等待开始',
 			'frameInterp.component.unsupported' => '此设备暂不支持补帧',
+			'frameInterp.remote.entry' => '交给电脑补帧',
+			'frameInterp.remote.title' => '局域网补帧',
+			'frameInterp.remote.preferRemote' => '补帧交给电脑',
+			'frameInterp.remote.unpair' => '取消配对',
+			'frameInterp.remote.unpairConfirm' => ({required Object name}) => '取消与「${name}」的配对？之后的补帧会在本机处理。',
+			'frameInterp.remote.myComputer' => '我的电脑',
+			'frameInterp.remote.address' => '地址',
+			'frameInterp.remote.nearby' => '附近的电脑',
+			'frameInterp.remote.manualAdd' => '手动输入地址',
+			'frameInterp.remote.addressHint' => '例如 192.168.1.5:47821',
+			'frameInterp.remote.addressInvalid' => '地址格式不对',
+			'frameInterp.remote.probeFailed' => '这个地址上没有找到补帧服务',
+			'frameInterp.remote.pairTooMany' => '试错次数太多，请稍等片刻，用电脑上新的配对码再试',
+			'frameInterp.remote.pairUnreachable' => '连不上这台电脑',
+			'frameInterp.remote.pairError' => '配对失败',
+			'frameInterp.remote.hostTitle' => '局域网补帧服务',
+			'frameInterp.remote.hostStartFailed' => ({required Object error}) => '服务没能启动：${error}',
+			'frameInterp.remote.pairingCode' => '配对码',
+			'frameInterp.remote.firewallHint' => '手机搜不到这台电脑时，检查系统防火墙是否放行了本应用，或在手机上手动输入上面的地址。',
+			'frameInterp.remote.pairedDevices' => '已配对的手机',
+			'frameInterp.remote.revoke' => '撤销',
+			'frameInterp.remote.revokeConfirm' => ({required Object name}) => '撤销后「${name}」不能再把补帧交给这台电脑，需要重新配对。',
+			'frameInterp.remote.thisDevice' => '本机',
+			'frameInterp.remote.online' => '在线',
+			'frameInterp.remote.offline' => '连不上',
+			'frameInterp.remote.troubleshoot' => '搜不到电脑？',
+			'frameInterp.remote.checkSameWifi' => '手机和电脑连同一个 Wi-Fi',
+			'frameInterp.remote.checkVpn' => '关掉手机上的 VPN 或代理',
+			'frameInterp.remote.checkFirewall' => '电脑防火墙放行本应用',
+			'frameInterp.remote.checkRouter' => '路由器没开 AP 隔离，不是访客网络',
+			'frameInterp.remote.pairedAt' => ({required Object time}) => '配对于 ${time}',
+			'frameInterp.remote.copyAddress' => '复制地址',
+			'frameInterp.remote.firstUseHostTitle' => '让手机也能用这台电脑补帧？',
+			'frameInterp.remote.firstUseHostBody' => '打开「局域网补帧服务」后，同一 Wi-Fi 下的手机可以把补帧交给这台电脑来算，比在手机上快得多。之后可以在「设置 › 局域网补帧」里随时关掉。',
+			'frameInterp.remote.firstUseHostAction' => '打开服务',
+			'frameInterp.remote.firstUseNotNow' => '暂不',
+			'frameInterp.remote.firstUseClientTitle' => '交给电脑补帧？',
+			'frameInterp.remote.firstUseClientBody' => '在手机上补帧很慢，一段视频可能要算很久。如果同一 Wi-Fi 下有一台装了本应用的电脑，可以让它来算。',
+			'frameInterp.remote.firstUseClientLocal' => '在手机上补帧',
+			'frameInterp.remote.firstUseClientConnect' => '连接电脑',
+			'frameInterp.remote.checkDesktopService' => '在电脑上打开本应用，进入「设置 › 局域网补帧」，打开「局域网补帧服务」',
+			'frameInterp.remote.fromDevice' => ({required Object name}) => '来自 ${name}',
+			'frameInterp.remote.uploading' => ({required Object percent}) => '正在传到电脑 · ${percent}%',
+			'frameInterp.remote.queued' => ({required Object count}) => '在电脑上排队 · 前面还有 ${count} 个',
+			'frameInterp.remote.remotePreparing' => '电脑准备中…',
+			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => '电脑处理中 · ${percent}% · ${speed} 帧/秒',
+			'frameInterp.remote.downloading' => ({required Object percent}) => '正在取回 · ${percent}%',
 			_ => null,
 		};
 	}

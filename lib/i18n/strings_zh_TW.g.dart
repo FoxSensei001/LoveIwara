@@ -3308,6 +3308,7 @@ class _TranslationsFrameInterpZhTw extends TranslationsFrameInterpEn {
 	@override late final _TranslationsFrameInterpErrorZhTw error = _TranslationsFrameInterpErrorZhTw._(_root);
 	@override late final _TranslationsFrameInterpNotificationZhTw notification = _TranslationsFrameInterpNotificationZhTw._(_root);
 	@override late final _TranslationsFrameInterpComponentZhTw component = _TranslationsFrameInterpComponentZhTw._(_root);
+	@override late final _TranslationsFrameInterpRemoteZhTw remote = _TranslationsFrameInterpRemoteZhTw._(_root);
 }
 
 // Path: common.pagination
@@ -5124,6 +5125,10 @@ class _TranslationsFrameInterpErrorZhTw extends TranslationsFrameInterpErrorEn {
 	@override String get finalizeFailed => '成品檔案儲存失敗';
 	@override String get sourceMissing => '影片檔案已不存在';
 	@override String get backgrounded => '應用程式切到了背景，回到前景後會自動重新開始';
+	@override String get remoteUnreachable => '連不上處理補幀的電腦';
+	@override String get remoteUnauthorized => '電腦已撤銷配對，請重新配對';
+	@override String get remoteRejected => '電腦沒能處理這部影片';
+	@override String get remoteCancelled => '在電腦上被取消了';
 }
 
 // Path: frameInterp.notification
@@ -5146,6 +5151,62 @@ class _TranslationsFrameInterpComponentZhTw extends TranslationsFrameInterpCompo
 
 	// Translations
 	@override String get unsupported => '此裝置暫不支援補幀';
+}
+
+// Path: frameInterp.remote
+class _TranslationsFrameInterpRemoteZhTw extends TranslationsFrameInterpRemoteEn {
+	_TranslationsFrameInterpRemoteZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get entry => '交給電腦補幀';
+	@override String get title => '區域網路補幀';
+	@override String get preferRemote => '補幀交給電腦';
+	@override String get unpair => '取消配對';
+	@override String unpairConfirm({required Object name}) => '取消與「${name}」的配對？之後的補幀會在本機處理。';
+	@override String get myComputer => '我的電腦';
+	@override String get address => '位址';
+	@override String get nearby => '附近的電腦';
+	@override String get manualAdd => '手動輸入位址';
+	@override String get addressHint => '例如 192.168.1.5:47821';
+	@override String get addressInvalid => '位址格式不對';
+	@override String get probeFailed => '這個位址上沒有找到補幀服務';
+	@override String get pairTooMany => '嘗試次數太多，請稍等片刻，用電腦上新的配對碼再試';
+	@override String get pairUnreachable => '連不上這台電腦';
+	@override String get pairError => '配對失敗';
+	@override String get hostTitle => '區域網路補幀服務';
+	@override String hostStartFailed({required Object error}) => '服務沒能啟動：${error}';
+	@override String get pairingCode => '配對碼';
+	@override String get firewallHint => '手機搜不到這台電腦時，檢查系統防火牆是否放行了本應用，或在手機上手動輸入上面的位址。';
+	@override String get pairedDevices => '已配對的手機';
+	@override String get revoke => '撤銷';
+	@override String revokeConfirm({required Object name}) => '撤銷後「${name}」不能再把補幀交給這台電腦，需要重新配對。';
+	@override String get thisDevice => '本機';
+	@override String get online => '線上';
+	@override String get offline => '連不上';
+	@override String get troubleshoot => '搜不到電腦？';
+	@override String get checkSameWifi => '手機和電腦連同一個 Wi-Fi';
+	@override String get checkVpn => '關掉手機上的 VPN 或代理';
+	@override String get checkFirewall => '電腦防火牆放行本應用';
+	@override String get checkRouter => '路由器沒開 AP 隔離，不是訪客網路';
+	@override String pairedAt({required Object time}) => '配對於 ${time}';
+	@override String get copyAddress => '複製位址';
+	@override String get firstUseHostTitle => '讓手機也能用這台電腦補幀？';
+	@override String get firstUseHostBody => '開啟「區域網路補幀服務」後，同一 Wi-Fi 下的手機可以把補幀交給這台電腦來算，比在手機上快得多。之後可以在「設定 › 區域網路補幀」裡隨時關閉。';
+	@override String get firstUseHostAction => '開啟服務';
+	@override String get firstUseNotNow => '暫不';
+	@override String get firstUseClientTitle => '交給電腦補幀？';
+	@override String get firstUseClientBody => '在手機上補幀很慢，一段影片可能要算很久。如果同一 Wi-Fi 下有一台裝了本應用的電腦，可以讓它來算。';
+	@override String get firstUseClientLocal => '在手機上補幀';
+	@override String get firstUseClientConnect => '連接電腦';
+	@override String get checkDesktopService => '在電腦上開啟本應用，進入「設定 › 區域網路補幀」，開啟「區域網路補幀服務」';
+	@override String fromDevice({required Object name}) => '來自 ${name}';
+	@override String uploading({required Object percent}) => '正在傳到電腦 · ${percent}%';
+	@override String queued({required Object count}) => '在電腦上排隊 · 前面還有 ${count} 個';
+	@override String get remotePreparing => '電腦準備中…';
+	@override String processing({required Object percent, required Object speed}) => '電腦處理中 · ${percent}% · ${speed} 幀/秒';
+	@override String downloading({required Object percent}) => '正在取回 · ${percent}%';
 }
 
 // Path: settings.downloadSettings.pathTemplateEditor
@@ -9271,10 +9332,61 @@ extension on TranslationsZhTw {
 			'frameInterp.error.finalizeFailed' => '成品檔案儲存失敗',
 			'frameInterp.error.sourceMissing' => '影片檔案已不存在',
 			'frameInterp.error.backgrounded' => '應用程式切到了背景，回到前景後會自動重新開始',
+			'frameInterp.error.remoteUnreachable' => '連不上處理補幀的電腦',
+			'frameInterp.error.remoteUnauthorized' => '電腦已撤銷配對，請重新配對',
+			'frameInterp.error.remoteRejected' => '電腦沒能處理這部影片',
+			'frameInterp.error.remoteCancelled' => '在電腦上被取消了',
 			'frameInterp.notification.title' => '正在補幀',
 			'frameInterp.notification.titleWithQueue' => ({required Object count}) => '正在補幀 · ${count} 個排隊',
 			'frameInterp.notification.waiting' => '等待開始',
 			'frameInterp.component.unsupported' => '此裝置暫不支援補幀',
+			'frameInterp.remote.entry' => '交給電腦補幀',
+			'frameInterp.remote.title' => '區域網路補幀',
+			'frameInterp.remote.preferRemote' => '補幀交給電腦',
+			'frameInterp.remote.unpair' => '取消配對',
+			'frameInterp.remote.unpairConfirm' => ({required Object name}) => '取消與「${name}」的配對？之後的補幀會在本機處理。',
+			'frameInterp.remote.myComputer' => '我的電腦',
+			'frameInterp.remote.address' => '位址',
+			'frameInterp.remote.nearby' => '附近的電腦',
+			'frameInterp.remote.manualAdd' => '手動輸入位址',
+			'frameInterp.remote.addressHint' => '例如 192.168.1.5:47821',
+			'frameInterp.remote.addressInvalid' => '位址格式不對',
+			'frameInterp.remote.probeFailed' => '這個位址上沒有找到補幀服務',
+			'frameInterp.remote.pairTooMany' => '嘗試次數太多，請稍等片刻，用電腦上新的配對碼再試',
+			'frameInterp.remote.pairUnreachable' => '連不上這台電腦',
+			'frameInterp.remote.pairError' => '配對失敗',
+			'frameInterp.remote.hostTitle' => '區域網路補幀服務',
+			'frameInterp.remote.hostStartFailed' => ({required Object error}) => '服務沒能啟動：${error}',
+			'frameInterp.remote.pairingCode' => '配對碼',
+			'frameInterp.remote.firewallHint' => '手機搜不到這台電腦時，檢查系統防火牆是否放行了本應用，或在手機上手動輸入上面的位址。',
+			'frameInterp.remote.pairedDevices' => '已配對的手機',
+			'frameInterp.remote.revoke' => '撤銷',
+			'frameInterp.remote.revokeConfirm' => ({required Object name}) => '撤銷後「${name}」不能再把補幀交給這台電腦，需要重新配對。',
+			'frameInterp.remote.thisDevice' => '本機',
+			'frameInterp.remote.online' => '線上',
+			'frameInterp.remote.offline' => '連不上',
+			'frameInterp.remote.troubleshoot' => '搜不到電腦？',
+			'frameInterp.remote.checkSameWifi' => '手機和電腦連同一個 Wi-Fi',
+			'frameInterp.remote.checkVpn' => '關掉手機上的 VPN 或代理',
+			'frameInterp.remote.checkFirewall' => '電腦防火牆放行本應用',
+			'frameInterp.remote.checkRouter' => '路由器沒開 AP 隔離，不是訪客網路',
+			'frameInterp.remote.pairedAt' => ({required Object time}) => '配對於 ${time}',
+			'frameInterp.remote.copyAddress' => '複製位址',
+			'frameInterp.remote.firstUseHostTitle' => '讓手機也能用這台電腦補幀？',
+			'frameInterp.remote.firstUseHostBody' => '開啟「區域網路補幀服務」後，同一 Wi-Fi 下的手機可以把補幀交給這台電腦來算，比在手機上快得多。之後可以在「設定 › 區域網路補幀」裡隨時關閉。',
+			'frameInterp.remote.firstUseHostAction' => '開啟服務',
+			'frameInterp.remote.firstUseNotNow' => '暫不',
+			'frameInterp.remote.firstUseClientTitle' => '交給電腦補幀？',
+			'frameInterp.remote.firstUseClientBody' => '在手機上補幀很慢，一段影片可能要算很久。如果同一 Wi-Fi 下有一台裝了本應用的電腦，可以讓它來算。',
+			'frameInterp.remote.firstUseClientLocal' => '在手機上補幀',
+			'frameInterp.remote.firstUseClientConnect' => '連接電腦',
+			'frameInterp.remote.checkDesktopService' => '在電腦上開啟本應用，進入「設定 › 區域網路補幀」，開啟「區域網路補幀服務」',
+			'frameInterp.remote.fromDevice' => ({required Object name}) => '來自 ${name}',
+			'frameInterp.remote.uploading' => ({required Object percent}) => '正在傳到電腦 · ${percent}%',
+			'frameInterp.remote.queued' => ({required Object count}) => '在電腦上排隊 · 前面還有 ${count} 個',
+			'frameInterp.remote.remotePreparing' => '電腦準備中…',
+			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => '電腦處理中 · ${percent}% · ${speed} 幀/秒',
+			'frameInterp.remote.downloading' => ({required Object percent}) => '正在取回 · ${percent}%',
 			_ => null,
 		};
 	}

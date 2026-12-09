@@ -3308,6 +3308,7 @@ class _TranslationsFrameInterpVi extends TranslationsFrameInterpEn {
 	@override late final _TranslationsFrameInterpErrorVi error = _TranslationsFrameInterpErrorVi._(_root);
 	@override late final _TranslationsFrameInterpNotificationVi notification = _TranslationsFrameInterpNotificationVi._(_root);
 	@override late final _TranslationsFrameInterpComponentVi component = _TranslationsFrameInterpComponentVi._(_root);
+	@override late final _TranslationsFrameInterpRemoteVi remote = _TranslationsFrameInterpRemoteVi._(_root);
 }
 
 // Path: common.pagination
@@ -5124,6 +5125,10 @@ class _TranslationsFrameInterpErrorVi extends TranslationsFrameInterpErrorEn {
 	@override String get finalizeFailed => 'Không lưu được tệp thành phẩm';
 	@override String get sourceMissing => 'Tệp video không còn tồn tại';
 	@override String get backgrounded => 'Bị dừng vì ứng dụng chuyển sang nền; sẽ chạy lại khi bạn quay lại';
+	@override String get remoteUnreachable => 'Không kết nối được máy tính đang nội suy';
+	@override String get remoteUnauthorized => 'Máy tính đã thu hồi ghép đôi. Hãy ghép đôi lại.';
+	@override String get remoteRejected => 'Máy tính không xử lý được video này';
+	@override String get remoteCancelled => 'Đã bị hủy trên máy tính';
 }
 
 // Path: frameInterp.notification
@@ -5146,6 +5151,62 @@ class _TranslationsFrameInterpComponentVi extends TranslationsFrameInterpCompone
 
 	// Translations
 	@override String get unsupported => 'Thiết bị này không hỗ trợ nội suy khung hình';
+}
+
+// Path: frameInterp.remote
+class _TranslationsFrameInterpRemoteVi extends TranslationsFrameInterpRemoteEn {
+	_TranslationsFrameInterpRemoteVi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get entry => 'Nội suy khung hình trên máy tính';
+	@override String get title => 'Nội suy khung hình qua LAN';
+	@override String get preferRemote => 'Dùng máy tính';
+	@override String get unpair => 'Hủy ghép đôi';
+	@override String unpairConfirm({required Object name}) => 'Hủy ghép đôi với "${name}"? Nội suy sẽ chạy trên thiết bị này.';
+	@override String get myComputer => 'Máy tính của tôi';
+	@override String get address => 'Địa chỉ';
+	@override String get nearby => 'Máy tính lân cận';
+	@override String get manualAdd => 'Nhập địa chỉ';
+	@override String get addressHint => 'vd. 192.168.1.5:47821';
+	@override String get addressInvalid => 'Địa chỉ không hợp lệ';
+	@override String get probeFailed => 'Không tìm thấy dịch vụ nội suy ở địa chỉ này';
+	@override String get pairTooMany => 'Thử quá nhiều lần. Đợi một lát rồi dùng mã mới trên máy tính.';
+	@override String get pairUnreachable => 'Không kết nối được máy tính này';
+	@override String get pairError => 'Ghép đôi thất bại';
+	@override String get hostTitle => 'Dịch vụ nội suy qua LAN';
+	@override String hostStartFailed({required Object error}) => 'Không khởi động được dịch vụ: ${error}';
+	@override String get pairingCode => 'Mã ghép đôi';
+	@override String get firewallHint => 'Nếu điện thoại không tìm thấy máy tính này, hãy kiểm tra tường lửa có cho phép ứng dụng không, hoặc nhập một địa chỉ ở trên vào điện thoại.';
+	@override String get pairedDevices => 'Điện thoại đã ghép đôi';
+	@override String get revoke => 'Thu hồi';
+	@override String revokeConfirm({required Object name}) => '"${name}" sẽ không gửi tác vụ tới máy tính này được nữa cho tới khi ghép đôi lại.';
+	@override String get thisDevice => 'Thiết bị này';
+	@override String get online => 'Trực tuyến';
+	@override String get offline => 'Không kết nối được';
+	@override String get troubleshoot => 'Không tìm thấy máy tính?';
+	@override String get checkSameWifi => 'Điện thoại và máy tính cùng một Wi-Fi';
+	@override String get checkVpn => 'Tắt VPN hoặc proxy trên điện thoại';
+	@override String get checkFirewall => 'Tường lửa máy tính cho phép ứng dụng này';
+	@override String get checkRouter => 'Router: không bật cách ly AP, không phải mạng khách';
+	@override String pairedAt({required Object time}) => 'Đã ghép nối ${time}';
+	@override String get copyAddress => 'Sao chép địa chỉ';
+	@override String get firstUseHostTitle => 'Cho điện thoại dùng máy tính này để nội suy?';
+	@override String get firstUseHostBody => 'Khi bật Dịch vụ nội suy qua LAN, điện thoại cùng Wi-Fi có thể giao việc nội suy cho máy tính này, nhanh hơn nhiều so với làm trên điện thoại. Có thể tắt bất cứ lúc nào trong Cài đặt › Nội suy khung hình qua LAN.';
+	@override String get firstUseHostAction => 'Bật';
+	@override String get firstUseNotNow => 'Để sau';
+	@override String get firstUseClientTitle => 'Dùng máy tính để nội suy?';
+	@override String get firstUseClientBody => 'Nội suy trên điện thoại rất chậm, một video có thể mất nhiều thời gian. Nếu có máy tính cùng Wi-Fi cài ứng dụng này, máy tính có thể làm thay.';
+	@override String get firstUseClientLocal => 'Dùng điện thoại này';
+	@override String get firstUseClientConnect => 'Kết nối máy tính';
+	@override String get checkDesktopService => 'Trên máy tính, mở ứng dụng này, vào Cài đặt › Nội suy khung hình qua LAN và bật Dịch vụ nội suy qua LAN';
+	@override String fromDevice({required Object name}) => 'Từ ${name}';
+	@override String uploading({required Object percent}) => 'Đang gửi sang máy tính · ${percent}%';
+	@override String queued({required Object count}) => 'Đang chờ trên máy tính · còn ${count} phía trước';
+	@override String get remotePreparing => 'Máy tính đang chuẩn bị…';
+	@override String processing({required Object percent, required Object speed}) => 'Đang xử lý trên máy tính · ${percent}% · ${speed} fps';
+	@override String downloading({required Object percent}) => 'Đang nhận kết quả · ${percent}%';
 }
 
 // Path: settings.downloadSettings.pathTemplateEditor
@@ -9271,10 +9332,61 @@ extension on TranslationsVi {
 			'frameInterp.error.finalizeFailed' => 'Không lưu được tệp thành phẩm',
 			'frameInterp.error.sourceMissing' => 'Tệp video không còn tồn tại',
 			'frameInterp.error.backgrounded' => 'Bị dừng vì ứng dụng chuyển sang nền; sẽ chạy lại khi bạn quay lại',
+			'frameInterp.error.remoteUnreachable' => 'Không kết nối được máy tính đang nội suy',
+			'frameInterp.error.remoteUnauthorized' => 'Máy tính đã thu hồi ghép đôi. Hãy ghép đôi lại.',
+			'frameInterp.error.remoteRejected' => 'Máy tính không xử lý được video này',
+			'frameInterp.error.remoteCancelled' => 'Đã bị hủy trên máy tính',
 			'frameInterp.notification.title' => 'Đang nội suy khung hình',
 			'frameInterp.notification.titleWithQueue' => ({required Object count}) => 'Đang nội suy khung hình · ${count} đang chờ',
 			'frameInterp.notification.waiting' => 'Đang chờ bắt đầu',
 			'frameInterp.component.unsupported' => 'Thiết bị này không hỗ trợ nội suy khung hình',
+			'frameInterp.remote.entry' => 'Nội suy khung hình trên máy tính',
+			'frameInterp.remote.title' => 'Nội suy khung hình qua LAN',
+			'frameInterp.remote.preferRemote' => 'Dùng máy tính',
+			'frameInterp.remote.unpair' => 'Hủy ghép đôi',
+			'frameInterp.remote.unpairConfirm' => ({required Object name}) => 'Hủy ghép đôi với "${name}"? Nội suy sẽ chạy trên thiết bị này.',
+			'frameInterp.remote.myComputer' => 'Máy tính của tôi',
+			'frameInterp.remote.address' => 'Địa chỉ',
+			'frameInterp.remote.nearby' => 'Máy tính lân cận',
+			'frameInterp.remote.manualAdd' => 'Nhập địa chỉ',
+			'frameInterp.remote.addressHint' => 'vd. 192.168.1.5:47821',
+			'frameInterp.remote.addressInvalid' => 'Địa chỉ không hợp lệ',
+			'frameInterp.remote.probeFailed' => 'Không tìm thấy dịch vụ nội suy ở địa chỉ này',
+			'frameInterp.remote.pairTooMany' => 'Thử quá nhiều lần. Đợi một lát rồi dùng mã mới trên máy tính.',
+			'frameInterp.remote.pairUnreachable' => 'Không kết nối được máy tính này',
+			'frameInterp.remote.pairError' => 'Ghép đôi thất bại',
+			'frameInterp.remote.hostTitle' => 'Dịch vụ nội suy qua LAN',
+			'frameInterp.remote.hostStartFailed' => ({required Object error}) => 'Không khởi động được dịch vụ: ${error}',
+			'frameInterp.remote.pairingCode' => 'Mã ghép đôi',
+			'frameInterp.remote.firewallHint' => 'Nếu điện thoại không tìm thấy máy tính này, hãy kiểm tra tường lửa có cho phép ứng dụng không, hoặc nhập một địa chỉ ở trên vào điện thoại.',
+			'frameInterp.remote.pairedDevices' => 'Điện thoại đã ghép đôi',
+			'frameInterp.remote.revoke' => 'Thu hồi',
+			'frameInterp.remote.revokeConfirm' => ({required Object name}) => '"${name}" sẽ không gửi tác vụ tới máy tính này được nữa cho tới khi ghép đôi lại.',
+			'frameInterp.remote.thisDevice' => 'Thiết bị này',
+			'frameInterp.remote.online' => 'Trực tuyến',
+			'frameInterp.remote.offline' => 'Không kết nối được',
+			'frameInterp.remote.troubleshoot' => 'Không tìm thấy máy tính?',
+			'frameInterp.remote.checkSameWifi' => 'Điện thoại và máy tính cùng một Wi-Fi',
+			'frameInterp.remote.checkVpn' => 'Tắt VPN hoặc proxy trên điện thoại',
+			'frameInterp.remote.checkFirewall' => 'Tường lửa máy tính cho phép ứng dụng này',
+			'frameInterp.remote.checkRouter' => 'Router: không bật cách ly AP, không phải mạng khách',
+			'frameInterp.remote.pairedAt' => ({required Object time}) => 'Đã ghép nối ${time}',
+			'frameInterp.remote.copyAddress' => 'Sao chép địa chỉ',
+			'frameInterp.remote.firstUseHostTitle' => 'Cho điện thoại dùng máy tính này để nội suy?',
+			'frameInterp.remote.firstUseHostBody' => 'Khi bật Dịch vụ nội suy qua LAN, điện thoại cùng Wi-Fi có thể giao việc nội suy cho máy tính này, nhanh hơn nhiều so với làm trên điện thoại. Có thể tắt bất cứ lúc nào trong Cài đặt › Nội suy khung hình qua LAN.',
+			'frameInterp.remote.firstUseHostAction' => 'Bật',
+			'frameInterp.remote.firstUseNotNow' => 'Để sau',
+			'frameInterp.remote.firstUseClientTitle' => 'Dùng máy tính để nội suy?',
+			'frameInterp.remote.firstUseClientBody' => 'Nội suy trên điện thoại rất chậm, một video có thể mất nhiều thời gian. Nếu có máy tính cùng Wi-Fi cài ứng dụng này, máy tính có thể làm thay.',
+			'frameInterp.remote.firstUseClientLocal' => 'Dùng điện thoại này',
+			'frameInterp.remote.firstUseClientConnect' => 'Kết nối máy tính',
+			'frameInterp.remote.checkDesktopService' => 'Trên máy tính, mở ứng dụng này, vào Cài đặt › Nội suy khung hình qua LAN và bật Dịch vụ nội suy qua LAN',
+			'frameInterp.remote.fromDevice' => ({required Object name}) => 'Từ ${name}',
+			'frameInterp.remote.uploading' => ({required Object percent}) => 'Đang gửi sang máy tính · ${percent}%',
+			'frameInterp.remote.queued' => ({required Object count}) => 'Đang chờ trên máy tính · còn ${count} phía trước',
+			'frameInterp.remote.remotePreparing' => 'Máy tính đang chuẩn bị…',
+			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => 'Đang xử lý trên máy tính · ${percent}% · ${speed} fps',
+			'frameInterp.remote.downloading' => ({required Object percent}) => 'Đang nhận kết quả · ${percent}%',
 			_ => null,
 		};
 	}

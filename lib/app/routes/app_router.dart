@@ -56,6 +56,7 @@ import 'package:i_iwara/app/ui/pages/settings/history_update_logs_page.dart';
 import 'package:i_iwara/app/ui/pages/settings/log_viewer_page.dart';
 import 'package:i_iwara/app/ui/pages/settings/widgets/deeplx_translation_setting_widget.dart';
 import 'package:i_iwara/app/ui/pages/download/download_task_list_page.dart';
+import 'package:i_iwara/app/ui/pages/frame_interp/frame_interp_remote_page.dart';
 import 'package:i_iwara/app/ui/pages/frame_interp/frame_interp_task_list_page.dart';
 import 'package:i_iwara/app/ui/pages/local_media/downloaded_gallery_browse_page.dart';
 import 'package:i_iwara/app/ui/pages/local_media/local_folder_browse_page.dart';
@@ -792,6 +793,12 @@ final GoRouter appRouter = GoRouter(
           path: '/frame_interp_task_list',
           name: 'frame_interp_task_list',
           builder: (context, state) => const FrameInterpTaskListPage(),
+        ),
+        // 局域网补帧（电脑：开放服务；手机：交给电脑）
+        GoRoute(
+          path: '/frame_interp_remote',
+          name: 'frame_interp_remote',
+          builder: (context, state) => const FrameInterpRemotePage(),
         ),
 
         // 图集下载任务详情

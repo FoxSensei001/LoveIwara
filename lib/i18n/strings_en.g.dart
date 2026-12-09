@@ -8421,6 +8421,7 @@ class TranslationsFrameInterpEn {
 	late final TranslationsFrameInterpErrorEn error = TranslationsFrameInterpErrorEn.internal(_root);
 	late final TranslationsFrameInterpNotificationEn notification = TranslationsFrameInterpNotificationEn.internal(_root);
 	late final TranslationsFrameInterpComponentEn component = TranslationsFrameInterpComponentEn.internal(_root);
+	late final TranslationsFrameInterpRemoteEn remote = TranslationsFrameInterpRemoteEn.internal(_root);
 }
 
 // Path: common.pagination
@@ -12695,6 +12696,18 @@ class TranslationsFrameInterpErrorEn {
 
 	/// en: 'Stopped because the app went to the background; restarts when you come back'
 	String get backgrounded => 'Stopped because the app went to the background; restarts when you come back';
+
+	/// en: 'Can't reach the computer doing the interpolation'
+	String get remoteUnreachable => 'Can\'t reach the computer doing the interpolation';
+
+	/// en: 'The computer revoked the pairing. Pair again.'
+	String get remoteUnauthorized => 'The computer revoked the pairing. Pair again.';
+
+	/// en: 'The computer couldn't process this video'
+	String get remoteRejected => 'The computer couldn\'t process this video';
+
+	/// en: 'Cancelled on the computer'
+	String get remoteCancelled => 'Cancelled on the computer';
 }
 
 // Path: frameInterp.notification
@@ -12725,6 +12738,156 @@ class TranslationsFrameInterpComponentEn {
 
 	/// en: 'Frame interpolation is not available on this device'
 	String get unsupported => 'Frame interpolation is not available on this device';
+}
+
+// Path: frameInterp.remote
+class TranslationsFrameInterpRemoteEn {
+	TranslationsFrameInterpRemoteEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Interpolate on a computer'
+	String get entry => 'Interpolate on a computer';
+
+	/// en: 'LAN frame interpolation'
+	String get title => 'LAN frame interpolation';
+
+	/// en: 'Use the computer'
+	String get preferRemote => 'Use the computer';
+
+	/// en: 'Unpair'
+	String get unpair => 'Unpair';
+
+	/// en: 'Unpair from "${name}"? Interpolation will run on this device.'
+	String unpairConfirm({required Object name}) => 'Unpair from "${name}"? Interpolation will run on this device.';
+
+	/// en: 'My computer'
+	String get myComputer => 'My computer';
+
+	/// en: 'Address'
+	String get address => 'Address';
+
+	/// en: 'Computers nearby'
+	String get nearby => 'Computers nearby';
+
+	/// en: 'Enter address'
+	String get manualAdd => 'Enter address';
+
+	/// en: 'e.g. 192.168.1.5:47821'
+	String get addressHint => 'e.g. 192.168.1.5:47821';
+
+	/// en: 'Invalid address'
+	String get addressInvalid => 'Invalid address';
+
+	/// en: 'No interpolation service found at this address'
+	String get probeFailed => 'No interpolation service found at this address';
+
+	/// en: 'Too many attempts. Wait a moment and use the new code shown on the computer.'
+	String get pairTooMany => 'Too many attempts. Wait a moment and use the new code shown on the computer.';
+
+	/// en: 'Can't reach this computer'
+	String get pairUnreachable => 'Can\'t reach this computer';
+
+	/// en: 'Pairing failed'
+	String get pairError => 'Pairing failed';
+
+	/// en: 'LAN frame interpolation service'
+	String get hostTitle => 'LAN frame interpolation service';
+
+	/// en: 'The service couldn't start: ${error}'
+	String hostStartFailed({required Object error}) => 'The service couldn\'t start: ${error}';
+
+	/// en: 'Pairing code'
+	String get pairingCode => 'Pairing code';
+
+	/// en: 'If phones can't find this computer, check that the system firewall allows this app, or enter one of the addresses above on the phone.'
+	String get firewallHint => 'If phones can\'t find this computer, check that the system firewall allows this app, or enter one of the addresses above on the phone.';
+
+	/// en: 'Paired phones'
+	String get pairedDevices => 'Paired phones';
+
+	/// en: 'Revoke'
+	String get revoke => 'Revoke';
+
+	/// en: '"${name}" will no longer be able to send interpolation tasks to this computer until it pairs again.'
+	String revokeConfirm({required Object name}) => '"${name}" will no longer be able to send interpolation tasks to this computer until it pairs again.';
+
+	/// en: 'This device'
+	String get thisDevice => 'This device';
+
+	/// en: 'Online'
+	String get online => 'Online';
+
+	/// en: 'Unreachable'
+	String get offline => 'Unreachable';
+
+	/// en: 'Can't find your computer?'
+	String get troubleshoot => 'Can\'t find your computer?';
+
+	/// en: 'Phone and computer on the same Wi-Fi'
+	String get checkSameWifi => 'Phone and computer on the same Wi-Fi';
+
+	/// en: 'VPN or proxy off on the phone'
+	String get checkVpn => 'VPN or proxy off on the phone';
+
+	/// en: 'Computer firewall allows this app'
+	String get checkFirewall => 'Computer firewall allows this app';
+
+	/// en: 'Router: no AP isolation, not a guest network'
+	String get checkRouter => 'Router: no AP isolation, not a guest network';
+
+	/// en: 'Paired ${time}'
+	String pairedAt({required Object time}) => 'Paired ${time}';
+
+	/// en: 'Copy address'
+	String get copyAddress => 'Copy address';
+
+	/// en: 'Let phones use this computer for interpolation?'
+	String get firstUseHostTitle => 'Let phones use this computer for interpolation?';
+
+	/// en: 'With LAN frame interpolation service on, phones on the same Wi-Fi can hand interpolation to this computer, which is much faster than doing it on the phone. You can turn it off anytime in Settings › LAN frame interpolation.'
+	String get firstUseHostBody => 'With LAN frame interpolation service on, phones on the same Wi-Fi can hand interpolation to this computer, which is much faster than doing it on the phone. You can turn it off anytime in Settings › LAN frame interpolation.';
+
+	/// en: 'Turn on'
+	String get firstUseHostAction => 'Turn on';
+
+	/// en: 'Not now'
+	String get firstUseNotNow => 'Not now';
+
+	/// en: 'Use a computer for interpolation?'
+	String get firstUseClientTitle => 'Use a computer for interpolation?';
+
+	/// en: 'Interpolating on a phone is slow, and one video can take a long time. If a computer on the same Wi-Fi has this app, it can do the work instead.'
+	String get firstUseClientBody => 'Interpolating on a phone is slow, and one video can take a long time. If a computer on the same Wi-Fi has this app, it can do the work instead.';
+
+	/// en: 'Use this phone'
+	String get firstUseClientLocal => 'Use this phone';
+
+	/// en: 'Connect a computer'
+	String get firstUseClientConnect => 'Connect a computer';
+
+	/// en: 'On the computer, open this app, go to Settings › LAN frame interpolation and turn on LAN frame interpolation service'
+	String get checkDesktopService => 'On the computer, open this app, go to Settings › LAN frame interpolation and turn on LAN frame interpolation service';
+
+	/// en: 'From ${name}'
+	String fromDevice({required Object name}) => 'From ${name}';
+
+	/// en: 'Sending to computer · ${percent}%'
+	String uploading({required Object percent}) => 'Sending to computer · ${percent}%';
+
+	/// en: 'Queued on computer · ${count} ahead'
+	String queued({required Object count}) => 'Queued on computer · ${count} ahead';
+
+	/// en: 'Computer is getting ready…'
+	String get remotePreparing => 'Computer is getting ready…';
+
+	/// en: 'Processing on computer · ${percent}% · ${speed} fps'
+	String processing({required Object percent, required Object speed}) => 'Processing on computer · ${percent}% · ${speed} fps';
+
+	/// en: 'Fetching result · ${percent}%'
+	String downloading({required Object percent}) => 'Fetching result · ${percent}%';
 }
 
 // Path: settings.downloadSettings.pathTemplateEditor
@@ -17135,10 +17298,61 @@ extension on Translations {
 			'frameInterp.error.finalizeFailed' => 'Couldn\'t save the finished file',
 			'frameInterp.error.sourceMissing' => 'The video file no longer exists',
 			'frameInterp.error.backgrounded' => 'Stopped because the app went to the background; restarts when you come back',
+			'frameInterp.error.remoteUnreachable' => 'Can\'t reach the computer doing the interpolation',
+			'frameInterp.error.remoteUnauthorized' => 'The computer revoked the pairing. Pair again.',
+			'frameInterp.error.remoteRejected' => 'The computer couldn\'t process this video',
+			'frameInterp.error.remoteCancelled' => 'Cancelled on the computer',
 			'frameInterp.notification.title' => 'Interpolating frames',
 			'frameInterp.notification.titleWithQueue' => ({required Object count}) => 'Interpolating frames · ${count} queued',
 			'frameInterp.notification.waiting' => 'Waiting to start',
 			'frameInterp.component.unsupported' => 'Frame interpolation is not available on this device',
+			'frameInterp.remote.entry' => 'Interpolate on a computer',
+			'frameInterp.remote.title' => 'LAN frame interpolation',
+			'frameInterp.remote.preferRemote' => 'Use the computer',
+			'frameInterp.remote.unpair' => 'Unpair',
+			'frameInterp.remote.unpairConfirm' => ({required Object name}) => 'Unpair from "${name}"? Interpolation will run on this device.',
+			'frameInterp.remote.myComputer' => 'My computer',
+			'frameInterp.remote.address' => 'Address',
+			'frameInterp.remote.nearby' => 'Computers nearby',
+			'frameInterp.remote.manualAdd' => 'Enter address',
+			'frameInterp.remote.addressHint' => 'e.g. 192.168.1.5:47821',
+			'frameInterp.remote.addressInvalid' => 'Invalid address',
+			'frameInterp.remote.probeFailed' => 'No interpolation service found at this address',
+			'frameInterp.remote.pairTooMany' => 'Too many attempts. Wait a moment and use the new code shown on the computer.',
+			'frameInterp.remote.pairUnreachable' => 'Can\'t reach this computer',
+			'frameInterp.remote.pairError' => 'Pairing failed',
+			'frameInterp.remote.hostTitle' => 'LAN frame interpolation service',
+			'frameInterp.remote.hostStartFailed' => ({required Object error}) => 'The service couldn\'t start: ${error}',
+			'frameInterp.remote.pairingCode' => 'Pairing code',
+			'frameInterp.remote.firewallHint' => 'If phones can\'t find this computer, check that the system firewall allows this app, or enter one of the addresses above on the phone.',
+			'frameInterp.remote.pairedDevices' => 'Paired phones',
+			'frameInterp.remote.revoke' => 'Revoke',
+			'frameInterp.remote.revokeConfirm' => ({required Object name}) => '"${name}" will no longer be able to send interpolation tasks to this computer until it pairs again.',
+			'frameInterp.remote.thisDevice' => 'This device',
+			'frameInterp.remote.online' => 'Online',
+			'frameInterp.remote.offline' => 'Unreachable',
+			'frameInterp.remote.troubleshoot' => 'Can\'t find your computer?',
+			'frameInterp.remote.checkSameWifi' => 'Phone and computer on the same Wi-Fi',
+			'frameInterp.remote.checkVpn' => 'VPN or proxy off on the phone',
+			'frameInterp.remote.checkFirewall' => 'Computer firewall allows this app',
+			'frameInterp.remote.checkRouter' => 'Router: no AP isolation, not a guest network',
+			'frameInterp.remote.pairedAt' => ({required Object time}) => 'Paired ${time}',
+			'frameInterp.remote.copyAddress' => 'Copy address',
+			'frameInterp.remote.firstUseHostTitle' => 'Let phones use this computer for interpolation?',
+			'frameInterp.remote.firstUseHostBody' => 'With LAN frame interpolation service on, phones on the same Wi-Fi can hand interpolation to this computer, which is much faster than doing it on the phone. You can turn it off anytime in Settings › LAN frame interpolation.',
+			'frameInterp.remote.firstUseHostAction' => 'Turn on',
+			'frameInterp.remote.firstUseNotNow' => 'Not now',
+			'frameInterp.remote.firstUseClientTitle' => 'Use a computer for interpolation?',
+			'frameInterp.remote.firstUseClientBody' => 'Interpolating on a phone is slow, and one video can take a long time. If a computer on the same Wi-Fi has this app, it can do the work instead.',
+			'frameInterp.remote.firstUseClientLocal' => 'Use this phone',
+			'frameInterp.remote.firstUseClientConnect' => 'Connect a computer',
+			'frameInterp.remote.checkDesktopService' => 'On the computer, open this app, go to Settings › LAN frame interpolation and turn on LAN frame interpolation service',
+			'frameInterp.remote.fromDevice' => ({required Object name}) => 'From ${name}',
+			'frameInterp.remote.uploading' => ({required Object percent}) => 'Sending to computer · ${percent}%',
+			'frameInterp.remote.queued' => ({required Object count}) => 'Queued on computer · ${count} ahead',
+			'frameInterp.remote.remotePreparing' => 'Computer is getting ready…',
+			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => 'Processing on computer · ${percent}% · ${speed} fps',
+			'frameInterp.remote.downloading' => ({required Object percent}) => 'Fetching result · ${percent}%',
 			_ => null,
 		};
 	}

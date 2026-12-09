@@ -8,6 +8,9 @@ import 'package:flutter/widgets.dart'
     show AppLifecycleListener, AppLifecycleState;
 import 'package:get/get.dart';
 import 'package:i_iwara/app/models/frame_interp/frame_interp_task.model.dart';
+import 'package:i_iwara/app/services/frame_interp/remote/frame_interp_remote_client.dart';
+import 'package:i_iwara/app/services/frame_interp/remote/frame_interp_remote_host.dart';
+import 'package:i_iwara/app/services/frame_interp/remote/frame_interp_remote_store.dart';
 import 'package:i_iwara/app/repositories/frame_interp_task_repository.dart';
 import 'package:i_iwara/app/repositories/local_media_repository.dart';
 import 'package:i_iwara/app/services/download/download_keep_alive.dart';
@@ -83,9 +86,17 @@ class FrameInterpProgress {
     required this.framesWritten,
     required this.framesPerSecond,
     required this.encoder,
+    this.remotePhase,
+    this.queueAhead = 0,
   });
 
   final String taskId;
+
+  /// 交给电脑跑的任务走到哪一步；本机跑的为 null。
+  final FrameInterpRemotePhase? remotePhase;
+
+  /// 交给电脑跑、还在电脑那边排队时，前面还有几条。
+  final int queueAhead;
 
   /// 0.0 ~ 1.0
   final double progress;
@@ -128,6 +139,21 @@ class _ActiveJob {
   /// 销毁权的那一方，谁都不许再把这个指针交给引擎——哪怕只是读个状态。
   /// 置 true 的同时也就拿走了唯一的销毁权，所以销毁只会发生一次。
   bool finishing = false;
+}
+
+/// 正交给局域网电脑跑的那一条。和 [_ActiveJob] 一样占着「一次只跑一条」的位子：
+/// 手机这边同时传两份片源只会两边都慢。
+class _RemoteJob {
+  _RemoteJob({required this.taskId, required this.tempPath});
+
+  final String taskId;
+  final String tempPath;
+  bool cancelled = false;
+  bool deleteWhenStopped = false;
+
+  /// 正在传输的那个连接。取消时直接掐断，不用等这一块传完。
+  HttpClient? http;
+  final Completer<void> done = Completer<void>();
 }
 
 const int _vulkanLoaderUnsafe = -1;
@@ -291,7 +317,71 @@ class FrameInterpService extends GetxService {
   final Set<String> _missingOutputs = {};
 
   _ActiveJob? _active;
+  _RemoteJob? _remote;
   int? _gpuCount;
+
+  // ---- 局域网补帧 ---------------------------------------------------------
+
+  final FrameInterpRemoteStore remoteStore = FrameInterpRemoteStore();
+  late final FrameInterpRemoteClient remoteClient = FrameInterpRemoteClient(
+    remoteStore,
+  );
+  late final FrameInterpRemoteHostServer remoteHost =
+      FrameInterpRemoteHostServer(remoteStore);
+
+  /// 配对、开关这类局域网设置每变一次就加一，设置页在 Obx 里读它。
+  final RxInt remoteRevision = 0.obs;
+  late final Future<void> _remoteLoaded;
+
+  /// 手机：这台设备能不能把补帧交给电脑（只有手机端做这一侧）。
+  static bool get canUseRemote => Platform.isAndroid || Platform.isIOS;
+
+  /// 新开跑的任务会不会交给电脑。
+  bool get usesRemote =>
+      canUseRemote && remoteStore.preferRemote && remoteStore.host != null;
+
+  Future<void> setPreferRemote(bool value) async {
+    remoteStore.preferRemote = value && remoteStore.host != null;
+    await remoteStore.save();
+    remoteRevision.value++;
+  }
+
+  Future<FrameInterpPairResult> pairRemote(
+    FrameInterpDiscoveredHost host,
+    String code,
+  ) async {
+    final result = await remoteClient.pair(host, code);
+    remoteRevision.value++;
+    return result;
+  }
+
+  Future<void> unpairRemote() async {
+    await remoteClient.unpair();
+    remoteRevision.value++;
+  }
+
+  /// 第一次发起补帧时要不要先问一句「局域网补帧」：电脑上服务还没开、手机上
+  /// 还没配过电脑，并且从没问过。返回 true 时已经记下「问过了」，不会再问。
+  Future<bool> takeFirstUseLanPrompt() async {
+    await _remoteLoaded;
+    if (remoteStore.firstUsePromptShown) return false;
+    final relevant = canUseRemote
+        ? remoteStore.host == null
+        : FrameInterpRemoteHostServer.isDesktop && !remoteStore.hostEnabled;
+    if (!relevant) return false;
+    remoteStore.firstUsePromptShown = true;
+    await remoteStore.save();
+    return true;
+  }
+
+  /// 电脑：打开 / 关掉局域网补帧服务。
+  Future<void> setHostEnabled(bool value) async {
+    await remoteHost.setEnabled(value);
+    remoteRevision.value++;
+  }
+
+  /// iOS 回到前台时完成：远端任务的连接在后台被掐断后，在这里等着接着来。
+  Completer<void>? _foreground;
   bool _pumping = false;
 
   /// 应用正在退出：不再接新活，也不再从队列里拉下一条。
@@ -314,7 +404,21 @@ class FrameInterpService extends GetxService {
   @override
   void onInit() {
     super.onInit();
+    _remoteLoaded = remoteStore.load().then((_) {
+      remoteRevision.value++;
+    });
     _restored = _restore();
+    if (FrameInterpRemoteHostServer.isDesktop) {
+      unawaited(
+        _restored
+            .then((_) => _remoteLoaded)
+            .then((_) => remoteHost.init())
+            .then((_) {
+              remoteRevision.value++;
+            })
+            .catchError((Object e) => LogUtils.w('局域网补帧服务初始化失败: $e', _tag)),
+      );
+    }
     if (Platform.isIOS) {
       _lifecycle = AppLifecycleListener(onStateChange: _onLifecycleChanged);
     }
@@ -343,6 +447,9 @@ class FrameInterpService extends GetxService {
       case AppLifecycleState.resumed:
         if (!_suspended) return;
         _suspended = false;
+        final waiting = _foreground;
+        _foreground = null;
+        if (waiting != null && !waiting.isCompleted) waiting.complete();
         final interrupted = tasks
             .where(
               (task) =>
@@ -363,6 +470,7 @@ class FrameInterpService extends GetxService {
 
   Future<void> _restore() async {
     try {
+      await _remoteLoaded;
       await component.refresh();
       if (!isSupported) return;
 
@@ -462,6 +570,11 @@ class FrameInterpService extends GetxService {
 
   // ---- 查询 ---------------------------------------------------------------
 
+  /// 启动恢复跑完时完成。
+  Future<void> get ready => _restored;
+
+  FrameInterpTask? taskById(String taskId) => _find(taskId);
+
   /// 这个文件是不是补帧的成品。
   bool isInterpolatedOutput(String path) =>
       _byOutputKey.containsKey(FrameInterpTask.pathKey(path));
@@ -559,6 +672,27 @@ class FrameInterpService extends GetxService {
   static String _formatNameFor(String outputPath) =>
       p.extension(outputPath).toLowerCase() == '.mp4' ? 'mp4' : 'matroska';
 
+  /// 本机显卡能不能跑补帧；不能时给出拒绝原因。
+  Future<FrameInterpReject?> _localGpuReject(
+    FrameInterpLibrarySpec spec,
+  ) async {
+    try {
+      _gpuCount ??= await _gpuCountInIsolate(spec);
+    } catch (e) {
+      LogUtils.e('检测显卡失败: $e', tag: _tag, error: e);
+      _gpuCount = null;
+      return FrameInterpReject.noGpu;
+    }
+    if (_gpuCount == _vulkanLoaderUnsafe) {
+      // 不记下来：这一步没碰显卡，下次入队再看一眼不费什么。
+      _gpuCount = null;
+      LogUtils.w('进程里的 vulkan-1.dll 不是系统那份，不碰显卡', _tag);
+      return FrameInterpReject.noGpu;
+    }
+    if (_gpuCount == 0) return FrameInterpReject.noGpu;
+    return null;
+  }
+
   /// 把一个本地视频加入补帧队列。
   ///
   /// [title] / [thumbnail] 只用于任务页的展示，取发起补帧的那张卡片上的即可。
@@ -643,21 +777,13 @@ class FrameInterpService extends GetxService {
       );
     }
 
-    try {
-      _gpuCount ??= await _gpuCountInIsolate(spec);
-    } catch (e) {
-      LogUtils.e('检测显卡失败: $e', tag: _tag, error: e);
-      _gpuCount = null;
-      return const FrameInterpEnqueueResult.rejected(FrameInterpReject.noGpu);
-    }
-    if (_gpuCount == _vulkanLoaderUnsafe) {
-      // 不记下来：这一步没碰显卡，下次入队再看一眼不费什么。
-      _gpuCount = null;
-      LogUtils.w('进程里的 vulkan-1.dll 不是系统那份，不碰显卡', _tag);
-      return const FrameInterpEnqueueResult.rejected(FrameInterpReject.noGpu);
-    }
-    if (_gpuCount == 0) {
-      return const FrameInterpEnqueueResult.rejected(FrameInterpReject.noGpu);
+    // 交给电脑跑就不看本机显卡：本机没有 Vulkan 的手机正是最需要这条路的。
+    final remote = usesRemote;
+    if (!remote) {
+      final gpuReject = await _localGpuReject(spec);
+      if (gpuReject != null) {
+        return FrameInterpEnqueueResult.rejected(gpuReject);
+      }
     }
 
     if (confirm != null) {
@@ -669,6 +795,13 @@ class FrameInterpService extends GetxService {
         durationMs: probe.durationMs,
       ));
       if (!accepted) return const FrameInterpEnqueueResult.declined();
+      // 确认弹窗里能把「电脑」切回「本机」：那就补上前面跳过的显卡检查。
+      if (remote && !usesRemote) {
+        final gpuReject = await _localGpuReject(spec);
+        if (gpuReject != null) {
+          return FrameInterpEnqueueResult.rejected(gpuReject);
+        }
+      }
       // 弹窗开着的时候用户可能去把片源删了。
       if (!await source.exists()) {
         return const FrameInterpEnqueueResult.rejected(
@@ -737,6 +870,12 @@ class FrameInterpService extends GetxService {
 
   /// 取消一条排队中或正在跑的任务。记录留着，可以重试。
   void cancel(String taskId) {
+    final remote = _remote;
+    if (remote != null && remote.taskId == taskId) {
+      remote.cancelled = true;
+      remote.http?.close(force: true);
+      return; // 状态等远端那条收完尾再改。
+    }
     final active = _active;
     if (active != null && active.taskId == taskId) {
       // 已经在收尾的作业不用再取消（它跑完了），指针也不能再碰。
@@ -797,6 +936,13 @@ class FrameInterpService extends GetxService {
   /// 是「删了反而多出一张」。成品本来就读不到（已被删 / 卷没挂上）时照旧删记录、
   /// 返回 true，否则任务页里一条成品早没了的记录就永远删不掉。
   Future<bool> delete(String taskId, {bool deleteOutput = false}) async {
+    final remote = _remote;
+    if (remote != null && remote.taskId == taskId) {
+      remote.deleteWhenStopped = true;
+      remote.cancelled = true;
+      remote.http?.close(force: true);
+      return true;
+    }
     final active = _active;
     if (active != null && active.taskId == taskId) {
       if (!active.finishing) {
@@ -999,7 +1145,13 @@ class FrameInterpService extends GetxService {
   // ---- 执行 ---------------------------------------------------------------
 
   Future<void> _pump() async {
-    if (_pumping || _active != null || _shuttingDown || _suspended) return;
+    if (_pumping ||
+        _active != null ||
+        _remote != null ||
+        _shuttingDown ||
+        _suspended) {
+      return;
+    }
     _pumping = true;
     try {
       // 最早排进来的先跑；tasks 是新的在前，所以从尾部找。
@@ -1017,6 +1169,7 @@ class FrameInterpService extends GetxService {
     }
     // _start 以失败告终时没有活跃作业，接着看下一条。
     if (_active == null &&
+        _remote == null &&
         !_shuttingDown &&
         tasks.any((task) => task.status == FrameInterpStatus.pending)) {
       unawaited(_pump());
@@ -1036,6 +1189,8 @@ class FrameInterpService extends GetxService {
   }
 
   Future<void> _start(FrameInterpTask task) async {
+    await _remoteLoaded;
+    if (usesRemote) return _startRemote(task);
     final spec = component.spec;
     if (!component.isReady || spec == null) {
       _fail(task, FrameInterpError.componentUnavailable);
@@ -1162,6 +1317,114 @@ class FrameInterpService extends GetxService {
     active.finishing = true;
     active.timer?.cancel();
     unawaited(_finish(active, bindings, state));
+  }
+
+  // ---- 交给局域网电脑跑 -----------------------------------------------------
+
+  Future<void> _startRemote(FrameInterpTask task) async {
+    if (!await File(task.sourcePath).exists()) {
+      _fail(task, FrameInterpError.sourceMissing);
+      return;
+    }
+    final tempPath = await _tempPathFor(task);
+    await _deleteQuietly(tempPath);
+    final current = _find(task.id);
+    if (_shuttingDown ||
+        _suspended ||
+        current == null ||
+        current.status != FrameInterpStatus.pending) {
+      return;
+    }
+    final remote = _RemoteJob(taskId: task.id, tempPath: tempPath);
+    _remote = remote;
+    _replace(
+      current.copyWith(
+        status: FrameInterpStatus.running,
+        progress: 0,
+        clearError: true,
+        updatedAt: DateTime.now().millisecondsSinceEpoch,
+      ),
+    );
+    activeProgress.value = FrameInterpProgress(
+      taskId: task.id,
+      progress: 0,
+      framesWritten: 0,
+      framesPerSecond: 0,
+      encoder: '',
+      remotePhase: FrameInterpRemotePhase.uploading,
+    );
+    unawaited(_runRemote(remote, current));
+  }
+
+  Future<void> _runRemote(_RemoteJob remote, FrameInterpTask task) async {
+    var ticks = 0;
+    FrameInterpRemoteOutcome outcome;
+    try {
+      outcome = await remoteClient.run(
+        task: task,
+        tempPath: remote.tempPath,
+        cancelled: () => remote.cancelled || _shuttingDown,
+        onHttp: (http) => remote.http = http,
+        waitForeground: () async {
+          // 只有 iOS 会在后台掐网；切回来之前不算失败。
+          if (!Platform.isIOS || !_suspended) return false;
+          final waiting = _foreground ??= Completer<void>();
+          await waiting.future;
+          return !remote.cancelled && !_shuttingDown;
+        },
+        onUpdate: (update) {
+          if (remote.cancelled) return;
+          activeProgress.value = FrameInterpProgress(
+            taskId: remote.taskId,
+            progress: (update.progress ?? 0).clamp(0.0, 1.0),
+            framesWritten: update.framesWritten,
+            framesPerSecond: update.framesPerSecond,
+            encoder: update.encoder,
+            remotePhase: update.phase,
+            queueAhead: update.queueAhead,
+          );
+          _syncKeepAlive();
+          if (++ticks % 20 == 0) _syncWakelock(refresh: true);
+        },
+      );
+    } catch (e) {
+      outcome = FrameInterpRemoteFailed(FrameInterpError.unknown, '$e');
+    }
+
+    final now = DateTime.now().millisecondsSinceEpoch;
+    try {
+      final current = _find(remote.taskId);
+      if (current == null || remote.deleteWhenStopped) {
+        await _deleteQuietly(remote.tempPath);
+        if (current != null) _remove(current);
+      } else {
+        switch (outcome) {
+          case FrameInterpRemoteDone(:final encoder):
+            await _complete(current, remote.tempPath, encoder, now);
+          case FrameInterpRemoteCancelled():
+            await _deleteQuietly(remote.tempPath);
+            if (!_shuttingDown) {
+              _replace(
+                current.copyWith(
+                  status: FrameInterpStatus.cancelled,
+                  updatedAt: now,
+                ),
+              );
+            }
+          case FrameInterpRemoteFailed(:final code, :final detail):
+            await _deleteQuietly(remote.tempPath);
+            _fail(current, code, detail);
+        }
+      }
+    } catch (e, stack) {
+      LogUtils.e('局域网补帧收尾失败: $e', tag: _tag, error: e, stackTrace: stack);
+    } finally {
+      if (identical(_remote, remote)) _remote = null;
+      activeProgress.value = null;
+      _syncKeepAlive();
+      remote.done.complete();
+      unawaited(_pump());
+    }
   }
 
   Future<void> _finish(
@@ -1294,6 +1557,25 @@ class FrameInterpService extends GetxService {
   /// 进程可能在它跑完之前就没了。
   void shutdownSync({Duration limit = const Duration(milliseconds: 2500)}) {
     _shuttingDown = true;
+    unawaited(remoteHost.stop());
+    final remote = _remote;
+    if (remote != null) {
+      // 交给电脑的那条：掐断连接，记成「被打断」。电脑那边的作业没人来取，
+      // 由它自己定时清掉。
+      _remote = null;
+      remote.cancelled = true;
+      remote.http?.close(force: true);
+      final task = _find(remote.taskId);
+      if (task != null) {
+        _repository.updateState(
+          task.copyWith(
+            status: FrameInterpStatus.cancelled,
+            errorCode: FrameInterpError.interrupted,
+            updatedAt: DateTime.now().millisecondsSinceEpoch,
+          ),
+        );
+      }
+    }
     final active = _active;
     if (active == null) return;
     active.timer?.cancel();

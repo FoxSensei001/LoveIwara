@@ -114,6 +114,8 @@
     <key>NSBonjourServices</key>
     <array>
         <string>_googlecast._tcp</string>
+        <!-- 局域网补帧：手机找开着补帧服务的电脑。 -->
+        <string>_iwarafi._tcp</string>
     </array>
 
     <!-- WiFi 权限描述 -->

@@ -3308,6 +3308,7 @@ class _TranslationsFrameInterpKo extends TranslationsFrameInterpEn {
 	@override late final _TranslationsFrameInterpErrorKo error = _TranslationsFrameInterpErrorKo._(_root);
 	@override late final _TranslationsFrameInterpNotificationKo notification = _TranslationsFrameInterpNotificationKo._(_root);
 	@override late final _TranslationsFrameInterpComponentKo component = _TranslationsFrameInterpComponentKo._(_root);
+	@override late final _TranslationsFrameInterpRemoteKo remote = _TranslationsFrameInterpRemoteKo._(_root);
 }
 
 // Path: common.pagination
@@ -5124,6 +5125,10 @@ class _TranslationsFrameInterpErrorKo extends TranslationsFrameInterpErrorEn {
 	@override String get finalizeFailed => '완성된 파일을 저장하지 못했습니다';
 	@override String get sourceMissing => '동영상 파일이 더 이상 없습니다';
 	@override String get backgrounded => '앱이 백그라운드로 전환되어 중단되었습니다. 돌아오면 자동으로 다시 시작합니다';
+	@override String get remoteUnreachable => '보간을 처리하는 PC에 연결할 수 없습니다';
+	@override String get remoteUnauthorized => 'PC에서 페어링을 취소했습니다. 다시 페어링하세요';
+	@override String get remoteRejected => 'PC에서 이 영상을 처리하지 못했습니다';
+	@override String get remoteCancelled => 'PC에서 취소되었습니다';
 }
 
 // Path: frameInterp.notification
@@ -5146,6 +5151,62 @@ class _TranslationsFrameInterpComponentKo extends TranslationsFrameInterpCompone
 
 	// Translations
 	@override String get unsupported => '이 기기에서는 프레임 보간을 사용할 수 없습니다';
+}
+
+// Path: frameInterp.remote
+class _TranslationsFrameInterpRemoteKo extends TranslationsFrameInterpRemoteEn {
+	_TranslationsFrameInterpRemoteKo._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get entry => 'PC에서 프레임 보간';
+	@override String get title => 'LAN 프레임 보간';
+	@override String get preferRemote => 'PC에서 보간';
+	@override String get unpair => '페어링 해제';
+	@override String unpairConfirm({required Object name}) => '"${name}"과(와)의 페어링을 해제할까요? 보간은 이 기기에서 처리됩니다.';
+	@override String get myComputer => '내 컴퓨터';
+	@override String get address => '주소';
+	@override String get nearby => '주변 PC';
+	@override String get manualAdd => '주소 입력';
+	@override String get addressHint => '예: 192.168.1.5:47821';
+	@override String get addressInvalid => '주소 형식이 올바르지 않습니다';
+	@override String get probeFailed => '이 주소에서 보간 서비스를 찾지 못했습니다';
+	@override String get pairTooMany => '시도 횟수가 너무 많습니다. 잠시 후 PC에 표시된 새 코드로 다시 시도하세요.';
+	@override String get pairUnreachable => '이 PC에 연결할 수 없습니다';
+	@override String get pairError => '페어링 실패';
+	@override String get hostTitle => 'LAN 프레임 보간 서비스';
+	@override String hostStartFailed({required Object error}) => '서비스를 시작하지 못했습니다: ${error}';
+	@override String get pairingCode => '페어링 코드';
+	@override String get firewallHint => '휴대폰에서 이 PC가 보이지 않으면 방화벽에서 이 앱이 허용되어 있는지 확인하거나, 위 주소를 휴대폰에 직접 입력하세요.';
+	@override String get pairedDevices => '페어링된 휴대폰';
+	@override String get revoke => '취소';
+	@override String revokeConfirm({required Object name}) => '취소하면 "${name}"은(는) 다시 페어링하기 전까지 이 PC에 보간을 맡길 수 없습니다.';
+	@override String get thisDevice => '이 기기';
+	@override String get online => '온라인';
+	@override String get offline => '연결 안 됨';
+	@override String get troubleshoot => '컴퓨터를 찾을 수 없나요?';
+	@override String get checkSameWifi => '휴대폰과 컴퓨터를 같은 Wi-Fi에 연결';
+	@override String get checkVpn => '휴대폰의 VPN·프록시 끄기';
+	@override String get checkFirewall => '컴퓨터 방화벽에서 이 앱 허용';
+	@override String get checkRouter => '공유기 AP 격리 끄기, 게스트 네트워크 아님';
+	@override String pairedAt({required Object time}) => '${time}에 페어링됨';
+	@override String get copyAddress => '주소 복사';
+	@override String get firstUseHostTitle => '휴대폰에서 이 컴퓨터로 보간할 수 있게 할까요?';
+	@override String get firstUseHostBody => 'LAN 프레임 보간 서비스를 켜면 같은 Wi-Fi의 휴대폰이 보간을 이 컴퓨터에 맡길 수 있어 휴대폰보다 훨씬 빠릅니다. 설정 › LAN 프레임 보간에서 언제든 끌 수 있습니다.';
+	@override String get firstUseHostAction => '켜기';
+	@override String get firstUseNotNow => '나중에';
+	@override String get firstUseClientTitle => '컴퓨터로 보간할까요?';
+	@override String get firstUseClientBody => '휴대폰에서 보간하면 느려서 영상 하나에 오래 걸릴 수 있습니다. 같은 Wi-Fi에 이 앱이 설치된 컴퓨터가 있으면 대신 처리할 수 있습니다.';
+	@override String get firstUseClientLocal => '이 휴대폰에서 보간';
+	@override String get firstUseClientConnect => '컴퓨터 연결';
+	@override String get checkDesktopService => '컴퓨터에서 이 앱을 열고 설정 › LAN 프레임 보간에서 LAN 프레임 보간 서비스를 켜세요';
+	@override String fromDevice({required Object name}) => '${name}에서';
+	@override String uploading({required Object percent}) => 'PC로 전송 중 · ${percent}%';
+	@override String queued({required Object count}) => 'PC에서 대기 중 · 앞에 ${count}개';
+	@override String get remotePreparing => 'PC에서 준비 중…';
+	@override String processing({required Object percent, required Object speed}) => 'PC에서 처리 중 · ${percent}% · ${speed} fps';
+	@override String downloading({required Object percent}) => '결과 받는 중 · ${percent}%';
 }
 
 // Path: settings.downloadSettings.pathTemplateEditor
@@ -9271,10 +9332,61 @@ extension on TranslationsKo {
 			'frameInterp.error.finalizeFailed' => '완성된 파일을 저장하지 못했습니다',
 			'frameInterp.error.sourceMissing' => '동영상 파일이 더 이상 없습니다',
 			'frameInterp.error.backgrounded' => '앱이 백그라운드로 전환되어 중단되었습니다. 돌아오면 자동으로 다시 시작합니다',
+			'frameInterp.error.remoteUnreachable' => '보간을 처리하는 PC에 연결할 수 없습니다',
+			'frameInterp.error.remoteUnauthorized' => 'PC에서 페어링을 취소했습니다. 다시 페어링하세요',
+			'frameInterp.error.remoteRejected' => 'PC에서 이 영상을 처리하지 못했습니다',
+			'frameInterp.error.remoteCancelled' => 'PC에서 취소되었습니다',
 			'frameInterp.notification.title' => '프레임 보간 중',
 			'frameInterp.notification.titleWithQueue' => ({required Object count}) => '프레임 보간 중 · 대기 ${count}개',
 			'frameInterp.notification.waiting' => '시작 대기 중',
 			'frameInterp.component.unsupported' => '이 기기에서는 프레임 보간을 사용할 수 없습니다',
+			'frameInterp.remote.entry' => 'PC에서 프레임 보간',
+			'frameInterp.remote.title' => 'LAN 프레임 보간',
+			'frameInterp.remote.preferRemote' => 'PC에서 보간',
+			'frameInterp.remote.unpair' => '페어링 해제',
+			'frameInterp.remote.unpairConfirm' => ({required Object name}) => '"${name}"과(와)의 페어링을 해제할까요? 보간은 이 기기에서 처리됩니다.',
+			'frameInterp.remote.myComputer' => '내 컴퓨터',
+			'frameInterp.remote.address' => '주소',
+			'frameInterp.remote.nearby' => '주변 PC',
+			'frameInterp.remote.manualAdd' => '주소 입력',
+			'frameInterp.remote.addressHint' => '예: 192.168.1.5:47821',
+			'frameInterp.remote.addressInvalid' => '주소 형식이 올바르지 않습니다',
+			'frameInterp.remote.probeFailed' => '이 주소에서 보간 서비스를 찾지 못했습니다',
+			'frameInterp.remote.pairTooMany' => '시도 횟수가 너무 많습니다. 잠시 후 PC에 표시된 새 코드로 다시 시도하세요.',
+			'frameInterp.remote.pairUnreachable' => '이 PC에 연결할 수 없습니다',
+			'frameInterp.remote.pairError' => '페어링 실패',
+			'frameInterp.remote.hostTitle' => 'LAN 프레임 보간 서비스',
+			'frameInterp.remote.hostStartFailed' => ({required Object error}) => '서비스를 시작하지 못했습니다: ${error}',
+			'frameInterp.remote.pairingCode' => '페어링 코드',
+			'frameInterp.remote.firewallHint' => '휴대폰에서 이 PC가 보이지 않으면 방화벽에서 이 앱이 허용되어 있는지 확인하거나, 위 주소를 휴대폰에 직접 입력하세요.',
+			'frameInterp.remote.pairedDevices' => '페어링된 휴대폰',
+			'frameInterp.remote.revoke' => '취소',
+			'frameInterp.remote.revokeConfirm' => ({required Object name}) => '취소하면 "${name}"은(는) 다시 페어링하기 전까지 이 PC에 보간을 맡길 수 없습니다.',
+			'frameInterp.remote.thisDevice' => '이 기기',
+			'frameInterp.remote.online' => '온라인',
+			'frameInterp.remote.offline' => '연결 안 됨',
+			'frameInterp.remote.troubleshoot' => '컴퓨터를 찾을 수 없나요?',
+			'frameInterp.remote.checkSameWifi' => '휴대폰과 컴퓨터를 같은 Wi-Fi에 연결',
+			'frameInterp.remote.checkVpn' => '휴대폰의 VPN·프록시 끄기',
+			'frameInterp.remote.checkFirewall' => '컴퓨터 방화벽에서 이 앱 허용',
+			'frameInterp.remote.checkRouter' => '공유기 AP 격리 끄기, 게스트 네트워크 아님',
+			'frameInterp.remote.pairedAt' => ({required Object time}) => '${time}에 페어링됨',
+			'frameInterp.remote.copyAddress' => '주소 복사',
+			'frameInterp.remote.firstUseHostTitle' => '휴대폰에서 이 컴퓨터로 보간할 수 있게 할까요?',
+			'frameInterp.remote.firstUseHostBody' => 'LAN 프레임 보간 서비스를 켜면 같은 Wi-Fi의 휴대폰이 보간을 이 컴퓨터에 맡길 수 있어 휴대폰보다 훨씬 빠릅니다. 설정 › LAN 프레임 보간에서 언제든 끌 수 있습니다.',
+			'frameInterp.remote.firstUseHostAction' => '켜기',
+			'frameInterp.remote.firstUseNotNow' => '나중에',
+			'frameInterp.remote.firstUseClientTitle' => '컴퓨터로 보간할까요?',
+			'frameInterp.remote.firstUseClientBody' => '휴대폰에서 보간하면 느려서 영상 하나에 오래 걸릴 수 있습니다. 같은 Wi-Fi에 이 앱이 설치된 컴퓨터가 있으면 대신 처리할 수 있습니다.',
+			'frameInterp.remote.firstUseClientLocal' => '이 휴대폰에서 보간',
+			'frameInterp.remote.firstUseClientConnect' => '컴퓨터 연결',
+			'frameInterp.remote.checkDesktopService' => '컴퓨터에서 이 앱을 열고 설정 › LAN 프레임 보간에서 LAN 프레임 보간 서비스를 켜세요',
+			'frameInterp.remote.fromDevice' => ({required Object name}) => '${name}에서',
+			'frameInterp.remote.uploading' => ({required Object percent}) => 'PC로 전송 중 · ${percent}%',
+			'frameInterp.remote.queued' => ({required Object count}) => 'PC에서 대기 중 · 앞에 ${count}개',
+			'frameInterp.remote.remotePreparing' => 'PC에서 준비 중…',
+			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => 'PC에서 처리 중 · ${percent}% · ${speed} fps',
+			'frameInterp.remote.downloading' => ({required Object percent}) => '결과 받는 중 · ${percent}%',
 			_ => null,
 		};
 	}

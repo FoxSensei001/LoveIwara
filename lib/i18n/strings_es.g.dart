@@ -3308,6 +3308,7 @@ class _TranslationsFrameInterpEs extends TranslationsFrameInterpEn {
 	@override late final _TranslationsFrameInterpErrorEs error = _TranslationsFrameInterpErrorEs._(_root);
 	@override late final _TranslationsFrameInterpNotificationEs notification = _TranslationsFrameInterpNotificationEs._(_root);
 	@override late final _TranslationsFrameInterpComponentEs component = _TranslationsFrameInterpComponentEs._(_root);
+	@override late final _TranslationsFrameInterpRemoteEs remote = _TranslationsFrameInterpRemoteEs._(_root);
 }
 
 // Path: common.pagination
@@ -5124,6 +5125,10 @@ class _TranslationsFrameInterpErrorEs extends TranslationsFrameInterpErrorEn {
 	@override String get finalizeFailed => 'No se pudo guardar el archivo terminado';
 	@override String get sourceMissing => 'El archivo de vídeo ya no existe';
 	@override String get backgrounded => 'Detenido porque la app pasó a segundo plano; se reinicia al volver';
+	@override String get remoteUnreachable => 'No se puede conectar con el ordenador que interpola';
+	@override String get remoteUnauthorized => 'El ordenador revocó el emparejamiento. Vuelve a emparejar.';
+	@override String get remoteRejected => 'El ordenador no pudo procesar este vídeo';
+	@override String get remoteCancelled => 'Cancelado en el ordenador';
 }
 
 // Path: frameInterp.notification
@@ -5146,6 +5151,62 @@ class _TranslationsFrameInterpComponentEs extends TranslationsFrameInterpCompone
 
 	// Translations
 	@override String get unsupported => 'La interpolación de fotogramas no está disponible en este dispositivo';
+}
+
+// Path: frameInterp.remote
+class _TranslationsFrameInterpRemoteEs extends TranslationsFrameInterpRemoteEn {
+	_TranslationsFrameInterpRemoteEs._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get entry => 'Interpolar en un ordenador';
+	@override String get title => 'Interpolación de fotogramas en LAN';
+	@override String get preferRemote => 'Usar el ordenador';
+	@override String get unpair => 'Desemparejar';
+	@override String unpairConfirm({required Object name}) => '¿Desemparejar de "${name}"? La interpolación se hará en este dispositivo.';
+	@override String get myComputer => 'Mi ordenador';
+	@override String get address => 'Dirección';
+	@override String get nearby => 'Ordenadores cercanos';
+	@override String get manualAdd => 'Introducir dirección';
+	@override String get addressHint => 'p. ej. 192.168.1.5:47821';
+	@override String get addressInvalid => 'Dirección no válida';
+	@override String get probeFailed => 'No hay servicio de interpolación en esta dirección';
+	@override String get pairTooMany => 'Demasiados intentos. Espera un momento y usa el nuevo código del ordenador.';
+	@override String get pairUnreachable => 'No se puede conectar con este ordenador';
+	@override String get pairError => 'Error al emparejar';
+	@override String get hostTitle => 'Servicio de interpolación en LAN';
+	@override String hostStartFailed({required Object error}) => 'No se pudo iniciar el servicio: ${error}';
+	@override String get pairingCode => 'Código de emparejamiento';
+	@override String get firewallHint => 'Si los móviles no encuentran este ordenador, comprueba que el cortafuegos permita esta app o introduce una de las direcciones de arriba en el móvil.';
+	@override String get pairedDevices => 'Móviles emparejados';
+	@override String get revoke => 'Revocar';
+	@override String revokeConfirm({required Object name}) => '"${name}" no podrá enviar tareas a este ordenador hasta que se empareje de nuevo.';
+	@override String get thisDevice => 'Este dispositivo';
+	@override String get online => 'En línea';
+	@override String get offline => 'Sin conexión';
+	@override String get troubleshoot => '¿No encuentras tu ordenador?';
+	@override String get checkSameWifi => 'Móvil y ordenador en la misma Wi-Fi';
+	@override String get checkVpn => 'VPN o proxy desactivado en el móvil';
+	@override String get checkFirewall => 'El cortafuegos del ordenador permite esta app';
+	@override String get checkRouter => 'Router: sin aislamiento AP, no es red de invitados';
+	@override String pairedAt({required Object time}) => 'Emparejado el ${time}';
+	@override String get copyAddress => 'Copiar dirección';
+	@override String get firstUseHostTitle => '¿Dejar que los teléfonos usen este ordenador para interpolar?';
+	@override String get firstUseHostBody => 'Con el Servicio de interpolación en LAN activado, los teléfonos de la misma Wi-Fi pueden pasar la interpolación a este ordenador, mucho más rápido que en el teléfono. Puedes desactivarlo cuando quieras en Ajustes › Interpolación de fotogramas en LAN.';
+	@override String get firstUseHostAction => 'Activar';
+	@override String get firstUseNotNow => 'Ahora no';
+	@override String get firstUseClientTitle => '¿Usar un ordenador para interpolar?';
+	@override String get firstUseClientBody => 'Interpolar en el teléfono es lento y un vídeo puede tardar mucho. Si un ordenador de la misma Wi-Fi tiene esta app, puede hacerlo él.';
+	@override String get firstUseClientLocal => 'Usar este teléfono';
+	@override String get firstUseClientConnect => 'Conectar ordenador';
+	@override String get checkDesktopService => 'En el ordenador, abre esta app, ve a Ajustes › Interpolación de fotogramas en LAN y activa el Servicio de interpolación en LAN';
+	@override String fromDevice({required Object name}) => 'De ${name}';
+	@override String uploading({required Object percent}) => 'Enviando al ordenador · ${percent}%';
+	@override String queued({required Object count}) => 'En cola en el ordenador · ${count} delante';
+	@override String get remotePreparing => 'El ordenador se está preparando…';
+	@override String processing({required Object percent, required Object speed}) => 'Procesando en el ordenador · ${percent}% · ${speed} fps';
+	@override String downloading({required Object percent}) => 'Recibiendo el resultado · ${percent}%';
 }
 
 // Path: settings.downloadSettings.pathTemplateEditor
@@ -9271,10 +9332,61 @@ extension on TranslationsEs {
 			'frameInterp.error.finalizeFailed' => 'No se pudo guardar el archivo terminado',
 			'frameInterp.error.sourceMissing' => 'El archivo de vídeo ya no existe',
 			'frameInterp.error.backgrounded' => 'Detenido porque la app pasó a segundo plano; se reinicia al volver',
+			'frameInterp.error.remoteUnreachable' => 'No se puede conectar con el ordenador que interpola',
+			'frameInterp.error.remoteUnauthorized' => 'El ordenador revocó el emparejamiento. Vuelve a emparejar.',
+			'frameInterp.error.remoteRejected' => 'El ordenador no pudo procesar este vídeo',
+			'frameInterp.error.remoteCancelled' => 'Cancelado en el ordenador',
 			'frameInterp.notification.title' => 'Interpolando fotogramas',
 			'frameInterp.notification.titleWithQueue' => ({required Object count}) => 'Interpolando fotogramas · ${count} en cola',
 			'frameInterp.notification.waiting' => 'Esperando para empezar',
 			'frameInterp.component.unsupported' => 'La interpolación de fotogramas no está disponible en este dispositivo',
+			'frameInterp.remote.entry' => 'Interpolar en un ordenador',
+			'frameInterp.remote.title' => 'Interpolación de fotogramas en LAN',
+			'frameInterp.remote.preferRemote' => 'Usar el ordenador',
+			'frameInterp.remote.unpair' => 'Desemparejar',
+			'frameInterp.remote.unpairConfirm' => ({required Object name}) => '¿Desemparejar de "${name}"? La interpolación se hará en este dispositivo.',
+			'frameInterp.remote.myComputer' => 'Mi ordenador',
+			'frameInterp.remote.address' => 'Dirección',
+			'frameInterp.remote.nearby' => 'Ordenadores cercanos',
+			'frameInterp.remote.manualAdd' => 'Introducir dirección',
+			'frameInterp.remote.addressHint' => 'p. ej. 192.168.1.5:47821',
+			'frameInterp.remote.addressInvalid' => 'Dirección no válida',
+			'frameInterp.remote.probeFailed' => 'No hay servicio de interpolación en esta dirección',
+			'frameInterp.remote.pairTooMany' => 'Demasiados intentos. Espera un momento y usa el nuevo código del ordenador.',
+			'frameInterp.remote.pairUnreachable' => 'No se puede conectar con este ordenador',
+			'frameInterp.remote.pairError' => 'Error al emparejar',
+			'frameInterp.remote.hostTitle' => 'Servicio de interpolación en LAN',
+			'frameInterp.remote.hostStartFailed' => ({required Object error}) => 'No se pudo iniciar el servicio: ${error}',
+			'frameInterp.remote.pairingCode' => 'Código de emparejamiento',
+			'frameInterp.remote.firewallHint' => 'Si los móviles no encuentran este ordenador, comprueba que el cortafuegos permita esta app o introduce una de las direcciones de arriba en el móvil.',
+			'frameInterp.remote.pairedDevices' => 'Móviles emparejados',
+			'frameInterp.remote.revoke' => 'Revocar',
+			'frameInterp.remote.revokeConfirm' => ({required Object name}) => '"${name}" no podrá enviar tareas a este ordenador hasta que se empareje de nuevo.',
+			'frameInterp.remote.thisDevice' => 'Este dispositivo',
+			'frameInterp.remote.online' => 'En línea',
+			'frameInterp.remote.offline' => 'Sin conexión',
+			'frameInterp.remote.troubleshoot' => '¿No encuentras tu ordenador?',
+			'frameInterp.remote.checkSameWifi' => 'Móvil y ordenador en la misma Wi-Fi',
+			'frameInterp.remote.checkVpn' => 'VPN o proxy desactivado en el móvil',
+			'frameInterp.remote.checkFirewall' => 'El cortafuegos del ordenador permite esta app',
+			'frameInterp.remote.checkRouter' => 'Router: sin aislamiento AP, no es red de invitados',
+			'frameInterp.remote.pairedAt' => ({required Object time}) => 'Emparejado el ${time}',
+			'frameInterp.remote.copyAddress' => 'Copiar dirección',
+			'frameInterp.remote.firstUseHostTitle' => '¿Dejar que los teléfonos usen este ordenador para interpolar?',
+			'frameInterp.remote.firstUseHostBody' => 'Con el Servicio de interpolación en LAN activado, los teléfonos de la misma Wi-Fi pueden pasar la interpolación a este ordenador, mucho más rápido que en el teléfono. Puedes desactivarlo cuando quieras en Ajustes › Interpolación de fotogramas en LAN.',
+			'frameInterp.remote.firstUseHostAction' => 'Activar',
+			'frameInterp.remote.firstUseNotNow' => 'Ahora no',
+			'frameInterp.remote.firstUseClientTitle' => '¿Usar un ordenador para interpolar?',
+			'frameInterp.remote.firstUseClientBody' => 'Interpolar en el teléfono es lento y un vídeo puede tardar mucho. Si un ordenador de la misma Wi-Fi tiene esta app, puede hacerlo él.',
+			'frameInterp.remote.firstUseClientLocal' => 'Usar este teléfono',
+			'frameInterp.remote.firstUseClientConnect' => 'Conectar ordenador',
+			'frameInterp.remote.checkDesktopService' => 'En el ordenador, abre esta app, ve a Ajustes › Interpolación de fotogramas en LAN y activa el Servicio de interpolación en LAN',
+			'frameInterp.remote.fromDevice' => ({required Object name}) => 'De ${name}',
+			'frameInterp.remote.uploading' => ({required Object percent}) => 'Enviando al ordenador · ${percent}%',
+			'frameInterp.remote.queued' => ({required Object count}) => 'En cola en el ordenador · ${count} delante',
+			'frameInterp.remote.remotePreparing' => 'El ordenador se está preparando…',
+			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => 'Procesando en el ordenador · ${percent}% · ${speed} fps',
+			'frameInterp.remote.downloading' => ({required Object percent}) => 'Recibiendo el resultado · ${percent}%',
 			_ => null,
 		};
 	}

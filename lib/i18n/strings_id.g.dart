@@ -3308,6 +3308,7 @@ class _TranslationsFrameInterpId extends TranslationsFrameInterpEn {
 	@override late final _TranslationsFrameInterpErrorId error = _TranslationsFrameInterpErrorId._(_root);
 	@override late final _TranslationsFrameInterpNotificationId notification = _TranslationsFrameInterpNotificationId._(_root);
 	@override late final _TranslationsFrameInterpComponentId component = _TranslationsFrameInterpComponentId._(_root);
+	@override late final _TranslationsFrameInterpRemoteId remote = _TranslationsFrameInterpRemoteId._(_root);
 }
 
 // Path: common.pagination
@@ -5124,6 +5125,10 @@ class _TranslationsFrameInterpErrorId extends TranslationsFrameInterpErrorEn {
 	@override String get finalizeFailed => 'Tidak dapat menyimpan berkas hasil';
 	@override String get sourceMissing => 'Berkas video sudah tidak ada';
 	@override String get backgrounded => 'Terhenti karena aplikasi masuk ke latar belakang; dimulai ulang saat kamu kembali';
+	@override String get remoteUnreachable => 'Tidak dapat terhubung ke komputer yang memproses';
+	@override String get remoteUnauthorized => 'Komputer mencabut pasangan. Pasangkan lagi.';
+	@override String get remoteRejected => 'Komputer tidak dapat memproses video ini';
+	@override String get remoteCancelled => 'Dibatalkan di komputer';
 }
 
 // Path: frameInterp.notification
@@ -5146,6 +5151,62 @@ class _TranslationsFrameInterpComponentId extends TranslationsFrameInterpCompone
 
 	// Translations
 	@override String get unsupported => 'Interpolasi frame tidak tersedia di perangkat ini';
+}
+
+// Path: frameInterp.remote
+class _TranslationsFrameInterpRemoteId extends TranslationsFrameInterpRemoteEn {
+	_TranslationsFrameInterpRemoteId._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get entry => 'Interpolasi di komputer';
+	@override String get title => 'Interpolasi frame lewat LAN';
+	@override String get preferRemote => 'Gunakan komputer';
+	@override String get unpair => 'Lepas pasangan';
+	@override String unpairConfirm({required Object name}) => 'Lepas pasangan dari "${name}"? Interpolasi akan berjalan di perangkat ini.';
+	@override String get myComputer => 'Komputer saya';
+	@override String get address => 'Alamat';
+	@override String get nearby => 'Komputer di sekitar';
+	@override String get manualAdd => 'Masukkan alamat';
+	@override String get addressHint => 'mis. 192.168.1.5:47821';
+	@override String get addressInvalid => 'Alamat tidak valid';
+	@override String get probeFailed => 'Tidak ada layanan interpolasi di alamat ini';
+	@override String get pairTooMany => 'Terlalu banyak percobaan. Tunggu sebentar dan gunakan kode baru di komputer.';
+	@override String get pairUnreachable => 'Tidak dapat terhubung ke komputer ini';
+	@override String get pairError => 'Gagal memasangkan';
+	@override String get hostTitle => 'Layanan interpolasi frame LAN';
+	@override String hostStartFailed({required Object error}) => 'Layanan gagal dimulai: ${error}';
+	@override String get pairingCode => 'Kode pasangan';
+	@override String get firewallHint => 'Jika ponsel tidak menemukan komputer ini, pastikan firewall mengizinkan aplikasi ini, atau masukkan salah satu alamat di atas di ponsel.';
+	@override String get pairedDevices => 'Ponsel terpasang';
+	@override String get revoke => 'Cabut';
+	@override String revokeConfirm({required Object name}) => '"${name}" tidak bisa lagi mengirim tugas ke komputer ini sampai dipasangkan ulang.';
+	@override String get thisDevice => 'Perangkat ini';
+	@override String get online => 'Online';
+	@override String get offline => 'Tidak terjangkau';
+	@override String get troubleshoot => 'Komputer tidak ditemukan?';
+	@override String get checkSameWifi => 'Ponsel dan komputer di Wi-Fi yang sama';
+	@override String get checkVpn => 'VPN atau proxy di ponsel mati';
+	@override String get checkFirewall => 'Firewall komputer mengizinkan aplikasi ini';
+	@override String get checkRouter => 'Router: tanpa isolasi AP, bukan jaringan tamu';
+	@override String pairedAt({required Object time}) => 'Dipasangkan ${time}';
+	@override String get copyAddress => 'Salin alamat';
+	@override String get firstUseHostTitle => 'Izinkan ponsel memakai komputer ini untuk interpolasi?';
+	@override String get firstUseHostBody => 'Dengan Layanan interpolasi frame LAN aktif, ponsel di Wi-Fi yang sama bisa menyerahkan interpolasi ke komputer ini, jauh lebih cepat daripada di ponsel. Bisa dimatikan kapan saja di Pengaturan › Interpolasi frame lewat LAN.';
+	@override String get firstUseHostAction => 'Aktifkan';
+	@override String get firstUseNotNow => 'Nanti';
+	@override String get firstUseClientTitle => 'Pakai komputer untuk interpolasi?';
+	@override String get firstUseClientBody => 'Interpolasi di ponsel lambat, satu video bisa lama sekali. Jika ada komputer di Wi-Fi yang sama dengan aplikasi ini, komputer itu bisa mengerjakannya.';
+	@override String get firstUseClientLocal => 'Pakai ponsel ini';
+	@override String get firstUseClientConnect => 'Hubungkan komputer';
+	@override String get checkDesktopService => 'Di komputer, buka aplikasi ini, masuk ke Pengaturan › Interpolasi frame lewat LAN, lalu aktifkan Layanan interpolasi frame LAN';
+	@override String fromDevice({required Object name}) => 'Dari ${name}';
+	@override String uploading({required Object percent}) => 'Mengirim ke komputer · ${percent}%';
+	@override String queued({required Object count}) => 'Antre di komputer · ${count} di depan';
+	@override String get remotePreparing => 'Komputer sedang bersiap…';
+	@override String processing({required Object percent, required Object speed}) => 'Diproses di komputer · ${percent}% · ${speed} fps';
+	@override String downloading({required Object percent}) => 'Mengambil hasil · ${percent}%';
 }
 
 // Path: settings.downloadSettings.pathTemplateEditor
@@ -9271,10 +9332,61 @@ extension on TranslationsId {
 			'frameInterp.error.finalizeFailed' => 'Tidak dapat menyimpan berkas hasil',
 			'frameInterp.error.sourceMissing' => 'Berkas video sudah tidak ada',
 			'frameInterp.error.backgrounded' => 'Terhenti karena aplikasi masuk ke latar belakang; dimulai ulang saat kamu kembali',
+			'frameInterp.error.remoteUnreachable' => 'Tidak dapat terhubung ke komputer yang memproses',
+			'frameInterp.error.remoteUnauthorized' => 'Komputer mencabut pasangan. Pasangkan lagi.',
+			'frameInterp.error.remoteRejected' => 'Komputer tidak dapat memproses video ini',
+			'frameInterp.error.remoteCancelled' => 'Dibatalkan di komputer',
 			'frameInterp.notification.title' => 'Menginterpolasi frame',
 			'frameInterp.notification.titleWithQueue' => ({required Object count}) => 'Menginterpolasi frame · ${count} antre',
 			'frameInterp.notification.waiting' => 'Menunggu dimulai',
 			'frameInterp.component.unsupported' => 'Interpolasi frame tidak tersedia di perangkat ini',
+			'frameInterp.remote.entry' => 'Interpolasi di komputer',
+			'frameInterp.remote.title' => 'Interpolasi frame lewat LAN',
+			'frameInterp.remote.preferRemote' => 'Gunakan komputer',
+			'frameInterp.remote.unpair' => 'Lepas pasangan',
+			'frameInterp.remote.unpairConfirm' => ({required Object name}) => 'Lepas pasangan dari "${name}"? Interpolasi akan berjalan di perangkat ini.',
+			'frameInterp.remote.myComputer' => 'Komputer saya',
+			'frameInterp.remote.address' => 'Alamat',
+			'frameInterp.remote.nearby' => 'Komputer di sekitar',
+			'frameInterp.remote.manualAdd' => 'Masukkan alamat',
+			'frameInterp.remote.addressHint' => 'mis. 192.168.1.5:47821',
+			'frameInterp.remote.addressInvalid' => 'Alamat tidak valid',
+			'frameInterp.remote.probeFailed' => 'Tidak ada layanan interpolasi di alamat ini',
+			'frameInterp.remote.pairTooMany' => 'Terlalu banyak percobaan. Tunggu sebentar dan gunakan kode baru di komputer.',
+			'frameInterp.remote.pairUnreachable' => 'Tidak dapat terhubung ke komputer ini',
+			'frameInterp.remote.pairError' => 'Gagal memasangkan',
+			'frameInterp.remote.hostTitle' => 'Layanan interpolasi frame LAN',
+			'frameInterp.remote.hostStartFailed' => ({required Object error}) => 'Layanan gagal dimulai: ${error}',
+			'frameInterp.remote.pairingCode' => 'Kode pasangan',
+			'frameInterp.remote.firewallHint' => 'Jika ponsel tidak menemukan komputer ini, pastikan firewall mengizinkan aplikasi ini, atau masukkan salah satu alamat di atas di ponsel.',
+			'frameInterp.remote.pairedDevices' => 'Ponsel terpasang',
+			'frameInterp.remote.revoke' => 'Cabut',
+			'frameInterp.remote.revokeConfirm' => ({required Object name}) => '"${name}" tidak bisa lagi mengirim tugas ke komputer ini sampai dipasangkan ulang.',
+			'frameInterp.remote.thisDevice' => 'Perangkat ini',
+			'frameInterp.remote.online' => 'Online',
+			'frameInterp.remote.offline' => 'Tidak terjangkau',
+			'frameInterp.remote.troubleshoot' => 'Komputer tidak ditemukan?',
+			'frameInterp.remote.checkSameWifi' => 'Ponsel dan komputer di Wi-Fi yang sama',
+			'frameInterp.remote.checkVpn' => 'VPN atau proxy di ponsel mati',
+			'frameInterp.remote.checkFirewall' => 'Firewall komputer mengizinkan aplikasi ini',
+			'frameInterp.remote.checkRouter' => 'Router: tanpa isolasi AP, bukan jaringan tamu',
+			'frameInterp.remote.pairedAt' => ({required Object time}) => 'Dipasangkan ${time}',
+			'frameInterp.remote.copyAddress' => 'Salin alamat',
+			'frameInterp.remote.firstUseHostTitle' => 'Izinkan ponsel memakai komputer ini untuk interpolasi?',
+			'frameInterp.remote.firstUseHostBody' => 'Dengan Layanan interpolasi frame LAN aktif, ponsel di Wi-Fi yang sama bisa menyerahkan interpolasi ke komputer ini, jauh lebih cepat daripada di ponsel. Bisa dimatikan kapan saja di Pengaturan › Interpolasi frame lewat LAN.',
+			'frameInterp.remote.firstUseHostAction' => 'Aktifkan',
+			'frameInterp.remote.firstUseNotNow' => 'Nanti',
+			'frameInterp.remote.firstUseClientTitle' => 'Pakai komputer untuk interpolasi?',
+			'frameInterp.remote.firstUseClientBody' => 'Interpolasi di ponsel lambat, satu video bisa lama sekali. Jika ada komputer di Wi-Fi yang sama dengan aplikasi ini, komputer itu bisa mengerjakannya.',
+			'frameInterp.remote.firstUseClientLocal' => 'Pakai ponsel ini',
+			'frameInterp.remote.firstUseClientConnect' => 'Hubungkan komputer',
+			'frameInterp.remote.checkDesktopService' => 'Di komputer, buka aplikasi ini, masuk ke Pengaturan › Interpolasi frame lewat LAN, lalu aktifkan Layanan interpolasi frame LAN',
+			'frameInterp.remote.fromDevice' => ({required Object name}) => 'Dari ${name}',
+			'frameInterp.remote.uploading' => ({required Object percent}) => 'Mengirim ke komputer · ${percent}%',
+			'frameInterp.remote.queued' => ({required Object count}) => 'Antre di komputer · ${count} di depan',
+			'frameInterp.remote.remotePreparing' => 'Komputer sedang bersiap…',
+			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => 'Diproses di komputer · ${percent}% · ${speed} fps',
+			'frameInterp.remote.downloading' => ({required Object percent}) => 'Mengambil hasil · ${percent}%',
 			_ => null,
 		};
 	}

@@ -792,6 +792,11 @@ class NaviService {
     appRouter.push('/frame_interp_task_list');
   }
 
+  // 跳转到局域网补帧设置页
+  static void navigateToFrameInterpRemotePage() {
+    appRouter.push('/frame_interp_remote');
+  }
+
   // 跳转到图库下载任务详情页
   static void navigateToGalleryDownloadTaskDetailPage(String taskId) {
     appRouter.push('/gallery_download_task_detail/$taskId');
