@@ -206,5 +206,10 @@ dependency_overrides:
   # 求值时直接报错。本地拷一份只改这一行，上游发了修好的正式版就删掉这条。
   flutter_inappwebview_android:
     path: packages/flutter_inappwebview_android
+  # irondash_engine_context 0.5.5（最新正式版）安卓 so 按 4 KB 页对齐链接，
+  # 16 KB 页设备弹兼容性警告。本地拷一份只加 android/rust/build.rs 那一行
+  # 链接参数，上游发了修好的正式版就删掉这条。
+  irondash_engine_context:
+    path: packages/irondash_engine_context
 
 license: MIT
