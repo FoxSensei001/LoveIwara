@@ -44,17 +44,45 @@ class _LocalCoverPickerDialogState extends State<_LocalCoverPickerDialog> {
   Timer? _debounceTimer;
   bool _saving = false;
 
+  /// 打开会话那一步。关弹窗时要等它落地，才知道有没有一个会话要关。
+  Future<void>? _openTask;
+
+  /// 本弹窗叫停过后台派生，与 [_releaseSession] 里的 resume 成对（引用计数）。
+  bool _pausedDerivation = false;
+
   @override
   void initState() {
     super.initState();
-    unawaited(_open());
+    // 这里开的是一只真 libmpv（精确 seek、1280 的帧）：在场期间别让派生队列再并行
+    // 开无头 Player——两个 libmpv 同时解码正是原生层被系统杀掉的高危形状。
+    final derivation = LocalMediaDerivationService.maybe;
+    if (derivation != null) {
+      derivation.pauseBackground();
+      _pausedDerivation = true;
+    }
+    _openTask = _open();
   }
 
   @override
   void dispose() {
     _debounceTimer?.cancel();
-    unawaited(_session?.close());
+    unawaited(_releaseSession(_openTask));
     super.dispose();
+  }
+
+  /// 先等会话打开那一步落地，关掉会话，再放行派生队列：反过来的话，队列恢复
+  /// 时这只播放器可能还没开始释放。
+  Future<void> _releaseSession(Future<void>? openTask) async {
+    try {
+      await openTask;
+    } catch (_) {}
+    try {
+      await _session?.close();
+    } catch (_) {}
+    if (_pausedDerivation) {
+      _pausedDerivation = false;
+      LocalMediaDerivationService.maybe?.resumeBackground();
+    }
   }
 
   Future<void> _open() async {
@@ -62,7 +90,8 @@ class _LocalCoverPickerDialogState extends State<_LocalCoverPickerDialog> {
       widget.item.resolvePlaybackTarget(),
     );
     if (!mounted) {
-      unawaited(session?.close());
+      // 弹窗已经关了：[_releaseSession] 在等这一步，这里关完它才放行派生队列。
+      await session?.close();
       return;
     }
     if (session == null) {

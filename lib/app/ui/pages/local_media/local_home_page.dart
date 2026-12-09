@@ -45,13 +45,16 @@ import 'package:i_iwara/app/ui/widgets/glass/glass_header_overlay.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_search_input_field.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_segmented_control.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_menu.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_morph.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_surface.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_title_pill.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_tokens.dart';
 import 'package:i_iwara/app/ui/widgets/identity_avatar_button.dart';
+import 'package:i_iwara/app/ui/widgets/settled_opacity.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 import 'package:i_iwara/utils/device_form_factor_utils.dart';
 import 'package:i_iwara/utils/logger_utils.dart';
+import 'package:i_iwara/utils/rx_ever.dart';
 
 /// 本机文件栏目的根页面，等价于文件管理器的「设备根」。
 ///
@@ -202,6 +205,21 @@ class _LocalHomePageState extends State<LocalHomePage>
   /// 一起保活）。
   final ScrollController _pinnedScrollController = ScrollController();
 
+  /// 五面条目墙 / 图库墙的 State 把手，[refreshCurrent] 按当前栏派发「回顶 + 重读」。
+  /// 键是栏目下标（[_tabFavoriteVideos] … [_tabDownloadedGalleries]）。
+  final Map<int, GlobalKey> _tabKeys = {
+    _tabFavoriteVideos: GlobalKey(debugLabel: 'localTabFavoriteVideos'),
+    _tabAllVideos: GlobalKey(debugLabel: 'localTabAllVideos'),
+    _tabAllImages: GlobalKey(debugLabel: 'localTabAllImages'),
+    _tabDownloadedVideos: GlobalKey(debugLabel: 'localTabDownloadedVideos'),
+    _tabDownloadedGalleries: GlobalKey(
+      debugLabel: 'localTabDownloadedGalleries',
+    ),
+  };
+
+  /// 最近一次非空的建议目录，供建议条**退场动画**那 200ms 画旧内容用。
+  List<String> _lastSuggestions = const <String>[];
+
   List<LocalMediaSource> _sources = const <LocalMediaSource>[];
   List<LocalPinnedFolder> _pinnedFolders = const <LocalPinnedFolder>[];
 
@@ -239,6 +257,17 @@ class _LocalHomePageState extends State<LocalHomePage>
   Worker? _queueWorker;
   Worker? _repoWorker;
   Worker? _folderWorker;
+
+  /// 两条库信号的去抖（理由见 initState 里那条 ⛔）。⛔ 不用 GetX 的 `debounce`：
+  /// 它和 `ever` 一样走 Rx 的 stream，「订阅 → 取消 → 再订阅」之后永久失聪（见
+  /// `lib/utils/rx_ever.dart`）；它的计时器在 worker dispose 后也不取消。
+  Timer? _repoDebounce;
+  Timer? _folderDebounce;
+  static const Duration _signalDebounce = Duration(milliseconds: 400);
+
+  /// 上一次处理过的那份扫描进度。[rxEver] 在微任务里才取值：同一段同步代码里
+  /// 连发两次，两次回调拿到的是同一份——认出来跳过，免得同一条失败吐司弹两遍。
+  LocalMediaScanProgress? _lastScanProgress;
   List<String>? _cachedCandidates;
 
   /// 后台探测在飞——防止每一帧都丢一个任务出去。
@@ -285,11 +314,13 @@ class _LocalHomePageState extends State<LocalHomePage>
     _reloadSources();
     _reloadPinnedFolders();
     if (Get.isRegistered<LocalMediaScanService>()) {
-      _scanWorker = ever<LocalMediaScanProgress?>(
+      // ⛔ 一律 [rxEver]，不用 `ever`：这一页挂在 StatefulShellBranch 里，换账号 /
+      // 重置内容时会整只重建，第二次订阅起 `ever` 就静默失聪（见 rx_ever.dart）。
+      _scanWorker = rxEver<LocalMediaScanProgress?>(
         LocalMediaScanService.to.progress,
         _onScanProgress,
       );
-      _queueWorker = ever<Set<String>>(
+      _queueWorker = rxEver<Set<String>>(
         LocalMediaScanService.to.queuedSourceIds,
         (_) {
           if (mounted) setState(() {});
@@ -303,20 +334,28 @@ class _LocalHomePageState extends State<LocalHomePage>
     // 接就是几百次「重查来源 + 重查常用目录 + 整页 setState」，正好压在扫描
     // 本来就吃紧的主 isolate 上。这一页要的只是「事情消停之后对一次账」，
     // 400ms 的静默窗口足够，也不会让跨页置顶/取消置顶的同步显得迟钝。
-    _repoWorker = debounce<int>(LocalMediaRepository.changeRevision, (_) {
-      _reloadSources();
-      _reloadPinnedFolders();
-    }, time: const Duration(milliseconds: 400));
+    _repoWorker = rxEver<int>(LocalMediaRepository.changeRevision, (_) {
+      _repoDebounce?.cancel();
+      _repoDebounce = Timer(_signalDebounce, () {
+        if (!mounted) return;
+        _reloadSources();
+        _reloadPinnedFolders();
+      });
+    });
     // 目录行的变化（封面回填、pin）走**另一条**信号，见 [LocalMediaRepository
     // .folderRevision]。这一页的来源卡与置顶目录卡都要跟着换封面；条目本身没变，
     // 所以卡片墙不听这条。
-    _folderWorker = debounce<int>(LocalMediaRepository.folderRevision, (_) {
-      // 来源卡的封面也跟着这条信号走：封面回填 / 用户挑封面改的都是目录行，
-      // 只重查置顶那一半的话，来源卡要等到下一次条目变化才肯换图——「点进去
-      // 生成了缩略图、退出来卡片还是空的」就是这么来的。
-      _reloadSources();
-      _reloadPinnedFolders();
-    }, time: const Duration(milliseconds: 400));
+    _folderWorker = rxEver<int>(LocalMediaRepository.folderRevision, (_) {
+      _folderDebounce?.cancel();
+      _folderDebounce = Timer(_signalDebounce, () {
+        if (!mounted) return;
+        // 来源卡的封面也跟着这条信号走：封面回填 / 用户挑封面改的都是目录行，
+        // 只重查置顶那一半的话，来源卡要等到下一次条目变化才肯换图——「点进去
+        // 生成了缩略图、退出来卡片还是空的」就是这么来的。
+        _reloadSources();
+        _reloadPinnedFolders();
+      });
+    });
     unawaited(_syncDownloads());
     unawaited(_prepareDeviceVideos());
     _refreshFolderSources();
@@ -480,6 +519,8 @@ class _LocalHomePageState extends State<LocalHomePage>
     _tabController.dispose();
     WidgetsBinding.instance.removeObserver(this);
     _resumeSignal = null;
+    _repoDebounce?.cancel();
+    _folderDebounce?.cancel();
     _scanWorker?.dispose();
     _queueWorker?.dispose();
     _repoWorker?.dispose();
@@ -489,16 +530,34 @@ class _LocalHomePageState extends State<LocalHomePage>
     super.dispose();
   }
 
+  /// 再点一次底栏的「本机文件」：**当前这一栏**回到顶上并重读。
+  ///
+  /// ⛔ 以前不管站在哪一栏都只滚「文件目录」那条列表——站在「所有视频」上点，
+  /// 屏幕上那面墙纹丝不动。条目墙与图库墙各自持有滚动与数据，经 [_tabKeys]
+  /// 派发给它们（[LocalTabRefreshable]）。
   void refreshCurrent() {
-    if (_scrollController.hasClients) {
-      _scrollController.animateTo(
+    void scrollTop(ScrollController controller) {
+      if (!controller.hasClients) return;
+      controller.animateTo(
         0,
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeOut,
       );
     }
-    _reloadSources();
-    _reloadPinnedFolders();
+
+    switch (_tabController.index) {
+      case _tabFolders:
+        scrollTop(_scrollController);
+        _reloadSources();
+        _reloadPinnedFolders();
+      case _tabPinned:
+        scrollTop(_pinnedScrollController);
+        _reloadSources();
+        _reloadPinnedFolders();
+      case final index:
+        final Object? state = _tabKeys[index]?.currentState;
+        if (state is LocalTabRefreshable) state.scrollToTopAndReload();
+    }
   }
 
   void _reloadSources() {
@@ -539,11 +598,14 @@ class _LocalHomePageState extends State<LocalHomePage>
       }
       // 根下的子目录数：以前来源卡对非内建源恒传 0，一个只有子文件夹、根下
       // 没有直属媒体的来源（NAS 尤其常见）就被写成「这个文件夹是空的」。
+      // ⛔ 只数不取：`childFolders(...).length` 会把整层目录行全读出来再丢掉，
+      // 一个两千个子目录的 `Download` 每次重载（扫描期间每 400ms 一次）都要付。
       final folders = source.isBuiltIn
           ? 0
-          : _repository
-                .childFolders(sourceId: source.id, parentRelPath: '')
-                .length;
+          : _repository.countChildFolders(
+              sourceId: source.id,
+              parentRelPath: '',
+            );
       stats[source.id] = (
         cover: cover,
         videos: videos,
@@ -747,6 +809,8 @@ class _LocalHomePageState extends State<LocalHomePage>
 
   void _onScanProgress(LocalMediaScanProgress? progress) {
     if (!mounted || progress == null) return;
+    if (identical(progress, _lastScanProgress)) return;
+    _lastScanProgress = progress;
     // ⛔ 进度是**逐批**广播的（每落一批就发一次，扫一个大目录几百次），而这里
     // 真正关心的只有「正在扫哪个源」这一个量。每批都 setState 就是每批整页重建
     // 一遍来源网格，压在扫描本来就吃紧的主 isolate 上——只在它变了时才重建。
@@ -757,6 +821,10 @@ class _LocalHomePageState extends State<LocalHomePage>
     if (!progress.finished) return;
     _reloadSources();
     _reloadPinnedFolders();
+    // 应用自己发起的补扫（进页 / 回前台那一轮，见 [_refreshFolderSources]）：
+    // 用户没点任何东西，失败与截断不弹吐司——NAS 不在家时每回一次前台就挨一条
+    // 「扫描失败」。状态照常更新：来源卡上的离线 / 需要授权字样不靠吐司。
+    if (progress.automatic) return;
     if (progress.error == LocalMediaScanService.mediaPermissionMissingError) {
       // 来源卡副标题已经写着「需要授权」，见该常量的注释。
     } else if (progress.error != null) {
@@ -1458,162 +1526,201 @@ class _LocalHomePageState extends State<LocalHomePage>
       ),
     ];
 
-    return Scaffold(
-      body: GlassHeaderOverlay(
-        liquid: true,
-        headerExtent: headerExtent,
-        headerTop: statusBarHeight,
-        headerHeight: headerHeight,
-        solidExtent: statusBarHeight,
-        header: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            SizedBox(
-              height: GlassTokens.headerRowHeight,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Row(
-                  children: [
-                    const IdentityAvatarButton(),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: GlassTitlePill(title: slang.t.localMedia.title),
-                    ),
-                    const SizedBox(width: 8),
-                    _buildHeaderActions(context),
-                  ],
+    // 搜索态下系统返回键先收起搜索，再按一次才走通常的返回逻辑（同目录页）。
+    return PopScope(
+      canPop: !_searchOpen,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop || !mounted || !_searchOpen) return;
+        _closeSearch();
+      },
+      child: Scaffold(
+        body: GlassHeaderOverlay(
+          liquid: true,
+          headerExtent: headerExtent,
+          headerTop: statusBarHeight,
+          headerHeight: headerHeight,
+          solidExtent: statusBarHeight,
+          header: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(
+                height: GlassTokens.headerRowHeight,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Row(
+                    children: [
+                      const IdentityAvatarButton(),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: GlassTitlePill(title: slang.t.localMedia.title),
+                      ),
+                      const SizedBox(width: 8),
+                      _buildHeaderActions(context),
+                    ],
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(height: _headerRowGap),
-            SizedBox(
-              height: GlassTokens.pillHeight,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: _searchOpen
-                    ? _buildSearchRow(context)
-                    : Row(
-                        children: [
-                          Expanded(
-                            child: GlassAdaptiveSegmentedControl(
-                              selectedIndex: _tabController.index,
-                              progress: _tabController.animation,
-                              dropdownOnly: isMobile,
-                              minVisibleItems: tabItems.length.toDouble(),
-                              onChanged: (index) {
-                                _tabController.animateTo(index);
-                                setState(() {});
-                              },
-                              items: tabItems,
+              const SizedBox(height: _headerRowGap),
+              SizedBox(
+                height: GlassTokens.pillHeight,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  // ⛔ 栏目切换 ↔ 搜索框不许硬切。两只胶囊叠在同一格里交叉显隐，
+                  // 显隐走 [GlassReveal] 喂给玻璃件的 `materialize`（材质淡入、
+                  // 不建 Opacity 层，液态折射不断）；不在场的那只不接手势。排序
+                  // 两态都有，放在格子外面常驻；搜索态独有的 ✕ 用
+                  // [GlassCapsuleReveal] 让位进出。
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            GlassReveal(
+                              visible: !_searchOpen,
+                              slideFrom: Offset.zero,
+                              builder: (context, m) =>
+                                  GlassAdaptiveSegmentedControl(
+                                    materialize: m,
+                                    selectedIndex: _tabController.index,
+                                    progress: _tabController.animation,
+                                    dropdownOnly: isMobile,
+                                    minVisibleItems: tabItems.length.toDouble(),
+                                    onChanged: (index) {
+                                      _tabController.animateTo(index);
+                                      setState(() {});
+                                    },
+                                    items: tabItems,
+                                  ),
                             ),
-                          ),
-                          _buildSortControls(context),
-                        ],
+                            GlassReveal(
+                              visible: _searchOpen,
+                              slideFrom: Offset.zero,
+                              builder: (context, m) =>
+                                  _buildSearchPill(context, materialize: m),
+                            ),
+                          ],
+                        ),
                       ),
+                      _buildSortControls(context),
+                      GlassCapsuleReveal(
+                        visible: _searchOpen,
+                        child: Padding(
+                          padding: const EdgeInsets.only(left: 8),
+                          child: GlassButtonGroup(
+                            children: [
+                              GlassIconButton(
+                                icon: const Icon(Icons.close),
+                                tooltip: slang.t.localMedia.browse.clearSearch,
+                                onPressed: _closeSearch,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
-            ),
-          ],
-        ),
-        body: TabBarView(
-          controller: _tabController,
-          physics: const ClampingScrollPhysics(),
-          children: [
-            _buildResponsiveBody(context, headerExtent),
-            _buildPinnedTab(context, headerExtent),
-            LocalMediaWall(
-              kind: LocalMediaItemKind.video,
-              favoritedOnly: true,
-              order: _favVideoOrder,
-              queueTitle: slang.t.localMedia.tabFavoriteVideos,
-              headerExtent: headerExtent,
-              nameQuery: _query,
-            ),
-            LocalMediaWall(
-              kind: LocalMediaItemKind.video,
-              onAddSource: _showAddMenu,
-              // 「所有」就是字面意思：不限源，已下载的也在里面。它和右边那栏
-              // 「下载完成视频」重着一批，这和「精选视频」与它重着是同一种关系
-              // ——全集里有子集，不是 bug。⛔ 别再加回排除口径，理由见
-              // `LocalMediaWall.sourceId` 的文档。
-              order: _allVideoOrder,
-              queueTitle: slang.t.localMedia.tabAllVideos,
-              headerExtent: headerExtent,
-              nameQuery: _query,
-            ),
-            LocalMediaWall(
-              kind: LocalMediaItemKind.image,
-              onAddSource: _showAddMenu,
-              order: _allImageOrder,
-              queueTitle: slang.t.localMedia.tabAllImages,
-              headerExtent: headerExtent,
-              nameQuery: _query,
-            ),
-            LocalMediaWall(
-              kind: LocalMediaItemKind.video,
-              // 内建的「已下载」源就是下载模块同步过来的那些视频（见
-              // `DownloadsLibrarySyncService`）——白拿缩略图、时长和观看进度条。
-              sourceId: kDownloadsSourceId,
-              order: _downloadedVideoOrder,
-              queueTitle: slang.t.localMedia.tabDownloadedVideos,
-              headerExtent: headerExtent,
-              nameQuery: _query,
-            ),
-            // ⛔ 图库那一栏走的是**下载任务表**，不是本地库：图库压根没同步进去。
-            // 完整理由见 [DownloadedGalleryWall] 的类注释。
-            DownloadedGalleryWall(headerExtent: headerExtent),
-          ],
+            ],
+          ),
+          body: TabBarView(
+            controller: _tabController,
+            physics: const ClampingScrollPhysics(),
+            children: [
+              _buildResponsiveBody(context, headerExtent),
+              _buildPinnedTab(context, headerExtent),
+              LocalMediaWall(
+                key: _tabKeys[_tabFavoriteVideos],
+                kind: LocalMediaItemKind.video,
+                favoritedOnly: true,
+                order: _favVideoOrder,
+                queueTitle: slang.t.localMedia.tabFavoriteVideos,
+                headerExtent: headerExtent,
+                nameQuery: _query,
+              ),
+              LocalMediaWall(
+                key: _tabKeys[_tabAllVideos],
+                kind: LocalMediaItemKind.video,
+                onAddSource: _showAddMenu,
+                // 「所有」就是字面意思：不限源，已下载的也在里面。它和右边那栏
+                // 「下载完成视频」重着一批，这和「精选视频」与它重着是同一种关系
+                // ——全集里有子集，不是 bug。⛔ 别再加回排除口径，理由见
+                // `LocalMediaWall.sourceId` 的文档。
+                order: _allVideoOrder,
+                queueTitle: slang.t.localMedia.tabAllVideos,
+                headerExtent: headerExtent,
+                nameQuery: _query,
+              ),
+              LocalMediaWall(
+                key: _tabKeys[_tabAllImages],
+                kind: LocalMediaItemKind.image,
+                onAddSource: _showAddMenu,
+                order: _allImageOrder,
+                queueTitle: slang.t.localMedia.tabAllImages,
+                headerExtent: headerExtent,
+                nameQuery: _query,
+              ),
+              LocalMediaWall(
+                key: _tabKeys[_tabDownloadedVideos],
+                kind: LocalMediaItemKind.video,
+                // 内建的「已下载」源就是下载模块同步过来的那些视频（见
+                // `DownloadsLibrarySyncService`）——白拿缩略图、时长和观看进度条。
+                sourceId: kDownloadsSourceId,
+                order: _downloadedVideoOrder,
+                queueTitle: slang.t.localMedia.tabDownloadedVideos,
+                headerExtent: headerExtent,
+                nameQuery: _query,
+              ),
+              // ⛔ 图库那一栏走的是**下载任务表**，不是本地库：图库压根没同步进去。
+              // 完整理由见 [DownloadedGalleryWall] 的类注释。
+              DownloadedGalleryWall(
+                key: _tabKeys[_tabDownloadedGalleries],
+                headerExtent: headerExtent,
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
 
-  /// 顶栏第二行的搜索态：搜索框 + 当前栏的排序 + 关闭。
-  Widget _buildSearchRow(BuildContext context) {
+  /// 顶栏第二行搜索态的那只搜索胶囊（排序与 ✕ 在 build 里，两态共用一行）。
+  ///
+  /// [materialize]：与栏目切换胶囊交叉显隐时的材质进度（见 build 里那条 ⛔）。
+  Widget _buildSearchPill(BuildContext context, {double materialize = 1.0}) {
     final colorScheme = Theme.of(context).colorScheme;
-    return Row(
-      children: [
-        Expanded(
-          child: GlassSearchPillTapArea(
-            focusNode: _searchFocus,
-            child: GlassSurface(
-              height: GlassTokens.pillHeight,
-              borderRadius: BorderRadius.circular(GlassTokens.pillHeight / 2),
-              padding: const EdgeInsets.only(left: 12, right: 6),
-              liquidTouch: false,
-              child: Row(
-                children: [
-                  Icon(
-                    Icons.search,
-                    size: 18,
-                    color: colorScheme.onSurfaceVariant,
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: GlassSearchInputField(
-                      controller: _searchController,
-                      focusNode: _searchFocus,
-                      hintText: slang.t.localMedia.browse.searchHint,
-                      onChanged: () => _onSearchChanged(_searchController.text),
-                      onSubmitted: (_) => _searchFocus.unfocus(),
-                    ),
-                  ),
-                ],
+    return GlassSearchPillTapArea(
+      focusNode: _searchFocus,
+      child: GlassSurface(
+        height: GlassTokens.pillHeight,
+        borderRadius: BorderRadius.circular(GlassTokens.pillHeight / 2),
+        padding: const EdgeInsets.only(left: 12, right: 6),
+        liquidTouch: false,
+        materialize: materialize,
+        child: Row(
+          children: [
+            Icon(
+              Icons.search,
+              size: 18,
+              // 跟着材质一起淡入淡出（颜色通道，不建图层）。
+              color: colorScheme.onSurfaceVariant.withValues(
+                alpha: materialize.clamp(0.0, 1.0),
               ),
             ),
-          ),
-        ),
-        _buildSortControls(context),
-        const SizedBox(width: 8),
-        GlassButtonGroup(
-          children: [
-            GlassIconButton(
-              icon: const Icon(Icons.close),
-              tooltip: slang.t.localMedia.browse.clearSearch,
-              onPressed: _closeSearch,
+            const SizedBox(width: 8),
+            Expanded(
+              child: GlassSearchInputField(
+                controller: _searchController,
+                focusNode: _searchFocus,
+                hintText: slang.t.localMedia.browse.searchHint,
+                onChanged: () => _onSearchChanged(_searchController.text),
+                onSubmitted: (_) => _searchFocus.unfocus(),
+              ),
             ),
           ],
         ),
-      ],
+      ),
     );
   }
 
@@ -1817,22 +1924,45 @@ class _LocalHomePageState extends State<LocalHomePage>
     double availableWidth,
     List<String> candidates,
   ) {
+    if (candidates.isNotEmpty) _lastSuggestions = candidates;
     return CustomScrollView(
       controller: _scrollController,
       physics: const AlwaysScrollableScrollPhysics(),
       slivers: <Widget>[
         SliverToBoxAdapter(child: SizedBox(height: headerExtent + 12)),
-        if (_permissionDenied)
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-              child: _permissionBanner(context),
+        // ⛔ 权限横幅与建议条都是 sliver 常驻、有无交给 [LocalRevealBox]：从系统
+        // 设置开了权限回来、点掉建议条，那一下不许硬切。
+        //
+        // ⚠️ 这两块是 Material 的横幅 / 卡片里嵌着玻璃按钮，没法逐件走颜色通道，
+        // 只能整块走透明度：过渡那 200ms 里玻璃折射会断，停稳后（α=1）
+        // [SettledOpacity] 不推层、一切照常（同 [GlassCapsuleReveal] 的做法）。
+        SliverToBoxAdapter(
+          child: LocalRevealBox(
+            visible: _permissionDenied,
+            builder: (context, m) => SettledOpacity(
+              opacity: m,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                child: _permissionBanner(context),
+              ),
             ),
           ),
+        ),
         if (GetPlatform.isIOS)
           SliverToBoxAdapter(child: _iosManualScanNoticeWidget(context)),
-        if (candidates.isNotEmpty)
-          SliverToBoxAdapter(child: _suggestionStrip(context, candidates)),
+        SliverToBoxAdapter(
+          child: LocalRevealBox(
+            visible: candidates.isNotEmpty,
+            // 退场途中画最后一次非空的那份（此刻的列表已经空了）。
+            builder: (context, m) => SettledOpacity(
+              opacity: m,
+              child: _suggestionStrip(
+                context,
+                candidates.isNotEmpty ? candidates : _lastSuggestions,
+              ),
+            ),
+          ),
+        ),
         // ⛔ 这里原先顶着「常用目录」那一块。2026-09-11 按用户要求搬去了自己的
         // 栏目（见 [_buildPinnedTab]）：置顶几个之后它会把真正的来源网格整个挤到
         // 屏幕外面，而来源才是这一栏的主体。别再加回来。
@@ -1874,29 +2004,37 @@ class _LocalHomePageState extends State<LocalHomePage>
               if (_pinnedFolders.isEmpty)
                 SliverFillRemaining(
                   hasScrollBody: false,
-                  child: Center(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 32),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            Icons.push_pin_outlined,
-                            size: 64,
-                            color: Theme.of(context).colorScheme.outline,
+                  // 空态挂上来时淡入（取消了最后一个常用），不是啪一下换屏。
+                  child: GlassReveal(
+                    visible: true,
+                    slideFrom: const Offset(0, 0.04),
+                    builder: (context, m) => SettledOpacity(
+                      opacity: m.clamp(0.0, 1.0),
+                      child: Center(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 32),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Icons.push_pin_outlined,
+                                size: 64,
+                                color: Theme.of(context).colorScheme.outline,
+                              ),
+                              const SizedBox(height: 16),
+                              Text(
+                                slang.t.localMedia.browse.emptyPinned,
+                                textAlign: TextAlign.center,
+                                style: Theme.of(context).textTheme.bodyMedium
+                                    ?.copyWith(
+                                      color: Theme.of(
+                                        context,
+                                      ).colorScheme.onSurfaceVariant,
+                                    ),
+                              ),
+                            ],
                           ),
-                          const SizedBox(height: 16),
-                          Text(
-                            slang.t.localMedia.browse.emptyPinned,
-                            textAlign: TextAlign.center,
-                            style: Theme.of(context).textTheme.bodyMedium
-                                ?.copyWith(
-                                  color: Theme.of(
-                                    context,
-                                  ).colorScheme.onSurfaceVariant,
-                                ),
-                          ),
-                        ],
+                        ),
                       ),
                     ),
                   ),

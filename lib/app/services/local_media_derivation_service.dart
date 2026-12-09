@@ -121,10 +121,21 @@ class LocalMediaDerivationService extends GetxService {
   /// 无头派生只读文件头和一帧，用不着默认的 32MB（×2，前后各一份）demuxer 缓冲。
   static const int _derivationBufferBytes = 4 * 1024 * 1024;
 
-  final Queue<String> _pendingImageIds = Queue<String>();
+  /// 图片派生也分两条队列，语义与视频那两条一致，[_drainImages] 永远先清前台：
+  ///
+  /// - 前台：格子 / 卡片要的，**新的插在最前**，超过 [_maxForegroundImagePending]
+  ///   从最旧那端丢；格子被回收时还没开跑的会被撤掉（[cancelImage]）。
+  /// - 后台：扫描顺手补的宽高，先进先出，超过 [_maxPendingImages] 从最旧那端丢。
+  ///
+  /// ⛔ 以前只有一条 FIFO：在 NAS 图片目录里一路甩下去，沿途每个格子都排了一次整图
+  /// 下载，停下来那一屏排在几百张之后。
+  final Queue<String> _foregroundImageIds = Queue<String>();
+  final Queue<String> _backgroundImageIds = Queue<String>();
   final Map<String, _ImageDerivationRequest> _pendingImages =
       <String, _ImageDerivationRequest>{};
   bool _drainingImages = false;
+
+  static const int _maxForegroundImagePending = 128;
 
   /// 派生作业失败的负缓存。
   /// Key 为 `itemId:size:mtime:job`，job 取 'meta'、'thumb'、'fps'、'imgmeta' 或
@@ -192,7 +203,9 @@ class LocalMediaDerivationService extends GetxService {
   }
 
   /// 把这一条图片排进独立的图片派生队列（读取文件头宽高，毫秒级，不占用视频播放器资源）。
-  Future<void> enqueueImage(LocalMediaItem item) {
+  ///
+  /// [background] 的语义同 [enqueue]：扫描顺手补的走后台 FIFO，格子要的走前台。
+  Future<void> enqueueImage(LocalMediaItem item, {bool background = false}) {
     if (item.missing) return Future<void>.value();
     if (DavPath.isDav(item.path) && _remoteBlocked(item.sourceId)) {
       return Future<void>.value();
@@ -207,15 +220,68 @@ class LocalMediaDerivationService extends GetxService {
 
     final existing = _pendingImages[item.id];
     if (existing != null) {
+      if (background) {
+        existing.requestedInBackground = true;
+      } else {
+        existing.foregroundWaiters++;
+        // 扫描先排了它，现在格子也要：从后台提到前台最前面。只挪还在后台队列里的，
+        // 正在跑的那条不动（理由同 [enqueue]）。
+        if (existing.inBackgroundQueue && _backgroundImageIds.remove(item.id)) {
+          existing.inBackgroundQueue = false;
+          _foregroundImageIds.addFirst(item.id);
+          _trimForegroundImageQueue();
+        }
+      }
       return existing.completer.future;
     }
 
     final request = _ImageDerivationRequest(item);
     _pendingImages[item.id] = request;
-    _pendingImageIds.add(item.id);
-    _trimImageQueue();
+    if (background) {
+      request
+        ..requestedInBackground = true
+        ..inBackgroundQueue = true;
+      _backgroundImageIds.add(item.id);
+      _trimImageQueue();
+    } else {
+      request.foregroundWaiters = 1;
+      _foregroundImageIds.addFirst(item.id);
+      _trimForegroundImageQueue();
+    }
     unawaited(_drainImages());
     return request.completer.future;
+  }
+
+  /// 格子不再需要这一条了（被回收 / 滑出视野）：还在前台队列里没开跑的就撤掉。
+  ///
+  /// 有别的格子也在等它时只减计数；扫描也要过它时退回后台队列末尾，不丢。
+  /// 已经开跑的那条照常跑完。
+  void cancelImage(String itemId) {
+    final request = _pendingImages[itemId];
+    if (request == null) return;
+    if (request.foregroundWaiters > 0) request.foregroundWaiters--;
+    if (request.foregroundWaiters > 0) return;
+    if (request.inBackgroundQueue) return;
+    if (!_foregroundImageIds.remove(itemId)) return;
+    if (request.requestedInBackground) {
+      request.inBackgroundQueue = true;
+      _backgroundImageIds.add(itemId);
+      _trimImageQueue();
+      return;
+    }
+    _pendingImages.remove(itemId);
+    if (!request.completer.isCompleted) request.completer.complete();
+  }
+
+  void _trimForegroundImageQueue() {
+    while (_foregroundImageIds.length > _maxForegroundImagePending) {
+      final droppedId = _foregroundImageIds.removeLast();
+      final dropped = _pendingImages.remove(droppedId);
+      // ⛔ completer 必须收尾，否则 `await ensureDerived(...)` 的格子永远挂着。
+      if (dropped != null && !dropped.completer.isCompleted) {
+        dropped.completer.complete();
+      }
+    }
   }
 
   /// 图片派生队列的长度上限。
@@ -232,9 +298,9 @@ class LocalMediaDerivationService extends GetxService {
   static const int _maxPendingImages = 3000;
 
   void _trimImageQueue() {
-    while (_pendingImageIds.length > _maxPendingImages) {
-      // ⛔ 丢最旧的那端。新入队的多半是用户正在看的那一屏，价值更高。
-      final droppedId = _pendingImageIds.removeFirst();
+    while (_backgroundImageIds.length > _maxPendingImages) {
+      // ⛔ 丢最旧的那端。
+      final droppedId = _backgroundImageIds.removeFirst();
       final dropped = _pendingImages.remove(droppedId);
       // ⛔ completer 必须收尾，否则 `await enqueueImage(...)` 的调用方永远挂着。
       if (dropped != null && !dropped.completer.isCompleted) {
@@ -267,7 +333,7 @@ class LocalMediaDerivationService extends GetxService {
 
     // 唯一分流点：图片走轻量文件头读取通道，不占用也不阻塞单条视频 Player 队列。
     if (item.kind == LocalMediaItemKind.image) {
-      return enqueueImage(item);
+      return enqueueImage(item, background: background);
     }
 
     final metaFailed = _failedJobKeys.contains(
@@ -408,7 +474,10 @@ class LocalMediaDerivationService extends GetxService {
       _gained(latest.height, known.height) ||
       _gained(latest.fps, known.fps) ||
       _gained(latest.thumbPath, known.thumbPath) ||
-      _gained(latest.sidecarImagePath, known.sidecarImagePath);
+      _gained(latest.sidecarImagePath, known.sidecarImagePath) ||
+      // 自定义封面文件丢了、派生把 thumb_is_custom 清回 0：路径没「多出来」，
+      // 但该画的那张换成了同名图 / 新抓的帧，调用方手上那份还指着丢掉的文件。
+      latest.thumbIsCustom != known.thumbIsCustom;
 
   /// 「多出来了」= 现在有值，且和调用方手上那份不是同一个值。
   static bool _gained(Object? latest, Object? known) =>
@@ -501,10 +570,22 @@ class LocalMediaDerivationService extends GetxService {
     if (_drainingImages) return;
     _drainingImages = true;
     try {
-      while (_pendingImageIds.isNotEmpty) {
-        final id = _pendingImageIds.removeFirst();
+      while (_foregroundImageIds.isNotEmpty || _backgroundImageIds.isNotEmpty) {
+        // 与视频队列共用暂停信号：播放器在前台时图片这条（整读文件头 / 拉 NAS
+        // 原图）也让路，恢复后按那时的队列顺序取。
+        while (_resumeSignal != null) {
+          await _resumeSignal!.future;
+        }
+        if (_foregroundImageIds.isEmpty && _backgroundImageIds.isEmpty) break;
+        final String id;
+        if (_foregroundImageIds.isNotEmpty) {
+          id = _foregroundImageIds.removeFirst();
+        } else {
+          id = _backgroundImageIds.removeFirst();
+        }
         final request = _pendingImages[id];
         if (request == null) continue;
+        request.inBackgroundQueue = false;
         try {
           await _deriveImage(request);
         } catch (error, stackTrace) {
@@ -527,7 +608,9 @@ class LocalMediaDerivationService extends GetxService {
       }
     } finally {
       _drainingImages = false;
-      if (_pendingImageIds.isNotEmpty) unawaited(_drainImages());
+      if (_foregroundImageIds.isNotEmpty || _backgroundImageIds.isNotEmpty) {
+        unawaited(_drainImages());
+      }
     }
   }
 
@@ -537,8 +620,12 @@ class LocalMediaDerivationService extends GetxService {
 
     final needWidth = current.width == null;
     final needHeight = current.height == null;
+    // NAS 图片的缩略图只存在本机缓存里：系统清缓存后宽高还在、文件没了，
+    // 只看宽高的话这张格子永远是占位图。⛔ 判文件在不在，不判库里有没有路径。
+    final needRemoteThumb =
+        DavPath.isDav(current.path) && !await _exists(current.thumbPath);
     final metaBlocked =
-        (!needWidth && !needHeight) ||
+        (!needWidth && !needHeight && !needRemoteThumb) ||
         _failedJobKeys.contains(
           _jobKey(current.id, current.sizeBytes, current.modifiedAt, 'imgmeta'),
         );
@@ -723,21 +810,12 @@ class LocalMediaDerivationService extends GetxService {
       return (result: fetched, thumbPath: null, width: null, height: null);
     }
     try {
-      final bytes = await download.readAsBytes();
-      int? width;
-      int? height;
-      final buffer = await ui.ImmutableBuffer.fromUint8List(bytes);
-      try {
-        final descriptor = await ui.ImageDescriptor.encoded(buffer);
-        width = descriptor.width;
-        height = descriptor.height;
-        descriptor.dispose();
-      } catch (e) {
-        LogUtils.w('读取 NAS 图片分辨率失败：${item.name}: $e', _tag);
-      } finally {
-        buffer.dispose();
-      }
-      if (width == null || width <= 0 || height == null || height <= 0) {
+      // ⛔ 原图直接从文件进引擎（`fromFilePath`），不先 `readAsBytes` 进 Dart 堆：
+      // 以前一张 32MB 的原图在内存里同时有三份（Dart 堆 + 读宽高的 buffer + 缩放
+      // 时 `instantiateImageCodec` 再拷一份）。
+      final thumb = await _thumbnailFromFile(download);
+      if (thumb == null) {
+        LogUtils.w('读取 NAS 图片失败：${item.name}', _tag);
         return (
           result: GatewayFetchResult.ok,
           thumbPath: null,
@@ -745,23 +823,18 @@ class LocalMediaDerivationService extends GetxService {
           height: null,
         );
       }
-      final scaled = await _scaleThumbnail(
-        bytes,
-        hintWidth: width,
-        hintHeight: height,
-      );
       final thumbPath = await _writeThumbnail(
         item,
         sizeBytes: item.sizeBytes ?? 0,
         modifiedAt: item.modifiedAt ?? 0,
-        bytes: scaled.bytes,
-        extension: scaled.extension,
+        bytes: thumb.bytes,
+        extension: thumb.extension,
       );
       return (
         result: GatewayFetchResult.ok,
         thumbPath: thumbPath,
-        width: width,
-        height: height,
+        width: thumb.width,
+        height: thumb.height,
       );
     } finally {
       await download.delete().catchError((_) => download);
@@ -774,6 +847,9 @@ class LocalMediaDerivationService extends GetxService {
   /// 「没拉到」多半是网络暂时不好（NAS 硬盘休眠唤醒就要十几秒），只计熔断，
   /// 下次滚进视野还会再试。
   Future<void> _deriveRemoteImage(LocalMediaItem current) async {
+    // ⛔ 熔断不能只在入队时查：熔断打开之前已经排进来的请求，出队时照样会去撞
+    // 掉线的 NAS，一条一条吃满网络超时。不记负缓存，熔断解除后再滚进视野会重来。
+    if (_remoteBlocked(current.sourceId)) return;
     final outcome = await _remoteImageToThumbnail(
       current,
       davPath: current.path,
@@ -826,6 +902,12 @@ class LocalMediaDerivationService extends GetxService {
     _DerivationRequest request,
     LocalMediaItem current,
   ) async {
+    // 同 [_deriveRemoteImage]：熔断打开后，已经排进来的请求出队时也不再撞网络。
+    if (_remoteBlocked(current.sourceId)) {
+      // 这一轮对「抓不抓帧」的决定就是「不抓」，别让 [_drain] 再补排一轮。
+      if (request.generateThumbnail) request.thumbnailHandled = true;
+      return;
+    }
     var thumbAvailable = await _exists(current.thumbPath);
     final remoteSidecar = current.sidecarImagePath;
     // 同名图在远端：只要它在，就不为封面抽帧（与本地同一规则）。先把它拉进来。
@@ -875,16 +957,24 @@ class LocalMediaDerivationService extends GetxService {
         _failedJobKeys.contains(
           _jobKey(current.id, current.sizeBytes, current.modifiedAt, 'thumb'),
         );
+    // NAS 上从不为帧率开 Player，但「探测过帧率」必须落标：不落的话
+    // [LocalMediaItem.needsDerivedMetadata] 对 NAS 视频恒为 true，卡片「封面有了、
+    // 元数据也齐了就不问」那道短路永远不成立，每次露出来都要白排一趟串行队列。
+    final markFpsProbed = current.fps == null && current.fpsProbedAt == null;
     if (metaBlocked && thumbBlocked) {
       // 帧率与 VR 线索：前者要开 Player 读，NAS 上不值得单为它开；后者只看文件名。
-      if (current.vrFormatJson == null) {
+      if (current.vrFormatJson == null || markFpsProbed) {
         try {
-          final hints = await _deriveVrHints(current.name, null);
+          String? vrFormatJson;
+          if (current.vrFormatJson == null) {
+            vrFormatJson = (await _deriveVrHints(current.name, null)).toJson();
+          }
           _repository.updateDerivedFields(
             itemId: current.id,
             expectedSizeBytes: current.sizeBytes,
             expectedModifiedAt: current.modifiedAt,
-            vrFormatJson: hints.toJson(),
+            vrFormatJson: vrFormatJson,
+            fpsProbed: markFpsProbed,
           );
         } catch (_) {}
       }
@@ -966,11 +1056,7 @@ class LocalMediaDerivationService extends GetxService {
 
       String? thumbPath;
       if (thumbnailBytes != null && thumbnailBytes.isNotEmpty) {
-        final scaled = await _scaleThumbnail(
-          thumbnailBytes,
-          hintWidth: width,
-          hintHeight: height,
-        );
+        final scaled = await _scaleThumbnail(thumbnailBytes);
         thumbPath = await _writeThumbnail(
           current,
           sizeBytes: current.sizeBytes!,
@@ -984,6 +1070,7 @@ class LocalMediaDerivationService extends GetxService {
         itemId: current.id,
         expectedSizeBytes: current.sizeBytes,
         expectedModifiedAt: current.modifiedAt,
+        fpsProbed: markFpsProbed,
         durationMs: duration?.inMilliseconds,
         width: width,
         height: height,
@@ -1055,6 +1142,22 @@ class LocalMediaDerivationService extends GetxService {
 
     final sidecarAvailable = await _exists(current.sidecarImagePath);
     final thumbAvailable = await _exists(current.thumbPath);
+    // ⛔ 用户挑的封面存在缓存目录里，系统清缓存就没了。标还留着 1 的话，
+    // [LocalMediaItem.coverImagePath] 永远指着那个不存在的文件（连同名图都压过），
+    // 而下面的规则因为同名图在就不抓帧——这张卡永远是坏图。把标清回 0，按常规
+    // 规则退回同名图，没有同名图就照常重抓一帧。
+    if (current.thumbIsCustom && !thumbAvailable) {
+      try {
+        _repository.updateDerivedFields(
+          itemId: current.id,
+          expectedSizeBytes: current.sizeBytes,
+          expectedModifiedAt: current.modifiedAt,
+          thumbIsCustom: false,
+        );
+      } catch (e) {
+        LogUtils.w('清除失效的自定义封面标记失败：${current.name}: $e', _tag);
+      }
+    }
     // 时长/宽高探测过（`meta_probed_at`）就不再为它们开 Player，理由同下面的帧率。
     final metaProbed = current.metaProbedAt != null;
     final needDuration = current.durationMs == null && !metaProbed;
@@ -1212,6 +1315,24 @@ class LocalMediaDerivationService extends GetxService {
       final height = metadata[2] as int?;
       final fps = metadata[3] as double?;
 
+      // ⛔ 一样都没读到 = 文件多半根本没打开（权限被撤销、盘暂时读不到），不是
+      // 「这个文件解不出」。同 NAS 那条路的 nothingRead：这种只记内存负缓存，
+      // **不往库里落「探测过」**——落了就跨重启再也不补（2026-12-09 权限被撤销
+      // 那次，整批文件的 fps_probed_at 被写上、帧率角标从此不出）。
+      // 判据连 player.state 一起看：库里已有时长时这一轮不读时长，但只要文件
+      // 打开了，时长 / 宽高事件照样会把 state 填上——容器不写帧率的正常文件不会
+      // 被误判成「没打开」，否则它每次冷启动都要重探一遍帧率。
+      final fileOpened =
+          duration != null ||
+          width != null ||
+          height != null ||
+          fps != null ||
+          player.state.duration > Duration.zero ||
+          (player.state.width ?? 0) > 0;
+      if (!fileOpened) {
+        LogUtils.w('无头 Player 一项都没读到，按暂时性失败处理：${current.name}', _tag);
+      }
+
       // ⛔ 抓帧位置要用「这个文件的时长」，不是「这一轮读到的时长」。
       // 两者只在 needDuration 为真时相等：库里已有时长时 [durationFuture] 是
       // `Future.value()`，[duration] 恒为 null，[coverPositionFor] 的 totalMs
@@ -1259,11 +1380,9 @@ class LocalMediaDerivationService extends GetxService {
 
       String? thumbPath;
       if (thumbnailBytes != null && thumbnailBytes.isNotEmpty) {
-        final scaled = await _scaleThumbnail(
-          thumbnailBytes,
-          hintWidth: width,
-          hintHeight: height,
-        );
+        // mpv 滤镜已经缩到长边 640、截图就是 JPEG：原样落盘，不再解码转 PNG
+        // （滤镜被拒、截出原尺寸时才会缩放）。
+        final scaled = await _scaleThumbnail(thumbnailBytes);
         thumbPath = await _writeThumbnail(
           current,
           sizeBytes: finalStat.size,
@@ -1283,7 +1402,8 @@ class LocalMediaDerivationService extends GetxService {
         fps: fps,
         // 这一轮真的去探过帧率就落标，**读没读出来都落**：读不出说明这个容器
         // 根本不写帧率，下次冷启动再试一遍也是同样的结果。
-        fpsProbed: needFps,
+        // ⛔ 唯一的例外是文件根本没打开（[fileOpened]），见上。
+        fpsProbed: needFps && fileOpened,
         thumbPath: thumbPath,
         vrFormatJson: vrFormatJson,
       );
@@ -1318,7 +1438,8 @@ class LocalMediaDerivationService extends GetxService {
             'meta',
           );
           // 内存负缓存冷启动就清零；库里落一笔，扫描与下载同步据此不再为它排队。
-          _markMetaProbedSafely(current.id);
+          // 文件根本没打开时不落，见 [fileOpened]。
+          if (fileOpened) _markMetaProbedSafely(current.id);
         }
       }
 
@@ -1689,11 +1810,7 @@ class LocalMediaDerivationService extends GetxService {
 
     String? thumbPath;
     if (thumbnailBytes != null && thumbnailBytes.isNotEmpty) {
-      final scaled = await _scaleThumbnail(
-        thumbnailBytes,
-        hintWidth: current.width,
-        hintHeight: current.height,
-      );
+      final scaled = await _scaleThumbnail(thumbnailBytes);
       thumbPath = await _writeThumbnail(
         current,
         sizeBytes: current.sizeBytes!,
@@ -2185,12 +2302,7 @@ class LocalMediaDerivationService extends GetxService {
         }
       }
 
-      final scaled = await _scaleThumbnail(
-        bytes,
-        hintWidth: item.width,
-        hintHeight: item.height,
-      );
-      final directory = await _thumbnailPath();
+      final scaled = await _scaleThumbnail(bytes);
       final key = sha1
           .convert(
             utf8.encode(
@@ -2199,8 +2311,11 @@ class LocalMediaDerivationService extends GetxService {
             ),
           )
           .toString();
-      final file = File(p.join(directory, '$key.${scaled.extension}'));
-      await file.writeAsBytes(scaled.bytes, flush: true);
+      final file = await _writeThumbnailFile(
+        '$key.${scaled.extension}',
+        scaled.bytes,
+      );
+      final directory = file.parent.path;
 
       // 上一张封面的路径要在写库**之前**记下来：写完 thumb_path 就再也问不出它了。
       final previousThumbPath = current.thumbPath;
@@ -2241,7 +2356,25 @@ class LocalMediaDerivationService extends GetxService {
     }
   }
 
+  /// 缩略图目录的解析结果，整个进程只问一次平台通道（以前每写一张图都要走一趟
+  /// `getApplicationCacheDirectory` + 建目录 + 查 `.nomedia`）。解析失败时清回
+  /// null，下次重来；目录被系统清掉的情况由 [_writeThumbnailFile] 兜。
+  static Future<String>? _thumbnailDirectory;
+
   static Future<String> _thumbnailPath() async {
+    final cached = _thumbnailDirectory;
+    if (cached != null) return cached;
+    final resolving = _resolveThumbnailPath();
+    _thumbnailDirectory = resolving;
+    try {
+      return await resolving;
+    } catch (_) {
+      if (identical(_thumbnailDirectory, resolving)) _thumbnailDirectory = null;
+      rethrow;
+    }
+  }
+
+  static Future<String> _resolveThumbnailPath() async {
     final cacheDirectory = await getApplicationCacheDirectory();
     final directory = Directory(
       p.join(cacheDirectory.path, 'local_media_thumbnails'),
@@ -2257,79 +2390,185 @@ class LocalMediaDerivationService extends GetxService {
     required int sizeBytes,
     required int modifiedAt,
     required Uint8List bytes,
-    String extension = 'png',
+    required String extension,
   }) async {
-    final directory = await _thumbnailPath();
     final key = sha1
         .convert(utf8.encode('${item.path}\u0000$sizeBytes\u0000$modifiedAt'))
         .toString();
-    final file = File(p.join(directory, '$key.$extension'));
-    await file.writeAsBytes(bytes, flush: true);
+    final file = await _writeThumbnailFile('$key.$extension', bytes);
     return file.path;
   }
 
-  /// 缩放缩略图至长边不超过 640 像素，并编码为 PNG。
-  /// 遇到任何异常均退回原 bytes 并保持 JPEG。
-  static Future<({Uint8List bytes, String extension})> _scaleThumbnail(
-    Uint8List originalBytes, {
-    int? hintWidth,
-    int? hintHeight,
-  }) async {
-    try {
-      int? targetWidth;
-      int? targetHeight;
-
-      var w = (hintWidth != null && hintWidth > 0) ? hintWidth : null;
-      var h = (hintHeight != null && hintHeight > 0) ? hintHeight : null;
-
-      if (w == null || h == null) {
-        // ⛔ 只为读宽高就整帧解码一次，4K 截图是 30MB+ 的瞬时峰值。描述符读文件头就够。
-        final buffer = await ui.ImmutableBuffer.fromUint8List(originalBytes);
-        try {
-          final descriptor = await ui.ImageDescriptor.encoded(buffer);
-          w = descriptor.width;
-          h = descriptor.height;
-          descriptor.dispose();
-        } finally {
-          buffer.dispose();
-        }
-      }
-
-      const maxDimension = 640;
-      if (w >= h) {
-        if (w > maxDimension) {
-          targetWidth = maxDimension;
-        }
-      } else {
-        if (h > maxDimension) {
-          targetHeight = maxDimension;
-        }
-      }
-
-      final codec = await ui.instantiateImageCodec(
-        originalBytes,
-        targetWidth: targetWidth,
-        targetHeight: targetHeight,
+  /// 往缩略图目录里写一个文件：先写同目录的临时文件再改名，半截文件绝不会以
+  /// 「成功的缩略图」出现在 [fileName] 上（重抓时库里本来就指着这个路径，
+  /// 写到一半被杀的话，卡片会认为「封面在」而永远不再重抓）。
+  ///
+  /// 目录被系统清缓存整个删掉时，第一次写会失败：清掉缓存的目录解析结果，
+  /// 重建目录再写一次。
+  static Future<File> _writeThumbnailFile(
+    String fileName,
+    Uint8List bytes,
+  ) async {
+    Future<File> write() async {
+      final directory = await _thumbnailPath();
+      final target = File(p.join(directory, fileName));
+      final temp = File(
+        '${target.path}.${DateTime.now().microsecondsSinceEpoch}.tmp',
       );
-      final frame = await codec.getNextFrame();
-      final image = frame.image;
       try {
-        final byteData = await image.toByteData(format: ui.ImageByteFormat.png);
-        if (byteData != null) {
-          final pngBytes = byteData.buffer.asUint8List(
-            byteData.offsetInBytes,
-            byteData.lengthInBytes,
-          );
-          return (bytes: pngBytes, extension: 'png');
-        }
-      } finally {
-        image.dispose();
+        await temp.writeAsBytes(bytes, flush: true);
+        return await temp.rename(target.path);
+      } catch (_) {
+        try {
+          if (await temp.exists()) await temp.delete();
+        } catch (_) {}
+        rethrow;
       }
-      return (bytes: originalBytes, extension: 'jpg');
+    }
+
+    try {
+      return await write();
+    } on FileSystemException {
+      _thumbnailDirectory = null;
+      return write();
+    }
+  }
+
+  /// 把一帧 / 一张图变成落盘用的缩略图：长边不超过 640。
+  ///
+  /// - 本来就不超过 640、且是 JPEG / PNG / WebP 的，**原样返回**，不解码不转码。
+  ///   mpv 滤镜缩好的截图、系统缩略图接口给的都是 640 以内的 JPEG——以前这里
+  ///   照样解一遍再编成 PNG，同样 640 宽文件大好几倍。
+  /// - 超过 640 的才缩放。⛔ 缩放后只能编成 PNG：`dart:ui` 只有 PNG 编码器，
+  ///   项目里也没有 JPEG 编码依赖。
+  /// - 遇到任何异常退回原 bytes（扩展名按内容认，认不出按 jpg）。
+  static Future<({Uint8List bytes, String extension})> _scaleThumbnail(
+    Uint8List originalBytes,
+  ) async {
+    ui.ImmutableBuffer? buffer;
+    try {
+      buffer = await ui.ImmutableBuffer.fromUint8List(originalBytes);
+      final thumb = await _thumbnailFromBuffer(
+        buffer,
+        original: () async => originalBytes,
+      );
+      if (thumb != null) {
+        return (bytes: thumb.bytes, extension: thumb.extension);
+      }
     } catch (e) {
       LogUtils.w('缩略图缩放失败，退回写原始 bytes: $e', _tag);
-      return (bytes: originalBytes, extension: 'jpg');
+    } finally {
+      buffer?.dispose();
     }
+    return (
+      bytes: originalBytes,
+      extension: _sniffImageExtension(originalBytes) ?? 'jpg',
+    );
+  }
+
+  /// [_scaleThumbnail] 的文件版：原图直接从文件进引擎，不经过 Dart 堆。
+  /// 解不出返回 null（不退回原图：原图可能有几十 MB）。
+  static Future<({Uint8List bytes, String extension, int width, int height})?>
+  _thumbnailFromFile(File file) async {
+    ui.ImmutableBuffer? buffer;
+    try {
+      buffer = await ui.ImmutableBuffer.fromFilePath(file.path);
+      return await _thumbnailFromBuffer(buffer, original: file.readAsBytes);
+    } catch (e) {
+      LogUtils.w('读取图片失败：${file.path}: $e', _tag);
+      return null;
+    } finally {
+      buffer?.dispose();
+    }
+  }
+
+  /// 读 [buffer] 的宽高，按 [_scaleThumbnail] 的规则产出缩略图字节，连同原图宽高
+  /// 一起返回。宽高读不出返回 null。[original] 只在「原样返回」时才调用。
+  static Future<({Uint8List bytes, String extension, int width, int height})?>
+  _thumbnailFromBuffer(
+    ui.ImmutableBuffer buffer, {
+    required Future<Uint8List> Function() original,
+  }) async {
+    ui.ImageDescriptor? descriptor;
+    try {
+      // ⛔ 描述符只读文件头，不整帧解码（4K 截图整帧解码是 30MB+ 的瞬时峰值）。
+      descriptor = await ui.ImageDescriptor.encoded(buffer);
+      final width = descriptor.width;
+      final height = descriptor.height;
+      if (width <= 0 || height <= 0) return null;
+      const maxDimension = _thumbnailFilterMaxDimension;
+      if (math.max(width, height) <= maxDimension) {
+        final bytes = await original();
+        final extension = _sniffImageExtension(bytes);
+        if (extension != null) {
+          return (
+            bytes: bytes,
+            extension: extension,
+            width: width,
+            height: height,
+          );
+        }
+      }
+      // 只给一边，另一边按原比例算。
+      final codec = await descriptor.instantiateCodec(
+        targetWidth: width >= height ? math.min(width, maxDimension) : null,
+        targetHeight: width < height ? math.min(height, maxDimension) : null,
+      );
+      try {
+        final frame = await codec.getNextFrame();
+        final image = frame.image;
+        try {
+          final byteData = await image.toByteData(
+            format: ui.ImageByteFormat.png,
+          );
+          if (byteData == null) return null;
+          return (
+            bytes: byteData.buffer.asUint8List(
+              byteData.offsetInBytes,
+              byteData.lengthInBytes,
+            ),
+            extension: 'png',
+            width: width,
+            height: height,
+          );
+        } finally {
+          image.dispose();
+        }
+      } finally {
+        codec.dispose();
+      }
+    } finally {
+      descriptor?.dispose();
+    }
+  }
+
+  /// 按文件头认 JPEG / PNG / WebP，认不出返回 null。
+  static String? _sniffImageExtension(Uint8List bytes) {
+    if (bytes.length >= 3 &&
+        bytes[0] == 0xFF &&
+        bytes[1] == 0xD8 &&
+        bytes[2] == 0xFF) {
+      return 'jpg';
+    }
+    if (bytes.length >= 4 &&
+        bytes[0] == 0x89 &&
+        bytes[1] == 0x50 &&
+        bytes[2] == 0x4E &&
+        bytes[3] == 0x47) {
+      return 'png';
+    }
+    if (bytes.length >= 12 &&
+        bytes[0] == 0x52 &&
+        bytes[1] == 0x49 &&
+        bytes[2] == 0x46 &&
+        bytes[3] == 0x46 &&
+        bytes[8] == 0x57 &&
+        bytes[9] == 0x45 &&
+        bytes[10] == 0x42 &&
+        bytes[11] == 0x50) {
+      return 'webp';
+    }
+    return null;
   }
 
   /// 推断本地视频的 VR 格式线索。
@@ -2420,6 +2659,15 @@ class _ImageDerivationRequest {
 
   final LocalMediaItem item;
   final Completer<void> completer = Completer<void>();
+
+  /// 现在排在后台队列里（否则在前台队列里，或正在跑）。
+  bool inBackgroundQueue = false;
+
+  /// 扫描也要过它：格子撤销时退回后台队列，而不是整条丢掉。
+  bool requestedInBackground = false;
+
+  /// 还在等它的格子数，见 [LocalMediaDerivationService.cancelImage]。
+  int foregroundWaiters = 0;
 }
 
 /// 「自己挑封面」弹窗持有的一次抓帧会话，见

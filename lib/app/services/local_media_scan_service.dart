@@ -89,6 +89,7 @@ class LocalMediaScanProgress {
     required this.finished,
     this.truncated = false,
     this.error,
+    this.automatic = false,
   });
 
   final String sourceId;
@@ -98,7 +99,17 @@ class LocalMediaScanProgress {
   /// 撞上 [kMaxScanFiles] 提前停了。
   final bool truncated;
   final String? error;
+
+  /// 这一轮是应用自己发起的补扫（[LocalMediaScanService.refreshFolderSources]），
+  /// 不是用户点的。界面据此决定要不要为失败 / 截断弹提示。
+  final bool automatic;
 }
+
+/// worker 多久没有任何消息就判定卡死（见 [LocalMediaScanService] 里的看门狗）。
+///
+/// 取得保守：worker 只在满一批（[kScanBatchSize] 个文件或目录）时才发消息，
+/// 一个装着几十万个非媒体文件的目录、慢速外置存储上一次 list 都可能很久不吭声。
+const Duration kScanWorkerStallTimeout = Duration(seconds: 120);
 
 /// 本地媒体扫描。
 ///
@@ -151,7 +162,19 @@ class LocalMediaScanService extends GetxService {
   bool _mediaStoreChangePending = false;
   bool _closed = false;
 
-  /// 排队等闸门的目录级扫描，按 `(sourceId, relPath)` 去重、先来先扫。
+  /// 当前这一轮是不是自动补扫发起的，进度广播据此带上 [LocalMediaScanProgress.automatic]。
+  /// 只在占闸时写；[_finish] 被 `_isCurrent` 守着，读到的一定是自己那一轮的值。
+  bool _runningAutomatic = false;
+
+  /// 正在收尾的那一轮。[_finish] 会让帧，期间 isolate 的 onExit 等消息还可能
+  /// 到达，靠它挡住同一轮的第二次收尾。
+  Completer<void>? _finishing;
+
+  /// worker 心跳看门狗，见 [kScanWorkerStallTimeout]。
+  Timer? _watchdog;
+
+  /// 排队等闸门的目录级扫描，按 `(sourceId, relPath)` 去重；目录级的先扫、
+  /// 整源的排后（见 [_nextQueuedKey]）。
   ///
   /// ⛔ 不能让多个等待者挂在同一个 `_running.future` 上：唤醒后只有第一个进得去，
   /// 其余看到 isScanning 直接 return，页面那边以为扫完了、显示一个空目录。
@@ -226,8 +249,7 @@ class LocalMediaScanService extends GetxService {
   /// （`DownloadsLibrarySyncService` / [refreshMediaStoreSources]），NAS 走网络、
   /// 不该在每次切回前台时偷偷列一遍远端目录。
   void refreshFolderSources() {
-    // 扫描正在跑或还有排着的：这一轮补扫顶多重复走一遍，还会让用户这时点进的目录
-    // 懒扫描排到整树扫描后面（队列是 FIFO）。
+    // 扫描正在跑或还有排着的：这一轮补扫顶多重复走一遍。
     if (isScanning || _pendingFolderScans.isNotEmpty) return;
     final now = DateTime.now();
     final last = _lastFolderAutoRescanAt;
@@ -242,7 +264,7 @@ class LocalMediaScanService extends GetxService {
         continue;
       }
       unawaited(
-        scanSource(source).catchError((Object e) {
+        scanSource(source, automatic: true).catchError((Object e) {
           LogUtils.e('自动补扫文件夹源失败', tag: _tag, error: e);
         }),
       );
@@ -262,7 +284,13 @@ class LocalMediaScanService extends GetxService {
 
   /// 扫一个源。同一时刻只跑一个——并发扫两个目录只会让两边都变慢，
   /// 而且写库那一侧本来就是串行的。
-  Future<void> scanSource(LocalMediaSource source) async {
+  ///
+  /// [automatic]：应用自己发起的补扫（见 [refreshFolderSources]），进度广播会带上
+  /// [LocalMediaScanProgress.automatic]。
+  Future<void> scanSource(
+    LocalMediaSource source, {
+    bool automatic = false,
+  }) async {
     // NAS 源的「重新扫描」＝把根这一层重列一遍（整树后台全量扫描不在本期）。
     if (source.isRemote) {
       await _remoteScanner.scanFolder(source, '');
@@ -288,15 +316,23 @@ class LocalMediaScanService extends GetxService {
     // 与目录级扫描共用 [_pendingFolderScans]，闸门放一次取一个。
     if (isScanning) {
       LogUtils.i('已有扫描在跑，整源扫描排队等待', _tag);
-      return _enqueue(source, _fullScanMarker, full: true);
+      return _enqueue(
+        source,
+        _fullScanMarker,
+        full: true,
+        automatic: automatic,
+      );
     }
-    await _runFullScan(source);
+    await _runFullScan(source, automatic: automatic);
   }
 
   /// 整源扫描的排队键里 relPath 那一段用它——不会与任何真实相对路径撞上。
   static const String _fullScanMarker = '\u0001full';
 
-  Future<void> _runFullScan(LocalMediaSource source) async {
+  Future<void> _runFullScan(
+    LocalMediaSource source, {
+    bool automatic = false,
+  }) async {
     if (source.kind == LocalMediaSourceKind.mediastore) {
       await _scanMediaStoreSource(source);
       return;
@@ -306,6 +342,7 @@ class LocalMediaScanService extends GetxService {
       scopeRelPath: '',
       maxDepth: kMaxScanDepth,
       scoped: false,
+      automatic: automatic,
     );
   }
 
@@ -316,14 +353,22 @@ class LocalMediaScanService extends GetxService {
     LocalMediaSource source,
     String relPath, {
     bool full = false,
+    bool automatic = false,
   }) {
     final key = '${source.id}\u0000$relPath';
     final existing = _pendingFolderScans[key];
     if (existing != null) {
       existing.source = source;
+      // 用户亲手点的合进自动补扫：这一轮就算用户的，失败要让他看见。
+      existing.automatic = existing.automatic && automatic;
       return existing.completer.future;
     }
-    final job = _QueuedFolderScan(source, relPath, full: full);
+    final job = _QueuedFolderScan(
+      source,
+      relPath,
+      full: full,
+      automatic: automatic,
+    );
     _pendingFolderScans[key] = job;
     if (full) queuedSourceIds.add(source.id);
     unawaited(_pumpFolderQueue());
@@ -376,14 +421,14 @@ class LocalMediaScanService extends GetxService {
     _folderPumping = true;
     try {
       while (_pendingFolderScans.isNotEmpty && !isScanning && !_closed) {
-        final key = _pendingFolderScans.keys.first;
+        final key = _nextQueuedKey();
         final job = _pendingFolderScans.remove(key)!;
         if (job.full) queuedSourceIds.remove(job.source.id);
         try {
           // 排队期间源可能被用户删掉了。
           if (_repository.getSource(job.source.id) == null) continue;
           if (job.full) {
-            await _runFullScan(job.source);
+            await _runFullScan(job.source, automatic: job.automatic);
             continue;
           }
           await _scanTree(
@@ -401,6 +446,35 @@ class LocalMediaScanService extends GetxService {
     } finally {
       _folderPumping = false;
     }
+  }
+
+  /// 下一个该跑的排队任务：**目录级的先跑**，整源扫描排在所有目录级请求之后；
+  /// 同类之间先来先扫。
+  ///
+  /// ⛔ 目录级请求背后是一个正在等的人（浏览页、播放队列抽屉、条目丢失弹窗），
+  /// 一轮只列一层、代价有界；整源扫描多是回前台时的自动补扫，晚几秒没人察觉。
+  /// 纯 FIFO 的话，回前台那几个源的整树扫描会把用户刚点进的那一层压在最后。
+  String _nextQueuedKey() {
+    for (final entry in _pendingFolderScans.entries) {
+      if (!entry.value.full) return entry.key;
+    }
+    return _pendingFolderScans.keys.first;
+  }
+
+  /// 撤掉一项**还没开跑**的目录级扫描（页面离开时调）。正在跑的不动；整源扫描
+  /// 不经这里撤。撤掉的那一项的 completer 照常完成，等它的调用方不会被挂住。
+  ///
+  /// 同一目录的重复请求是合流到同一项上的：别的调用方也在等这一项时，它会跟着
+  /// 一起结束（拿到的是库里现有的内容）。
+  void dropQueuedFolderScan({
+    required String sourceId,
+    required String relPath,
+  }) {
+    final key = '$sourceId\u0000$relPath';
+    final job = _pendingFolderScans[key];
+    if (job == null || job.full) return;
+    _pendingFolderScans.remove(key);
+    if (!job.completer.isCompleted) job.completer.complete();
   }
 
   /// 放闸之后再取队列：放闸点都在同步代码中间（completer 还没 complete），
@@ -471,6 +545,7 @@ class LocalMediaScanService extends GetxService {
 
     /// true = 目录级懒扫描，收敛只在扫过的那一层里做。
     required bool scoped,
+    bool automatic = false,
   }) async {
     var currentSource = source;
     var isBookmarkAccessActive = false;
@@ -487,6 +562,7 @@ class LocalMediaScanService extends GetxService {
     final generation = ++_scanGeneration;
     _running = running;
     _runningSourceId = source.id;
+    _runningAutomatic = automatic;
 
     // 早退时把闸门还回去。complete 掉的 completer 不再是 `_isCurrent`，
     // 所以重复调用是安全的。
@@ -505,7 +581,13 @@ class LocalMediaScanService extends GetxService {
       // ⛔ 以库里的最新行为底，别用调用方传进来的对象：它可能是开关切换 / 改名
       // 之前的旧对象（排队时被 `_enqueue` 换成旧的、浏览页一直拿着的），而下面
       // 好几处都是整行 upsert——旧对象会把新字段悄悄写回去。
-      final base = _repository.getSource(source.id) ?? source;
+      //
+      // 读不到＝源已被删：什么都别写（整行 upsert 会把它写活回来），直接放闸。
+      final base = _repository.getSource(source.id);
+      if (base == null) {
+        releaseSlot();
+        return;
+      }
       currentSource = base;
       if (base.kind == LocalMediaSourceKind.bookmark) {
         final bookmark = base.uri;
@@ -524,10 +606,23 @@ class LocalMediaScanService extends GetxService {
         final resolved = await IosFolderPickerService.to.resolveBookmark(
           bookmark,
         );
+        // ⛔ 每个 await 之后先确认这一轮还作数。等原生回话的工夫里这一轮可能已被
+        // 取消（移除来源 / 切开关），过时的协程再往下走就会拿旧行整行 upsert
+        // （把删掉的源写活、把刚切的开关改回去），还会顶掉新一轮的 `_port`。
+        if (!_isCurrent(generation, running)) return;
+        // 等待期间源行可能被改过（改名等），以库里此刻的那一行为底。
+        final afterResolve = _repository.getSource(source.id);
+        if (afterResolve == null) {
+          releaseSlot();
+          return;
+        }
         if (resolved == null) {
           LogUtils.w('iOS bookmark 源 ${base.id} 无法解析书签，标记为 offline', _tag);
           _repository.upsertSource(
-            base.copyWith(offline: true, scanState: LocalMediaScanState.idle),
+            afterResolve.copyWith(
+              offline: true,
+              scanState: LocalMediaScanState.idle,
+            ),
           );
           releaseSlot();
           return;
@@ -541,8 +636,11 @@ class LocalMediaScanService extends GetxService {
             ? resolved.bookmark!
             : bookmark;
 
-        if (newPath != base.path || newBookmark != base.uri || base.offline) {
-          currentSource = base.copyWith(
+        currentSource = afterResolve;
+        if (newPath != afterResolve.path ||
+            newBookmark != afterResolve.uri ||
+            afterResolve.offline) {
+          currentSource = afterResolve.copyWith(
             path: newPath,
             uri: newBookmark,
             offline: false,
@@ -550,25 +648,50 @@ class LocalMediaScanService extends GetxService {
           _repository.upsertSource(currentSource);
         }
 
-        final accessed = await IosFolderPickerService.to.startAccess(
-          currentSource.uri!,
-        );
+        final accessUri = currentSource.uri!;
+        final accessed = await IosFolderPickerService.to.startAccess(accessUri);
+        if (!_isCurrent(generation, running)) {
+          // 已经拿到的访问权要还掉：下面那个负责 stopAccess 的 finally 走不到了。
+          if (accessed) {
+            try {
+              await IosFolderPickerService.to.stopAccess(accessUri);
+            } catch (e) {
+              LogUtils.w('停止 iOS bookmark 访问权失败: $e', _tag);
+            }
+          }
+          return;
+        }
         if (!accessed) {
           LogUtils.w(
             'iOS bookmark 源 ${currentSource.id} 启动访问失败，标记为 offline',
             _tag,
           );
-          _repository.upsertSource(
-            currentSource.copyWith(
-              offline: true,
-              scanState: LocalMediaScanState.idle,
-            ),
-          );
+          final latest = _repository.getSource(source.id);
+          if (latest != null) {
+            _repository.upsertSource(
+              latest.copyWith(
+                offline: true,
+                scanState: LocalMediaScanState.idle,
+              ),
+            );
+          }
           releaseSlot();
           return;
         }
         isBookmarkAccessActive = true;
-        activeBookmark = currentSource.uri;
+        activeBookmark = accessUri;
+        // startAccess 等待期间被改过的字段也带上，别让下面那次整行 upsert 写回旧值。
+        final afterAccess = _repository.getSource(source.id);
+        if (afterAccess == null) {
+          releaseSlot();
+          try {
+            await IosFolderPickerService.to.stopAccess(accessUri);
+          } catch (e) {
+            LogUtils.w('停止 iOS bookmark 访问权失败: $e', _tag);
+          }
+          return;
+        }
+        currentSource = afterAccess;
       }
 
       try {
@@ -589,6 +712,7 @@ class LocalMediaScanService extends GetxService {
           sourceId: currentSource.id,
           discovered: 0,
           finished: false,
+          automatic: _runningAutomatic,
         );
         if (!scoped) {
           _repository.upsertSource(
@@ -630,6 +754,13 @@ class LocalMediaScanService extends GetxService {
         String? failure;
         var enqueuedFolderCovers = 0;
 
+        /// 有一批写库失败了。那一批的新文件没进库，这一轮不能当成完整的结论去
+        /// 收敛 missing，收尾按 interrupted 处理。
+        var batchFailed = false;
+
+        /// 看门狗上一次检查之后 worker 来过消息没有，见 [_startWatchdog]。
+        var workerHeard = true;
+
         // ⛔ 背压是**拉取式**的：worker 每发一批就停下来等主 isolate 回一句 `next`，
         // 主 isolate 把这一批写完库、让出一帧之后才回。
         //
@@ -643,6 +774,7 @@ class LocalMediaScanService extends GetxService {
 
         port.listen((dynamic message) async {
           if (!_isCurrent(generation, running)) return;
+          workerHeard = true;
           // ⛔ isolate 意外死亡的两种形状必须接住，否则 `_running` 永远不完成、
           // 页面就一直卡在"扫描中"：
           //   - `onError` 送回来的是 [error, stackTrace] 这样一个 List；
@@ -651,19 +783,21 @@ class LocalMediaScanService extends GetxService {
             final error = message.isEmpty
                 ? '扫描 isolate 意外退出'
                 : '${message.first}';
-            _finish(
-              currentSource,
-              seen,
-              discovered,
-              truncated,
-              error,
-              running,
-              offline: false,
-              generation: generation,
-              scoped: scoped,
-              scopeRelPath: scopeRelPath,
-              listedRelPaths: listedRelPaths,
-              listedFolderPaths: listedFolderPaths,
+            unawaited(
+              _finish(
+                currentSource,
+                seen,
+                discovered,
+                truncated,
+                error,
+                running,
+                offline: false,
+                generation: generation,
+                scoped: scoped,
+                scopeRelPath: scopeRelPath,
+                listedRelPaths: listedRelPaths,
+                listedFolderPaths: listedFolderPaths,
+              ),
             );
             return;
           }
@@ -671,19 +805,21 @@ class LocalMediaScanService extends GetxService {
             // 正常走完时 'done' 已经先到并完成了 running，这里就是个 no-op。
             // 如果没有 done 就退出，不能把半次扫描当成成功，否则会错误收敛
             // missing。
-            _finish(
-              currentSource,
-              seen,
-              discovered,
-              truncated,
-              '扫描 isolate 意外退出',
-              running,
-              offline: false,
-              generation: generation,
-              scoped: scoped,
-              scopeRelPath: scopeRelPath,
-              listedRelPaths: listedRelPaths,
-              listedFolderPaths: listedFolderPaths,
+            unawaited(
+              _finish(
+                currentSource,
+                seen,
+                discovered,
+                truncated,
+                '扫描 isolate 意外退出',
+                running,
+                offline: false,
+                generation: generation,
+                scoped: scoped,
+                scopeRelPath: scopeRelPath,
+                listedRelPaths: listedRelPaths,
+                listedFolderPaths: listedFolderPaths,
+              ),
             );
             return;
           }
@@ -757,6 +893,7 @@ class LocalMediaScanService extends GetxService {
                     _enqueueDerivation(derivationCandidates);
                   } catch (e) {
                     LogUtils.e('写入扫描批次失败', tag: _tag, error: e);
+                    batchFailed = true;
                   }
                 } else {
                   _enqueueDerivation(derivationCandidates);
@@ -765,6 +902,7 @@ class LocalMediaScanService extends GetxService {
                   sourceId: currentSource.id,
                   discovered: discovered,
                   finished: false,
+                  automatic: _runningAutomatic,
                 );
                 // 让一帧出去，再放行下一批。
                 await Future<void>.delayed(Duration.zero);
@@ -831,6 +969,7 @@ class LocalMediaScanService extends GetxService {
                     if (stubs.isNotEmpty) _repository.upsertFolderStubs(stubs);
                   } catch (e) {
                     LogUtils.e('写入扫描目录批次失败', tag: _tag, error: e);
+                    batchFailed = true;
                   }
 
                   // ⭐ 纯视频目录封面代表入队派生：
@@ -898,53 +1037,74 @@ class LocalMediaScanService extends GetxService {
                     ?.cast<String>();
                 final rawFailedFolderRels =
                     (message['failedFolderRels'] as List?)?.cast<String>();
-                final failedFolderRels = rawFailedFolderRels?.map((rel) {
+                String toSourceRel(String rel) {
                   if (scopeRelPath.isEmpty) return rel;
                   return rel.isEmpty ? scopeRelPath : '$scopeRelPath/$rel';
-                }).toList();
-                _finish(
-                  currentSource,
-                  seen,
-                  discovered,
-                  truncated,
-                  message['error'] as String?,
-                  running,
-                  offline: message['offline'] as bool? ?? false,
-                  generation: generation,
-                  failedFolders: failedFolders,
-                  seenFolders: seenFolders,
-                  failedFolderRels: failedFolderRels,
-                  scoped: scoped,
-                  scopeRelPath: scopeRelPath,
-                  listedRelPaths: listedRelPaths,
-                  listedFolderPaths: listedFolderPaths,
+                }
+
+                final failedFolderRels = rawFailedFolderRels
+                    ?.map(toSourceRel)
+                    .toList();
+                // 深度封顶、只留了占位行的目录：这一轮没走进去，收敛时整棵豁免。
+                final notWalkedFolders = (message['notWalkedFolders'] as List?)
+                    ?.cast<String>();
+                final notWalkedFolderRels =
+                    (message['notWalkedFolderRels'] as List?)
+                        ?.cast<String>()
+                        .map(toSourceRel)
+                        .toList();
+                unawaited(
+                  _finish(
+                    currentSource,
+                    seen,
+                    discovered,
+                    truncated,
+                    message['error'] as String?,
+                    running,
+                    offline: message['offline'] as bool? ?? false,
+                    generation: generation,
+                    failedFolders: failedFolders,
+                    seenFolders: seenFolders,
+                    failedFolderRels: failedFolderRels,
+                    notWalkedFolders: notWalkedFolders,
+                    notWalkedFolderRels: notWalkedFolderRels,
+                    batchFailed: batchFailed,
+                    scoped: scoped,
+                    scopeRelPath: scopeRelPath,
+                    listedRelPaths: listedRelPaths,
+                    listedFolderPaths: listedFolderPaths,
+                  ),
                 );
               case 'error':
                 failure = message['message'] as String? ?? '扫描失败';
-                _finish(
-                  currentSource,
-                  seen,
-                  discovered,
-                  truncated,
-                  failure,
-                  running,
-                  offline: message['offline'] as bool? ?? false,
-                  generation: generation,
-                  scoped: scoped,
-                  scopeRelPath: scopeRelPath,
-                  listedRelPaths: listedRelPaths,
-                  listedFolderPaths: listedFolderPaths,
+                unawaited(
+                  _finish(
+                    currentSource,
+                    seen,
+                    discovered,
+                    truncated,
+                    failure,
+                    running,
+                    offline: message['offline'] as bool? ?? false,
+                    generation: generation,
+                    scoped: scoped,
+                    scopeRelPath: scopeRelPath,
+                    listedRelPaths: listedRelPaths,
+                    listedFolderPaths: listedFolderPaths,
+                  ),
                 );
             }
           } catch (e, st) {
             LogUtils.e('处理扫描消息失败，本轮按出错收尾', tag: _tag, error: e, stackTrace: st);
-            _abortRun(
-              currentSource,
-              running,
-              generation: generation,
-              error: '$e',
-              scoped: scoped,
-              scopeRelPath: scopeRelPath,
+            unawaited(
+              _abortRun(
+                currentSource,
+                running,
+                generation: generation,
+                error: '$e',
+                scoped: scoped,
+                scopeRelPath: scopeRelPath,
+              ),
             );
           }
         });
@@ -993,21 +1153,41 @@ class LocalMediaScanService extends GetxService {
           }
         } catch (e) {
           LogUtils.e('启动扫描 isolate 失败', tag: _tag, error: e);
-          _finish(
-            currentSource,
-            seen,
-            discovered,
-            truncated,
-            '$e',
-            running,
-            offline: !_directoryExists(root),
-            generation: generation,
-            scoped: scoped,
-            scopeRelPath: scopeRelPath,
-            listedRelPaths: listedRelPaths,
-            listedFolderPaths: listedFolderPaths,
+          unawaited(
+            _finish(
+              currentSource,
+              seen,
+              discovered,
+              truncated,
+              '$e',
+              running,
+              offline: !_directoryExists(root),
+              generation: generation,
+              scoped: scoped,
+              scopeRelPath: scopeRelPath,
+              listedRelPaths: listedRelPaths,
+              listedFolderPaths: listedFolderPaths,
+            ),
           );
         }
+
+        _startWatchdog(
+          generation: generation,
+          running: running,
+          consumeHeard: () {
+            final heard = workerHeard;
+            workerHeard = false;
+            return heard;
+          },
+          onStall: (silentFor) => _abortRun(
+            currentSource,
+            running,
+            generation: generation,
+            error: '扫描超时：${silentFor.inSeconds} 秒没有任何进展',
+            scoped: scoped,
+            scopeRelPath: scopeRelPath,
+          ),
+        );
 
         await running.future;
       } finally {
@@ -1021,7 +1201,7 @@ class LocalMediaScanService extends GetxService {
       }
     } catch (e, s) {
       LogUtils.e('扫描过程抛出异常，收尾并还闸', tag: _tag, error: e, stackTrace: s);
-      _abortRun(
+      await _abortRun(
         currentSource,
         running,
         generation: generation,
@@ -1032,18 +1212,61 @@ class LocalMediaScanService extends GetxService {
     }
   }
 
-  /// 异常路径的收尾：先尽量走 [_finish]（回写源状态、进度带错误），它自己再抛
-  /// 也要把 isolate 收掉、闸门还回去。
-  void _abortRun(
+  /// worker 心跳看门狗：连续 [kScanWorkerStallTimeout] 没收到 worker 的任何消息，
+  /// 就判定卡死、走 [onStall] 放闸。
+  ///
+  /// ⛔ 不在这里设防的话，一次卡住的 `listSync`（网络挂载盘断开、不响应的 FUSE）
+  /// 会让闸门永远不还：之后所有目录级扫描无限排队，浏览页一直转圈，只能杀进程。
+  ///
+  /// ⛔ 按**检查次数**数，不按墙钟时间差：应用被系统挂起期间 Timer 不触发、worker
+  /// 也停着，回到前台时墙钟差会一下子超过阈值——按时间差算会把一轮好好的扫描
+  /// 冤枉成卡死。
+  void _startWatchdog({
+    required int generation,
+    required Completer<void> running,
+    required bool Function() consumeHeard,
+    required Future<void> Function(Duration silentFor) onStall,
+  }) {
+    _watchdog?.cancel();
+    _watchdog = null;
+    // 启动 isolate 失败时这一轮可能已经收完尾了。
+    if (!_isCurrent(generation, running)) return;
+    const tick = Duration(seconds: 15);
+    final maxSilentTicks = (kScanWorkerStallTimeout.inSeconds / tick.inSeconds)
+        .ceil();
+    var silentTicks = 0;
+    _watchdog = Timer.periodic(tick, (timer) {
+      if (!_isCurrent(generation, running)) {
+        timer.cancel();
+        return;
+      }
+      // 正在收尾：worker 已经收掉了，不再算它的心跳。
+      if (identical(_finishing, running)) return;
+      if (consumeHeard()) {
+        silentTicks = 0;
+        return;
+      }
+      silentTicks++;
+      if (silentTicks < maxSilentTicks) return;
+      timer.cancel();
+      final silentFor = tick * silentTicks;
+      LogUtils.w('扫描 worker ${silentFor.inSeconds} 秒没有任何消息，判定卡死并放闸', _tag);
+      unawaited(onStall(silentFor));
+    });
+  }
+
+  /// 异常路径的收尾：走 [_finish]（回写源状态、进度带错误），它自己出意外也要把
+  /// isolate 收掉、闸门还回去。
+  Future<void> _abortRun(
     LocalMediaSource source,
     Completer<void> running, {
     required int generation,
     required String error,
     bool scoped = false,
     String scopeRelPath = '',
-  }) {
+  }) async {
     try {
-      _finish(
+      await _finish(
         source,
         const <String>{},
         progress.value?.discovered ?? 0,
@@ -1058,7 +1281,8 @@ class LocalMediaScanService extends GetxService {
     } catch (e) {
       LogUtils.e('异常收尾时 _finish 再次失败', tag: _tag, error: e);
     }
-    if (_isCurrent(generation, running)) {
+    // 另一路收尾正在进行时由它负责放闸；这里只兜「谁都没放」的情况。
+    if (_isCurrent(generation, running) && !identical(_finishing, running)) {
       _teardown();
       running.complete();
     }
@@ -1099,6 +1323,7 @@ class LocalMediaScanService extends GetxService {
     final generation = ++_scanGeneration;
     _running = running;
     _runningSourceId = source.id;
+    _runningAutomatic = false;
     progress.value = LocalMediaScanProgress(
       sourceId: source.id,
       discovered: 0,
@@ -1119,9 +1344,13 @@ class LocalMediaScanService extends GetxService {
       // 视频」，点进去什么都没有；再点一次「添加设备视频」重新授权才刷出来）。
       // 权限被系统「长期未使用自动撤销」、或者换机恢复备份（库跟着回来、运行时
       // 权限没回来）都会撞上。处置：库里的条目一条不动，源标离线，页面据此给授权入口。
-      if (!await _canReadMediaStore()) {
+      final readable = await _canReadMediaStore();
+      // ⛔ 每个 await 之后先确认这一轮还作数：等待期间被取消（移除来源）的话，
+      // 下面的写库会把已删的源写活、把条目写成没有主人的孤儿行。
+      if (!_isCurrent(generation, running)) return;
+      if (!readable) {
         LogUtils.w('读不到系统媒体库（没有权限），「设备视频」保留库内条目并标为离线', _tag);
-        _finish(
+        await _finish(
           source,
           const <String>{},
           0,
@@ -1135,30 +1364,55 @@ class LocalMediaScanService extends GetxService {
         // [_finish] 已经把 running 收尾了。
         return;
       }
-      final wasOffline = (_repository.getSource(source.id) ?? source).offline;
+      // 读不到＝源已被删：什么都别写（整行 upsert 会把它写活回来）。
+      final latestSource = _repository.getSource(source.id);
+      if (latestSource == null) {
+        await _finish(
+          source,
+          const <String>{},
+          0,
+          false,
+          null,
+          running,
+          offline: false,
+          generation: generation,
+          allowMissing: false,
+        );
+        return;
+      }
+      final wasOffline = latestSource.offline;
       _repository.upsertSource(
-        (_repository.getSource(source.id) ?? source).copyWith(
-          scanState: LocalMediaScanState.scanning,
-        ),
+        latestSource.copyWith(scanState: LocalMediaScanState.scanning),
       );
       // 从「没权限、离线」回到读得到：没权限那段时间没做成的封面（抓帧全是
       // Permission denied）作废重来，露在外面的卡片会再要一次。放在这里而不是
       // 授权回调里：要等源先摘掉离线标记，派生那边才肯接这些条目。
       if (wasOffline) restoredAccess = true;
       final known = _repository.fingerprints(source.id);
+      // 句柄 → 库里已经认下的真实路径（见 [_reusableMediaStorePath]）。
+      final pathByUri = <String, String>{};
+      for (final path in _repository.pathsOfSource(source.id)) {
+        if (path.startsWith('content://')) continue;
+        final uri = known[_hashPath(path)]?.mediaStoreUri;
+        if (uri != null && uri.isNotEmpty) pathByUri[uri] = path;
+      }
       while (_isCurrent(generation, running)) {
         final records = await mediaStore.queryVideos(
           afterModifiedAtSeconds: afterModifiedAtSeconds,
           afterMediaStoreId: afterMediaStoreId,
           limit: AndroidMediaStoreService.pageSize,
         );
+        // 等这一页的工夫里被取消了：这一页一条都别写。
+        if (!_isCurrent(generation, running)) return;
         if (records.isEmpty) break;
 
         final now = DateTime.now().millisecondsSinceEpoch;
         final items = <LocalMediaItem>[];
         final derivationCandidates = <LocalMediaItem>[];
         final resolvedPaths = <String?>[
-          for (final record in records) _resolveMediaStorePath(record),
+          for (final record in records)
+            _reusableMediaStorePath(record, pathByUri) ??
+                _resolveMediaStorePath(record),
         ];
         // ⛔ 只问这一页的路径归不归别人管，不要一开头把「别的源全部路径」整张
         // 拉进内存：显式来源一大，那张 Set 就是几万条字符串常驻整轮扫描。
@@ -1239,6 +1493,7 @@ class LocalMediaScanService extends GetxService {
           sourceId: source.id,
           discovered: discovered,
           finished: false,
+          automatic: _runningAutomatic,
         );
         if (records.length < AndroidMediaStoreService.pageSize) break;
         final last = records.last;
@@ -1254,7 +1509,7 @@ class LocalMediaScanService extends GetxService {
 
       if (_isCurrent(generation, running)) {
         final changedDuringScan = _mediaStoreChangePending;
-        _finish(
+        await _finish(
           source,
           seen,
           discovered,
@@ -1270,7 +1525,7 @@ class LocalMediaScanService extends GetxService {
     } catch (e, s) {
       failure = '$e';
       AndroidMediaStoreService.logQueryFailure(e, s);
-      _finish(
+      await _finish(
         source,
         seen,
         discovered,
@@ -1319,6 +1574,46 @@ class LocalMediaScanService extends GetxService {
   /// 主 isolate 上。
   static final Map<String, String> _mountByVolume = <String, String>{};
 
+  /// 这个卷可能挂在哪些挂载点上（按试探顺序）。
+  static List<String> _mediaStoreMountCandidates(String? volume) {
+    final candidates = <String>[];
+    if (volume == null || volume.isEmpty || volume == 'external_primary') {
+      candidates.add('/storage/emulated/0');
+    } else {
+      candidates.add('/storage/$volume');
+      final upper = volume.toUpperCase();
+      if (upper != volume) {
+        candidates.add('/storage/$upper');
+      }
+      candidates.add('/storage/emulated/0');
+    }
+    return candidates;
+  }
+
+  /// 库里已经替这个句柄认下过真实路径、且这条记录的位置没变时，直接复用，不再 stat。
+  ///
+  /// ⭐ 每次进「设备视频」、每次回前台都要把整张系统媒体库过一遍，以前每条都
+  /// `existsSync` 一次、全压在主 isolate 上。句柄（content://）没变、拼出来的路径
+  /// 恰好就是库里那条，说明还是同一个文件在同一个位置；位置变了（被移动 / 改名）
+  /// 拼出来的就对不上，照旧走 [_resolveMediaStorePath] 去验。
+  static String? _reusableMediaStorePath(
+    AndroidMediaStoreVideo record,
+    Map<String, String> pathByUri,
+  ) {
+    final known = pathByUri[record.contentUri];
+    if (known == null) return null;
+    final relativePath = record.relativePath?.trim();
+    if (relativePath == null || relativePath.isEmpty) return null;
+    final displayName = record.displayName.trim();
+    if (displayName.isEmpty) return null;
+    for (final mount in _mediaStoreMountCandidates(record.volumeName?.trim())) {
+      if (p.normalize(p.join(mount, relativePath, displayName)) == known) {
+        return known;
+      }
+    }
+    return null;
+  }
+
   static String? _resolveMediaStorePath(AndroidMediaStoreVideo record) {
     try {
       final relativePath = record.relativePath?.trim();
@@ -1327,17 +1622,7 @@ class LocalMediaScanService extends GetxService {
       if (displayName.isEmpty) return null;
 
       final volume = record.volumeName?.trim();
-      final candidates = <String>[];
-      if (volume == null || volume.isEmpty || volume == 'external_primary') {
-        candidates.add('/storage/emulated/0');
-      } else {
-        candidates.add('/storage/$volume');
-        final upper = volume.toUpperCase();
-        if (upper != volume) {
-          candidates.add('/storage/$upper');
-        }
-        candidates.add('/storage/emulated/0');
-      }
+      final candidates = _mediaStoreMountCandidates(volume);
 
       final volumeKey = volume ?? '';
       final cachedMount = _mountByVolume[volumeKey];
@@ -1361,7 +1646,17 @@ class LocalMediaScanService extends GetxService {
     }
   }
 
-  void _finish(
+  /// 一轮扫描的收尾：收敛 missing → 标探过 → 回填计数 → 封面冒泡 → 回写源行 →
+  /// 广播完成 → 放闸。
+  ///
+  /// ⭐ 全量扫描的这几段之间各让一帧：收敛几万个 seen 键、回填全源计数、上万个
+  /// 目录的探测时间与封面冒泡，一口气同步做完就是一次看得见的卡顿。让帧期间闸门
+  /// 照旧占着（`running` 还没完成），别的扫描进不来；每次让帧回来都要重新确认这一
+  /// 轮还作数——被取消了就什么都别再写，放闸的事 [cancel] 已经做了。
+  ///
+  /// ⛔ 同一轮只许收尾一次（[_finishing]）：让帧期间 isolate 的退出通知、看门狗、
+  /// 消息处理的异常兜底都可能再叫一次。
+  Future<void> _finish(
     LocalMediaSource source,
     Set<String> seen,
     int discovered,
@@ -1381,212 +1676,277 @@ class LocalMediaScanService extends GetxService {
     /// 整段跳过，不会平白给它们建出一棵假树来。
     Set<String>? seenFolders,
     List<String>? failedFolderRels,
+
+    /// 深度封顶、只留了占位行没走进去的目录（绝对路径 / rel_path 两份）。
+    List<String>? notWalkedFolders,
+    List<String>? notWalkedFolderRels,
+
+    /// 有批次写库失败，见 `_scanTree` 里的 `batchFailed`。
+    bool batchFailed = false,
     bool scoped = false,
     Set<String>? listedRelPaths,
     Set<String>? listedFolderPaths,
     String scopeRelPath = '',
-  }) {
+  }) async {
     if (!_isCurrent(generation, running)) return;
+    if (identical(_finishing, running)) return;
+    _finishing = running;
+    // worker 已经交完差（或者已经死了）：先收掉，别让它在让帧期间再送消息进来。
+    _stopWorker();
+
+    Future<bool> stillCurrentAfterYield() async {
+      if (!scoped) await Future<void>.delayed(Duration.zero);
+      return _isCurrent(generation, running);
+    }
 
     var effectiveError = error;
+    try {
+      if (failedFolders != null && failedFolders.isNotEmpty) {
+        LogUtils.w(
+          '扫描完成，但有 ${failedFolders.length} 个子目录无法读取（已跳过并不误标 missing）: '
+          '${failedFolders.take(3).join(', ')}${failedFolders.length > 3 ? ' …' : ''}',
+          _tag,
+        );
+      }
 
-    if (failedFolders != null && failedFolders.isNotEmpty) {
-      LogUtils.w(
-        '扫描完成，但有 ${failedFolders.length} 个子目录无法读取（已跳过并不误标 missing）: '
-        '${failedFolders.take(3).join(', ')}${failedFolders.length > 3 ? ' …' : ''}',
-        _tag,
+      final effectiveListedFolderPaths = Set<String>.from(
+        listedFolderPaths ?? const <String>{},
       );
-    }
+      final effectiveListedRelPaths = Set<String>.from(
+        listedRelPaths ?? const <String>{},
+      );
+      if (failedFolders != null && failedFolders.isNotEmpty) {
+        effectiveListedFolderPaths.removeAll(failedFolders);
+      }
+      if (failedFolderRels != null && failedFolderRels.isNotEmpty) {
+        effectiveListedRelPaths.removeAll(failedFolderRels);
+      }
 
-    final effectiveListedFolderPaths = Set<String>.from(
-      listedFolderPaths ?? const <String>{},
-    );
-    final effectiveListedRelPaths = Set<String>.from(
-      listedRelPaths ?? const <String>{},
-    );
-    if (failedFolders != null && failedFolders.isNotEmpty) {
-      effectiveListedFolderPaths.removeAll(failedFolders);
-    }
-    if (failedFolderRels != null && failedFolderRels.isNotEmpty) {
-      effectiveListedRelPaths.removeAll(failedFolderRels);
-    }
+      // 这一轮的结论够不够完整、能不能拿去收敛 missing。
+      var converge =
+          allowMissing && error == null && !truncated && !batchFailed;
+      if (batchFailed) {
+        LogUtils.w('本轮有批次写库失败，不收敛 missing，按中断收尾', _tag);
+      }
 
-    // ⛔ 只有**扫完了**才收敛 missing。中途出错/被截断时不能收敛：没走到的那一半
-    // 会被冤枉成"文件没了"，用户看到的是列表凭空少了一半。
-    // ⭐ 有读不动的子目录时，**只把那几棵子树排除在收敛之外**，其余照常收敛。
-    //
-    // ⛔ 不能反过来写成"只收敛走到过的目录"：整个文件夹被用户删掉时，它既不在
-    // 失败清单里、也不会出现在走到过的清单里（父目录列不出它了），于是那一整个
-    // 目录的条目永远收敛不掉，变成一堆点不开的幽灵卡片。
-    if (allowMissing && error == null && !truncated) {
-      if (scoped) {
-        // ⛔ 目录级扫描**绝不能**用整源的 markMissingExcept。
-        //
-        // 那个方法先把整源置 missing 再把见到的洗回来，前提是「这一轮走遍了全树」。
-        // 一轮只看了一层还这么干，等于宣布「这个源里除了刚才那一层，其余全没了」——
-        // 整个库当场清空。
-        try {
-          _repository.markItemsMissingExceptInFolders(
-            sourceId: source.id,
-            listedFolderPaths: effectiveListedFolderPaths,
-            seenHashes: seen,
-          );
-        } catch (e) {
-          LogUtils.e('目录级收敛条目 missing 失败', tag: _tag, error: e);
-          effectiveError = '$e';
-        }
-
-        try {
-          _repository.markChildFoldersMissingExceptUnder(
-            sourceId: source.id,
-            listedRelPaths: effectiveListedRelPaths,
-            seenRelPaths: seenFolders ?? const <String>{},
-          );
-        } catch (e) {
-          LogUtils.e('目录级收敛目录 missing 失败', tag: _tag, error: e);
-          effectiveError = '$e';
-        }
-      } else {
-        // ⛔ 隐藏目录必须和"读不动的目录"一起豁免收敛。
-        //
-        // 这一轮 worker 压根没走进去（`skipPaths`），所以它底下的条目一个都不在
-        // `seen` 里——不豁免的话，一次全量重扫就会把整棵子树的条目打成 missing。
-        // 后果远不止"墙上少了一批"：`backfillFolderCounts` 只数 missing = 0 的东西，
-        // 于是隐藏目录的三个计数全部归零，`childFolders` 的"藏空叶子"残余过滤当场
-        // 把它滤掉——**开着「显示隐藏的文件夹」也再看不见它**，隐藏成了单程票。
-        //
-        // `excludeFolderTrees` 的口径本来就是「这一轮确实没走进去的子树，没看到
-        // 不等于不存在」（见那边的文档），隐藏目录精确符合。
-        final hiddenTrees = _hiddenAbsolutePaths(source);
-        try {
-          _repository.markMissingExcept(
-            source.id,
-            seen,
-            excludeFolderTrees: <String>[...?failedFolders, ...hiddenTrees],
-          );
-        } catch (e) {
-          LogUtils.e('收敛 missing 失败', tag: _tag, error: e);
-          effectiveError = '$e';
-        }
-
-        // 目录用**同一口径**收敛：整源先置 missing、这轮走到过的洗回来、读不动的
-        // 子树整棵豁免。上面那段关于"不能只收敛走到过的"的血泪同样适用于目录——
-        // 用户在文件管理器里整个删掉一个文件夹时，它既不在失败清单里也不在 seen 里。
-        if (seenFolders != null) {
+      // ⛔ 只有**扫完了**才收敛 missing。中途出错/被截断时不能收敛：没走到的那一半
+      // 会被冤枉成"文件没了"，用户看到的是列表凭空少了一半。
+      // ⭐ 有读不动的子目录时，**只把那几棵子树排除在收敛之外**，其余照常收敛。
+      //
+      // ⛔ 不能反过来写成"只收敛走到过的目录"：整个文件夹被用户删掉时，它既不在
+      // 失败清单里、也不会出现在走到过的清单里（父目录列不出它了），于是那一整个
+      // 目录的条目永远收敛不掉，变成一堆点不开的幽灵卡片。
+      if (converge) {
+        if (scoped) {
+          // ⛔ 目录级扫描**绝不能**用整源的 markMissingExcept。
+          //
+          // 那个方法先把整源置 missing 再把见到的洗回来，前提是「这一轮走遍了全树」。
+          // 一轮只看了一层还这么干，等于宣布「这个源里除了刚才那一层，其余全没了」——
+          // 整个库当场清空。
           try {
-            _repository.markFoldersMissingExcept(
-              source.id,
-              seenFolders,
-              // ⛔ 这一个比的是 `rel_path`，上面那个比的是绝对 `folder_path`
-              // ——两个方法的文档都写着"照抄到另一列上就是静默失效"。隐藏目录
-              // 在这里用 rel_path 口径的 `_effectiveHiddenRelPaths`，别拿 `hiddenTrees`。
-              excludeRelPathTrees: <String>{
-                ...?failedFolderRels,
-                ..._effectiveHiddenRelPaths(source),
-              },
+            _repository.markItemsMissingExceptInFolders(
+              sourceId: source.id,
+              listedFolderPaths: effectiveListedFolderPaths,
+              seenHashes: seen,
             );
           } catch (e) {
-            LogUtils.e('收敛目录 missing 失败', tag: _tag, error: e);
+            LogUtils.e('目录级收敛条目 missing 失败', tag: _tag, error: e);
             effectiveError = '$e';
+          }
+
+          try {
+            _repository.markChildFoldersMissingExceptUnder(
+              sourceId: source.id,
+              listedRelPaths: effectiveListedRelPaths,
+              seenRelPaths: seenFolders ?? const <String>{},
+            );
+          } catch (e) {
+            LogUtils.e('目录级收敛目录 missing 失败', tag: _tag, error: e);
+            effectiveError = '$e';
+          }
+        } else {
+          // ⛔ 隐藏目录必须和"读不动的目录"一起豁免收敛。
+          //
+          // 这一轮 worker 压根没走进去（`skipPaths`），所以它底下的条目一个都不在
+          // `seen` 里——不豁免的话，一次全量重扫就会把整棵子树的条目打成 missing。
+          // 后果远不止"墙上少了一批"：`backfillFolderCounts` 只数 missing = 0 的东西，
+          // 于是隐藏目录的三个计数全部归零，`childFolders` 的"藏空叶子"残余过滤当场
+          // 把它滤掉——**开着「显示隐藏的文件夹」也再看不见它**，隐藏成了单程票。
+          //
+          // `excludeFolderTrees` 的口径本来就是「这一轮确实没走进去的子树，没看到
+          // 不等于不存在」（见那边的文档），隐藏目录精确符合。
+          //
+          // ⛔ 深度封顶的目录同理：全量扫描只给它留占位行、不进去，用户在浏览页一层层
+          // 点进去收进库的东西不在 seen 里。不豁免的话每次全量重扫都把它们打成
+          // missing，那个占位目录的计数归零、又因为探过而被「藏空叶子」藏掉，用户
+          // 再也点不进去，懒扫描也就没机会把它救回来。
+          final hiddenTrees = _hiddenAbsolutePaths(source);
+          final itemTrees = <String>[
+            ...?failedFolders,
+            ...hiddenTrees,
+            ...?notWalkedFolders,
+          ];
+          // ⛔ 这一个比的是 `rel_path`，上面那个比的是绝对 `folder_path`
+          // ——两个方法的文档都写着"照抄到另一列上就是静默失效"。隐藏目录
+          // 在这里用 rel_path 口径的 `_effectiveHiddenRelPaths`，别拿 `hiddenTrees`。
+          final relTrees = <String>{
+            ...?failedFolderRels,
+            ..._effectiveHiddenRelPaths(source),
+            ...?notWalkedFolderRels,
+          };
+          if (converge) {
+            try {
+              _repository.markMissingExcept(
+                source.id,
+                seen,
+                excludeFolderTrees: itemTrees,
+              );
+            } catch (e) {
+              LogUtils.e('收敛 missing 失败', tag: _tag, error: e);
+              effectiveError = '$e';
+            }
+            if (!await stillCurrentAfterYield()) return;
+
+            // 目录用**同一口径**收敛：整源先置 missing、这轮走到过的洗回来、读不动的
+            // 子树整棵豁免。上面那段关于"不能只收敛走到过的"的血泪同样适用于目录——
+            // 用户在文件管理器里整个删掉一个文件夹时，它既不在失败清单里也不在 seen 里。
+            if (seenFolders != null) {
+              try {
+                _repository.markFoldersMissingExcept(
+                  source.id,
+                  seenFolders,
+                  excludeRelPathTrees: relTrees,
+                );
+              } catch (e) {
+                LogUtils.e('收敛目录 missing 失败', tag: _tag, error: e);
+                effectiveError = '$e';
+              }
+              if (!await stillCurrentAfterYield()) return;
+            }
           }
         }
       }
-    }
 
-    // 只有真的列过的目录才算探过。占位记录进不来，所以它们的 probed_at 保持 NULL，
-    // 「不知道里面有什么，先显示着」——正是我们要的。
-    // ⛔ 必须排在两次收敛之后、backfillFolderCounts 之前：backfill 里判「这个目录有没有东西」
-    // 要读 probed_at，读到旧值就会把刚探明的空目录又当成"不知道"留着。
-    if (effectiveError == null && effectiveListedRelPaths.isNotEmpty) {
-      try {
-        _repository.markFoldersProbed(
-          sourceId: source.id,
-          relPaths: effectiveListedRelPaths,
-        );
-      } catch (e) {
-        LogUtils.e('标记目录已探测失败', tag: _tag, error: e);
-        effectiveError = '$e';
-      }
-    }
-
-    // ⭐ 统计数（直接子视频数 / 图片数 / 子目录数）一次性回填，**绝不在扫描途中
-    // 增量维护**：边扫边给每个父目录 +1，会把 300 条一批的写事务放大成上千次
-    // 额外 UPDATE，而写库全在主 isolate、sqlite3 又是同步 API——那就是直接卡 UI。
-    // 一条走覆盖索引的 GROUP BY 几十毫秒就够了。
-    //
-    // 必须排在两次 missing 收敛**之后**：它只数 missing = 0 的行，先收敛才数得准。
-    if (seenFolders != null && effectiveError == null) {
-      try {
-        if (scoped) {
-          // 目录级：只重算列过的目录和祖先链，见方法注释。
-          _repository.backfillFolderCountsInScope(
+      // 只有真的列过的目录才算探过。占位记录进不来，所以它们的 probed_at 保持 NULL，
+      // 「不知道里面有什么，先显示着」——正是我们要的。
+      // ⛔ 必须排在两次收敛之后、backfillFolderCounts 之前：backfill 里判「这个目录有没有东西」
+      // 要读 probed_at，读到旧值就会把刚探明的空目录又当成"不知道"留着。
+      // ⛔ 有批次没写进去时不标：那几个目录里的东西可能还不在库里，标成探过、计数又是
+      // 0 的话，它会被「藏空叶子」当场藏掉。
+      if (effectiveError == null &&
+          !batchFailed &&
+          effectiveListedRelPaths.isNotEmpty) {
+        try {
+          _repository.markFoldersProbed(
             sourceId: source.id,
-            scopeRelPath: scopeRelPath,
-            listedRelPaths: effectiveListedRelPaths,
+            relPaths: effectiveListedRelPaths,
+          );
+        } catch (e) {
+          LogUtils.e('标记目录已探测失败', tag: _tag, error: e);
+          effectiveError = '$e';
+        }
+        if (!await stillCurrentAfterYield()) return;
+      }
+
+      // ⭐ 统计数（直接子视频数 / 图片数 / 子目录数）一次性回填，**绝不在扫描途中
+      // 增量维护**：边扫边给每个父目录 +1，会把 300 条一批的写事务放大成上千次
+      // 额外 UPDATE，而写库全在主 isolate、sqlite3 又是同步 API——那就是直接卡 UI。
+      // 一条走覆盖索引的 GROUP BY 几十毫秒就够了。
+      //
+      // 必须排在两次 missing 收敛**之后**：它只数 missing = 0 的行，先收敛才数得准。
+      if (seenFolders != null && effectiveError == null) {
+        try {
+          if (scoped) {
+            // 目录级：只重算列过的目录和祖先链，见方法注释。
+            _repository.backfillFolderCountsInScope(
+              sourceId: source.id,
+              scopeRelPath: scopeRelPath,
+              listedRelPaths: effectiveListedRelPaths,
+            );
+          } else {
+            _repository.backfillFolderCounts(source.id);
+          }
+        } catch (e) {
+          LogUtils.e('回填目录统计数失败', tag: _tag, error: e);
+        }
+        if (!await stillCurrentAfterYield()) return;
+      }
+
+      // ⭐ 封面沿树往上借。扫描器从直属图片 / sidecar 填的封面自己不冒泡，
+      // 不补这一步，「A 里只有 B、B 有封面」的 A 永远空着，进出多少次都一样。
+      // 读不动的目录也照做：借封面只看库里已有的行，不依赖这一轮是否扫完整。
+      if (seenFolders != null && effectiveListedRelPaths.isNotEmpty) {
+        try {
+          _repository.propagateFolderCovers(
+            sourceId: source.id,
+            relPaths: effectiveListedRelPaths,
+          );
+        } catch (e) {
+          LogUtils.e('向上传播目录封面失败', tag: _tag, error: e);
+        }
+        if (!await stillCurrentAfterYield()) return;
+      }
+
+      // ⛔ 必须从库里重新读一次再改，不能拿扫描开始时的 [source] 快照：
+      // upsertSource 是整行覆盖，扫描期间用户改的名字（以及任何别的字段）会被
+      // 这份旧快照悄悄写回去。读不到说明扫描途中源已被删，别把它写活回来。
+      final latest = _repository.getSource(source.id);
+      try {
+        if (latest == null) {
+          // 源已删除：只剩下面的进度收尾。
+        } else if (scoped) {
+          // 内容没变时 upsertSource 不写也不发信号，见那边的注释。
+          _repository.upsertSource(
+            latest.copyWith(
+              itemCount: _repository.countItems(sourceId: source.id),
+              offline: offline,
+            ),
           );
         } else {
-          _repository.backfillFolderCounts(source.id);
+          _repository.upsertSource(
+            latest.copyWith(
+              scanState: converge && effectiveError == null
+                  ? LocalMediaScanState.idle
+                  : LocalMediaScanState.interrupted,
+              lastScanAt: DateTime.now().millisecondsSinceEpoch,
+              itemCount: _repository.countItems(sourceId: source.id),
+              offline: offline,
+            ),
+          );
         }
       } catch (e) {
-        LogUtils.e('回填目录统计数失败', tag: _tag, error: e);
+        LogUtils.e('回写源状态失败', tag: _tag, error: e);
       }
-    }
 
-    // ⭐ 封面沿树往上借。扫描器从直属图片 / sidecar 填的封面自己不冒泡，
-    // 不补这一步，「A 里只有 B、B 有封面」的 A 永远空着，进出多少次都一样。
-    // 读不动的目录也照做：借封面只看库里已有的行，不依赖这一轮是否扫完整。
-    if (seenFolders != null && effectiveListedRelPaths.isNotEmpty) {
-      try {
-        _repository.propagateFolderCovers(
+      progress.value = LocalMediaScanProgress(
+        sourceId: source.id,
+        discovered: discovered,
+        finished: true,
+        truncated: truncated,
+        error: effectiveError,
+        automatic: _runningAutomatic,
+      );
+    } catch (e, s) {
+      LogUtils.e('扫描收尾失败', tag: _tag, error: e, stackTrace: s);
+      if (_isCurrent(generation, running)) {
+        progress.value = LocalMediaScanProgress(
           sourceId: source.id,
-          relPaths: effectiveListedRelPaths,
-        );
-      } catch (e) {
-        LogUtils.e('向上传播目录封面失败', tag: _tag, error: e);
-      }
-    }
-
-    // ⛔ 必须从库里重新读一次再改，不能拿扫描开始时的 [source] 快照：
-    // upsertSource 是整行覆盖，扫描期间用户改的名字（以及任何别的字段）会被
-    // 这份旧快照悄悄写回去。读不到说明扫描途中源已被删，别把它写活回来。
-    final latest = _repository.getSource(source.id);
-    try {
-      if (latest == null) {
-        // 源已删除：只剩下面的进度收尾。
-      } else if (scoped) {
-        _repository.upsertSource(
-          latest.copyWith(
-            itemCount: _repository.countItems(sourceId: source.id),
-            offline: offline,
-          ),
-        );
-      } else {
-        _repository.upsertSource(
-          latest.copyWith(
-            scanState: allowMissing && effectiveError == null && !truncated
-                ? LocalMediaScanState.idle
-                : LocalMediaScanState.interrupted,
-            lastScanAt: DateTime.now().millisecondsSinceEpoch,
-            itemCount: _repository.countItems(sourceId: source.id),
-            offline: offline,
-          ),
+          discovered: discovered,
+          finished: true,
+          truncated: truncated,
+          error: effectiveError ?? '$e',
+          automatic: _runningAutomatic,
         );
       }
-    } catch (e) {
-      LogUtils.e('回写源状态失败', tag: _tag, error: e);
+    } finally {
+      if (identical(_finishing, running)) _finishing = null;
+      if (_isCurrent(generation, running)) {
+        _teardown();
+        running.complete();
+        // 扫描期间到达的变更：同样走去抖，别扫完立刻再扫一遍。
+        _scheduleMediaStoreRescan();
+      }
     }
-
-    progress.value = LocalMediaScanProgress(
-      sourceId: source.id,
-      discovered: discovered,
-      finished: true,
-      truncated: truncated,
-      error: effectiveError,
-    );
-    _teardown();
-    running.complete();
-    // 扫描期间到达的变更：同样走去抖，别扫完立刻再扫一遍。
-    _scheduleMediaStoreRescan();
   }
 
   /// 切换源的「扫描 . 开头的文件夹」。改这个字段的**唯一**入口。
@@ -1643,11 +2003,18 @@ class LocalMediaScanService extends GetxService {
     _scheduleMediaStoreRescan();
   }
 
-  void _teardown() {
+  /// 收掉 worker（isolate、端口、看门狗），**不放闸**。收尾让帧期间用它。
+  void _stopWorker() {
+    _watchdog?.cancel();
+    _watchdog = null;
     _isolate?.kill(priority: Isolate.immediate);
     _isolate = null;
     _port?.close();
     _port = null;
+  }
+
+  void _teardown() {
+    _stopWorker();
     _running = null;
     _runningSourceId = null;
     _scheduleFolderPump();
@@ -1705,13 +2072,21 @@ class LocalMediaScanService extends GetxService {
 }
 
 class _QueuedFolderScan {
-  _QueuedFolderScan(this.source, this.relPath, {this.full = false});
+  _QueuedFolderScan(
+    this.source,
+    this.relPath, {
+    this.full = false,
+    this.automatic = false,
+  });
 
   LocalMediaSource source;
   final String relPath;
 
   /// 整源扫描（用户点「重新扫描」/ 刚添加），不是进目录时的那一层。
   final bool full;
+
+  /// 自动补扫发起的（见 [LocalMediaScanProgress.automatic]）。
+  bool automatic;
   final Completer<void> completer = Completer<void>();
 }
 
@@ -1778,6 +2153,10 @@ Future<void> _scanWorkerEntry(Map<String, Object?> args) async {
   // 读不动的目录：收敛 missing 时这几棵子树连同底下的一切整棵豁免，
   // 见 [LocalMediaScanService._finish]。
   final failedFolders = <String>[];
+
+  // 深度封顶（或不递归）时只留了占位行、没走进去的目录。全量收敛时这几棵子树
+  // 整棵豁免，见 [LocalMediaScanService._finish]。
+  final notWalkedFolders = <String>[];
   var total = 0;
   var folderTotal = 0;
   var truncated = false;
@@ -2128,6 +2507,7 @@ Future<void> _scanWorkerEntry(Map<String, Object?> args) async {
         }
       } else {
         for (final dir in visibleSubdirs) {
+          notWalkedFolders.add(p.normalize(dir.path));
           if (!await addFolder(<String, Object?>{
             'path': p.normalize(dir.path),
             'rel': relPathOf(dir.path),
@@ -2158,6 +2538,10 @@ Future<void> _scanWorkerEntry(Map<String, Object?> args) async {
       // 让主 isolate 再算一遍：`root` 在这边，换算规则只该有一份。
       'failedFolderRels': <String>[
         for (final folder in failedFolders) relPathOf(folder),
+      ],
+      'notWalkedFolders': notWalkedFolders,
+      'notWalkedFolderRels': <String>[
+        for (final folder in notWalkedFolders) relPathOf(folder),
       ],
     });
   } catch (e) {

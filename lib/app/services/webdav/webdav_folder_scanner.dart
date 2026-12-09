@@ -230,17 +230,21 @@ class WebDavFolderScanner {
     for (final MapEntry(key: rel, value: entries) in listings.entries) {
       final davFolder = _davFolderOf(root, rel);
       listedRelPaths.add(rel);
-      listedFolderPaths.add(davFolder);
       seenFolders.add(rel);
 
       // 同名图配对：与本地 worker 同一规则（按去扩展名、小写的文件名）。
       // `._xxx` 是 macOS 往网络盘上写的 AppleDouble 附属文件，扩展名和正片一样、
       // 内容却不是媒体——NAS 上远比本机常见，一律不收。
       // 单目录条目数与本地扫描同一上限。
-      final files = entries
+      final allFiles = entries
           .where((e) => !e.isDirectory && !e.name.startsWith('._'))
-          .take(kMaxScanFiles)
           .toList();
+      // ⛔ 撞上上限被截掉的那部分不在 seen 里：这个目录照旧参与条目收敛的话，
+      // 它们会被冤枉成「文件没了」。同本地扫描「截断就不收敛」，只是这里只豁免
+      // 这一个目录。
+      final truncated = allFiles.length > kMaxScanFiles;
+      if (!truncated) listedFolderPaths.add(davFolder);
+      final files = truncated ? allFiles.sublist(0, kMaxScanFiles) : allFiles;
       final imagesByStem = <String, DavEntry>{};
       for (final file in files) {
         if (kSidecarImageExtensions.contains(_ext(file.name))) {
@@ -333,7 +337,11 @@ class WebDavFolderScanner {
     for (var i = 0; i < items.length; i += _batchSize) {
       final end = (i + _batchSize).clamp(0, items.length);
       _repository.upsertItems(items.sublist(i, end));
-      if (end < items.length) await Future<void>.delayed(Duration.zero);
+      if (end < items.length) {
+        await Future<void>.delayed(Duration.zero);
+        // 让帧期间源可能被删了：后面几批写下去就是一堆没有主人的孤儿行。
+        if (_repository.getSource(source.id) == null) return;
+      }
     }
     if (folders.isNotEmpty) _repository.upsertFolders(folders);
     if (stubs.isNotEmpty) _repository.upsertFolderStubs(stubs);
@@ -376,7 +384,9 @@ class WebDavFolderScanner {
       relPaths: {...listedRelPaths, ...childModified.keys},
     );
 
-    final latest = _repository.getSource(source.id) ?? source;
+    // 读不到＝扫描途中源已被删，别把它整行写活回来。
+    final latest = _repository.getSource(source.id);
+    if (latest == null) return;
     _repository.upsertSource(
       latest.copyWith(
         itemCount: _repository.countItems(sourceId: source.id),

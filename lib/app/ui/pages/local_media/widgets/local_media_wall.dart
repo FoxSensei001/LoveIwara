@@ -18,7 +18,10 @@ import 'package:i_iwara/app/ui/pages/local_media/widgets/local_grid_metrics.dart
 import 'package:i_iwara/app/ui/pages/local_media/widgets/local_image_viewer.dart';
 import 'package:i_iwara/app/ui/pages/local_media/widgets/local_media_item_card.dart';
 import 'package:i_iwara/app/ui/pages/local_media/widgets/local_media_item_menu.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_morph.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_surface.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_tokens.dart';
+import 'package:i_iwara/app/ui/widgets/settled_opacity.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 import 'package:i_iwara/utils/logger_utils.dart';
 import 'package:i_iwara/utils/rx_ever.dart';
@@ -85,8 +88,17 @@ class LocalMediaWall extends StatefulWidget {
   State<LocalMediaWall> createState() => _LocalMediaWallState();
 }
 
+/// 首页「再点一次底栏的本机文件」：当前这一栏回到顶上并重读。
+///
+/// 墙的 State 是私有的，首页拿 GlobalKey 取到 State 后按这个接口调
+/// （见 `LocalHomePage.refreshCurrent`）。
+abstract class LocalTabRefreshable {
+  void scrollToTopAndReload();
+}
+
 class _LocalMediaWallState extends State<LocalMediaWall>
-    with AutomaticKeepAliveClientMixin {
+    with AutomaticKeepAliveClientMixin
+    implements LocalTabRefreshable {
   /// 切 Tab 时保活：用户从「所有视频」滚到第 300 条、切去「常用目录」看一眼再
   /// 回来，不该被弹回顶部重拉。
   ///
@@ -109,17 +121,26 @@ class _LocalMediaWallState extends State<LocalMediaWall>
   Worker? _repoWorker;
   Worker? _favoriteWorker;
 
+  /// [LocalMediaRepository.changeRevision] 的去抖：扫描逐批发信号，静默 400ms
+  /// 才重读一次。
+  ///
+  /// ⛔ 不用 GetX 的 `debounce`：它和 `ever` 一样走 Rx 的 stream，「订阅 → 取消 →
+  /// 再订阅」之后永久失聪（见 `lib/utils/rx_ever.dart`）。这里挂 [rxEver]，去抖自己做。
+  Timer? _repoDebounce;
+  static const Duration _repoDebounceDelay = Duration(milliseconds: 400);
+
   @override
   void initState() {
     super.initState();
     _hasRemoteSource = _repo.getSources().any((source) => source.isRemote);
     _loadMore();
     _scrollController.addListener(_onScroll);
-    _repoWorker = debounce<int>(
-      LocalMediaRepository.changeRevision,
-      (_) => _reloadFromDb(),
-      time: const Duration(milliseconds: 400),
-    );
+    _repoWorker = rxEver<int>(LocalMediaRepository.changeRevision, (_) {
+      _repoDebounce?.cancel();
+      _repoDebounce = Timer(_repoDebounceDelay, () {
+        if (mounted) _reloadFromDb();
+      });
+    });
     // 「精选」走自己那条信号（分工见 [LocalMediaRepository.favoriteChange]）。
     //
     // ⛔ 不 debounce，和上面那条相反：它只由用户点菜单发出，一次点击一条，没有
@@ -169,11 +190,38 @@ class _LocalMediaWallState extends State<LocalMediaWall>
         oldWidget.nameQuery != widget.nameQuery) {
       // 查询口径换了（排序 / 筛选），旧的已加载条数没有意义，从第一页重来。
       _reloadFromDb(keepLoaded: false);
+      // ⛔ 列表刚缩回第一页，必须回顶：不回的话 `maxScrollExtent` 塌下来，位置被
+      // 夹到新第一页的**末尾**——换个排序，看到的是新顺序里第一百来条（同
+      // `LocalFolderBrowsePage._resetScroll` 的理由）。
+      //
+      // 推到帧后：这里还在父级 build 里，jumpTo 会就地派发滚动通知，上面的
+      // header 蒙层听到后 setState 就是「build 期间改祖先」。
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _jumpToTop();
+      });
     }
+  }
+
+  void _jumpToTop() {
+    if (_scrollController.hasClients) _scrollController.jumpTo(0);
+  }
+
+  @override
+  void scrollToTopAndReload() {
+    if (!mounted) return;
+    if (_scrollController.hasClients) {
+      _scrollController.animateTo(
+        0,
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeOut,
+      );
+    }
+    _reloadFromDb();
   }
 
   @override
   void dispose() {
+    _repoDebounce?.cancel();
     _repoWorker?.dispose();
     _favoriteWorker?.dispose();
     _scrollController.removeListener(_onScroll);
@@ -392,17 +440,25 @@ class _LocalMediaWallState extends State<LocalMediaWall>
         LogUtils.w('读取大图页路径失败: $e', 'LocalMediaWall');
       }
       final loaded = {for (final e in _items) e.id: e};
+      // 还没翻出来的 NAS 图一次批量查回（分片 `id IN (…)`）。⛔ 别逐条 getItem：
+      // 「所有图片」里几千张 NAS 图就是几千次同步查询，点一下要卡一会儿。
+      final missingIds = <String>[
+        for (final row in rows)
+          if (DavPath.isDav(row.path) && !loaded.containsKey(row.id)) row.id,
+      ];
+      final fetched = missingIds.isEmpty
+          ? const <String, LocalMediaItem>{}
+          : _repo.getItemsByIds(missingIds);
       if (!mounted) return;
       openLocalImageViewer(
         context,
         [for (final row in rows) row.path],
         item.path,
-        // 墙上可能混着好几个源（「所有图片」），NAS 图按条目各自的源连；
-        // 还没翻出来的那些按 id 现查条目（主键查询）。
+        // 墙上可能混着好几个源（「所有图片」），NAS 图按条目各自的源连。
         davItems: {
           for (final row in rows)
             if (DavPath.isDav(row.path))
-              row.path: ?(loaded[row.id] ?? _repo.getItem(row.id)),
+              row.path: ?(loaded[row.id] ?? fetched[row.id]),
         },
       );
     }
@@ -499,33 +555,41 @@ class _LocalMediaWallState extends State<LocalMediaWall>
               SliverToBoxAdapter(
                 child: SizedBox(height: widget.headerExtent + 12),
               ),
-              if (_hasRemoteSource && widget.sourceId == null)
-                SliverToBoxAdapter(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-                    child: Row(
-                      children: [
-                        Icon(
-                          Icons.info_outline,
-                          size: 16,
-                          color: Theme.of(context).colorScheme.outline,
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            slang.t.localMedia.nasAggregateHint,
-                            style: Theme.of(context).textTheme.bodySmall
-                                ?.copyWith(
-                                  color: Theme.of(
-                                    context,
-                                  ).colorScheme.onSurfaceVariant,
-                                ),
+              // ⛔ 出现与消失都要有动画：sliver 常驻，有无交给 [LocalRevealBox]
+              // （高度让位 + 淡入淡出），别再写回 `if (...) SliverToBoxAdapter`。
+              SliverToBoxAdapter(
+                child: LocalRevealBox(
+                  visible: _hasRemoteSource && widget.sourceId == null,
+                  // 一行图标 + 字，没有玻璃件：整块透明度即可。
+                  builder: (context, m) => SettledOpacity(
+                    opacity: m,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.info_outline,
+                            size: 16,
+                            color: Theme.of(context).colorScheme.outline,
                           ),
-                        ),
-                      ],
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              slang.t.localMedia.nasAggregateHint,
+                              style: Theme.of(context).textTheme.bodySmall
+                                  ?.copyWith(
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.onSurfaceVariant,
+                                  ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
+              ),
               // ⛔ 判据只能是 `_items.isEmpty`，别再往里加 `!_loading`：
               // [_loadMore] 全程同步（sqlite3 是同步调用），`finally` 在同一个
               // 微任务里就把 `_loading` 复位了，外面**永远**观察不到它为 true。
@@ -534,44 +598,64 @@ class _LocalMediaWallState extends State<LocalMediaWall>
               if (_items.isEmpty)
                 SliverFillRemaining(
                   hasScrollBody: false,
-                  child: Center(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 32),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            _emptyIcon,
-                            size: 64,
-                            color: Theme.of(context).colorScheme.outline,
-                          ),
-                          const SizedBox(height: 16),
-                          Text(
-                            _emptyText,
-                            textAlign: TextAlign.center,
-                            style: Theme.of(context).textTheme.bodyMedium
-                                ?.copyWith(
-                                  color: Theme.of(
-                                    context,
-                                  ).colorScheme.onSurfaceVariant,
-                                ),
-                          ),
-                          if (widget.onAddSource case final onAdd?
-                              when widget.nameQuery.isEmpty) ...[
-                            const SizedBox(height: 16),
-                            Builder(
-                              builder: (anchorContext) => GlassButtonGroup(
+                  // 空态挂上来时淡入（筛到没东西、删掉最后一条），不是啪一下换屏。
+                  // 图标与字走透明度；「添加来源」是玻璃件，走 materialize（⛔ 别
+                  // 把它也包进透明度层，见 [LocalRevealBox] 的文档）。
+                  child: GlassReveal(
+                    visible: true,
+                    slideFrom: const Offset(0, 0.04),
+                    builder: (context, m) => Center(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 32),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            SettledOpacity(
+                              opacity: m.clamp(0.0, 1.0),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  GlassTextActionButton(
-                                    label: slang.t.localMedia.addSource,
-                                    emphasized: true,
-                                    onPressed: () => onAdd(anchorContext),
+                                  Icon(
+                                    _emptyIcon,
+                                    size: 64,
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.outline,
+                                  ),
+                                  const SizedBox(height: 16),
+                                  Text(
+                                    _emptyText,
+                                    textAlign: TextAlign.center,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodyMedium
+                                        ?.copyWith(
+                                          color: Theme.of(
+                                            context,
+                                          ).colorScheme.onSurfaceVariant,
+                                        ),
                                   ),
                                 ],
                               ),
                             ),
+                            if (widget.onAddSource case final onAdd?
+                                when widget.nameQuery.isEmpty) ...[
+                              const SizedBox(height: 16),
+                              Builder(
+                                builder: (anchorContext) => GlassButtonGroup(
+                                  materialize: m,
+                                  children: [
+                                    GlassTextActionButton(
+                                      label: slang.t.localMedia.addSource,
+                                      emphasized: true,
+                                      onPressed: () => onAdd(anchorContext),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
                           ],
-                        ],
+                        ),
                       ),
                     ),
                   ),
@@ -610,6 +694,51 @@ class _LocalMediaWallState extends State<LocalMediaWall>
           ),
         );
       },
+    );
+  }
+}
+
+/// 本机文件页里列表顶上一块「有 ↔ 无」的内容（提示行、横幅、建议条）：高度
+/// 平滑让位 + 轻微位移，内容的显隐由 [builder] 拿到的 `materialize` 去做。
+/// 首页、目录页、媒体墙共用这一只。
+///
+/// 与目录页搜索范围栏同一套写法（`AnimatedSize` + [GlassReveal]）：退场时先跑
+/// 完 [GlassReveal]（之后整只不建），外层再把高度收掉；入场反过来。
+///
+/// [builder] 拿到的 `materialize`（0→1）怎么用：
+/// - 里面有玻璃件：透传给玻璃件的 `materialize`，文字 / 图标 / 底色的淡入走颜色
+///   通道（`withValues(alpha: …)`）——⛔ 别在玻璃件外面套透明度层，α∈(0,1)
+///   时折射是断的（见 `test/glass_style_guard_test.dart` 那条零容忍）；
+/// - 里面没有玻璃件：整块套 [SettledOpacity] 即可。
+///
+/// ⛔ 用法是「sliver 常驻、有无交给 [visible]」：别再写回
+/// `if (...) SliverToBoxAdapter(...)`，那样出现与消失都是硬切。
+///
+/// ⛔ 首帧就 [visible] 的那一块也会淡入一次（[GlassReveal] 的补间从 0 起跑）。
+/// 进页时它随路由一起进场，看不出来；不想要这一下的地方别用它。
+class LocalRevealBox extends StatelessWidget {
+  const LocalRevealBox({
+    super.key,
+    required this.visible,
+    required this.builder,
+  });
+
+  final bool visible;
+
+  /// 只在在场（含退场动画途中）时调用；第二个参数是 0→1 的 `materialize`。
+  final Widget Function(BuildContext context, double materialize) builder;
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedSize(
+      duration: GlassTokens.motionDuration,
+      curve: GlassTokens.motionCurve,
+      alignment: Alignment.topCenter,
+      child: GlassReveal(
+        visible: visible,
+        slideFrom: const Offset(0, -0.25),
+        builder: (context, m) => builder(context, m.clamp(0.0, 1.0)),
+      ),
     );
   }
 }

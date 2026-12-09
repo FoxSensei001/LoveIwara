@@ -142,6 +142,10 @@ class _LocalMediaItemCardState extends State<LocalMediaItemCard> {
   LocalMediaItem? _derivedItem;
   bool _derivationRequested = false;
 
+  /// 上一次请求没补齐（被挤出前台队列之类）：滑出视野时把 [_derivationRequested]
+  /// 放回 false，滚回来再要一次。见 [_ensureDerived]。
+  bool _retryWhenHidden = false;
+
   /// 这张卡现在露在外面吗。
   ///
   /// ⛔ 存下来是因为 [VisibilityDetector] **只在可见性变化时**回调，见
@@ -246,6 +250,7 @@ class _LocalMediaItemCardState extends State<LocalMediaItemCard> {
       _ext = null;
       _derivedItem = null;
       _derivationRequested = false;
+      _retryWhenHidden = false;
       _loadDownloadTask();
       _loadProgress();
 
@@ -279,12 +284,7 @@ class _LocalMediaItemCardState extends State<LocalMediaItemCard> {
     if (item.missing || !Get.isRegistered<LocalMediaDerivationService>()) {
       return;
     }
-    // NAS 条目：原图 / 同名图都在远端，只有拉进本机缓存的那张算「有封面」。
-    final hasCover = DavPath.isDav(item.path)
-        ? await _fileExists(item.thumbPath)
-        : (item.kind == LocalMediaItemKind.image && item.path.isNotEmpty) ||
-              await _fileExists(item.sidecarImagePath) ||
-              await _fileExists(item.thumbPath);
+    final hasCover = await _hasCover(item);
     // 封面有了、元数据也齐了，这张卡没有要补的——省掉一次派生队列的往返。
     //
     // ⛔ 判据必须走 [LocalMediaItem.needsDerivedMetadata]，不许在这里另写一份：
@@ -297,6 +297,23 @@ class _LocalMediaItemCardState extends State<LocalMediaItemCard> {
       // 这里只表达"允许抓"，不在调用点复制一份同样的判断。
       generateThumbnail: true,
     );
+    if (!mounted) return;
+    if (updated == null && item.id == widget.item.id) {
+      // 前台队列满了被挤掉、或这一轮没做成时，返回的也是 null。条目仍缺东西的话，
+      // 等这张卡滑出视野就把「要过了」放回去，滚回来时再要一次。
+      // ⛔ 不能当场复位：可见比例在滚动中一直变，[VisibilityDetector] 会连着回调，
+      // 当场复位就是露着的每一帧都去排一次队。
+      final latest = LocalMediaRepository().getItem(item.id);
+      if (latest != null &&
+          (latest.needsDerivedMetadata || !await _hasCover(latest))) {
+        // 回来时已经不在视野里了：等不到下一次「滑出」，当场放回去。
+        if (_visible) {
+          _retryWhenHidden = true;
+        } else {
+          _derivationRequested = false;
+        }
+      }
+    }
     if (!mounted) return;
     if (updated == null) {
       // 封面文件被系统清掉（缓存目录）后重抓，写回的是**同一个路径**：库里那一行
@@ -313,6 +330,22 @@ class _LocalMediaItemCardState extends State<LocalMediaItemCard> {
     if (updated.id != widget.item.id) return;
     // 派生结果是行内变化，就地 setState 重绘即可——绝不惊动整面墙。
     setState(() => _derivedItem = updated);
+  }
+
+  /// 这一条现在有没有能画的封面。
+  ///
+  /// - NAS 条目：原图 / 同名图都在远端，只有拉进本机缓存的那张算。
+  /// - 用户挑过封面（`thumb_is_custom`）：只认那张。它存在缓存目录里，系统清缓存
+  ///   就没了；这时同名图在也不算「有封面」——[LocalMediaItem.coverImagePath]
+  ///   还指着丢掉的那张，得让派生服务把标清掉（见 `_derive`）。
+  static Future<bool> _hasCover(LocalMediaItem item) async {
+    if (DavPath.isDav(item.path)) return _fileExists(item.thumbPath);
+    if (item.kind == LocalMediaItemKind.image && item.path.isNotEmpty) {
+      return true;
+    }
+    if (item.thumbIsCustom) return _fileExists(item.thumbPath);
+    return await _fileExists(item.sidecarImagePath) ||
+        await _fileExists(item.thumbPath);
   }
 
   static Future<bool> _fileExists(String? filePath) async {
@@ -421,6 +454,10 @@ class _LocalMediaItemCardState extends State<LocalMediaItemCard> {
       onVisibilityChanged: (info) {
         // 记下来给 [didUpdateWidget] 用：换条目时得知道这张卡还露不露在外面。
         _visible = info.visibleFraction > 0;
+        if (!_visible && _retryWhenHidden) {
+          _retryWhenHidden = false;
+          _derivationRequested = false;
+        }
         if (!_visible || _derivationRequested) return;
         _derivationRequested = true;
         unawaited(_ensureDerived());
@@ -620,16 +657,33 @@ class _Cover extends StatelessWidget {
     // 带 sidecar 的视频换了封面，卡片上照旧是 sidecar。
     final cover = item.coverImagePath;
     final thumbnail = item.thumbPath;
+    final sidecar = item.sidecarImagePath;
+    // 首选那张读不出来时的下一张候选：
+    // - 首选是 sidecar（被挪走之类）→ 抓帧缓存；
+    // - 首选是用户挑的封面（存在缓存目录里，系统清缓存就没了）→ 同名图。
+    //   派生服务随后会把 thumb_is_custom 清掉，在那之前这里先顶上。
+    final String? fallback;
+    if (sidecar != null &&
+        sidecar.isNotEmpty &&
+        sidecar != cover &&
+        // NAS 的同名图是远端引用，本机读不了。
+        !DavPath.isDav(sidecar)) {
+      fallback = sidecar;
+    } else if (thumbnail != null &&
+        thumbnail.isNotEmpty &&
+        thumbnail != cover) {
+      fallback = thumbnail;
+    } else {
+      fallback = null;
+    }
     final Widget child;
     if (cover != null && cover.isNotEmpty) {
       child = LocalCoverImage(
         path: cover,
         placeholder: _placeholder(scheme),
-        // 首选那张读不出来（sidecar 被挪走之类）时，抓帧缓存还能顶一下。
-        errorBuilder: (context) =>
-            thumbnail != null && thumbnail.isNotEmpty && thumbnail != cover
+        errorBuilder: (context) => fallback != null
             ? LocalCoverImage(
-                path: thumbnail,
+                path: fallback,
                 placeholder: _remoteOrPlaceholder(scheme),
               )
             : _remoteOrPlaceholder(scheme),

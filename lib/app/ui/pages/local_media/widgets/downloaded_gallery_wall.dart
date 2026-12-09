@@ -7,6 +7,9 @@ import 'package:get/get.dart';
 import 'package:i_iwara/app/services/download_service.dart';
 import 'package:i_iwara/app/ui/pages/local_media/widgets/downloaded_gallery_card.dart';
 import 'package:i_iwara/app/ui/pages/local_media/widgets/local_grid_metrics.dart';
+import 'package:i_iwara/app/ui/pages/local_media/widgets/local_media_wall.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_morph.dart';
+import 'package:i_iwara/app/ui/widgets/settled_opacity.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 import 'package:i_iwara/utils/logger_utils.dart';
 
@@ -58,7 +61,8 @@ class DownloadedGalleryWall extends StatefulWidget {
 }
 
 class _DownloadedGalleryWallState extends State<DownloadedGalleryWall>
-    with AutomaticKeepAliveClientMixin {
+    with AutomaticKeepAliveClientMixin
+    implements LocalTabRefreshable {
   /// 切 Tab 时保活，理由同 `LocalMediaWall.wantKeepAlive`。这一栏不听任何全局
   /// 信号，保活没有后台重拉的代价。
   @override
@@ -109,6 +113,19 @@ class _DownloadedGalleryWallState extends State<DownloadedGalleryWall>
         !_exhausted) {
       unawaited(_loadMore());
     }
+  }
+
+  @override
+  void scrollToTopAndReload() {
+    if (!mounted) return;
+    if (_scrollController.hasClients) {
+      _scrollController.animateTo(
+        0,
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeOut,
+      );
+    }
+    unawaited(_reload());
   }
 
   Future<void> _reload() async {
@@ -182,7 +199,15 @@ class _DownloadedGalleryWallState extends State<DownloadedGalleryWall>
               if (_rows.isEmpty && !_firstLoadPending)
                 SliverFillRemaining(
                   hasScrollBody: false,
-                  child: _buildEmpty(context),
+                  // 空态挂上来时淡入（首屏回来是空的、删掉最后一格），不是啪一下换屏。
+                  child: GlassReveal(
+                    visible: true,
+                    slideFrom: const Offset(0, 0.04),
+                    builder: (context, m) => SettledOpacity(
+                      opacity: m.clamp(0.0, 1.0),
+                      child: _buildEmpty(context),
+                    ),
+                  ),
                 )
               else
                 SliverPadding(

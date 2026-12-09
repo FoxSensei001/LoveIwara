@@ -1,6 +1,8 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:media_kit/media_kit.dart' show PlayerState;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:i_iwara/app/models/local_media/dav_path.dart';
@@ -78,6 +80,12 @@ class _LocalVideoInfoWidgetState extends State<LocalVideoInfoWidget> {
     }
   }
 
+  @override
+  void dispose() {
+    _playerMetaTimer?.cancel();
+    super.dispose();
+  }
+
   void _loadLocalItem() {
     final itemId = widget.localLibraryItemId;
     if (itemId == null || itemId.isEmpty) return;
@@ -85,13 +93,125 @@ class _LocalVideoInfoWidgetState extends State<LocalVideoInfoWidget> {
       final item = LocalMediaRepository().getItem(itemId);
       if (!mounted) return;
       setState(() => _localItem = item);
-      if (item != null) _ensureDerived(item);
+      if (item != null) {
+        _ensureDerived(item);
+        _startPlayerMetaWriteBack(item);
+      }
     } catch (_) {
       // The player remains usable even if a stale route points at a removed row.
     }
   }
 
+  // ── 时长 / 宽高：直接拿主播放器已经读到的 ─────────────────────────────────
+  //
+  // ⛔ 派生队列在本页打开期间是暂停的（`MyVideoStateController.onInit` 里
+  // `pauseBackground`），[_ensureDerived] 要等离开本页之后才会跑，那时结果已经
+  // 没人接了。而主播放器此刻已经把时长、宽高读出来了——不必再开第二只 mpv，
+  // 照着写回库就行。封面仍交给 [_ensureDerived]（离开后由派生队列补）。
+
+  Timer? _playerMetaTimer;
+  int _playerMetaTicks = 0;
+
+  /// 主播放器起播可能要好几秒（网络盘、大文件），最多等这么多次。
+  static const int _maxPlayerMetaTicks = 60;
+
+  static bool _lacksPlayerMeta(LocalMediaItem item) =>
+      item.durationMs == null || item.width == null || item.height == null;
+
+  void _startPlayerMetaWriteBack(LocalMediaItem item) {
+    _playerMetaTimer?.cancel();
+    _playerMetaTimer = null;
+    // NAS 条目主播放器播的是网关地址，对不上路径；这里只管本机文件。
+    if (DavPath.isDav(item.path) || !_lacksPlayerMeta(item)) return;
+    _playerMetaTicks = 0;
+    _playerMetaTimer = Timer.periodic(
+      const Duration(seconds: 1),
+      (_) => _writeBackPlayerMeta(),
+    );
+  }
+
+  void _stopPlayerMetaWriteBack() {
+    _playerMetaTimer?.cancel();
+    _playerMetaTimer = null;
+  }
+
+  void _writeBackPlayerMeta() {
+    final item = _localItem;
+    if (!mounted ||
+        item == null ||
+        !_lacksPlayerMeta(item) ||
+        ++_playerMetaTicks > _maxPlayerMetaTicks) {
+      _stopPlayerMetaWriteBack();
+      return;
+    }
+    final PlayerState state;
+    try {
+      // `player` 是 late 字段，起播前读会抛；换清晰度时会换成新的一只，所以每次现读。
+      state = controller.player.state;
+    } catch (_) {
+      return;
+    }
+    // ⛔ 只认「正在播的就是这个文件」：从下载进来默认播的可能是补帧成品，
+    // 它的时长 / 宽高不该记到原片头上。
+    if (!_isPlayingFile(state, item.path)) return;
+
+    final duration = state.duration > Duration.zero
+        ? state.duration.inMilliseconds
+        : null;
+    final width = state.width;
+    final height = state.height;
+    final hasSize = width != null && width > 0 && height != null && height > 0;
+    final writeDuration = item.durationMs == null ? duration : null;
+    // 宽高成对写，只写库里还空着的。
+    final writeSize = (item.width == null || item.height == null) && hasSize;
+    if (writeDuration == null && !writeSize) return;
+
+    try {
+      final repository = LocalMediaRepository();
+      final written = repository.updateDerivedFields(
+        itemId: item.id,
+        expectedSizeBytes: item.sizeBytes,
+        expectedModifiedAt: item.modifiedAt,
+        durationMs: writeDuration,
+        width: writeSize ? width : null,
+        height: writeSize ? height : null,
+      );
+      // 指纹对不上（文件被换过 / 库里没有指纹）：再等也写不进去。
+      if (!written) {
+        _stopPlayerMetaWriteBack();
+        return;
+      }
+      final latest = repository.getItem(item.id);
+      if (!mounted ||
+          latest == null ||
+          latest.id != widget.localLibraryItemId) {
+        return;
+      }
+      setState(() => _localItem = latest);
+    } catch (_) {
+      _stopPlayerMetaWriteBack();
+    }
+  }
+
+  static bool _isPlayingFile(PlayerState state, String filePath) {
+    final medias = state.playlist.medias;
+    final index = state.playlist.index;
+    if (index < 0 || index >= medias.length) return false;
+    var uri = medias[index].uri;
+    if (uri.startsWith('file://')) {
+      try {
+        uri = Uri.parse(uri).toFilePath();
+      } catch (_) {
+        return false;
+      }
+    }
+    return path.equals(uri, filePath);
+  }
+
   /// 详情页要封面、时长和分辨率，缺什么补什么。抓不抓帧由服务按最新的库状态判。
+  ///
+  /// 本页打开期间派生队列是暂停的，这一条实际在离开本页后才跑（主要是补封面），
+  /// 时长 / 宽高见 [_startPlayerMetaWriteBack]。
   Future<void> _ensureDerived(LocalMediaItem item) async {
     if (!Get.isRegistered<LocalMediaDerivationService>()) return;
     final updated = await LocalMediaDerivationService.to.ensureDerived(

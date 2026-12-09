@@ -161,7 +161,7 @@ class _DownloadedGalleryBrowsePageState
           await _loadData();
           return;
         }
-        AppService.tryPop();
+        _exit(rowGone: outcome == MissingDownloadOutcome.deleted);
         return;
       }
 
@@ -248,6 +248,21 @@ class _DownloadedGalleryBrowsePageState
     }
   }
 
+  /// 退出本页。[rowGone]：这条下载记录刚被删掉了（页内删除 / 找不到资源时选了
+  /// 删记录）——带着 `true` 退出，打开本页的那张卡片据此把自己那一格就地摘掉
+  /// （见 `DownloadedGalleryCard._handleOpen`）。
+  ///
+  /// 只在本页仍是栈顶时直接 pop（带返回值），否则交回通用的返回逻辑。
+  void _exit({bool rowGone = false}) {
+    if (!mounted) return;
+    final route = ModalRoute.of(context);
+    if (rowGone && route != null && route.isCurrent) {
+      Navigator.of(context).pop(true);
+    } else {
+      AppService.tryPop();
+    }
+  }
+
   void _confirmDelete(BuildContext context) {
     final t = slang.t;
     showAppDialog(
@@ -269,16 +284,35 @@ class _DownloadedGalleryBrowsePageState
                 destructive: true,
                 onPressed: () async {
                   AppService.tryPop(); // 关闭弹窗
-                  if (Get.isRegistered<DownloadService>()) {
-                    await DownloadService.to.deleteTask(
-                      widget.taskId,
-                      ignoreFileDeleteError: true,
+                  // ⛔ 看 deleteTask 的返回值：它在「同一任务正在处理 / 目标路径不安全」
+                  // 等情形下返回 false 而不是抛异常。以前不看，照样报「已删除」并退出
+                  // 页面——回到列表那一格还在，用户以为删了。
+                  var ok = false;
+                  try {
+                    ok =
+                        Get.isRegistered<DownloadService>() &&
+                        await DownloadService.to.deleteTask(
+                          widget.taskId,
+                          ignoreFileDeleteError: true,
+                        );
+                  } catch (e, st) {
+                    LogUtils.e(
+                      '删除图库下载任务失败: ${widget.taskId}',
+                      tag: _tag,
+                      error: e,
+                      stackTrace: st,
                     );
                   }
-                  showAppToast(t.localMedia.browse.deleted);
-                  if (mounted) {
-                    AppService.tryPop(); // 退出图库浏览页
+                  if (!ok) {
+                    showAppToast(
+                      t.download.errors.deleteTaskError,
+                      type: AppToastType.error,
+                    );
+                    return;
                   }
+                  showAppToast(t.localMedia.browse.deleted);
+                  if (!mounted) return;
+                  _exit(rowGone: true);
                 },
               ),
             ],

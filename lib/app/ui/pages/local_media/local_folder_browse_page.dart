@@ -27,6 +27,7 @@ import 'package:i_iwara/app/ui/pages/local_media/widgets/local_grid_metrics.dart
 import 'package:i_iwara/app/ui/pages/local_media/widgets/local_image_viewer.dart';
 import 'package:i_iwara/app/ui/pages/local_media/widgets/local_media_item_card.dart';
 import 'package:i_iwara/app/ui/pages/local_media/widgets/local_media_item_menu.dart';
+import 'package:i_iwara/app/ui/pages/local_media/widgets/local_media_wall.dart';
 import 'package:i_iwara/app/ui/pages/local_media/widgets/local_remote_state_banner.dart';
 import 'package:i_iwara/app/ui/pages/local_media/widgets/local_sort_controls.dart';
 import 'package:i_iwara/app/ui/widgets/app_toast.dart';
@@ -39,7 +40,9 @@ import 'package:i_iwara/app/ui/widgets/glass/glass_menu.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_surface.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_title_pill.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_tokens.dart';
+import 'package:i_iwara/app/ui/widgets/settled_opacity.dart';
 import 'package:i_iwara/utils/logger_utils.dart';
+import 'package:i_iwara/utils/rx_ever.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 
 /// 本地媒体库的目录浏览页。
@@ -227,11 +230,22 @@ class _LocalFolderBrowsePageState extends State<LocalFolderBrowsePage>
 
   /// 扫描落批时刷新页面的订阅。
   ///
-  /// ⛔ 必须 debounce 不能用 `ever`：扫描器每落一批（300 条）就 `notifyChanged()`
-  /// 一次，一个大目录能发出几十上百次，逐次整页 setState 正好压在扫描本来就吃紧
-  /// 的主 isolate 上。同 `local_home_page.dart` 里那条的理由。
+  /// ⛔ 必须去抖：扫描器每落一批（300 条）就 `notifyChanged()` 一次，一个大目录
+  /// 能发出几十上百次，逐次整页 setState 正好压在扫描本来就吃紧的主 isolate 上。
+  /// 同 `local_home_page.dart` 里那条的理由。
+  ///
+  /// ⛔ 但不用 GetX 的 `debounce` / `ever`：它们走 Rx 的 stream，「订阅 → 取消 →
+  /// 再订阅」之后永久失聪（见 `lib/utils/rx_ever.dart`）。挂 [rxEver]，去抖用
+  /// 下面两只 Timer 自己做，dispose 时一并取消。
   Worker? _repoWorker;
   Worker? _folderWorker;
+  Timer? _repoDebounce;
+  Timer? _folderDebounce;
+  static const Duration _signalDebounce = Duration(milliseconds: 400);
+
+  /// 最近一次该挂 NAS 状态横幅时的源，供横幅**退场动画**那 200ms 画旧内容用
+  /// （见 build 里那条横幅）。
+  LocalMediaSource? _lastBannerSource;
 
   @override
   void initState() {
@@ -243,11 +257,12 @@ class _LocalFolderBrowsePageState extends State<LocalFolderBrowsePage>
     // 单独放一遍出场动画。只有「加载了一会儿才够格」的那一下才要动画。
     if (_toolRowLatched) _toolRowReveal.value = 1;
     _scrollController.addListener(_onScroll);
-    _repoWorker = debounce<int>(
-      LocalMediaRepository.changeRevision,
-      (_) => _reloadFromDb(),
-      time: const Duration(milliseconds: 400),
-    );
+    _repoWorker = rxEver<int>(LocalMediaRepository.changeRevision, (_) {
+      _repoDebounce?.cancel();
+      _repoDebounce = Timer(_signalDebounce, () {
+        if (mounted) _reloadFromDb();
+      });
+    });
     // ⛔ 目录行的变化（封面回填、pin）走**另一条**信号，而且只重读目录那一半。
     // 走 [_reloadFromDb] 的话，用户滚到半截时后台给某个视频生成了缩略图、顺手
     // 回填了目录封面，这一页的条目列表就被清空重拉、当场弹回顶部——为一张目录
@@ -256,15 +271,18 @@ class _LocalFolderBrowsePageState extends State<LocalFolderBrowsePage>
     // ⛔ 面包屑也不在这里重算（它只随 relPath 变，见 [_loadBreadcrumb]），
     // 已下载图库更不在这里重拉（那是 500 个任务的一次读库 + 解析，见
     // [_loadDownloadedGalleries]）。
-    _folderWorker = debounce<int>(LocalMediaRepository.folderRevision, (_) {
-      if (!mounted) return;
-      setState(() {
-        _loadFolderData();
-        // 唯一的例外：这一层第一次进来时库里还没有目录行，面包屑是空的——
-        // 扫描把行写进来之后得补一次，否则位置菜单一直打不开。
-        if (_breadcrumb.isEmpty) _loadBreadcrumb();
+    _folderWorker = rxEver<int>(LocalMediaRepository.folderRevision, (_) {
+      _folderDebounce?.cancel();
+      _folderDebounce = Timer(_signalDebounce, () {
+        if (!mounted) return;
+        setState(() {
+          _loadFolderData();
+          // 唯一的例外：这一层第一次进来时库里还没有目录行，面包屑是空的——
+          // 扫描把行写进来之后得补一次，否则位置菜单一直打不开。
+          if (_breadcrumb.isEmpty) _loadBreadcrumb();
+        });
       });
-    }, time: const Duration(milliseconds: 400));
+    });
     unawaited(_loadDownloadedGalleries());
     unawaited(_scanThisFolder());
   }
@@ -274,6 +292,9 @@ class _LocalFolderBrowsePageState extends State<LocalFolderBrowsePage>
     super.didUpdateWidget(oldWidget);
     if (oldWidget.sourceId != widget.sourceId ||
         oldWidget.relPath != widget.relPath) {
+      // 旧那一层的扫描可能还在排队：撤掉（还没开跑的才撤得动），别让用户已经
+      // 离开的那一层占着队列、挡在新这一层前面。
+      _dropQueuedScan(oldWidget.sourceId, oldWidget.relPath);
       // 旧那一层的扫描可能还在飞：放掉它的闸门与转圈，它收尾时认出 key 对不上，
       // 不会再动这一层的状态（见 [_scanInFlightKey]）。
       _scanInFlightKey = null;
@@ -329,12 +350,39 @@ class _LocalFolderBrowsePageState extends State<LocalFolderBrowsePage>
     _syncRegistration();
   }
 
+  /// 这一页离开 (sourceId, relPath) 那一层时，把那一层**还在排队、没开跑**的
+  /// 目录扫描撤掉。
+  ///
+  /// ⛔ 不撤的话，用户一路点进再退出十几层，每层进页时叫的那一次扫描都排在
+  /// FIFO 队列里，真正停下来看的那一层要等前面那十几层全扫完。
+  ///
+  /// 两种情形不撤：这一页根本没叫过（[_scanInFlightKey] 是空的）；同一层还开在
+  /// 栈里别的页上——重复请求合流在同一项上，撤了那一页等的也一起没了。
+  void _dropQueuedScan(String sourceId, String relPath) {
+    if (_scanInFlightKey == null) return;
+    if (!Get.isRegistered<LocalMediaScanService>()) return;
+    if (_LiveBrowsePages.isOpenElsewhere(
+      sourceId,
+      relPath,
+      except: _registration?.$2,
+    )) {
+      return;
+    }
+    LocalMediaScanService.to.dropQueuedFolderScan(
+      sourceId: sourceId,
+      relPath: relPath,
+    );
+  }
+
   @override
   void dispose() {
     final registration = _registration;
     if (registration != null) {
       _LiveBrowsePages.remove(registration.$1, registration.$2);
     }
+    _dropQueuedScan(widget.sourceId, widget.relPath);
+    _repoDebounce?.cancel();
+    _folderDebounce?.cancel();
     _repoWorker?.dispose();
     _folderWorker?.dispose();
     _searchDebounce?.cancel();
@@ -951,9 +999,16 @@ class _LocalFolderBrowsePageState extends State<LocalFolderBrowsePage>
     // 本地目录不走这一趟。
     Map<String, LocalMediaItem>? davItems;
     if (DavPath.isDav(item.path)) {
+      // 已经翻出来的直接用，其余一次批量查回（分片 `id IN (…)`）。⛔ 别逐条
+      // getItem：上限 [_imageViewerLimit] 张就是 5000 次同步查询，点一下卡一会儿。
+      final loaded = {for (final e in _images) e.id: e, item.id: item};
+      final fetched = _repo.getItemsByIds([
+        for (final row in rows)
+          if (!loaded.containsKey(row.id)) row.id,
+      ]);
       davItems = {};
       for (final row in rows) {
-        final full = row.id == item.id ? item : _repo.getItem(row.id);
+        final full = loaded[row.id] ?? fetched[row.id];
         if (full != null) davItems[row.path] = full;
       }
     }
@@ -1155,7 +1210,17 @@ class _LocalFolderBrowsePageState extends State<LocalFolderBrowsePage>
       source: source,
     );
     if (!removed || !mounted) return;
-    appRouter.pop();
+    // ⛔ 不止弹自己：一路点进来时，下面几层也全是这个源的目录页，只弹一层就落进
+    // 上一层的空壳（同上）。把栈顶连着的、属于这个源的目录页一口气弹掉，回到
+    // 进这个源之前的那一页（通常是首页）。
+    final navigator = Navigator.of(context);
+    final doomed = _LiveBrowsePages.routesOfSource(source.id);
+    final route = ModalRoute.of(context);
+    if (route == null || !doomed.contains(route) || !route.isCurrent) {
+      appRouter.pop();
+      return;
+    }
+    navigator.popUntil((r) => r.isFirst || !doomed.contains(r));
   }
 
   /// 顶栏的 ⋮：**排序**（这一页独有）+ 这一层目录的全套操作。
@@ -1251,6 +1316,7 @@ class _LocalFolderBrowsePageState extends State<LocalFolderBrowsePage>
 
   Widget _buildMediaStoreAccessHint(BuildContext context) => _buildNotice(
     context,
+    visible: _needsMediaStoreAccess,
     text: slang.t.localMedia.mediaStorePermissionNeeded,
     actionLabel: slang.t.localMedia.mediaStoreGrantAction,
     onAction: _requestingAccess
@@ -1263,59 +1329,76 @@ class _LocalFolderBrowsePageState extends State<LocalFolderBrowsePage>
         _source != null && Get.isRegistered<LocalMediaScanService>();
     return _buildNotice(
       context,
+      visible: _needsRescanForTree,
       text: slang.t.localMedia.browse.notScannedYet,
       actionLabel: canRescan ? slang.t.localMedia.rescan : null,
-      onAction: () => unawaited(LocalMediaScanService.to.scanSource(_source!)),
+      onAction: () {
+        // 退场动画途中源可能已经没了（这一行还画着、但不接手势）。
+        final source = _source;
+        if (source != null) {
+          unawaited(LocalMediaScanService.to.scanSource(source));
+        }
+      },
     );
   }
 
+  /// [visible]：sliver 常驻，有无交给 [LocalRevealBox]（出现与消失都带动画）。
   Widget _buildNotice(
     BuildContext context, {
+    required bool visible,
     required String text,
     String? actionLabel,
     VoidCallback? onAction,
   }) {
     final theme = Theme.of(context);
     return SliverToBoxAdapter(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-        child: Card(
-          margin: EdgeInsets.zero,
-          elevation: 0,
-          color: theme.colorScheme.surfaceContainerHighest.withValues(
-            alpha: 0.5,
-          ),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(14, 10, 10, 10),
-            child: Row(
-              children: <Widget>[
-                Icon(
-                  Icons.info_outline,
-                  size: 18,
-                  color: theme.colorScheme.primary,
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    text,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
+      child: LocalRevealBox(
+        visible: visible,
+        // 里面有玻璃件：显隐走颜色通道 + materialize，不套透明度层（见
+        // [LocalRevealBox] 的文档）。
+        builder: (context, m) => Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+          child: Card(
+            margin: EdgeInsets.zero,
+            elevation: 0,
+            color: theme.colorScheme.surfaceContainerHighest.withValues(
+              alpha: 0.5 * m,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(14, 10, 10, 10),
+              child: Row(
+                children: <Widget>[
+                  Icon(
+                    Icons.info_outline,
+                    size: 18,
+                    color: theme.colorScheme.primary.withValues(alpha: m),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      text,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant.withValues(
+                          alpha: m,
+                        ),
+                      ),
                     ),
                   ),
-                ),
-                if (actionLabel != null) ...[
-                  const SizedBox(width: 8),
-                  GlassButtonGroup(
-                    children: [
-                      GlassTextActionButton(
-                        label: actionLabel,
-                        emphasized: true,
-                        onPressed: onAction,
-                      ),
-                    ],
-                  ),
+                  if (actionLabel != null) ...[
+                    const SizedBox(width: 8),
+                    GlassButtonGroup(
+                      materialize: m,
+                      children: [
+                        GlassTextActionButton(
+                          label: actionLabel,
+                          emphasized: true,
+                          onPressed: onAction,
+                        ),
+                      ],
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         ),
@@ -1488,7 +1571,7 @@ class _LocalFolderBrowsePageState extends State<LocalFolderBrowsePage>
 
     // 没有可筛的东西（只有一类）时，这一行本来就是为搜索而在的，不必再点一下展开。
     final bool searchTakesRow = _searchOpen || !showSegments;
-    if (searchTakesRow) {
+    Widget searchRow(double materialize) {
       return Row(
         children: [
           Expanded(
@@ -1507,7 +1590,11 @@ class _LocalFolderBrowsePageState extends State<LocalFolderBrowsePage>
                     Icon(
                       Icons.search,
                       size: 18,
-                      color: colorScheme.onSurfaceVariant,
+                      // 跟着材质一起淡入淡出（颜色通道，不建图层）：与筛选行交叉
+                      // 显隐的那 200ms 里，它不该满不透明地压在分段胶囊上。
+                      color: colorScheme.onSurfaceVariant.withValues(
+                        alpha: materialize.clamp(0.0, 1.0),
+                      ),
                     ),
                     const SizedBox(width: 8),
                     Expanded(
@@ -1520,21 +1607,31 @@ class _LocalFolderBrowsePageState extends State<LocalFolderBrowsePage>
                         onSubmitted: (_) => _searchFocus.unfocus(),
                       ),
                     ),
-                    if (_searchController.text.isNotEmpty)
-                      IconButton(
-                        icon: const Icon(Icons.close, size: 18),
-                        tooltip: t.clearSearch,
-                        onPressed: () {
-                          _searchDebounce?.cancel();
-                          _searchController.clear();
-                          setState(() {
-                            _query = '';
-                            _loadItems();
-                            _recomputeVisibleChildren();
-                          });
-                          _searchFocus.requestFocus();
-                        },
-                      ),
+                    // 有没有字跟着输入框走，而不是跟着页面重建走：⛔ 以前读的是
+                    // build 那一刻的 `text`，打第一个字时这一页并不重建（结果要等
+                    // 去抖），✕ 要等 260ms 后才冒出来；删光字时同理迟一拍才消失。
+                    ValueListenableBuilder<TextEditingValue>(
+                      valueListenable: _searchController,
+                      builder: (context, value, _) {
+                        if (value.text.isEmpty) return const SizedBox.shrink();
+                        return IconButton(
+                          icon: const Icon(Icons.close, size: 18),
+                          tooltip: t.clearSearch,
+                          onPressed: () {
+                            _searchDebounce?.cancel();
+                            _searchController.clear();
+                            setState(() {
+                              _query = '';
+                              _loadItems();
+                              _recomputeVisibleChildren();
+                            });
+                            // 列表从搜索结果缩回第一页，同 [_resetScroll] 的理由。
+                            _resetScroll();
+                            _searchFocus.requestFocus();
+                          },
+                        );
+                      },
+                    ),
                   ],
                 ),
               ),
@@ -1557,41 +1654,63 @@ class _LocalFolderBrowsePageState extends State<LocalFolderBrowsePage>
       );
     }
 
-    final selected = segments.indexWhere((s) => s.filter == _filter);
-    return Row(
-      children: [
-        Expanded(
-          child: GlassAdaptiveSegmentedControl(
+    Widget segmentsRow(double materialize) {
+      final selected = segments.indexWhere((s) => s.filter == _filter);
+      return Row(
+        children: [
+          Expanded(
+            child: GlassAdaptiveSegmentedControl(
+              materialize: materialize,
+              // ⛔ 找不到就落回 0（「全部」）。重扫之后某一类可能整个消失，而
+              // `_filter` 还指着它——传 -1 进去分段控件会画不出高亮块。
+              selectedIndex: selected < 0 ? 0 : selected,
+              onChanged: (index) => _switchFilter(segments[index].filter),
+              items: <GlassSegmentItem>[
+                for (final segment in segments)
+                  GlassSegmentItem(
+                    label: segment.label,
+                    icon: Icon(segment.icon),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          GlassButtonGroup(
             materialize: materialize,
-            // ⛔ 找不到就落回 0（「全部」）。重扫之后某一类可能整个消失，而
-            // `_filter` 还指着它——传 -1 进去分段控件会画不出高亮块。
-            selectedIndex: selected < 0 ? 0 : selected,
-            onChanged: (index) => _switchFilter(segments[index].filter),
-            items: <GlassSegmentItem>[
-              for (final segment in segments)
-                GlassSegmentItem(
-                  label: segment.label,
-                  icon: Icon(segment.icon),
-                ),
+            children: [
+              GlassIconButton(
+                icon: const Icon(Icons.search),
+                tooltip: t.searchInFolder,
+                onPressed: () {
+                  setState(() => _searchOpen = true);
+                  // 展开那一帧输入框还没进树，这一下取焦得等它落位。
+                  WidgetsBinding.instance.addPostFrameCallback((_) {
+                    if (mounted) _searchFocus.requestFocus();
+                  });
+                },
+              ),
             ],
           ),
+        ],
+      );
+    }
+
+    // ⛔ 筛选 ↔ 搜索不许硬切：两行叠在同一格里交叉显隐。显隐走 [GlassReveal]
+    // 喂给玻璃件的 `materialize`（材质淡入、不建 Opacity 层，液态折射不断），
+    // 与这一行整体出场时乘上的 [materialize] 相乘。不在场的那一行不接手势，
+    // 退场跑完整只不建。
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        GlassReveal(
+          visible: !searchTakesRow,
+          slideFrom: Offset.zero,
+          builder: (context, m) => segmentsRow(materialize * m),
         ),
-        const SizedBox(width: 8),
-        GlassButtonGroup(
-          materialize: materialize,
-          children: [
-            GlassIconButton(
-              icon: const Icon(Icons.search),
-              tooltip: t.searchInFolder,
-              onPressed: () {
-                setState(() => _searchOpen = true);
-                // 展开那一帧输入框还没进树，这一下取焦得等它落位。
-                WidgetsBinding.instance.addPostFrameCallback((_) {
-                  if (mounted) _searchFocus.requestFocus();
-                });
-              },
-            ),
-          ],
+        GlassReveal(
+          visible: searchTakesRow,
+          slideFrom: Offset.zero,
+          builder: (context, m) => searchRow(materialize * m),
         ),
       ],
     );
@@ -1665,6 +1784,8 @@ class _LocalFolderBrowsePageState extends State<LocalFolderBrowsePage>
                       _searchSubfolders = next;
                       if (_query.isNotEmpty) _loadItems();
                     });
+                    // 换了范围，结果整只换人、缩回第一页（同 [_resetScroll]）。
+                    if (_query.isNotEmpty) _resetScroll();
                   },
                   items: <GlassSegmentItem>[
                     GlassSegmentItem(label: t.searchThisFolderOnly),
@@ -1696,6 +1817,7 @@ class _LocalFolderBrowsePageState extends State<LocalFolderBrowsePage>
   @override
   Widget build(BuildContext context) {
     final double statusBarHeight = MediaQuery.of(context).padding.top;
+    if (LocalRemoteStateBanner.shouldShow(_source)) _lastBannerSource = _source;
     final segments = _segments;
     // 第二行（筛选 + 搜索）什么时候在场：混着两类以上东西时要筛，东西多到一屏
     // 翻不完时要搜。两个条件都不成立的小目录（三五个视频）就不该多这一行。
@@ -1844,19 +1966,32 @@ class _LocalFolderBrowsePageState extends State<LocalFolderBrowsePage>
               // 已经删掉——「还在扫」现在画在 header 的标题胶囊上（见上面的
               // `busy: _scanning`）。那条横线不属于任何东西、出现消失还是硬
               // 切，把它底下整列内容顶上顶下。别再加回来。
-              if (LocalRemoteStateBanner.shouldShow(_source))
-                SliverToBoxAdapter(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-                    child: LocalRemoteStateBanner(
-                      source: _source!,
-                      busy: _scanning,
-                      onRetry: () => unawaited(_scanThisFolder()),
+              // ⛔ 三条提示都是 sliver 常驻、有无交给 [LocalRevealBox]：重连成功、
+              // 扫出目录树、拿到权限的那一下正是用户盯着看的时刻，不许硬切。
+              SliverToBoxAdapter(
+                child: LocalRevealBox(
+                  visible: LocalRemoteStateBanner.shouldShow(_source),
+                  // 退场途中画的是**最后一次该挂时**的那个源：此刻的源状态已经
+                  // 是 ok，拿它画会在淡出的 200ms 里闪成「连不上」那句。
+                  //
+                  // ⚠️ 这里只能整块走透明度：横幅组件（另一个文件）还没有
+                  // materialize 入口，里头的玻璃按钮在这 200ms 的过渡里折射会断，
+                  // 停稳后（α=1）[SettledOpacity] 不推层、一切照常。
+                  builder: (context, m) => SettledOpacity(
+                    opacity: m,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+                      child: LocalRemoteStateBanner(
+                        source: _lastBannerSource!,
+                        busy: _scanning,
+                        onRetry: () => unawaited(_scanThisFolder()),
+                      ),
                     ),
                   ),
                 ),
-              if (_needsRescanForTree) _buildRescanHint(context),
-              if (_needsMediaStoreAccess) _buildMediaStoreAccessHint(context),
+              ),
+              _buildRescanHint(context),
+              _buildMediaStoreAccessHint(context),
               if (galleryShown > 0) ...[
                 if (showHeaders) _buildSectionHeader(t.galleriesSection),
                 SliverPadding(
@@ -2012,61 +2147,85 @@ class _LocalFolderBrowsePageState extends State<LocalFolderBrowsePage>
               if (_currentViewIsEmpty)
                 SliverFillRemaining(
                   hasScrollBody: false,
-                  child: Center(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        // 还在读这一层时不要报「这个文件夹是空的」——那句话
-                        // 是个结论，而此刻我们还没有资格下结论。
-                        // 空态这枚是大号的同一枚弧——整屏转圈与标题旁那枚
-                        // 小的必须是同一种画法，否则一页上会出现两种"正在忙"。
-                        //
-                        // ⛔ 转圈 ↔ 空夹子、「正在读取」↔「是空的」都走
-                        // AnimatedSwitcher，不许硬切：扫完那一下正是用户
-                        // 盯着看的时刻。
-                        AnimatedSwitcher(
-                          duration: const Duration(milliseconds: 220),
-                          child: _scanning
-                              ? const GlassSpinningArc(
-                                  key: ValueKey<String>('empty_scanning'),
-                                  size: 36,
-                                )
-                              : Icon(
-                                  Icons.folder_open_outlined,
-                                  key: const ValueKey<String>('empty_idle'),
-                                  size: 64,
-                                  color: Theme.of(context).colorScheme.outline,
+                  // 空态挂上来时淡入（筛到/搜到没东西、删掉最后一项），不是啪一下
+                  // 换屏。里面「转圈 ↔ 空夹子」的切换照旧走下面那两只 AnimatedSwitcher。
+                  // ⛔ 透明度只套图标与字；底下的 [LocalFolderEmptyHint] 里有玻璃
+                  // 按钮，而且它自带出入场，不进透明度层。
+                  child: GlassReveal(
+                    visible: true,
+                    slideFrom: const Offset(0, 0.04),
+                    builder: (context, m) => Center(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          SettledOpacity(
+                            opacity: m.clamp(0.0, 1.0),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                // 还在读这一层时不要报「这个文件夹是空的」——那句话
+                                // 是个结论，而此刻我们还没有资格下结论。
+                                // 空态这枚是大号的同一枚弧——整屏转圈与标题旁那枚
+                                // 小的必须是同一种画法，否则一页上会出现两种"正在忙"。
+                                //
+                                // ⛔ 转圈 ↔ 空夹子、「正在读取」↔「是空的」都走
+                                // AnimatedSwitcher，不许硬切：扫完那一下正是用户
+                                // 盯着看的时刻。
+                                AnimatedSwitcher(
+                                  duration: const Duration(milliseconds: 220),
+                                  child: _scanning
+                                      ? const GlassSpinningArc(
+                                          key: ValueKey<String>(
+                                            'empty_scanning',
+                                          ),
+                                          size: 36,
+                                        )
+                                      : Icon(
+                                          Icons.folder_open_outlined,
+                                          key: const ValueKey<String>(
+                                            'empty_idle',
+                                          ),
+                                          size: 64,
+                                          color: Theme.of(
+                                            context,
+                                          ).colorScheme.outline,
+                                        ),
                                 ),
-                        ),
-                        const SizedBox(height: 16),
-                        AnimatedSwitcher(
-                          duration: const Duration(milliseconds: 220),
-                          child: Builder(
-                            key: ValueKey<String>(_emptyStateText),
-                            builder: (context) => Text(
-                              _emptyStateText,
-                              style: Theme.of(context).textTheme.bodyMedium
-                                  ?.copyWith(
-                                    color: Theme.of(
-                                      context,
-                                    ).colorScheme.onSurfaceVariant,
+                                const SizedBox(height: 16),
+                                AnimatedSwitcher(
+                                  duration: const Duration(milliseconds: 220),
+                                  child: Builder(
+                                    key: ValueKey<String>(_emptyStateText),
+                                    builder: (context) => Text(
+                                      _emptyStateText,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodyMedium
+                                          ?.copyWith(
+                                            color: Theme.of(
+                                              context,
+                                            ).colorScheme.onSurfaceVariant,
+                                          ),
+                                    ),
                                   ),
+                                ),
+                              ],
                             ),
                           ),
-                        ),
-                        // 「为什么是空的」：跳过的 `.` 文件夹 / 读不动 /
-                        // 别的应用的私有目录。不满足条件时传 null，让它
-                        // 带动画收起，而不是从树上硬切掉。
-                        LocalFolderEmptyHint(
-                          source: _source,
-                          folderPath:
-                              !_scanning &&
-                                  _query.isEmpty &&
-                                  _effectiveFilter == _BrowseFilter.all
-                              ? _folder?.folderPath
-                              : null,
-                        ),
-                      ],
+                          // 「为什么是空的」：跳过的 `.` 文件夹 / 读不动 /
+                          // 别的应用的私有目录。不满足条件时传 null，让它
+                          // 带动画收起，而不是从树上硬切掉。
+                          LocalFolderEmptyHint(
+                            source: _source,
+                            folderPath:
+                                !_scanning &&
+                                    _query.isEmpty &&
+                                    _effectiveFilter == _BrowseFilter.all
+                                ? _folder?.folderPath
+                                : null,
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -2081,65 +2240,77 @@ class _LocalFolderBrowsePageState extends State<LocalFolderBrowsePage>
       ),
     );
 
-    return Scaffold(
-      // [body] 从外面传进来：动画逐帧重建的只有 header 与蒙层，列表那一大棵
-      // 子树是同一个 widget 实例，element 直接跳过。
-      body: AnimatedBuilder(
-        animation: _toolRowCurve,
-        child: body,
-        builder: (context, body) {
-          final double reveal = _toolRowCurve.value;
-          final double headerHeight = headerHeightAt(reveal);
-          return GlassHeaderOverlay(
-            liquid: true,
-            headerExtent: statusBarHeight + headerHeight,
-            headerTop: statusBarHeight,
-            headerHeight: headerHeight,
-            solidExtent: statusBarHeight,
-            header: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                titleRow,
-                // 出场：这一行占的高度从 0 长到整行，行本身停在终点位置、从
-                // 上方 10px 滑落到位，玻璃材质跟着进度淡入（⛔ 不能套 Opacity，
-                // 会打断液态折射，见 [GlassReveal]）。退场反过来走一遍。
-                if (reveal > 0)
-                  SizedBox(
-                    height: toolRowExtent * reveal,
-                    child: OverflowBox(
-                      alignment: Alignment.topCenter,
-                      minHeight: toolRowExtent,
-                      maxHeight: toolRowExtent,
-                      child: IgnorePointer(
-                        ignoring: !_toolRowLatched,
-                        child: Transform.translate(
-                          offset: Offset(0, -10 * (1 - reveal)),
-                          child: Padding(
-                            padding: const EdgeInsets.fromLTRB(
-                              16,
-                              _toolRowGap,
-                              16,
-                              0,
-                            ),
-                            child: SizedBox(
-                              height: GlassTokens.pillHeight,
-                              child: _buildToolRow(
-                                context,
-                                segments,
-                                showSegments,
-                                materialize: reveal,
+    // 搜索态下系统返回键先收起搜索，再按一次才离开这一页（同首页）。
+    final bool inSearch = _searchOpen || _query.isNotEmpty;
+    return PopScope(
+      canPop: !inSearch,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop || !mounted) return;
+        if (_searchOpen || _query.isNotEmpty) {
+          _searchFocus.unfocus();
+          _clearSearch();
+        }
+      },
+      child: Scaffold(
+        // [body] 从外面传进来：动画逐帧重建的只有 header 与蒙层，列表那一大棵
+        // 子树是同一个 widget 实例，element 直接跳过。
+        body: AnimatedBuilder(
+          animation: _toolRowCurve,
+          child: body,
+          builder: (context, body) {
+            final double reveal = _toolRowCurve.value;
+            final double headerHeight = headerHeightAt(reveal);
+            return GlassHeaderOverlay(
+              liquid: true,
+              headerExtent: statusBarHeight + headerHeight,
+              headerTop: statusBarHeight,
+              headerHeight: headerHeight,
+              solidExtent: statusBarHeight,
+              header: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  titleRow,
+                  // 出场：这一行占的高度从 0 长到整行，行本身停在终点位置、从
+                  // 上方 10px 滑落到位，玻璃材质跟着进度淡入（⛔ 不能套 Opacity，
+                  // 会打断液态折射，见 [GlassReveal]）。退场反过来走一遍。
+                  if (reveal > 0)
+                    SizedBox(
+                      height: toolRowExtent * reveal,
+                      child: OverflowBox(
+                        alignment: Alignment.topCenter,
+                        minHeight: toolRowExtent,
+                        maxHeight: toolRowExtent,
+                        child: IgnorePointer(
+                          ignoring: !_toolRowLatched,
+                          child: Transform.translate(
+                            offset: Offset(0, -10 * (1 - reveal)),
+                            child: Padding(
+                              padding: const EdgeInsets.fromLTRB(
+                                16,
+                                _toolRowGap,
+                                16,
+                                0,
+                              ),
+                              child: SizedBox(
+                                height: GlassTokens.pillHeight,
+                                child: _buildToolRow(
+                                  context,
+                                  segments,
+                                  showSegments,
+                                  materialize: reveal,
+                                ),
                               ),
                             ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-              ],
-            ),
-            body: body!,
-          );
-        },
+                ],
+              ),
+              body: body!,
+            );
+          },
+        ),
       ),
     );
   }
@@ -2169,4 +2340,20 @@ class _LiveBrowsePages {
     final list = _routes[keyOf(sourceId, relPath)];
     return list == null || list.isEmpty ? null : list.last;
   }
+
+  /// 这一层除了 [except] 之外，还开在别的页上没有。
+  static bool isOpenElsewhere(
+    String sourceId,
+    String relPath, {
+    ModalRoute<Object?>? except,
+  }) {
+    final list = _routes[keyOf(sourceId, relPath)];
+    return list != null && list.any((route) => route != except);
+  }
+
+  /// 这个源开着的所有页（任意层）。
+  static Set<ModalRoute<Object?>> routesOfSource(String sourceId) => {
+    for (final entry in _routes.entries)
+      if (entry.key.startsWith('$sourceId\u0000')) ...entry.value,
+  };
 }

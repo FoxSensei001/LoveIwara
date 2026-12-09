@@ -7,6 +7,8 @@ import 'package:get/get.dart';
 import 'package:i_iwara/app/models/download/download_task.model.dart';
 import 'package:i_iwara/app/models/download/download_task_ext_data.model.dart';
 import 'package:i_iwara/app/models/media_file.model.dart';
+import 'package:i_iwara/app/routes/app_router.dart';
+import 'package:i_iwara/app/routes/app_routes.dart';
 import 'package:i_iwara/app/services/app_service.dart';
 import 'package:i_iwara/app/services/download_service.dart';
 import 'package:i_iwara/app/ui/pages/local_media/widgets/local_container_card.dart';
@@ -232,7 +234,12 @@ class DownloadedGalleryCard extends StatelessWidget {
       }
     }
 
-    NaviService.navigateToDownloadedGalleryBrowsePage(row.taskId);
+    // 等浏览页返回：它在页内「删除」成功后带着 true 退出，这里就地摘掉这一格。
+    // 不等的话，回到列表那张卡还在，要手动下拉刷新才消失。
+    final deleted = await appRouter.push<bool>(
+      '${Routes.LOCAL_GALLERY_BROWSE}/${row.taskId}',
+    );
+    if (deleted == true) onDeleted?.call();
   }
 
   Future<void> _showMenu(BuildContext anchorContext) async {
@@ -311,11 +318,30 @@ class DownloadedGalleryCard extends StatelessWidget {
                 destructive: true,
                 onPressed: () async {
                   AppService.tryPop();
-                  if (Get.isRegistered<DownloadService>()) {
-                    await DownloadService.to.deleteTask(
-                      row.taskId,
-                      ignoreFileDeleteError: true,
+                  // ⛔ 看 deleteTask 的返回值（false＝没删成，它不抛异常）：没删成
+                  // 就不能报「已删除」，更不能把这一格从列表里摘掉。
+                  var ok = false;
+                  try {
+                    ok =
+                        Get.isRegistered<DownloadService>() &&
+                        await DownloadService.to.deleteTask(
+                          row.taskId,
+                          ignoreFileDeleteError: true,
+                        );
+                  } catch (e, st) {
+                    LogUtils.e(
+                      '删除图库下载任务失败: ${row.taskId}',
+                      tag: _tag,
+                      error: e,
+                      stackTrace: st,
                     );
+                  }
+                  if (!ok) {
+                    showAppToast(
+                      t.download.errors.deleteTaskError,
+                      type: AppToastType.error,
+                    );
+                    return;
                   }
                   showAppToast(t.localMedia.browse.deleted);
                   onDeleted?.call();
