@@ -103,6 +103,9 @@ class TranslationsVi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsPagedSearchVi pagedSearch = _TranslationsPagedSearchVi._(_root);
 	@override late final _TranslationsPollVi poll = _TranslationsPollVi._(_root);
 	@override late final _TranslationsFrameInterpVi frameInterp = _TranslationsFrameInterpVi._(_root);
+	@override late final _TranslationsTagsPromoVi tagsPromo = _TranslationsTagsPromoVi._(_root);
+	@override late final _TranslationsUserRoleVi userRole = _TranslationsUserRoleVi._(_root);
+	@override late final _TranslationsDonateVi donate = _TranslationsDonateVi._(_root);
 }
 
 // Path: personalProfile
@@ -3313,6 +3316,70 @@ class _TranslationsFrameInterpVi extends TranslationsFrameInterpEn {
 	@override late final _TranslationsFrameInterpNotificationVi notification = _TranslationsFrameInterpNotificationVi._(_root);
 	@override late final _TranslationsFrameInterpComponentVi component = _TranslationsFrameInterpComponentVi._(_root);
 	@override late final _TranslationsFrameInterpRemoteVi remote = _TranslationsFrameInterpRemoteVi._(_root);
+}
+
+// Path: tagsPromo
+class _TranslationsTagsPromoVi extends TranslationsTagsPromoEn {
+	_TranslationsTagsPromoVi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get line => 'Thẻ chưa chuẩn? Giới thiệu tiện ích web của chúng tôi cho tác giả';
+	@override String get title => 'Gắn thẻ dễ hơn cho tác giả';
+	@override String get body => 'Nếu thẻ của tác giả chưa chuẩn, bạn có thể giới thiệu tiện ích trình duyệt Iwara Enhanced của chúng tôi cho họ. Nó dành cho tác giả đăng bài trên web Iwara: đăng theo từng bước, bản nháp và mẫu, chọn thẻ đa ngôn ngữ và bảng quản lý tác phẩm giúp chọn và sắp xếp thẻ dễ hơn nhiều. Dùng trên trình duyệt máy tính khi đăng bài trên web Iwara.';
+	@override String get open => 'Xem tiện ích';
+}
+
+// Path: userRole
+class _TranslationsUserRoleVi extends TranslationsUserRoleEn {
+	_TranslationsUserRoleVi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get user => 'Người dùng';
+	@override String get current => 'Hiện tại';
+	@override String get limitedCan => 'Có thể bình luận, đăng bài và trả lời trên diễn đàn, tải tác phẩm lên';
+	@override String get limitedReview => 'Nội dung bạn đăng chờ kiểm duyệt: từ vài phút đến vài ngày';
+	@override String get limitedPromote => 'Việc lên cấp dựa vào bình luận và trả lời trên diễn đàn: được duyệt đủ nhiều thì tự động thành người dùng. Không phải nhờ tải video hay ảnh lên';
+	@override String get limitedBanned => 'Tài khoản từng bị cấm sẽ về đây và không tự động lên';
+	@override String get restrictedBasic => 'Chỉ các chức năng cơ bản nhất';
+	@override String get restrictedNoInteract => 'Không thể tương tác với người dùng khác';
+	@override String get restrictedWho => 'Dành cho tài khoản bị cấm hoặc trường hợp đặc biệt';
+	@override String get admin => 'Quản trị viên';
+	@override String get adminDesc => 'Dùng được mọi tính năng của trang.';
+	@override String get officer => 'Sĩ quan';
+	@override String get officerDesc => 'Quản lý trang, quy định và các chức năng quản trị khác, với quyền kiểm duyệt cao nhất.';
+	@override String get moderator => 'Kiểm duyệt viên';
+	@override String get moderatorDesc => 'Kiểm duyệt cơ bản: cấm người dùng, sửa hoặc xoá nội dung họ đăng.';
+	@override String get janitor => 'Trợ lý cộng đồng';
+	@override String get janitorDesc => 'Xem được các trang người khác không thấy (như video riêng tư và bảng quản trị) và có thể cảnh cáo. Cũng có mọi quyền lợi Premium.';
+	@override String get limited => 'Bị giới hạn';
+	@override String get restricted => 'Bị hạn chế';
+}
+
+// Path: donate
+class _TranslationsDonateVi extends TranslationsDonateEn {
+	_TranslationsDonateVi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get button => 'Tặng quà';
+	@override String title({required Object name}) => 'Ủng hộ ${name}';
+	@override String get lead => 'Tặng quà trên Iwara dùng Wura, tiền tệ riêng của trang, và thực hiện trên trang web.';
+	@override String get step1Title => 'Chuẩn bị Wura';
+	@override String get step1 => 'Mua phiếu Wura trong cửa hàng Iwara. Mã sẽ được gửi qua email.';
+	@override String get step2Title => 'Đổi vào ví';
+	@override String get step2 => 'Đổi mã trên trang web, số dư sẽ hiện trong ví của bạn.';
+	@override String get step3Title => 'Tặng trên trang cá nhân';
+	@override String step3({required Object name}) => 'Mở trang cá nhân của ${name}, nhấn «Quyên góp», nhập số lượng và lời nhắn.';
+	@override String get whatIsWura => 'Wura là gì?';
+	@override String get loadFailed => 'Không tải được phần giải thích. Bạn có thể xem trên trang web.';
+	@override String get openWeb => 'Tặng quà trên trang web';
+	@override String whyOnlySome({required Object program}) => 'Vì sao chỉ một số tác giả có nút này? Chỉ tác giả tham gia ${program} của Iwara mới nhận được tiền tip, nên nút chỉ hiện ở video, thư viện ảnh và trang hồ sơ của họ.';
+	@override String get programName => 'Chương trình Nhà sáng tạo';
 }
 
 // Path: common.pagination
@@ -9407,6 +9474,43 @@ extension on TranslationsVi {
 			'frameInterp.remote.remotePreparing' => 'Máy tính đang chuẩn bị…',
 			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => 'Đang xử lý trên máy tính · ${percent}% · ${speed} fps',
 			'frameInterp.remote.downloading' => ({required Object percent}) => 'Đang nhận kết quả · ${percent}%',
+			'tagsPromo.line' => 'Thẻ chưa chuẩn? Giới thiệu tiện ích web của chúng tôi cho tác giả',
+			'tagsPromo.title' => 'Gắn thẻ dễ hơn cho tác giả',
+			'tagsPromo.body' => 'Nếu thẻ của tác giả chưa chuẩn, bạn có thể giới thiệu tiện ích trình duyệt Iwara Enhanced của chúng tôi cho họ. Nó dành cho tác giả đăng bài trên web Iwara: đăng theo từng bước, bản nháp và mẫu, chọn thẻ đa ngôn ngữ và bảng quản lý tác phẩm giúp chọn và sắp xếp thẻ dễ hơn nhiều. Dùng trên trình duyệt máy tính khi đăng bài trên web Iwara.',
+			'tagsPromo.open' => 'Xem tiện ích',
+			'userRole.user' => 'Người dùng',
+			'userRole.current' => 'Hiện tại',
+			'userRole.limitedCan' => 'Có thể bình luận, đăng bài và trả lời trên diễn đàn, tải tác phẩm lên',
+			'userRole.limitedReview' => 'Nội dung bạn đăng chờ kiểm duyệt: từ vài phút đến vài ngày',
+			'userRole.limitedPromote' => 'Việc lên cấp dựa vào bình luận và trả lời trên diễn đàn: được duyệt đủ nhiều thì tự động thành người dùng. Không phải nhờ tải video hay ảnh lên',
+			'userRole.limitedBanned' => 'Tài khoản từng bị cấm sẽ về đây và không tự động lên',
+			'userRole.restrictedBasic' => 'Chỉ các chức năng cơ bản nhất',
+			'userRole.restrictedNoInteract' => 'Không thể tương tác với người dùng khác',
+			'userRole.restrictedWho' => 'Dành cho tài khoản bị cấm hoặc trường hợp đặc biệt',
+			'userRole.admin' => 'Quản trị viên',
+			'userRole.adminDesc' => 'Dùng được mọi tính năng của trang.',
+			'userRole.officer' => 'Sĩ quan',
+			'userRole.officerDesc' => 'Quản lý trang, quy định và các chức năng quản trị khác, với quyền kiểm duyệt cao nhất.',
+			'userRole.moderator' => 'Kiểm duyệt viên',
+			'userRole.moderatorDesc' => 'Kiểm duyệt cơ bản: cấm người dùng, sửa hoặc xoá nội dung họ đăng.',
+			'userRole.janitor' => 'Trợ lý cộng đồng',
+			'userRole.janitorDesc' => 'Xem được các trang người khác không thấy (như video riêng tư và bảng quản trị) và có thể cảnh cáo. Cũng có mọi quyền lợi Premium.',
+			'userRole.limited' => 'Bị giới hạn',
+			'userRole.restricted' => 'Bị hạn chế',
+			'donate.button' => 'Tặng quà',
+			'donate.title' => ({required Object name}) => 'Ủng hộ ${name}',
+			'donate.lead' => 'Tặng quà trên Iwara dùng Wura, tiền tệ riêng của trang, và thực hiện trên trang web.',
+			'donate.step1Title' => 'Chuẩn bị Wura',
+			'donate.step1' => 'Mua phiếu Wura trong cửa hàng Iwara. Mã sẽ được gửi qua email.',
+			'donate.step2Title' => 'Đổi vào ví',
+			'donate.step2' => 'Đổi mã trên trang web, số dư sẽ hiện trong ví của bạn.',
+			'donate.step3Title' => 'Tặng trên trang cá nhân',
+			'donate.step3' => ({required Object name}) => 'Mở trang cá nhân của ${name}, nhấn «Quyên góp», nhập số lượng và lời nhắn.',
+			'donate.whatIsWura' => 'Wura là gì?',
+			'donate.loadFailed' => 'Không tải được phần giải thích. Bạn có thể xem trên trang web.',
+			'donate.openWeb' => 'Tặng quà trên trang web',
+			'donate.whyOnlySome' => ({required Object program}) => 'Vì sao chỉ một số tác giả có nút này? Chỉ tác giả tham gia ${program} của Iwara mới nhận được tiền tip, nên nút chỉ hiện ở video, thư viện ảnh và trang hồ sơ của họ.',
+			'donate.programName' => 'Chương trình Nhà sáng tạo',
 			_ => null,
 		};
 	}

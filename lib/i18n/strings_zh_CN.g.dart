@@ -103,6 +103,9 @@ class TranslationsZhCn extends Translations with BaseTranslations<AppLocale, Tra
 	@override late final _TranslationsPagedSearchZhCn pagedSearch = _TranslationsPagedSearchZhCn._(_root);
 	@override late final _TranslationsPollZhCn poll = _TranslationsPollZhCn._(_root);
 	@override late final _TranslationsFrameInterpZhCn frameInterp = _TranslationsFrameInterpZhCn._(_root);
+	@override late final _TranslationsTagsPromoZhCn tagsPromo = _TranslationsTagsPromoZhCn._(_root);
+	@override late final _TranslationsUserRoleZhCn userRole = _TranslationsUserRoleZhCn._(_root);
+	@override late final _TranslationsDonateZhCn donate = _TranslationsDonateZhCn._(_root);
 }
 
 // Path: personalProfile
@@ -3313,6 +3316,70 @@ class _TranslationsFrameInterpZhCn extends TranslationsFrameInterpEn {
 	@override late final _TranslationsFrameInterpNotificationZhCn notification = _TranslationsFrameInterpNotificationZhCn._(_root);
 	@override late final _TranslationsFrameInterpComponentZhCn component = _TranslationsFrameInterpComponentZhCn._(_root);
 	@override late final _TranslationsFrameInterpRemoteZhCn remote = _TranslationsFrameInterpRemoteZhCn._(_root);
+}
+
+// Path: tagsPromo
+class _TranslationsTagsPromoZhCn extends TranslationsTagsPromoEn {
+	_TranslationsTagsPromoZhCn._(TranslationsZhCn root) : this._root = root, super.internal(root);
+
+	final TranslationsZhCn _root; // ignore: unused_field
+
+	// Translations
+	@override String get line => '标签不准？推荐作者试试我们的网页插件';
+	@override String get title => '让作者更方便地打标签';
+	@override String get body => '如果你觉得作者给的标签不够准，可以把我们的浏览器插件 Iwara Enhanced 推荐给作者。它是给内容创作者用的网页端增强：分步发布、草稿与模板、多语言标签选择、作品管理墙，给作品挑选和整理标签都更省事。插件装在电脑浏览器上，在 Iwara 网页端发布内容时使用。';
+	@override String get open => '查看插件';
+}
+
+// Path: userRole
+class _TranslationsUserRoleZhCn extends TranslationsUserRoleEn {
+	_TranslationsUserRoleZhCn._(TranslationsZhCn root) : this._root = root, super.internal(root);
+
+	final TranslationsZhCn _root; // ignore: unused_field
+
+	// Translations
+	@override String get user => '普通用户';
+	@override String get current => '当前身份';
+	@override String get limitedCan => '可以发评论、论坛帖和回复，也能上传作品';
+	@override String get limitedReview => '发出的内容要先经版主审核：几分钟到几天不等';
+	@override String get limitedPromote => '升级看的是评论和论坛回复：通过审核的够多后自动升为普通用户，不是靠上传视频或图库';
+	@override String get limitedBanned => '曾被封禁的账号会降到这里，且不会自动升级';
+	@override String get restrictedBasic => '只能使用网站最基础的功能';
+	@override String get restrictedNoInteract => '不能与其他用户有任何互动';
+	@override String get restrictedWho => '用于被封禁的账号或特殊情况';
+	@override String get admin => '管理员';
+	@override String get adminDesc => '可以使用网站的全部功能。';
+	@override String get officer => '管理官';
+	@override String get officerDesc => '可以管理网站页面和规则等后台功能，并拥有最高级别的处理权限。';
+	@override String get moderator => '版主';
+	@override String get moderatorDesc => '负责基础的社区管理：封禁用户、编辑或删除用户发布的内容。';
+	@override String get janitor => '社区助理';
+	@override String get janitorDesc => '可以访问一般人看不到的页面（如私密视频、管理面板），并能发出警告；同时享有高级会员的全部权益。';
+	@override String get limited => '受限用户';
+	@override String get restricted => '限制用户';
+}
+
+// Path: donate
+class _TranslationsDonateZhCn extends TranslationsDonateEn {
+	_TranslationsDonateZhCn._(TranslationsZhCn root) : this._root = root, super.internal(root);
+
+	final TranslationsZhCn _root; // ignore: unused_field
+
+	// Translations
+	@override String get button => '打赏';
+	@override String title({required Object name}) => '支持 ${name}';
+	@override String get lead => 'Iwara 上的打赏用站内货币 Wura 完成，需要到网页端操作。';
+	@override String get step1Title => '准备 Wura';
+	@override String get step1 => '在 Iwara 商店购买 Wura 兑换券，兑换码会发到邮箱';
+	@override String get step2Title => '兑换到钱包';
+	@override String get step2 => '在网页端兑换兑换码，余额会出现在你的钱包里';
+	@override String get step3Title => '在主页上打赏';
+	@override String step3({required Object name}) => '打开 ${name} 的主页，点「捐」，填好数量和留言即可';
+	@override String get whatIsWura => '什么是 Wura？';
+	@override String get loadFailed => '说明没加载出来，可以先去网页端看看';
+	@override String get openWeb => '去网页端打赏';
+	@override String whyOnlySome({required Object program}) => '为什么有的作者有这个按钮，有的没有？只有加入了 Iwara「${program}」的作者才能收打赏，所以按钮只出现在他们的视频、图库和主页上。';
+	@override String get programName => '创作者计划';
 }
 
 // Path: common.pagination
@@ -9407,6 +9474,43 @@ extension on TranslationsZhCn {
 			'frameInterp.remote.remotePreparing' => '电脑准备中…',
 			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => '电脑处理中 · ${percent}% · ${speed} 帧/秒',
 			'frameInterp.remote.downloading' => ({required Object percent}) => '正在取回 · ${percent}%',
+			'tagsPromo.line' => '标签不准？推荐作者试试我们的网页插件',
+			'tagsPromo.title' => '让作者更方便地打标签',
+			'tagsPromo.body' => '如果你觉得作者给的标签不够准，可以把我们的浏览器插件 Iwara Enhanced 推荐给作者。它是给内容创作者用的网页端增强：分步发布、草稿与模板、多语言标签选择、作品管理墙，给作品挑选和整理标签都更省事。插件装在电脑浏览器上，在 Iwara 网页端发布内容时使用。',
+			'tagsPromo.open' => '查看插件',
+			'userRole.user' => '普通用户',
+			'userRole.current' => '当前身份',
+			'userRole.limitedCan' => '可以发评论、论坛帖和回复，也能上传作品',
+			'userRole.limitedReview' => '发出的内容要先经版主审核：几分钟到几天不等',
+			'userRole.limitedPromote' => '升级看的是评论和论坛回复：通过审核的够多后自动升为普通用户，不是靠上传视频或图库',
+			'userRole.limitedBanned' => '曾被封禁的账号会降到这里，且不会自动升级',
+			'userRole.restrictedBasic' => '只能使用网站最基础的功能',
+			'userRole.restrictedNoInteract' => '不能与其他用户有任何互动',
+			'userRole.restrictedWho' => '用于被封禁的账号或特殊情况',
+			'userRole.admin' => '管理员',
+			'userRole.adminDesc' => '可以使用网站的全部功能。',
+			'userRole.officer' => '管理官',
+			'userRole.officerDesc' => '可以管理网站页面和规则等后台功能，并拥有最高级别的处理权限。',
+			'userRole.moderator' => '版主',
+			'userRole.moderatorDesc' => '负责基础的社区管理：封禁用户、编辑或删除用户发布的内容。',
+			'userRole.janitor' => '社区助理',
+			'userRole.janitorDesc' => '可以访问一般人看不到的页面（如私密视频、管理面板），并能发出警告；同时享有高级会员的全部权益。',
+			'userRole.limited' => '受限用户',
+			'userRole.restricted' => '限制用户',
+			'donate.button' => '打赏',
+			'donate.title' => ({required Object name}) => '支持 ${name}',
+			'donate.lead' => 'Iwara 上的打赏用站内货币 Wura 完成，需要到网页端操作。',
+			'donate.step1Title' => '准备 Wura',
+			'donate.step1' => '在 Iwara 商店购买 Wura 兑换券，兑换码会发到邮箱',
+			'donate.step2Title' => '兑换到钱包',
+			'donate.step2' => '在网页端兑换兑换码，余额会出现在你的钱包里',
+			'donate.step3Title' => '在主页上打赏',
+			'donate.step3' => ({required Object name}) => '打开 ${name} 的主页，点「捐」，填好数量和留言即可',
+			'donate.whatIsWura' => '什么是 Wura？',
+			'donate.loadFailed' => '说明没加载出来，可以先去网页端看看',
+			'donate.openWeb' => '去网页端打赏',
+			'donate.whyOnlySome' => ({required Object program}) => '为什么有的作者有这个按钮，有的没有？只有加入了 Iwara「${program}」的作者才能收打赏，所以按钮只出现在他们的视频、图库和主页上。',
+			'donate.programName' => '创作者计划',
 			_ => null,
 		};
 	}

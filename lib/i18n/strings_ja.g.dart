@@ -103,6 +103,9 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsPagedSearchJa pagedSearch = _TranslationsPagedSearchJa._(_root);
 	@override late final _TranslationsPollJa poll = _TranslationsPollJa._(_root);
 	@override late final _TranslationsFrameInterpJa frameInterp = _TranslationsFrameInterpJa._(_root);
+	@override late final _TranslationsTagsPromoJa tagsPromo = _TranslationsTagsPromoJa._(_root);
+	@override late final _TranslationsUserRoleJa userRole = _TranslationsUserRoleJa._(_root);
+	@override late final _TranslationsDonateJa donate = _TranslationsDonateJa._(_root);
 }
 
 // Path: personalProfile
@@ -3313,6 +3316,70 @@ class _TranslationsFrameInterpJa extends TranslationsFrameInterpEn {
 	@override late final _TranslationsFrameInterpNotificationJa notification = _TranslationsFrameInterpNotificationJa._(_root);
 	@override late final _TranslationsFrameInterpComponentJa component = _TranslationsFrameInterpComponentJa._(_root);
 	@override late final _TranslationsFrameInterpRemoteJa remote = _TranslationsFrameInterpRemoteJa._(_root);
+}
+
+// Path: tagsPromo
+class _TranslationsTagsPromoJa extends TranslationsTagsPromoEn {
+	_TranslationsTagsPromoJa._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get line => 'タグが合わない？作者に Web 拡張機能をおすすめ';
+	@override String get title => '作者がもっと楽にタグ付けできるように';
+	@override String get body => '作者のタグが合っていないと感じたら、私たちのブラウザ拡張機能 Iwara Enhanced を作者に紹介してみてください。Iwara の Web 版で投稿するクリエイター向けの機能で、段階的な投稿、下書きとテンプレート、多言語タグの選択、作品管理ウォールなどにより、タグ選びや整理がずっと楽になります。パソコンのブラウザに入れ、Iwara の Web 版で投稿するときに使います。';
+	@override String get open => '拡張機能を見る';
+}
+
+// Path: userRole
+class _TranslationsUserRoleJa extends TranslationsUserRoleEn {
+	_TranslationsUserRoleJa._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get user => '一般ユーザー';
+	@override String get current => '現在';
+	@override String get limitedCan => 'コメント、フォーラムの投稿・返信、作品のアップロードができます';
+	@override String get limitedReview => '投稿した内容はモデレーターの審査待ち：数分〜数日';
+	@override String get limitedPromote => '昇格の決め手はコメントとフォーラムの返信：承認が十分に増えると自動で一般ユーザーに。動画や画像のアップロードで上がるわけではありません';
+	@override String get limitedBanned => '停止歴のあるアカウントはここになり、自動昇格しません';
+	@override String get restrictedBasic => 'サイトの最も基本的な機能のみ';
+	@override String get restrictedNoInteract => '他のユーザーとは一切やり取りできません';
+	@override String get restrictedWho => '停止されたアカウントや特別な場合';
+	@override String get admin => '管理者';
+	@override String get adminDesc => 'サイトのすべての機能を使えます。';
+	@override String get officer => 'オフィサー';
+	@override String get officerDesc => 'ページやルールなどの管理機能を扱い、最も強い処理権限を持ちます。';
+	@override String get moderator => 'モデレーター';
+	@override String get moderatorDesc => '基本的なモデレーションを担当：ユーザーの停止、投稿の編集や削除。';
+	@override String get janitor => 'コミュニティアシスタント';
+	@override String get janitorDesc => '一般には見えないページ（非公開動画や管理パネルなど）にアクセスでき、警告を出せます。プレミアムの特典もすべて付きます。';
+	@override String get limited => '制限付き';
+	@override String get restricted => '制約付き';
+}
+
+// Path: donate
+class _TranslationsDonateJa extends TranslationsDonateEn {
+	_TranslationsDonateJa._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get button => '投げ銭';
+	@override String title({required Object name}) => '${name} を応援';
+	@override String get lead => 'Iwara の投げ銭はサイト内通貨 Wura で行い、ウェブ版で手続きします。';
+	@override String get step1Title => 'Wura を用意';
+	@override String get step1 => 'Iwara ショップで Wura バウチャーを購入します。コードはメールで届きます';
+	@override String get step2Title => 'ウォレットに引き換え';
+	@override String get step2 => 'ウェブ版でコードを引き換えると、残高がウォレットに反映されます';
+	@override String get step3Title => 'プロフィールで投げ銭';
+	@override String step3({required Object name}) => '${name} のプロフィールを開き「寄付」を押して、金額とメッセージを入力します';
+	@override String get whatIsWura => 'Wura とは？';
+	@override String get loadFailed => '説明を読み込めませんでした。ウェブ版でご確認ください';
+	@override String get openWeb => 'ウェブ版で投げ銭する';
+	@override String whyOnlySome({required Object program}) => 'このボタンがある作者とない作者がいるのはなぜ？投げ銭を受け取れるのは Iwara の「${program}」に参加した作者だけなので、その作者の動画・ギャラリー・プロフィールにだけ表示されます。';
+	@override String get programName => 'クリエイタープログラム';
 }
 
 // Path: common.pagination
@@ -9407,6 +9474,43 @@ extension on TranslationsJa {
 			'frameInterp.remote.remotePreparing' => 'PC で準備中…',
 			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => 'PC で処理中 · ${percent}% · ${speed} fps',
 			'frameInterp.remote.downloading' => ({required Object percent}) => '受信中 · ${percent}%',
+			'tagsPromo.line' => 'タグが合わない？作者に Web 拡張機能をおすすめ',
+			'tagsPromo.title' => '作者がもっと楽にタグ付けできるように',
+			'tagsPromo.body' => '作者のタグが合っていないと感じたら、私たちのブラウザ拡張機能 Iwara Enhanced を作者に紹介してみてください。Iwara の Web 版で投稿するクリエイター向けの機能で、段階的な投稿、下書きとテンプレート、多言語タグの選択、作品管理ウォールなどにより、タグ選びや整理がずっと楽になります。パソコンのブラウザに入れ、Iwara の Web 版で投稿するときに使います。',
+			'tagsPromo.open' => '拡張機能を見る',
+			'userRole.user' => '一般ユーザー',
+			'userRole.current' => '現在',
+			'userRole.limitedCan' => 'コメント、フォーラムの投稿・返信、作品のアップロードができます',
+			'userRole.limitedReview' => '投稿した内容はモデレーターの審査待ち：数分〜数日',
+			'userRole.limitedPromote' => '昇格の決め手はコメントとフォーラムの返信：承認が十分に増えると自動で一般ユーザーに。動画や画像のアップロードで上がるわけではありません',
+			'userRole.limitedBanned' => '停止歴のあるアカウントはここになり、自動昇格しません',
+			'userRole.restrictedBasic' => 'サイトの最も基本的な機能のみ',
+			'userRole.restrictedNoInteract' => '他のユーザーとは一切やり取りできません',
+			'userRole.restrictedWho' => '停止されたアカウントや特別な場合',
+			'userRole.admin' => '管理者',
+			'userRole.adminDesc' => 'サイトのすべての機能を使えます。',
+			'userRole.officer' => 'オフィサー',
+			'userRole.officerDesc' => 'ページやルールなどの管理機能を扱い、最も強い処理権限を持ちます。',
+			'userRole.moderator' => 'モデレーター',
+			'userRole.moderatorDesc' => '基本的なモデレーションを担当：ユーザーの停止、投稿の編集や削除。',
+			'userRole.janitor' => 'コミュニティアシスタント',
+			'userRole.janitorDesc' => '一般には見えないページ（非公開動画や管理パネルなど）にアクセスでき、警告を出せます。プレミアムの特典もすべて付きます。',
+			'userRole.limited' => '制限付き',
+			'userRole.restricted' => '制約付き',
+			'donate.button' => '投げ銭',
+			'donate.title' => ({required Object name}) => '${name} を応援',
+			'donate.lead' => 'Iwara の投げ銭はサイト内通貨 Wura で行い、ウェブ版で手続きします。',
+			'donate.step1Title' => 'Wura を用意',
+			'donate.step1' => 'Iwara ショップで Wura バウチャーを購入します。コードはメールで届きます',
+			'donate.step2Title' => 'ウォレットに引き換え',
+			'donate.step2' => 'ウェブ版でコードを引き換えると、残高がウォレットに反映されます',
+			'donate.step3Title' => 'プロフィールで投げ銭',
+			'donate.step3' => ({required Object name}) => '${name} のプロフィールを開き「寄付」を押して、金額とメッセージを入力します',
+			'donate.whatIsWura' => 'Wura とは？',
+			'donate.loadFailed' => '説明を読み込めませんでした。ウェブ版でご確認ください',
+			'donate.openWeb' => 'ウェブ版で投げ銭する',
+			'donate.whyOnlySome' => ({required Object program}) => 'このボタンがある作者とない作者がいるのはなぜ？投げ銭を受け取れるのは Iwara の「${program}」に参加した作者だけなので、その作者の動画・ギャラリー・プロフィールにだけ表示されます。',
+			'donate.programName' => 'クリエイタープログラム',
 			_ => null,
 		};
 	}

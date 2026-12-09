@@ -103,6 +103,9 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsPagedSearchRu pagedSearch = _TranslationsPagedSearchRu._(_root);
 	@override late final _TranslationsPollRu poll = _TranslationsPollRu._(_root);
 	@override late final _TranslationsFrameInterpRu frameInterp = _TranslationsFrameInterpRu._(_root);
+	@override late final _TranslationsTagsPromoRu tagsPromo = _TranslationsTagsPromoRu._(_root);
+	@override late final _TranslationsUserRoleRu userRole = _TranslationsUserRoleRu._(_root);
+	@override late final _TranslationsDonateRu donate = _TranslationsDonateRu._(_root);
 }
 
 // Path: personalProfile
@@ -3313,6 +3316,70 @@ class _TranslationsFrameInterpRu extends TranslationsFrameInterpEn {
 	@override late final _TranslationsFrameInterpNotificationRu notification = _TranslationsFrameInterpNotificationRu._(_root);
 	@override late final _TranslationsFrameInterpComponentRu component = _TranslationsFrameInterpComponentRu._(_root);
 	@override late final _TranslationsFrameInterpRemoteRu remote = _TranslationsFrameInterpRemoteRu._(_root);
+}
+
+// Path: tagsPromo
+class _TranslationsTagsPromoRu extends TranslationsTagsPromoEn {
+	_TranslationsTagsPromoRu._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get line => 'Теги неточные? Посоветуйте автору наше веб-расширение';
+	@override String get title => 'Ставить теги проще для авторов';
+	@override String get body => 'Если теги автора не подходят, посоветуйте ему наше расширение для браузера Iwara Enhanced. Оно сделано для авторов, публикующих на сайте Iwara: пошаговая публикация, черновики и шаблоны, выбор тегов на нескольких языках и стена управления работами заметно упрощают подбор и порядок тегов. Работает в браузере на компьютере при публикации на сайте Iwara.';
+	@override String get open => 'Открыть расширение';
+}
+
+// Path: userRole
+class _TranslationsUserRoleRu extends TranslationsUserRoleEn {
+	_TranslationsUserRoleRu._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get user => 'Пользователь';
+	@override String get current => 'Сейчас';
+	@override String get limitedCan => 'Может комментировать, писать и отвечать на форуме, загружать работы';
+	@override String get limitedReview => 'Всё, что вы публикуете, ждёт проверки модератором: от минут до дней';
+	@override String get limitedPromote => 'Повышение зависит от комментариев и ответов на форуме: когда одобрено достаточно, вы автоматически становитесь пользователем. Загрузка видео или изображений к этому не ведёт';
+	@override String get limitedBanned => 'Ранее заблокированные аккаунты попадают сюда и не повышаются автоматически';
+	@override String get restrictedBasic => 'Только самые базовые функции';
+	@override String get restrictedNoInteract => 'Никакого общения с другими пользователями';
+	@override String get restrictedWho => 'Для заблокированных аккаунтов или особых случаев';
+	@override String get admin => 'Администратор';
+	@override String get adminDesc => 'Доступны все функции сайта.';
+	@override String get officer => 'Офицер';
+	@override String get officerDesc => 'Управляет страницами, правилами и другими функциями администрирования, с самыми сильными правами модерации.';
+	@override String get moderator => 'Модератор';
+	@override String get moderatorDesc => 'Базовая модерация: блокировка пользователей, правка и удаление их публикаций.';
+	@override String get janitor => 'Помощник сообщества';
+	@override String get janitorDesc => 'Видит скрытые от других страницы (например, приватные видео и панель администратора) и может выносить предупреждения. Также получает все преимущества Premium.';
+	@override String get limited => 'Ограниченный';
+	@override String get restricted => 'Урезанный';
+}
+
+// Path: donate
+class _TranslationsDonateRu extends TranslationsDonateEn {
+	_TranslationsDonateRu._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get button => 'Донат';
+	@override String title({required Object name}) => 'Поддержать ${name}';
+	@override String get lead => 'Донаты на Iwara оплачиваются в Wura — валюте сайта — и отправляются на сайте.';
+	@override String get step1Title => 'Получите Wura';
+	@override String get step1 => 'Купите ваучер Wura в магазине Iwara. Код придёт на почту.';
+	@override String get step2Title => 'Активируйте его';
+	@override String get step2 => 'Активируйте код на сайте — баланс появится в кошельке.';
+	@override String get step3Title => 'Задонатьте в профиле';
+	@override String step3({required Object name}) => 'Откройте профиль ${name}, нажмите «Пожертвовать» и укажите сумму и сообщение.';
+	@override String get whatIsWura => 'Что такое Wura?';
+	@override String get loadFailed => 'Не удалось загрузить описание. Его можно прочитать на сайте.';
+	@override String get openWeb => 'Задонатить на сайте';
+	@override String whyOnlySome({required Object program}) => 'Почему эта кнопка есть не у всех авторов? Чаевые могут получать только авторы из ${program} Iwara, поэтому кнопка видна только у их видео, галерей и профилей.';
+	@override String get programName => 'программы для авторов';
 }
 
 // Path: common.pagination
@@ -9407,6 +9474,43 @@ extension on TranslationsRu {
 			'frameInterp.remote.remotePreparing' => 'Компьютер готовится…',
 			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => 'Обработка на компьютере · ${percent}% · ${speed} к/с',
 			'frameInterp.remote.downloading' => ({required Object percent}) => 'Получение результата · ${percent}%',
+			'tagsPromo.line' => 'Теги неточные? Посоветуйте автору наше веб-расширение',
+			'tagsPromo.title' => 'Ставить теги проще для авторов',
+			'tagsPromo.body' => 'Если теги автора не подходят, посоветуйте ему наше расширение для браузера Iwara Enhanced. Оно сделано для авторов, публикующих на сайте Iwara: пошаговая публикация, черновики и шаблоны, выбор тегов на нескольких языках и стена управления работами заметно упрощают подбор и порядок тегов. Работает в браузере на компьютере при публикации на сайте Iwara.',
+			'tagsPromo.open' => 'Открыть расширение',
+			'userRole.user' => 'Пользователь',
+			'userRole.current' => 'Сейчас',
+			'userRole.limitedCan' => 'Может комментировать, писать и отвечать на форуме, загружать работы',
+			'userRole.limitedReview' => 'Всё, что вы публикуете, ждёт проверки модератором: от минут до дней',
+			'userRole.limitedPromote' => 'Повышение зависит от комментариев и ответов на форуме: когда одобрено достаточно, вы автоматически становитесь пользователем. Загрузка видео или изображений к этому не ведёт',
+			'userRole.limitedBanned' => 'Ранее заблокированные аккаунты попадают сюда и не повышаются автоматически',
+			'userRole.restrictedBasic' => 'Только самые базовые функции',
+			'userRole.restrictedNoInteract' => 'Никакого общения с другими пользователями',
+			'userRole.restrictedWho' => 'Для заблокированных аккаунтов или особых случаев',
+			'userRole.admin' => 'Администратор',
+			'userRole.adminDesc' => 'Доступны все функции сайта.',
+			'userRole.officer' => 'Офицер',
+			'userRole.officerDesc' => 'Управляет страницами, правилами и другими функциями администрирования, с самыми сильными правами модерации.',
+			'userRole.moderator' => 'Модератор',
+			'userRole.moderatorDesc' => 'Базовая модерация: блокировка пользователей, правка и удаление их публикаций.',
+			'userRole.janitor' => 'Помощник сообщества',
+			'userRole.janitorDesc' => 'Видит скрытые от других страницы (например, приватные видео и панель администратора) и может выносить предупреждения. Также получает все преимущества Premium.',
+			'userRole.limited' => 'Ограниченный',
+			'userRole.restricted' => 'Урезанный',
+			'donate.button' => 'Донат',
+			'donate.title' => ({required Object name}) => 'Поддержать ${name}',
+			'donate.lead' => 'Донаты на Iwara оплачиваются в Wura — валюте сайта — и отправляются на сайте.',
+			'donate.step1Title' => 'Получите Wura',
+			'donate.step1' => 'Купите ваучер Wura в магазине Iwara. Код придёт на почту.',
+			'donate.step2Title' => 'Активируйте его',
+			'donate.step2' => 'Активируйте код на сайте — баланс появится в кошельке.',
+			'donate.step3Title' => 'Задонатьте в профиле',
+			'donate.step3' => ({required Object name}) => 'Откройте профиль ${name}, нажмите «Пожертвовать» и укажите сумму и сообщение.',
+			'donate.whatIsWura' => 'Что такое Wura?',
+			'donate.loadFailed' => 'Не удалось загрузить описание. Его можно прочитать на сайте.',
+			'donate.openWeb' => 'Задонатить на сайте',
+			'donate.whyOnlySome' => ({required Object program}) => 'Почему эта кнопка есть не у всех авторов? Чаевые могут получать только авторы из ${program} Iwara, поэтому кнопка видна только у их видео, галерей и профилей.',
+			'donate.programName' => 'программы для авторов',
 			_ => null,
 		};
 	}

@@ -103,6 +103,9 @@ class TranslationsZhTw extends Translations with BaseTranslations<AppLocale, Tra
 	@override late final _TranslationsPagedSearchZhTw pagedSearch = _TranslationsPagedSearchZhTw._(_root);
 	@override late final _TranslationsPollZhTw poll = _TranslationsPollZhTw._(_root);
 	@override late final _TranslationsFrameInterpZhTw frameInterp = _TranslationsFrameInterpZhTw._(_root);
+	@override late final _TranslationsTagsPromoZhTw tagsPromo = _TranslationsTagsPromoZhTw._(_root);
+	@override late final _TranslationsUserRoleZhTw userRole = _TranslationsUserRoleZhTw._(_root);
+	@override late final _TranslationsDonateZhTw donate = _TranslationsDonateZhTw._(_root);
 }
 
 // Path: personalProfile
@@ -3313,6 +3316,70 @@ class _TranslationsFrameInterpZhTw extends TranslationsFrameInterpEn {
 	@override late final _TranslationsFrameInterpNotificationZhTw notification = _TranslationsFrameInterpNotificationZhTw._(_root);
 	@override late final _TranslationsFrameInterpComponentZhTw component = _TranslationsFrameInterpComponentZhTw._(_root);
 	@override late final _TranslationsFrameInterpRemoteZhTw remote = _TranslationsFrameInterpRemoteZhTw._(_root);
+}
+
+// Path: tagsPromo
+class _TranslationsTagsPromoZhTw extends TranslationsTagsPromoEn {
+	_TranslationsTagsPromoZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get line => '標籤不準？推薦作者試試我們的網頁擴充功能';
+	@override String get title => '讓作者更方便地打標籤';
+	@override String get body => '如果你覺得作者給的標籤不夠準，可以把我們的瀏覽器擴充功能 Iwara Enhanced 推薦給作者。它是給內容創作者用的網頁端增強：分步發布、草稿與範本、多語言標籤選擇、作品管理牆，為作品挑選和整理標籤都更省事。擴充功能安裝在電腦瀏覽器上，在 Iwara 網頁端發布內容時使用。';
+	@override String get open => '查看擴充功能';
+}
+
+// Path: userRole
+class _TranslationsUserRoleZhTw extends TranslationsUserRoleEn {
+	_TranslationsUserRoleZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get user => '一般使用者';
+	@override String get current => '目前身分';
+	@override String get limitedCan => '可以留言、發論壇文章和回覆，也能上傳作品';
+	@override String get limitedReview => '發出的內容要先經版主審核：幾分鐘到幾天不等';
+	@override String get limitedPromote => '升級看的是留言和論壇回覆：通過審核的夠多後自動升為一般使用者，不是靠上傳影片或圖庫';
+	@override String get limitedBanned => '曾被封鎖的帳號會降到這裡，且不會自動升級';
+	@override String get restrictedBasic => '只能使用網站最基礎的功能';
+	@override String get restrictedNoInteract => '不能與其他使用者有任何互動';
+	@override String get restrictedWho => '用於被封鎖的帳號或特殊情況';
+	@override String get admin => '管理員';
+	@override String get adminDesc => '可以使用網站的全部功能。';
+	@override String get officer => '管理官';
+	@override String get officerDesc => '可以管理網站頁面和規則等後台功能，並擁有最高級別的處理權限。';
+	@override String get moderator => '版主';
+	@override String get moderatorDesc => '負責基礎的社群管理：封鎖使用者、編輯或刪除使用者發布的內容。';
+	@override String get janitor => '社群助理';
+	@override String get janitorDesc => '可以存取一般人看不到的頁面（如私人影片、管理面板），並能發出警告；同時享有進階會員的全部權益。';
+	@override String get limited => '受限使用者';
+	@override String get restricted => '限制使用者';
+}
+
+// Path: donate
+class _TranslationsDonateZhTw extends TranslationsDonateEn {
+	_TranslationsDonateZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get button => '打賞';
+	@override String title({required Object name}) => '支持 ${name}';
+	@override String get lead => 'Iwara 上的打賞使用站內貨幣 Wura 完成，需要到網頁版操作。';
+	@override String get step1Title => '準備 Wura';
+	@override String get step1 => '在 Iwara 商店購買 Wura 兌換券，兌換碼會寄到信箱';
+	@override String get step2Title => '兌換到錢包';
+	@override String get step2 => '在網頁版兌換兌換碼，餘額會出現在你的錢包裡';
+	@override String get step3Title => '在主頁上打賞';
+	@override String step3({required Object name}) => '打開 ${name} 的主頁，點「捐」，填好數量和留言即可';
+	@override String get whatIsWura => '什麼是 Wura？';
+	@override String get loadFailed => '說明沒有載入，可以先到網頁版看看';
+	@override String get openWeb => '前往網頁版打賞';
+	@override String whyOnlySome({required Object program}) => '為什麼有的作者有這個按鈕，有的沒有？只有加入 Iwara「${program}」的作者才能收打賞，所以按鈕只會出現在他們的影片、圖庫和主頁上。';
+	@override String get programName => '創作者計畫';
 }
 
 // Path: common.pagination
@@ -9407,6 +9474,43 @@ extension on TranslationsZhTw {
 			'frameInterp.remote.remotePreparing' => '電腦準備中…',
 			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => '電腦處理中 · ${percent}% · ${speed} 幀/秒',
 			'frameInterp.remote.downloading' => ({required Object percent}) => '正在取回 · ${percent}%',
+			'tagsPromo.line' => '標籤不準？推薦作者試試我們的網頁擴充功能',
+			'tagsPromo.title' => '讓作者更方便地打標籤',
+			'tagsPromo.body' => '如果你覺得作者給的標籤不夠準，可以把我們的瀏覽器擴充功能 Iwara Enhanced 推薦給作者。它是給內容創作者用的網頁端增強：分步發布、草稿與範本、多語言標籤選擇、作品管理牆，為作品挑選和整理標籤都更省事。擴充功能安裝在電腦瀏覽器上，在 Iwara 網頁端發布內容時使用。',
+			'tagsPromo.open' => '查看擴充功能',
+			'userRole.user' => '一般使用者',
+			'userRole.current' => '目前身分',
+			'userRole.limitedCan' => '可以留言、發論壇文章和回覆，也能上傳作品',
+			'userRole.limitedReview' => '發出的內容要先經版主審核：幾分鐘到幾天不等',
+			'userRole.limitedPromote' => '升級看的是留言和論壇回覆：通過審核的夠多後自動升為一般使用者，不是靠上傳影片或圖庫',
+			'userRole.limitedBanned' => '曾被封鎖的帳號會降到這裡，且不會自動升級',
+			'userRole.restrictedBasic' => '只能使用網站最基礎的功能',
+			'userRole.restrictedNoInteract' => '不能與其他使用者有任何互動',
+			'userRole.restrictedWho' => '用於被封鎖的帳號或特殊情況',
+			'userRole.admin' => '管理員',
+			'userRole.adminDesc' => '可以使用網站的全部功能。',
+			'userRole.officer' => '管理官',
+			'userRole.officerDesc' => '可以管理網站頁面和規則等後台功能，並擁有最高級別的處理權限。',
+			'userRole.moderator' => '版主',
+			'userRole.moderatorDesc' => '負責基礎的社群管理：封鎖使用者、編輯或刪除使用者發布的內容。',
+			'userRole.janitor' => '社群助理',
+			'userRole.janitorDesc' => '可以存取一般人看不到的頁面（如私人影片、管理面板），並能發出警告；同時享有進階會員的全部權益。',
+			'userRole.limited' => '受限使用者',
+			'userRole.restricted' => '限制使用者',
+			'donate.button' => '打賞',
+			'donate.title' => ({required Object name}) => '支持 ${name}',
+			'donate.lead' => 'Iwara 上的打賞使用站內貨幣 Wura 完成，需要到網頁版操作。',
+			'donate.step1Title' => '準備 Wura',
+			'donate.step1' => '在 Iwara 商店購買 Wura 兌換券，兌換碼會寄到信箱',
+			'donate.step2Title' => '兌換到錢包',
+			'donate.step2' => '在網頁版兌換兌換碼，餘額會出現在你的錢包裡',
+			'donate.step3Title' => '在主頁上打賞',
+			'donate.step3' => ({required Object name}) => '打開 ${name} 的主頁，點「捐」，填好數量和留言即可',
+			'donate.whatIsWura' => '什麼是 Wura？',
+			'donate.loadFailed' => '說明沒有載入，可以先到網頁版看看',
+			'donate.openWeb' => '前往網頁版打賞',
+			'donate.whyOnlySome' => ({required Object program}) => '為什麼有的作者有這個按鈕，有的沒有？只有加入 Iwara「${program}」的作者才能收打賞，所以按鈕只會出現在他們的影片、圖庫和主頁上。',
+			'donate.programName' => '創作者計畫',
 			_ => null,
 		};
 	}

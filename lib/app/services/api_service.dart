@@ -1130,6 +1130,25 @@ class ApiService extends GetxService {
     }
   }
 
+  /// 获取站内说明页（`/page/<slug>`，如 `wura`）。这类页要登录才给。
+  Future<ApiResult<IwaraPageModel>> fetchPage(String slug) async {
+    try {
+      final response = await get(
+        '/page/$slug',
+        headers: const {'accept': 'application/json'},
+      );
+      if (response.data is! Map<String, dynamic>) {
+        return ApiResult.fail('Invalid response data type: ${response.data}');
+      }
+      return ApiResult.success(
+        data: IwaraPageModel.fromJson(response.data as Map<String, dynamic>),
+      );
+    } catch (e) {
+      LogUtils.e('获取说明页失败: $slug', tag: _tag, error: e);
+      return ApiResult.fail(CommonUtils.parseExceptionMessage(e), exception: e);
+    }
+  }
+
   /// 获取全站公告（sitewide announcement）
   Future<ApiResult<IwaraPageModel>> fetchSitewideAnnouncement() async {
     try {

@@ -103,6 +103,9 @@ class TranslationsId extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsPagedSearchId pagedSearch = _TranslationsPagedSearchId._(_root);
 	@override late final _TranslationsPollId poll = _TranslationsPollId._(_root);
 	@override late final _TranslationsFrameInterpId frameInterp = _TranslationsFrameInterpId._(_root);
+	@override late final _TranslationsTagsPromoId tagsPromo = _TranslationsTagsPromoId._(_root);
+	@override late final _TranslationsUserRoleId userRole = _TranslationsUserRoleId._(_root);
+	@override late final _TranslationsDonateId donate = _TranslationsDonateId._(_root);
 }
 
 // Path: personalProfile
@@ -3313,6 +3316,70 @@ class _TranslationsFrameInterpId extends TranslationsFrameInterpEn {
 	@override late final _TranslationsFrameInterpNotificationId notification = _TranslationsFrameInterpNotificationId._(_root);
 	@override late final _TranslationsFrameInterpComponentId component = _TranslationsFrameInterpComponentId._(_root);
 	@override late final _TranslationsFrameInterpRemoteId remote = _TranslationsFrameInterpRemoteId._(_root);
+}
+
+// Path: tagsPromo
+class _TranslationsTagsPromoId extends TranslationsTagsPromoEn {
+	_TranslationsTagsPromoId._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get line => 'Tag kurang pas? Sarankan plugin web kami ke kreatornya';
+	@override String get title => 'Memberi tag jadi lebih mudah bagi kreator';
+	@override String get body => 'Kalau tag dari kreator kurang pas, kamu bisa menyarankan ekstensi browser kami, Iwara Enhanced, kepada mereka. Ekstensi ini dibuat untuk kreator yang mengunggah lewat situs Iwara: unggah bertahap, draf dan templat, pilihan tag multibahasa, dan dinding pengelolaan karya membuat memilih dan merapikan tag jauh lebih mudah. Dipakai di browser komputer saat mengunggah lewat situs Iwara.';
+	@override String get open => 'Lihat plugin';
+}
+
+// Path: userRole
+class _TranslationsUserRoleId extends TranslationsUserRoleEn {
+	_TranslationsUserRoleId._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get user => 'Pengguna';
+	@override String get current => 'Saat ini';
+	@override String get limitedCan => 'Bisa berkomentar, posting dan membalas di forum, serta mengunggah karya';
+	@override String get limitedReview => 'Yang kamu kirim menunggu peninjauan moderator: beberapa menit hingga hari';
+	@override String get limitedPromote => 'Kenaikan dihitung dari komentar dan balasan forum: setelah cukup yang disetujui, kamu otomatis jadi pengguna. Bukan dengan mengunggah video atau gambar';
+	@override String get limitedBanned => 'Akun yang pernah diblokir turun ke sini dan tidak naik otomatis';
+	@override String get restrictedBasic => 'Hanya fitur paling dasar';
+	@override String get restrictedNoInteract => 'Tidak bisa berinteraksi dengan pengguna lain';
+	@override String get restrictedWho => 'Untuk akun yang diblokir atau kasus khusus';
+	@override String get admin => 'Admin';
+	@override String get adminDesc => 'Bisa memakai semua fitur situs.';
+	@override String get officer => 'Officer';
+	@override String get officerDesc => 'Mengelola halaman, aturan, dan fungsi admin lain, dengan wewenang moderasi tertinggi.';
+	@override String get moderator => 'Moderator';
+	@override String get moderatorDesc => 'Menangani moderasi dasar: memblokir pengguna serta mengedit atau menghapus kiriman mereka.';
+	@override String get janitor => 'Asisten Komunitas';
+	@override String get janitorDesc => 'Bisa melihat halaman yang tersembunyi bagi orang lain (seperti video privat dan panel admin) dan memberi peringatan. Juga mendapat semua keuntungan Premium.';
+	@override String get limited => 'Terbatas';
+	@override String get restricted => 'Dibatasi';
+}
+
+// Path: donate
+class _TranslationsDonateId extends TranslationsDonateEn {
+	_TranslationsDonateId._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get button => 'Tip';
+	@override String title({required Object name}) => 'Dukung ${name}';
+	@override String get lead => 'Tip di Iwara dibayar dengan Wura, mata uang situs, dan dikirim lewat situs web.';
+	@override String get step1Title => 'Siapkan Wura';
+	@override String get step1 => 'Beli voucher Wura di toko Iwara. Kodenya dikirim lewat email.';
+	@override String get step2Title => 'Tukarkan';
+	@override String get step2 => 'Tukarkan kode di situs web, lalu saldo muncul di dompet Anda.';
+	@override String get step3Title => 'Beri tip di profilnya';
+	@override String step3({required Object name}) => 'Buka profil ${name}, ketuk Donasi, lalu isi jumlah dan pesan.';
+	@override String get whatIsWura => 'Apa itu Wura?';
+	@override String get loadFailed => 'Penjelasan gagal dimuat. Anda bisa membacanya di situs web.';
+	@override String get openWeb => 'Beri tip di situs web';
+	@override String whyOnlySome({required Object program}) => 'Kenapa hanya sebagian kreator yang punya tombol ini? Hanya kreator yang ikut ${program} Iwara yang bisa menerima tip, jadi tombolnya hanya muncul di video, galeri, dan profil mereka.';
+	@override String get programName => 'Program Kreator';
 }
 
 // Path: common.pagination
@@ -9407,6 +9474,43 @@ extension on TranslationsId {
 			'frameInterp.remote.remotePreparing' => 'Komputer sedang bersiap…',
 			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => 'Diproses di komputer · ${percent}% · ${speed} fps',
 			'frameInterp.remote.downloading' => ({required Object percent}) => 'Mengambil hasil · ${percent}%',
+			'tagsPromo.line' => 'Tag kurang pas? Sarankan plugin web kami ke kreatornya',
+			'tagsPromo.title' => 'Memberi tag jadi lebih mudah bagi kreator',
+			'tagsPromo.body' => 'Kalau tag dari kreator kurang pas, kamu bisa menyarankan ekstensi browser kami, Iwara Enhanced, kepada mereka. Ekstensi ini dibuat untuk kreator yang mengunggah lewat situs Iwara: unggah bertahap, draf dan templat, pilihan tag multibahasa, dan dinding pengelolaan karya membuat memilih dan merapikan tag jauh lebih mudah. Dipakai di browser komputer saat mengunggah lewat situs Iwara.',
+			'tagsPromo.open' => 'Lihat plugin',
+			'userRole.user' => 'Pengguna',
+			'userRole.current' => 'Saat ini',
+			'userRole.limitedCan' => 'Bisa berkomentar, posting dan membalas di forum, serta mengunggah karya',
+			'userRole.limitedReview' => 'Yang kamu kirim menunggu peninjauan moderator: beberapa menit hingga hari',
+			'userRole.limitedPromote' => 'Kenaikan dihitung dari komentar dan balasan forum: setelah cukup yang disetujui, kamu otomatis jadi pengguna. Bukan dengan mengunggah video atau gambar',
+			'userRole.limitedBanned' => 'Akun yang pernah diblokir turun ke sini dan tidak naik otomatis',
+			'userRole.restrictedBasic' => 'Hanya fitur paling dasar',
+			'userRole.restrictedNoInteract' => 'Tidak bisa berinteraksi dengan pengguna lain',
+			'userRole.restrictedWho' => 'Untuk akun yang diblokir atau kasus khusus',
+			'userRole.admin' => 'Admin',
+			'userRole.adminDesc' => 'Bisa memakai semua fitur situs.',
+			'userRole.officer' => 'Officer',
+			'userRole.officerDesc' => 'Mengelola halaman, aturan, dan fungsi admin lain, dengan wewenang moderasi tertinggi.',
+			'userRole.moderator' => 'Moderator',
+			'userRole.moderatorDesc' => 'Menangani moderasi dasar: memblokir pengguna serta mengedit atau menghapus kiriman mereka.',
+			'userRole.janitor' => 'Asisten Komunitas',
+			'userRole.janitorDesc' => 'Bisa melihat halaman yang tersembunyi bagi orang lain (seperti video privat dan panel admin) dan memberi peringatan. Juga mendapat semua keuntungan Premium.',
+			'userRole.limited' => 'Terbatas',
+			'userRole.restricted' => 'Dibatasi',
+			'donate.button' => 'Tip',
+			'donate.title' => ({required Object name}) => 'Dukung ${name}',
+			'donate.lead' => 'Tip di Iwara dibayar dengan Wura, mata uang situs, dan dikirim lewat situs web.',
+			'donate.step1Title' => 'Siapkan Wura',
+			'donate.step1' => 'Beli voucher Wura di toko Iwara. Kodenya dikirim lewat email.',
+			'donate.step2Title' => 'Tukarkan',
+			'donate.step2' => 'Tukarkan kode di situs web, lalu saldo muncul di dompet Anda.',
+			'donate.step3Title' => 'Beri tip di profilnya',
+			'donate.step3' => ({required Object name}) => 'Buka profil ${name}, ketuk Donasi, lalu isi jumlah dan pesan.',
+			'donate.whatIsWura' => 'Apa itu Wura?',
+			'donate.loadFailed' => 'Penjelasan gagal dimuat. Anda bisa membacanya di situs web.',
+			'donate.openWeb' => 'Beri tip di situs web',
+			'donate.whyOnlySome' => ({required Object program}) => 'Kenapa hanya sebagian kreator yang punya tombol ini? Hanya kreator yang ikut ${program} Iwara yang bisa menerima tip, jadi tombolnya hanya muncul di video, galeri, dan profil mereka.',
+			'donate.programName' => 'Program Kreator',
 			_ => null,
 		};
 	}

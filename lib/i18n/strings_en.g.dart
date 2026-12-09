@@ -104,6 +104,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final TranslationsPagedSearchEn pagedSearch = TranslationsPagedSearchEn.internal(_root);
 	late final TranslationsPollEn poll = TranslationsPollEn.internal(_root);
 	late final TranslationsFrameInterpEn frameInterp = TranslationsFrameInterpEn.internal(_root);
+	late final TranslationsTagsPromoEn tagsPromo = TranslationsTagsPromoEn.internal(_root);
+	late final TranslationsUserRoleEn userRole = TranslationsUserRoleEn.internal(_root);
+	late final TranslationsDonateEn donate = TranslationsDonateEn.internal(_root);
 }
 
 // Path: personalProfile
@@ -8434,6 +8437,144 @@ class TranslationsFrameInterpEn {
 	late final TranslationsFrameInterpNotificationEn notification = TranslationsFrameInterpNotificationEn.internal(_root);
 	late final TranslationsFrameInterpComponentEn component = TranslationsFrameInterpComponentEn.internal(_root);
 	late final TranslationsFrameInterpRemoteEn remote = TranslationsFrameInterpRemoteEn.internal(_root);
+}
+
+// Path: tagsPromo
+class TranslationsTagsPromoEn {
+	TranslationsTagsPromoEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Tags off? Suggest our web plugin to the creator'
+	String get line => 'Tags off? Suggest our web plugin to the creator';
+
+	/// en: 'Easier tagging for creators'
+	String get title => 'Easier tagging for creators';
+
+	/// en: 'If the creator's tags don't fit, you can recommend our browser extension, Iwara Enhanced, to them. It's built for creators publishing on the Iwara website: step-by-step publishing, drafts and templates, multilingual tag picking and a works management wall, which make choosing and tidying tags much easier. It runs in a desktop browser while publishing on the Iwara website.'
+	String get body => 'If the creator\'s tags don\'t fit, you can recommend our browser extension, Iwara Enhanced, to them. It\'s built for creators publishing on the Iwara website: step-by-step publishing, drafts and templates, multilingual tag picking and a works management wall, which make choosing and tidying tags much easier. It runs in a desktop browser while publishing on the Iwara website.';
+
+	/// en: 'View the plugin'
+	String get open => 'View the plugin';
+}
+
+// Path: userRole
+class TranslationsUserRoleEn {
+	TranslationsUserRoleEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'User'
+	String get user => 'User';
+
+	/// en: 'Current'
+	String get current => 'Current';
+
+	/// en: 'Can comment, post and reply in the forum, and upload works'
+	String get limitedCan => 'Can comment, post and reply in the forum, and upload works';
+
+	/// en: 'What you post waits for moderator review: minutes to days'
+	String get limitedReview => 'What you post waits for moderator review: minutes to days';
+
+	/// en: 'Promotion comes from comments and forum replies: once enough are approved you become a User automatically. Uploading videos or images isn't how you get there'
+	String get limitedPromote => 'Promotion comes from comments and forum replies: once enough are approved you become a User automatically. Uploading videos or images isn\'t how you get there';
+
+	/// en: 'Previously banned accounts land here and aren't promoted automatically'
+	String get limitedBanned => 'Previously banned accounts land here and aren\'t promoted automatically';
+
+	/// en: 'Only the most basic site features'
+	String get restrictedBasic => 'Only the most basic site features';
+
+	/// en: 'No interaction with other users at all'
+	String get restrictedNoInteract => 'No interaction with other users at all';
+
+	/// en: 'For banned accounts or special cases'
+	String get restrictedWho => 'For banned accounts or special cases';
+
+	/// en: 'Admin'
+	String get admin => 'Admin';
+
+	/// en: 'Can use every feature of the site.'
+	String get adminDesc => 'Can use every feature of the site.';
+
+	/// en: 'Officer'
+	String get officer => 'Officer';
+
+	/// en: 'Manages site pages, rules and other admin functions, with the strongest moderation powers.'
+	String get officerDesc => 'Manages site pages, rules and other admin functions, with the strongest moderation powers.';
+
+	/// en: 'Moderator'
+	String get moderator => 'Moderator';
+
+	/// en: 'Handles basic moderation: banning users and editing or removing what they post.'
+	String get moderatorDesc => 'Handles basic moderation: banning users and editing or removing what they post.';
+
+	/// en: 'Community Assistant'
+	String get janitor => 'Community Assistant';
+
+	/// en: 'Can see pages others can't (such as private videos and the admin panel) and give warnings. Also gets everything a Premium account has.'
+	String get janitorDesc => 'Can see pages others can\'t (such as private videos and the admin panel) and give warnings. Also gets everything a Premium account has.';
+
+	/// en: 'Limited'
+	String get limited => 'Limited';
+
+	/// en: 'Restricted'
+	String get restricted => 'Restricted';
+}
+
+// Path: donate
+class TranslationsDonateEn {
+	TranslationsDonateEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Tip'
+	String get button => 'Tip';
+
+	/// en: 'Support ${name}'
+	String title({required Object name}) => 'Support ${name}';
+
+	/// en: 'Tips on Iwara are paid in Wura, the site's own currency, and are sent on the website.'
+	String get lead => 'Tips on Iwara are paid in Wura, the site\'s own currency, and are sent on the website.';
+
+	/// en: 'Get Wura'
+	String get step1Title => 'Get Wura';
+
+	/// en: 'Buy a Wura voucher from the Iwara shop. The code is sent to your email.'
+	String get step1 => 'Buy a Wura voucher from the Iwara shop. The code is sent to your email.';
+
+	/// en: 'Redeem it'
+	String get step2Title => 'Redeem it';
+
+	/// en: 'Redeem the code on the website and the balance shows up in your wallet.'
+	String get step2 => 'Redeem the code on the website and the balance shows up in your wallet.';
+
+	/// en: 'Tip on their profile'
+	String get step3Title => 'Tip on their profile';
+
+	/// en: 'Open ${name}'s profile, tap Donate, and enter an amount and a message.'
+	String step3({required Object name}) => 'Open ${name}\'s profile, tap Donate, and enter an amount and a message.';
+
+	/// en: 'What is Wura?'
+	String get whatIsWura => 'What is Wura?';
+
+	/// en: 'Couldn't load the explanation. You can read it on the website.'
+	String get loadFailed => 'Couldn\'t load the explanation. You can read it on the website.';
+
+	/// en: 'Tip on the website'
+	String get openWeb => 'Tip on the website';
+
+	/// en: 'Why do only some creators have this button? Tips can only go to creators who joined Iwara's ${program}, so the button only appears on their videos, galleries and profiles.'
+	String whyOnlySome({required Object program}) => 'Why do only some creators have this button? Tips can only go to creators who joined Iwara\'s ${program}, so the button only appears on their videos, galleries and profiles.';
+
+	/// en: 'Creator Program'
+	String get programName => 'Creator Program';
 }
 
 // Path: common.pagination
@@ -17393,6 +17534,43 @@ extension on Translations {
 			'frameInterp.remote.remotePreparing' => 'Computer is getting ready…',
 			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => 'Processing on computer · ${percent}% · ${speed} fps',
 			'frameInterp.remote.downloading' => ({required Object percent}) => 'Fetching result · ${percent}%',
+			'tagsPromo.line' => 'Tags off? Suggest our web plugin to the creator',
+			'tagsPromo.title' => 'Easier tagging for creators',
+			'tagsPromo.body' => 'If the creator\'s tags don\'t fit, you can recommend our browser extension, Iwara Enhanced, to them. It\'s built for creators publishing on the Iwara website: step-by-step publishing, drafts and templates, multilingual tag picking and a works management wall, which make choosing and tidying tags much easier. It runs in a desktop browser while publishing on the Iwara website.',
+			'tagsPromo.open' => 'View the plugin',
+			'userRole.user' => 'User',
+			'userRole.current' => 'Current',
+			'userRole.limitedCan' => 'Can comment, post and reply in the forum, and upload works',
+			'userRole.limitedReview' => 'What you post waits for moderator review: minutes to days',
+			'userRole.limitedPromote' => 'Promotion comes from comments and forum replies: once enough are approved you become a User automatically. Uploading videos or images isn\'t how you get there',
+			'userRole.limitedBanned' => 'Previously banned accounts land here and aren\'t promoted automatically',
+			'userRole.restrictedBasic' => 'Only the most basic site features',
+			'userRole.restrictedNoInteract' => 'No interaction with other users at all',
+			'userRole.restrictedWho' => 'For banned accounts or special cases',
+			'userRole.admin' => 'Admin',
+			'userRole.adminDesc' => 'Can use every feature of the site.',
+			'userRole.officer' => 'Officer',
+			'userRole.officerDesc' => 'Manages site pages, rules and other admin functions, with the strongest moderation powers.',
+			'userRole.moderator' => 'Moderator',
+			'userRole.moderatorDesc' => 'Handles basic moderation: banning users and editing or removing what they post.',
+			'userRole.janitor' => 'Community Assistant',
+			'userRole.janitorDesc' => 'Can see pages others can\'t (such as private videos and the admin panel) and give warnings. Also gets everything a Premium account has.',
+			'userRole.limited' => 'Limited',
+			'userRole.restricted' => 'Restricted',
+			'donate.button' => 'Tip',
+			'donate.title' => ({required Object name}) => 'Support ${name}',
+			'donate.lead' => 'Tips on Iwara are paid in Wura, the site\'s own currency, and are sent on the website.',
+			'donate.step1Title' => 'Get Wura',
+			'donate.step1' => 'Buy a Wura voucher from the Iwara shop. The code is sent to your email.',
+			'donate.step2Title' => 'Redeem it',
+			'donate.step2' => 'Redeem the code on the website and the balance shows up in your wallet.',
+			'donate.step3Title' => 'Tip on their profile',
+			'donate.step3' => ({required Object name}) => 'Open ${name}\'s profile, tap Donate, and enter an amount and a message.',
+			'donate.whatIsWura' => 'What is Wura?',
+			'donate.loadFailed' => 'Couldn\'t load the explanation. You can read it on the website.',
+			'donate.openWeb' => 'Tip on the website',
+			'donate.whyOnlySome' => ({required Object program}) => 'Why do only some creators have this button? Tips can only go to creators who joined Iwara\'s ${program}, so the button only appears on their videos, galleries and profiles.',
+			'donate.programName' => 'Creator Program',
 			_ => null,
 		};
 	}

@@ -1,3 +1,4 @@
+import 'package:i_iwara/app/ui/widgets/donate_creator_button.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:i_iwara/app/services/gallery_service.dart';
@@ -458,6 +459,8 @@ class ImageModelDetailContent extends StatelessWidget {
                 );
               },
             ),
+            // 作者加入了创作者计划才出现；放最后，不在时不留空位
+            DonateCreatorButton(user: imageModelInfo.user),
           ],
         ),
       ],

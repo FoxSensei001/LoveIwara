@@ -66,6 +66,10 @@ class CommonConstants {
   // 网站基础URL
   static const String iwaraBaseUrl = 'https://www.iwara.tv';
 
+  /// 我们给创作者做的浏览器插件（下载与安装页）
+  static const String iwaraEnhancedUrl =
+      'https://foxsensei001.github.io/iwara-enhanced/';
+
   // 网站domain
   static const String iwaraDomain = 'iwara.tv';
 

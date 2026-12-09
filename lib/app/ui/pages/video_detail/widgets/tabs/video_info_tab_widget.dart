@@ -1,3 +1,4 @@
+import 'package:i_iwara/app/ui/widgets/donate_creator_button.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:i_iwara/app/ui/widgets/loading_content_transition.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_bottom_sheet.dart';
@@ -949,6 +950,8 @@ class _VideoInfoTabWidgetState extends State<VideoInfoTabWidget>
               label: t.common.share,
               onTap: () => _handleShareAction(context),
             ),
+            // 作者加入了创作者计划才出现；放最后，不在时不留空位
+            DonateCreatorButton(user: videoInfo.user),
           ],
         ),
       ],

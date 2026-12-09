@@ -4,7 +4,10 @@ import 'package:i_iwara/app/models/tag.model.dart';
 import 'package:i_iwara/app/services/tag_localization_service.dart';
 import 'package:i_iwara/app/ui/pages/video_detail/widgets/detail/expandable_section_widget.dart';
 import 'package:i_iwara/app/ui/pages/video_detail/widgets/detail/tags_display_widget.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_bottom_sheet.dart';
+import 'package:i_iwara/common/constants.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
+import 'package:url_launcher/url_launcher.dart';
 
 /// Iwara 标签区块：可展开卡片 + 头部「原文/译文」切换按钮 + 标签流式布局。
 ///
@@ -39,10 +42,7 @@ class _IwaraTagsSectionState extends State<IwaraTagsSection> {
       icon: Icons.label,
       headerAction: _hasMeaningfulTranslation
           ? IconButton(
-              icon: Icon(
-                _showOriginal ? Icons.translate : Icons.tag,
-                size: 18,
-              ),
+              icon: Icon(_showOriginal ? Icons.translate : Icons.tag, size: 18),
               tooltip: _showOriginal
                   ? t.common.showTranslatedTag
                   : t.common.showOriginalTag,
@@ -51,10 +51,122 @@ class _IwaraTagsSectionState extends State<IwaraTagsSection> {
               onPressed: () => setState(() => _showOriginal = !_showOriginal),
             )
           : null,
-      child: TagsDisplayWidget(
-        tags: widget.tags,
-        onTagTap: widget.onTagTap,
-        showOriginal: _showOriginal,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          TagsDisplayWidget(
+            tags: widget.tags,
+            onTagTap: widget.onTagTap,
+            showOriginal: _showOriginal,
+          ),
+          const SizedBox(height: 6),
+          const _TagsPluginPromo(),
+        ],
+      ),
+    );
+  }
+}
+
+/// 标签卡底部的一行推荐：标签是作者在网页端打的，App 改不了；
+/// 觉得不准，可以把我们给创作者做的网页插件推荐给作者。点开是说明 + 跳转。
+class _TagsPluginPromo extends StatelessWidget {
+  const _TagsPluginPromo();
+
+  void _open(BuildContext context) {
+    final t = slang.t.tagsPromo;
+    showGlassBottomSheet<void>(
+      context: context,
+      builder: (context) {
+        final cs = Theme.of(context).colorScheme;
+        return GlassBottomSheet(
+          title: t.title,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: 40,
+                    height: 40,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: cs.primary.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Icon(
+                      Icons.extension_rounded,
+                      color: cs.primary,
+                      size: 22,
+                    ),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Text(
+                      t.body,
+                      style: TextStyle(
+                        fontSize: 14,
+                        height: 1.5,
+                        color: cs.onSurface,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 18),
+              FilledButton.icon(
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size.fromHeight(48),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                ),
+                onPressed: () {
+                  Navigator.of(context).pop();
+                  launchUrl(
+                    Uri.parse(CommonConstants.iwaraEnhancedUrl),
+                    mode: LaunchMode.externalApplication,
+                  );
+                },
+                icon: const Icon(Icons.open_in_new_rounded, size: 18),
+                label: Text(t.open),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return InkWell(
+      borderRadius: BorderRadius.circular(8),
+      onTap: () => _open(context),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 6),
+        child: Row(
+          children: [
+            Icon(Icons.extension_outlined, size: 15, color: cs.primary),
+            const SizedBox(width: 6),
+            Flexible(
+              child: Text(
+                slang.t.tagsPromo.line,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w500,
+                  color: cs.primary,
+                ),
+              ),
+            ),
+            Icon(Icons.chevron_right_rounded, size: 16, color: cs.primary),
+          ],
+        ),
       ),
     );
   }

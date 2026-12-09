@@ -103,6 +103,9 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsPagedSearchKo pagedSearch = _TranslationsPagedSearchKo._(_root);
 	@override late final _TranslationsPollKo poll = _TranslationsPollKo._(_root);
 	@override late final _TranslationsFrameInterpKo frameInterp = _TranslationsFrameInterpKo._(_root);
+	@override late final _TranslationsTagsPromoKo tagsPromo = _TranslationsTagsPromoKo._(_root);
+	@override late final _TranslationsUserRoleKo userRole = _TranslationsUserRoleKo._(_root);
+	@override late final _TranslationsDonateKo donate = _TranslationsDonateKo._(_root);
 }
 
 // Path: personalProfile
@@ -3313,6 +3316,70 @@ class _TranslationsFrameInterpKo extends TranslationsFrameInterpEn {
 	@override late final _TranslationsFrameInterpNotificationKo notification = _TranslationsFrameInterpNotificationKo._(_root);
 	@override late final _TranslationsFrameInterpComponentKo component = _TranslationsFrameInterpComponentKo._(_root);
 	@override late final _TranslationsFrameInterpRemoteKo remote = _TranslationsFrameInterpRemoteKo._(_root);
+}
+
+// Path: tagsPromo
+class _TranslationsTagsPromoKo extends TranslationsTagsPromoEn {
+	_TranslationsTagsPromoKo._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get line => '태그가 안 맞나요? 작가에게 웹 확장 프로그램을 추천해 보세요';
+	@override String get title => '작가가 더 쉽게 태그를 달 수 있도록';
+	@override String get body => '작가가 단 태그가 맞지 않는다면, 저희 브라우저 확장 프로그램 Iwara Enhanced를 작가에게 추천해 보세요. Iwara 웹에서 게시하는 크리에이터를 위한 기능으로, 단계별 게시, 초안과 템플릿, 다국어 태그 선택, 작품 관리 보드 덕분에 태그를 고르고 정리하기가 훨씬 쉬워집니다. PC 브라우저에 설치해 Iwara 웹에서 게시할 때 사용합니다.';
+	@override String get open => '확장 프로그램 보기';
+}
+
+// Path: userRole
+class _TranslationsUserRoleKo extends TranslationsUserRoleEn {
+	_TranslationsUserRoleKo._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get user => '일반 사용자';
+	@override String get current => '현재';
+	@override String get limitedCan => '댓글, 포럼 글·답글 작성과 작품 업로드가 가능합니다';
+	@override String get limitedReview => '올린 내용은 모더레이터 검토를 거칩니다: 몇 분~며칠';
+	@override String get limitedPromote => '승급 기준은 댓글과 포럼 답글입니다: 승인된 것이 충분히 쌓이면 자동으로 일반 사용자가 됩니다. 영상·이미지 업로드로 올라가는 것이 아닙니다';
+	@override String get limitedBanned => '차단 이력이 있는 계정은 여기로 내려오고 자동 승급되지 않습니다';
+	@override String get restrictedBasic => '사이트의 가장 기본적인 기능만';
+	@override String get restrictedNoInteract => '다른 사용자와 전혀 상호작용할 수 없음';
+	@override String get restrictedWho => '차단된 계정이나 특수한 경우';
+	@override String get admin => '관리자';
+	@override String get adminDesc => '사이트의 모든 기능을 사용할 수 있습니다.';
+	@override String get officer => '오피서';
+	@override String get officerDesc => '페이지·규칙 등 관리 기능을 다루며 가장 강한 처리 권한을 가집니다.';
+	@override String get moderator => '모더레이터';
+	@override String get moderatorDesc => '기본 관리 담당: 사용자 차단, 게시물 수정·삭제.';
+	@override String get janitor => '커뮤니티 어시스턴트';
+	@override String get janitorDesc => '일반 사용자가 볼 수 없는 페이지(비공개 영상, 관리 패널 등)에 접근하고 경고를 줄 수 있습니다. 프리미엄 혜택도 모두 받습니다.';
+	@override String get limited => '제한 사용자';
+	@override String get restricted => '제약 사용자';
+}
+
+// Path: donate
+class _TranslationsDonateKo extends TranslationsDonateEn {
+	_TranslationsDonateKo._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get button => '후원';
+	@override String title({required Object name}) => '${name} 후원하기';
+	@override String get lead => 'Iwara 후원은 사이트 전용 화폐 Wura로 진행되며, 웹사이트에서 진행합니다.';
+	@override String get step1Title => 'Wura 준비';
+	@override String get step1 => 'Iwara 숍에서 Wura 바우처를 구매하면 코드가 이메일로 옵니다';
+	@override String get step2Title => '지갑에 충전';
+	@override String get step2 => '웹사이트에서 코드를 등록하면 잔액이 지갑에 표시됩니다';
+	@override String get step3Title => '프로필에서 후원';
+	@override String step3({required Object name}) => '${name}의 프로필에서 「후원」을 누르고 금액과 메시지를 입력하세요';
+	@override String get whatIsWura => 'Wura란?';
+	@override String get loadFailed => '설명을 불러오지 못했습니다. 웹사이트에서 확인해 주세요';
+	@override String get openWeb => '웹사이트에서 후원하기';
+	@override String whyOnlySome({required Object program}) => '왜 어떤 작가에게만 이 버튼이 있나요? 후원은 Iwara \'${program}\'에 가입한 작가만 받을 수 있어서, 그 작가의 영상·갤러리·프로필에만 버튼이 보입니다.';
+	@override String get programName => '크리에이터 프로그램';
 }
 
 // Path: common.pagination
@@ -9407,6 +9474,43 @@ extension on TranslationsKo {
 			'frameInterp.remote.remotePreparing' => 'PC에서 준비 중…',
 			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => 'PC에서 처리 중 · ${percent}% · ${speed} fps',
 			'frameInterp.remote.downloading' => ({required Object percent}) => '결과 받는 중 · ${percent}%',
+			'tagsPromo.line' => '태그가 안 맞나요? 작가에게 웹 확장 프로그램을 추천해 보세요',
+			'tagsPromo.title' => '작가가 더 쉽게 태그를 달 수 있도록',
+			'tagsPromo.body' => '작가가 단 태그가 맞지 않는다면, 저희 브라우저 확장 프로그램 Iwara Enhanced를 작가에게 추천해 보세요. Iwara 웹에서 게시하는 크리에이터를 위한 기능으로, 단계별 게시, 초안과 템플릿, 다국어 태그 선택, 작품 관리 보드 덕분에 태그를 고르고 정리하기가 훨씬 쉬워집니다. PC 브라우저에 설치해 Iwara 웹에서 게시할 때 사용합니다.',
+			'tagsPromo.open' => '확장 프로그램 보기',
+			'userRole.user' => '일반 사용자',
+			'userRole.current' => '현재',
+			'userRole.limitedCan' => '댓글, 포럼 글·답글 작성과 작품 업로드가 가능합니다',
+			'userRole.limitedReview' => '올린 내용은 모더레이터 검토를 거칩니다: 몇 분~며칠',
+			'userRole.limitedPromote' => '승급 기준은 댓글과 포럼 답글입니다: 승인된 것이 충분히 쌓이면 자동으로 일반 사용자가 됩니다. 영상·이미지 업로드로 올라가는 것이 아닙니다',
+			'userRole.limitedBanned' => '차단 이력이 있는 계정은 여기로 내려오고 자동 승급되지 않습니다',
+			'userRole.restrictedBasic' => '사이트의 가장 기본적인 기능만',
+			'userRole.restrictedNoInteract' => '다른 사용자와 전혀 상호작용할 수 없음',
+			'userRole.restrictedWho' => '차단된 계정이나 특수한 경우',
+			'userRole.admin' => '관리자',
+			'userRole.adminDesc' => '사이트의 모든 기능을 사용할 수 있습니다.',
+			'userRole.officer' => '오피서',
+			'userRole.officerDesc' => '페이지·규칙 등 관리 기능을 다루며 가장 강한 처리 권한을 가집니다.',
+			'userRole.moderator' => '모더레이터',
+			'userRole.moderatorDesc' => '기본 관리 담당: 사용자 차단, 게시물 수정·삭제.',
+			'userRole.janitor' => '커뮤니티 어시스턴트',
+			'userRole.janitorDesc' => '일반 사용자가 볼 수 없는 페이지(비공개 영상, 관리 패널 등)에 접근하고 경고를 줄 수 있습니다. 프리미엄 혜택도 모두 받습니다.',
+			'userRole.limited' => '제한 사용자',
+			'userRole.restricted' => '제약 사용자',
+			'donate.button' => '후원',
+			'donate.title' => ({required Object name}) => '${name} 후원하기',
+			'donate.lead' => 'Iwara 후원은 사이트 전용 화폐 Wura로 진행되며, 웹사이트에서 진행합니다.',
+			'donate.step1Title' => 'Wura 준비',
+			'donate.step1' => 'Iwara 숍에서 Wura 바우처를 구매하면 코드가 이메일로 옵니다',
+			'donate.step2Title' => '지갑에 충전',
+			'donate.step2' => '웹사이트에서 코드를 등록하면 잔액이 지갑에 표시됩니다',
+			'donate.step3Title' => '프로필에서 후원',
+			'donate.step3' => ({required Object name}) => '${name}의 프로필에서 「후원」을 누르고 금액과 메시지를 입력하세요',
+			'donate.whatIsWura' => 'Wura란?',
+			'donate.loadFailed' => '설명을 불러오지 못했습니다. 웹사이트에서 확인해 주세요',
+			'donate.openWeb' => '웹사이트에서 후원하기',
+			'donate.whyOnlySome' => ({required Object program}) => '왜 어떤 작가에게만 이 버튼이 있나요? 후원은 Iwara \'${program}\'에 가입한 작가만 받을 수 있어서, 그 작가의 영상·갤러리·프로필에만 버튼이 보입니다.',
+			'donate.programName' => '크리에이터 프로그램',
 			_ => null,
 		};
 	}

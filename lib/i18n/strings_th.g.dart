@@ -103,6 +103,9 @@ class TranslationsTh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsPagedSearchTh pagedSearch = _TranslationsPagedSearchTh._(_root);
 	@override late final _TranslationsPollTh poll = _TranslationsPollTh._(_root);
 	@override late final _TranslationsFrameInterpTh frameInterp = _TranslationsFrameInterpTh._(_root);
+	@override late final _TranslationsTagsPromoTh tagsPromo = _TranslationsTagsPromoTh._(_root);
+	@override late final _TranslationsUserRoleTh userRole = _TranslationsUserRoleTh._(_root);
+	@override late final _TranslationsDonateTh donate = _TranslationsDonateTh._(_root);
 }
 
 // Path: personalProfile
@@ -3313,6 +3316,70 @@ class _TranslationsFrameInterpTh extends TranslationsFrameInterpEn {
 	@override late final _TranslationsFrameInterpNotificationTh notification = _TranslationsFrameInterpNotificationTh._(_root);
 	@override late final _TranslationsFrameInterpComponentTh component = _TranslationsFrameInterpComponentTh._(_root);
 	@override late final _TranslationsFrameInterpRemoteTh remote = _TranslationsFrameInterpRemoteTh._(_root);
+}
+
+// Path: tagsPromo
+class _TranslationsTagsPromoTh extends TranslationsTagsPromoEn {
+	_TranslationsTagsPromoTh._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get line => 'แท็กไม่ตรง? แนะนำปลั๊กอินเว็บของเราให้ครีเอเตอร์';
+	@override String get title => 'ให้ครีเอเตอร์ติดแท็กได้ง่ายขึ้น';
+	@override String get body => 'ถ้าแท็กที่ครีเอเตอร์ใส่ไม่ตรง คุณแนะนำส่วนขยายเบราว์เซอร์ Iwara Enhanced ของเราให้พวกเขาได้ ส่วนขยายนี้ทำมาสำหรับครีเอเตอร์ที่เผยแพร่ผ่านเว็บ Iwara: เผยแพร่ทีละขั้น ร่างและเทมเพลต เลือกแท็กหลายภาษา และหน้าจัดการผลงาน ทำให้เลือกและจัดแท็กง่ายขึ้นมาก ใช้ในเบราว์เซอร์บนคอมพิวเตอร์ตอนเผยแพร่ผ่านเว็บ Iwara';
+	@override String get open => 'ดูปลั๊กอิน';
+}
+
+// Path: userRole
+class _TranslationsUserRoleTh extends TranslationsUserRoleEn {
+	_TranslationsUserRoleTh._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get user => 'ผู้ใช้ทั่วไป';
+	@override String get current => 'ตอนนี้';
+	@override String get limitedCan => 'แสดงความคิดเห็น โพสต์และตอบกระทู้ฟอรัม และอัปโหลดผลงานได้';
+	@override String get limitedReview => 'สิ่งที่โพสต์ต้องรอผู้ดูแลตรวจ: ไม่กี่นาทีถึงหลายวัน';
+	@override String get limitedPromote => 'การเลื่อนขั้นดูจากความคิดเห็นและการตอบกระทู้ฟอรัม: เมื่อผ่านการอนุมัติมากพอจะเป็นผู้ใช้ทั่วไปอัตโนมัติ ไม่ใช่จากการอัปโหลดวิดีโอหรือรูปภาพ';
+	@override String get limitedBanned => 'บัญชีที่เคยถูกแบนจะมาอยู่ที่นี่และไม่เลื่อนขั้นอัตโนมัติ';
+	@override String get restrictedBasic => 'ใช้ได้เฉพาะฟังก์ชันพื้นฐานที่สุด';
+	@override String get restrictedNoInteract => 'โต้ตอบกับผู้ใช้อื่นไม่ได้เลย';
+	@override String get restrictedWho => 'สำหรับบัญชีที่ถูกแบนหรือกรณีพิเศษ';
+	@override String get admin => 'ผู้ดูแลระบบ';
+	@override String get adminDesc => 'ใช้ได้ทุกฟีเจอร์ของเว็บไซต์';
+	@override String get officer => 'เจ้าหน้าที่';
+	@override String get officerDesc => 'ดูแลหน้าเว็บ กฎ และฟังก์ชันผู้ดูแลอื่นๆ พร้อมสิทธิ์จัดการสูงสุด';
+	@override String get moderator => 'ผู้ดูแล';
+	@override String get moderatorDesc => 'ดูแลชุมชนขั้นพื้นฐาน: แบนผู้ใช้ แก้ไขหรือลบสิ่งที่โพสต์';
+	@override String get janitor => 'ผู้ช่วยชุมชน';
+	@override String get janitorDesc => 'เข้าถึงหน้าที่คนทั่วไปมองไม่เห็น (เช่นวิดีโอส่วนตัวและแผงผู้ดูแล) และออกคำเตือนได้ ได้สิทธิ์ Premium ทั้งหมดด้วย';
+	@override String get limited => 'ผู้ใช้จำกัด';
+	@override String get restricted => 'ผู้ใช้ถูกจำกัดสิทธิ์';
+}
+
+// Path: donate
+class _TranslationsDonateTh extends TranslationsDonateEn {
+	_TranslationsDonateTh._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get button => 'ทิป';
+	@override String title({required Object name}) => 'สนับสนุน ${name}';
+	@override String get lead => 'การทิปบน Iwara ใช้ Wura ซึ่งเป็นสกุลเงินของเว็บไซต์ และทำผ่านเว็บไซต์';
+	@override String get step1Title => 'เตรียม Wura';
+	@override String get step1 => 'ซื้อบัตรกำนัล Wura จากร้าน Iwara โค้ดจะส่งไปทางอีเมล';
+	@override String get step2Title => 'แลกเข้ากระเป๋าเงิน';
+	@override String get step2 => 'แลกโค้ดบนเว็บไซต์ แล้วยอดเงินจะแสดงในกระเป๋าเงินของคุณ';
+	@override String get step3Title => 'ทิปที่หน้าโปรไฟล์';
+	@override String step3({required Object name}) => 'เปิดโปรไฟล์ของ ${name} แตะ "บริจาค" แล้วใส่จำนวนและข้อความ';
+	@override String get whatIsWura => 'Wura คืออะไร?';
+	@override String get loadFailed => 'โหลดคำอธิบายไม่สำเร็จ ดูได้ที่เว็บไซต์';
+	@override String get openWeb => 'ไปทิปบนเว็บไซต์';
+	@override String whyOnlySome({required Object program}) => 'ทำไมครีเอเตอร์บางคนถึงมีปุ่มนี้แต่บางคนไม่มี? ทิปส่งได้เฉพาะครีเอเตอร์ที่เข้าร่วม${program}ของ Iwara ปุ่มจึงแสดงเฉพาะที่วิดีโอ แกลเลอรี และโปรไฟล์ของพวกเขา';
+	@override String get programName => 'โปรแกรมครีเอเตอร์';
 }
 
 // Path: common.pagination
@@ -9407,6 +9474,43 @@ extension on TranslationsTh {
 			'frameInterp.remote.remotePreparing' => 'คอมพิวเตอร์กำลังเตรียม…',
 			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => 'กำลังประมวลผลบนคอมพิวเตอร์ · ${percent}% · ${speed} fps',
 			'frameInterp.remote.downloading' => ({required Object percent}) => 'กำลังรับผลลัพธ์ · ${percent}%',
+			'tagsPromo.line' => 'แท็กไม่ตรง? แนะนำปลั๊กอินเว็บของเราให้ครีเอเตอร์',
+			'tagsPromo.title' => 'ให้ครีเอเตอร์ติดแท็กได้ง่ายขึ้น',
+			'tagsPromo.body' => 'ถ้าแท็กที่ครีเอเตอร์ใส่ไม่ตรง คุณแนะนำส่วนขยายเบราว์เซอร์ Iwara Enhanced ของเราให้พวกเขาได้ ส่วนขยายนี้ทำมาสำหรับครีเอเตอร์ที่เผยแพร่ผ่านเว็บ Iwara: เผยแพร่ทีละขั้น ร่างและเทมเพลต เลือกแท็กหลายภาษา และหน้าจัดการผลงาน ทำให้เลือกและจัดแท็กง่ายขึ้นมาก ใช้ในเบราว์เซอร์บนคอมพิวเตอร์ตอนเผยแพร่ผ่านเว็บ Iwara',
+			'tagsPromo.open' => 'ดูปลั๊กอิน',
+			'userRole.user' => 'ผู้ใช้ทั่วไป',
+			'userRole.current' => 'ตอนนี้',
+			'userRole.limitedCan' => 'แสดงความคิดเห็น โพสต์และตอบกระทู้ฟอรัม และอัปโหลดผลงานได้',
+			'userRole.limitedReview' => 'สิ่งที่โพสต์ต้องรอผู้ดูแลตรวจ: ไม่กี่นาทีถึงหลายวัน',
+			'userRole.limitedPromote' => 'การเลื่อนขั้นดูจากความคิดเห็นและการตอบกระทู้ฟอรัม: เมื่อผ่านการอนุมัติมากพอจะเป็นผู้ใช้ทั่วไปอัตโนมัติ ไม่ใช่จากการอัปโหลดวิดีโอหรือรูปภาพ',
+			'userRole.limitedBanned' => 'บัญชีที่เคยถูกแบนจะมาอยู่ที่นี่และไม่เลื่อนขั้นอัตโนมัติ',
+			'userRole.restrictedBasic' => 'ใช้ได้เฉพาะฟังก์ชันพื้นฐานที่สุด',
+			'userRole.restrictedNoInteract' => 'โต้ตอบกับผู้ใช้อื่นไม่ได้เลย',
+			'userRole.restrictedWho' => 'สำหรับบัญชีที่ถูกแบนหรือกรณีพิเศษ',
+			'userRole.admin' => 'ผู้ดูแลระบบ',
+			'userRole.adminDesc' => 'ใช้ได้ทุกฟีเจอร์ของเว็บไซต์',
+			'userRole.officer' => 'เจ้าหน้าที่',
+			'userRole.officerDesc' => 'ดูแลหน้าเว็บ กฎ และฟังก์ชันผู้ดูแลอื่นๆ พร้อมสิทธิ์จัดการสูงสุด',
+			'userRole.moderator' => 'ผู้ดูแล',
+			'userRole.moderatorDesc' => 'ดูแลชุมชนขั้นพื้นฐาน: แบนผู้ใช้ แก้ไขหรือลบสิ่งที่โพสต์',
+			'userRole.janitor' => 'ผู้ช่วยชุมชน',
+			'userRole.janitorDesc' => 'เข้าถึงหน้าที่คนทั่วไปมองไม่เห็น (เช่นวิดีโอส่วนตัวและแผงผู้ดูแล) และออกคำเตือนได้ ได้สิทธิ์ Premium ทั้งหมดด้วย',
+			'userRole.limited' => 'ผู้ใช้จำกัด',
+			'userRole.restricted' => 'ผู้ใช้ถูกจำกัดสิทธิ์',
+			'donate.button' => 'ทิป',
+			'donate.title' => ({required Object name}) => 'สนับสนุน ${name}',
+			'donate.lead' => 'การทิปบน Iwara ใช้ Wura ซึ่งเป็นสกุลเงินของเว็บไซต์ และทำผ่านเว็บไซต์',
+			'donate.step1Title' => 'เตรียม Wura',
+			'donate.step1' => 'ซื้อบัตรกำนัล Wura จากร้าน Iwara โค้ดจะส่งไปทางอีเมล',
+			'donate.step2Title' => 'แลกเข้ากระเป๋าเงิน',
+			'donate.step2' => 'แลกโค้ดบนเว็บไซต์ แล้วยอดเงินจะแสดงในกระเป๋าเงินของคุณ',
+			'donate.step3Title' => 'ทิปที่หน้าโปรไฟล์',
+			'donate.step3' => ({required Object name}) => 'เปิดโปรไฟล์ของ ${name} แตะ "บริจาค" แล้วใส่จำนวนและข้อความ',
+			'donate.whatIsWura' => 'Wura คืออะไร?',
+			'donate.loadFailed' => 'โหลดคำอธิบายไม่สำเร็จ ดูได้ที่เว็บไซต์',
+			'donate.openWeb' => 'ไปทิปบนเว็บไซต์',
+			'donate.whyOnlySome' => ({required Object program}) => 'ทำไมครีเอเตอร์บางคนถึงมีปุ่มนี้แต่บางคนไม่มี? ทิปส่งได้เฉพาะครีเอเตอร์ที่เข้าร่วม${program}ของ Iwara ปุ่มจึงแสดงเฉพาะที่วิดีโอ แกลเลอรี และโปรไฟล์ของพวกเขา',
+			'donate.programName' => 'โปรแกรมครีเอเตอร์',
 			_ => null,
 		};
 	}

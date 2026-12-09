@@ -103,6 +103,9 @@ class TranslationsEs extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsPagedSearchEs pagedSearch = _TranslationsPagedSearchEs._(_root);
 	@override late final _TranslationsPollEs poll = _TranslationsPollEs._(_root);
 	@override late final _TranslationsFrameInterpEs frameInterp = _TranslationsFrameInterpEs._(_root);
+	@override late final _TranslationsTagsPromoEs tagsPromo = _TranslationsTagsPromoEs._(_root);
+	@override late final _TranslationsUserRoleEs userRole = _TranslationsUserRoleEs._(_root);
+	@override late final _TranslationsDonateEs donate = _TranslationsDonateEs._(_root);
 }
 
 // Path: personalProfile
@@ -3313,6 +3316,70 @@ class _TranslationsFrameInterpEs extends TranslationsFrameInterpEn {
 	@override late final _TranslationsFrameInterpNotificationEs notification = _TranslationsFrameInterpNotificationEs._(_root);
 	@override late final _TranslationsFrameInterpComponentEs component = _TranslationsFrameInterpComponentEs._(_root);
 	@override late final _TranslationsFrameInterpRemoteEs remote = _TranslationsFrameInterpRemoteEs._(_root);
+}
+
+// Path: tagsPromo
+class _TranslationsTagsPromoEs extends TranslationsTagsPromoEn {
+	_TranslationsTagsPromoEs._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get line => '¿Etiquetas imprecisas? Recomienda nuestra extensión web al creador';
+	@override String get title => 'Etiquetar más fácil para los creadores';
+	@override String get body => 'Si las etiquetas del creador no encajan, puedes recomendarle nuestra extensión de navegador Iwara Enhanced. Está pensada para creadores que publican en la web de Iwara: publicación por pasos, borradores y plantillas, elección de etiquetas en varios idiomas y un panel de obras, para elegir y ordenar etiquetas con mucha más facilidad. Se usa en el navegador de un ordenador al publicar en la web de Iwara.';
+	@override String get open => 'Ver la extensión';
+}
+
+// Path: userRole
+class _TranslationsUserRoleEs extends TranslationsUserRoleEn {
+	_TranslationsUserRoleEs._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get user => 'Usuario';
+	@override String get current => 'Actual';
+	@override String get limitedCan => 'Puede comentar, publicar y responder en el foro, y subir obras';
+	@override String get limitedReview => 'Lo que publicas espera revisión de un moderador: de minutos a días';
+	@override String get limitedPromote => 'El ascenso depende de los comentarios y las respuestas en el foro: con suficientes aprobados pasas a usuario automáticamente. Subir vídeos o imágenes no es la vía';
+	@override String get limitedBanned => 'Las cuentas suspendidas antes acaban aquí y no ascienden solas';
+	@override String get restrictedBasic => 'Solo las funciones más básicas';
+	@override String get restrictedNoInteract => 'Ninguna interacción con otros usuarios';
+	@override String get restrictedWho => 'Para cuentas suspendidas o casos especiales';
+	@override String get admin => 'Administrador';
+	@override String get adminDesc => 'Puede usar todas las funciones del sitio.';
+	@override String get officer => 'Oficial';
+	@override String get officerDesc => 'Gestiona páginas, normas y otras funciones de administración, con los mayores permisos de moderación.';
+	@override String get moderator => 'Moderador';
+	@override String get moderatorDesc => 'Se encarga de la moderación básica: suspender usuarios y editar o eliminar lo que publican.';
+	@override String get janitor => 'Asistente de comunidad';
+	@override String get janitorDesc => 'Puede ver páginas ocultas para los demás (como vídeos privados y el panel de administración) y dar avisos. Además tiene todas las ventajas Premium.';
+	@override String get limited => 'Limitado';
+	@override String get restricted => 'Restringido';
+}
+
+// Path: donate
+class _TranslationsDonateEs extends TranslationsDonateEn {
+	_TranslationsDonateEs._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get button => 'Propina';
+	@override String title({required Object name}) => 'Apoya a ${name}';
+	@override String get lead => 'Las propinas en Iwara se pagan en Wura, la moneda del sitio, y se envían desde la web.';
+	@override String get step1Title => 'Consigue Wura';
+	@override String get step1 => 'Compra un vale de Wura en la tienda de Iwara. El código llega por correo.';
+	@override String get step2Title => 'Canjéalo';
+	@override String get step2 => 'Canjea el código en la web y el saldo aparecerá en tu billetera.';
+	@override String get step3Title => 'Da propina en su perfil';
+	@override String step3({required Object name}) => 'Abre el perfil de ${name}, toca «Donar» e indica la cantidad y un mensaje.';
+	@override String get whatIsWura => '¿Qué es Wura?';
+	@override String get loadFailed => 'No se pudo cargar la explicación. Puedes leerla en la web.';
+	@override String get openWeb => 'Dar propina en la web';
+	@override String whyOnlySome({required Object program}) => '¿Por qué solo algunos creadores tienen este botón? Solo pueden recibir propinas los creadores que se han unido al ${program} de Iwara, así que solo aparece en sus vídeos, galerías y perfiles.';
+	@override String get programName => 'Programa de Creadores';
 }
 
 // Path: common.pagination
@@ -9407,6 +9474,43 @@ extension on TranslationsEs {
 			'frameInterp.remote.remotePreparing' => 'El ordenador se está preparando…',
 			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => 'Procesando en el ordenador · ${percent}% · ${speed} fps',
 			'frameInterp.remote.downloading' => ({required Object percent}) => 'Recibiendo el resultado · ${percent}%',
+			'tagsPromo.line' => '¿Etiquetas imprecisas? Recomienda nuestra extensión web al creador',
+			'tagsPromo.title' => 'Etiquetar más fácil para los creadores',
+			'tagsPromo.body' => 'Si las etiquetas del creador no encajan, puedes recomendarle nuestra extensión de navegador Iwara Enhanced. Está pensada para creadores que publican en la web de Iwara: publicación por pasos, borradores y plantillas, elección de etiquetas en varios idiomas y un panel de obras, para elegir y ordenar etiquetas con mucha más facilidad. Se usa en el navegador de un ordenador al publicar en la web de Iwara.',
+			'tagsPromo.open' => 'Ver la extensión',
+			'userRole.user' => 'Usuario',
+			'userRole.current' => 'Actual',
+			'userRole.limitedCan' => 'Puede comentar, publicar y responder en el foro, y subir obras',
+			'userRole.limitedReview' => 'Lo que publicas espera revisión de un moderador: de minutos a días',
+			'userRole.limitedPromote' => 'El ascenso depende de los comentarios y las respuestas en el foro: con suficientes aprobados pasas a usuario automáticamente. Subir vídeos o imágenes no es la vía',
+			'userRole.limitedBanned' => 'Las cuentas suspendidas antes acaban aquí y no ascienden solas',
+			'userRole.restrictedBasic' => 'Solo las funciones más básicas',
+			'userRole.restrictedNoInteract' => 'Ninguna interacción con otros usuarios',
+			'userRole.restrictedWho' => 'Para cuentas suspendidas o casos especiales',
+			'userRole.admin' => 'Administrador',
+			'userRole.adminDesc' => 'Puede usar todas las funciones del sitio.',
+			'userRole.officer' => 'Oficial',
+			'userRole.officerDesc' => 'Gestiona páginas, normas y otras funciones de administración, con los mayores permisos de moderación.',
+			'userRole.moderator' => 'Moderador',
+			'userRole.moderatorDesc' => 'Se encarga de la moderación básica: suspender usuarios y editar o eliminar lo que publican.',
+			'userRole.janitor' => 'Asistente de comunidad',
+			'userRole.janitorDesc' => 'Puede ver páginas ocultas para los demás (como vídeos privados y el panel de administración) y dar avisos. Además tiene todas las ventajas Premium.',
+			'userRole.limited' => 'Limitado',
+			'userRole.restricted' => 'Restringido',
+			'donate.button' => 'Propina',
+			'donate.title' => ({required Object name}) => 'Apoya a ${name}',
+			'donate.lead' => 'Las propinas en Iwara se pagan en Wura, la moneda del sitio, y se envían desde la web.',
+			'donate.step1Title' => 'Consigue Wura',
+			'donate.step1' => 'Compra un vale de Wura en la tienda de Iwara. El código llega por correo.',
+			'donate.step2Title' => 'Canjéalo',
+			'donate.step2' => 'Canjea el código en la web y el saldo aparecerá en tu billetera.',
+			'donate.step3Title' => 'Da propina en su perfil',
+			'donate.step3' => ({required Object name}) => 'Abre el perfil de ${name}, toca «Donar» e indica la cantidad y un mensaje.',
+			'donate.whatIsWura' => '¿Qué es Wura?',
+			'donate.loadFailed' => 'No se pudo cargar la explicación. Puedes leerla en la web.',
+			'donate.openWeb' => 'Dar propina en la web',
+			'donate.whyOnlySome' => ({required Object program}) => '¿Por qué solo algunos creadores tienen este botón? Solo pueden recibir propinas los creadores que se han unido al ${program} de Iwara, así que solo aparece en sus vídeos, galerías y perfiles.',
+			'donate.programName' => 'Programa de Creadores',
 			_ => null,
 		};
 	}

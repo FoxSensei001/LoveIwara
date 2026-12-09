@@ -1,3 +1,4 @@
+import 'package:i_iwara/app/ui/widgets/donate_creator_button.dart';
 import 'dart:async';
 
 import 'package:cached_network_image/cached_network_image.dart';
@@ -17,6 +18,7 @@ import 'package:i_iwara/app/models/user.model.dart';
 import 'package:i_iwara/app/services/app_service.dart';
 import 'package:i_iwara/app/services/post_service.dart';
 import 'package:i_iwara/app/services/user_preference_service.dart';
+import 'package:i_iwara/app/ui/pages/author_profile/widgets/user_role_badge.dart';
 import 'package:i_iwara/app/ui/pages/author_profile/widgets/author_profile_skeleton_widget.dart';
 import 'package:i_iwara/app/ui/pages/author_profile/widgets/profile_image_model_tab_list_widget.dart';
 import 'package:i_iwara/app/ui/pages/author_profile/widgets/profile_post_tab_list_widget.dart';
@@ -855,6 +857,9 @@ class _AuthorProfilePageState extends State<AuthorProfilePage>
           child: LayoutBuilder(
             builder: (context, constraints) {
               final isNarrowScreen = constraints.maxWidth < 400;
+              // 头部各段（头像行 / 操作按钮 / 标签 / 简介 / 评论入口）之间
+              // 统一一个间距；段内元素之间统一 8。
+              final double sectionGap = isNarrowScreen ? 12 : 16;
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -1091,9 +1096,9 @@ class _AuthorProfilePageState extends State<AuthorProfilePage>
                     ],
                   ),
                   // 操作按钮：占满整行宽度，空间不足时自动换行
-                  SizedBox(height: isNarrowScreen ? 8 : 12),
+                  SizedBox(height: sectionGap),
                   Wrap(
-                    spacing: 10.0,
+                    spacing: 8.0,
                     runSpacing: 8.0,
                     alignment: WrapAlignment.start,
                     crossAxisAlignment: WrapCrossAlignment.center,
@@ -1150,137 +1155,75 @@ class _AuthorProfilePageState extends State<AuthorProfilePage>
                           user: profileController.author.value!,
                         );
                       }),
+                      // 打赏（创作者计划成员才有，本人不显示）
+                      Obx(
+                        () => DonateCreatorButton(
+                          user: profileController.author.value,
+                          iconOnly: true,
+                        ),
+                      ),
                     ],
                   ),
-                  SizedBox(height: isNarrowScreen ? 4 : 8),
-                  // 用户标签
+                  // 用户标签（没有就整段不占位）
                   Obx(() {
                     final user = profileController.author.value;
                     if (user == null) return const SizedBox.shrink();
-                    return Wrap(
-                      spacing: 4,
-                      runSpacing: 4,
-                      children: [
-                        // 高级会员标签
-                        if (user.premium)
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 6,
-                              vertical: 2,
-                            ),
-                            decoration: BoxDecoration(
-                              gradient: LinearGradient(
-                                colors: [
-                                  Colors.purple.shade300,
-                                  Colors.blue.shade300,
-                                  Colors.pink.shade300,
-                                ],
-                              ),
-                              borderRadius: BorderRadius.circular(4),
-                            ),
-                            child: Text(
-                              t.common.premium,
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 12,
-                              ),
-                            ),
+                    final tags = <Widget>[
+                      if (user.premium)
+                        ProfileTagChip(
+                          label: t.common.premium,
+                          color: Colors.purple,
+                          icon: Icons.workspace_premium_rounded,
+                          gradient: LinearGradient(
+                            colors: [
+                              Colors.purple.shade300,
+                              Colors.blue.shade300,
+                              Colors.pink.shade300,
+                            ],
                           ),
-                        // 角色标签（非普通用户）
-                        if (user.role != 'user')
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 6,
-                              vertical: 2,
-                            ),
-                            decoration: BoxDecoration(
-                              color: Colors.orange.shade300,
-                              borderRadius: BorderRadius.circular(4),
-                            ),
-                            child: Text(
-                              user.role.toUpperCase(),
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 12,
-                              ),
-                            ),
-                          ),
-                        // 朋友标签
-                        if (user.friend)
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 6,
-                              vertical: 2,
-                            ),
-                            decoration: BoxDecoration(
-                              color: Colors.pink.shade300,
-                              borderRadius: BorderRadius.circular(4),
-                            ),
-                            child: Text(
-                              t.common.friend,
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 12,
-                              ),
-                            ),
-                          ),
-                        // 粉丝标签
-                        if (user.followedBy)
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 6,
-                              vertical: 2,
-                            ),
-                            decoration: BoxDecoration(
-                              color: Colors.green.shade300,
-                              borderRadius: BorderRadius.circular(4),
-                            ),
-                            child: Text(
-                              t.common.follower,
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 12,
-                              ),
-                            ),
-                          ),
-                      ],
+                        ),
+                      if (user.role.isNotEmpty && user.role != 'user')
+                        UserRoleBadge(role: user.role),
+                      if (user.friend)
+                        ProfileTagChip(
+                          label: t.common.friend,
+                          color: Colors.pink.shade400,
+                          icon: Icons.favorite_rounded,
+                        ),
+                      if (user.followedBy)
+                        ProfileTagChip(
+                          label: t.common.follower,
+                          color: Colors.green.shade600,
+                          icon: Icons.person_add_alt_1_rounded,
+                        ),
+                    ];
+                    if (tags.isEmpty) return const SizedBox.shrink();
+                    return Padding(
+                      padding: EdgeInsets.only(top: sectionGap),
+                      child: Wrap(spacing: 8, runSpacing: 8, children: tags),
                     );
                   }),
-                  Wrap(
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    spacing: isNarrowScreen ? 4.0 : 8.0,
-                    runSpacing: isNarrowScreen ? 2.0 : 4.0,
-                    children: [
-                      // 个人简介
-                      Obx(() {
-                        return MediaDescriptionWidget(
-                          defaultMaxLines: 1,
-                          description:
-                              profileController.authorDescription.value,
-                          isDescriptionExpanded:
-                              profileController.isDescriptionExpanded,
-                        );
-                      }),
-                      SizedBox(
-                        height: isNarrowScreen ? 4 : 8,
-                        child: const SizedBox.shrink(),
-                      ),
-                      CommentEntryAreaButtonWidget(
-                        commentController: profileController.commentController,
-                        onClickButton: () {
-                          showCommentModal(context);
-                        },
-                      ),
-                      SizedBox(
-                        height: isNarrowScreen ? 4 : 8,
-                        child: const SizedBox.shrink(),
-                      ),
-                      SizedBox(
-                        height: MediaQuery.sizeOf(context).width >= 800
-                            ? computeBottomSafeInset(MediaQuery.of(context))
-                            : 0,
-                      ),
-                    ],
+                  SizedBox(height: sectionGap),
+                  // 个人简介
+                  Obx(() {
+                    return MediaDescriptionWidget(
+                      defaultMaxLines: 1,
+                      description: profileController.authorDescription.value,
+                      isDescriptionExpanded:
+                          profileController.isDescriptionExpanded,
+                    );
+                  }),
+                  SizedBox(height: sectionGap),
+                  CommentEntryAreaButtonWidget(
+                    commentController: profileController.commentController,
+                    onClickButton: () {
+                      showCommentModal(context);
+                    },
+                  ),
+                  SizedBox(
+                    height: MediaQuery.sizeOf(context).width >= 800
+                        ? computeBottomSafeInset(MediaQuery.of(context))
+                        : 0,
                   ),
                 ],
               );
