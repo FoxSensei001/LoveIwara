@@ -1,6 +1,5 @@
 import 'dart:io' show Process;
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
 import 'package:local_notifier/local_notifier.dart';
@@ -8,7 +7,6 @@ import 'package:i_iwara/app/routes/app_router.dart';
 import 'package:i_iwara/app/routes/app_routes.dart';
 import 'package:i_iwara/app/services/download_path_service.dart';
 import 'package:i_iwara/app/services/permission_service.dart';
-import 'package:i_iwara/app/ui/pages/download/download_task_list_page.dart';
 import 'package:i_iwara/utils/logger_utils.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 
@@ -351,47 +349,13 @@ class DownloadNotificationService extends GetxService {
     }
   }
 
-  /// 判断是否已经在下载列表页
-  bool isAlreadyOnDownloadPage() {
-    // 方法 1: 检查 GoRouter 的当前配置
-    try {
-      final config = appRouter.routerDelegate.currentConfiguration;
-      // 检查所有匹配的路由
-      for (final match in config.matches) {
-        if (match.matchedLocation == Routes.DOWNLOAD_TASK_LIST) {
-          return true;
-        }
-      }
-      if (config.uri.path == Routes.DOWNLOAD_TASK_LIST) {
-        return true;
-      }
-    } catch (_) {
-      // 忽略检查错误
-    }
-
-    // 方法 2: 检查 widget 树中是否有 DownloadTaskListPage
-    try {
-      final shellContext = shellNavigatorKey.currentContext;
-      if (shellContext != null) {
-        bool found = false;
-        void visitor(Element element) {
-          if (element.widget is DownloadTaskListPage) {
-            found = true;
-            return;
-          }
-          element.visitChildren(visitor);
-        }
-        shellContext.visitChildElements(visitor);
-        if (found) {
-          return true;
-        }
-      }
-    } catch (_) {
-      // 忽略检查错误
-    }
-
-    return false;
-  }
+  /// 用户此刻看着的是不是下载列表页。
+  ///
+  /// ⛔ 只认**最上面**那一页。此前是「导航栈里有下载列表页就算在」，还顺着
+  /// 元素树找了一遍：从下载列表点进视频播放之后，列表页压在下面、元素也还挂着，
+  /// 这时点「下载完成」的通知 / toast 会被判成「已经在了」，什么都不发生。
+  bool isAlreadyOnDownloadPage() =>
+      _currentLocation() == Routes.DOWNLOAD_TASK_LIST;
 
   String _currentLocation() {
     try {

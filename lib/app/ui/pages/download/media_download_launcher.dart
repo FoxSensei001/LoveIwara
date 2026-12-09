@@ -6,6 +6,7 @@ import 'package:i_iwara/app/models/download/download_task_ext_data.model.dart';
 import 'package:i_iwara/app/models/image.model.dart';
 import 'package:i_iwara/app/models/video.model.dart';
 import 'package:i_iwara/app/models/video_source.model.dart';
+import 'package:i_iwara/app/repositories/download_task_repository.dart';
 import 'package:i_iwara/app/services/app_service.dart';
 import 'package:i_iwara/app/services/config_service.dart';
 import 'package:i_iwara/app/services/download_path_service.dart';
@@ -151,6 +152,17 @@ Future<void> launchGalleryDownload(
     return;
   }
 
+  // 同一个图库只允许一条任务（库里有触发器兜底）。先查，别让用户选完分类、
+  // 挑完位置才被拒。
+  if (await DownloadService.to.hasAnyGalleryDownloadTask(resolved.id)) {
+    showAppToast(
+      t.download.errors.downloadTaskAlreadyExists,
+      type: AppToastType.info,
+    );
+    return;
+  }
+  if (!context.mounted) return;
+
   // 下载前选择分类（无分类时不弹框，直接用记住的默认值）。
   // 顺手算一份只读的「将保存到」预览段给确认框展示（不写首见名缓存）。
   final galleryPreview = Get.isRegistered<DownloadPathService>()
@@ -203,12 +215,12 @@ Future<void> launchGalleryDownload(
     );
     task.categoryId = categoryChoice.categoryId;
 
-    await DownloadService.to.addTask(task);
+    await DownloadService.to.addTask(task, silent: true);
     onTaskCreated?.call();
     await _showDownloadStartedToast(t, savePath: savePath);
   } catch (e) {
     LogUtils.e('添加图库下载任务失败', tag: 'MediaDownloadLauncher', error: e);
-    showAppToast(t.download.errors.downloadFailed, type: AppToastType.error);
+    showAppToast(_addTaskFailureMessage(t, e), type: AppToastType.error);
   }
 }
 
@@ -336,15 +348,23 @@ Future<void> _downloadVideoWithSource(
       source.name ?? 'unknown',
     );
 
-    if (duplicateCheck.hasSameVideoSameQuality ||
-        duplicateCheck.hasSameVideoDifferentQuality) {
+    // ⛔ 同一视频同一清晰度只允许一条任务（库里有触发器兜底）。此前这里弹框问
+    // 「是否继续下载」，点了继续必然被拒——直接说已存在，不给一个走不通的选项。
+    if (duplicateCheck.hasSameVideoSameQuality) {
+      showAppToast(
+        t.download.errors.downloadTaskAlreadyExists,
+        type: AppToastType.info,
+      );
+      return;
+    }
+
+    if (duplicateCheck.hasSameVideoDifferentQuality) {
       if (!context.mounted) {
         LogUtils.d('Context 已失效，取消下载操作', 'MediaDownloadLauncher');
         return;
       }
       final shouldContinue = await _confirmDuplicateTask(
         context,
-        hasSameQuality: duplicateCheck.hasSameVideoSameQuality,
         existingQualities: duplicateCheck.existingQualities,
       );
       if (!shouldContinue) return;
@@ -391,7 +411,7 @@ Future<void> _downloadVideoWithSource(
     );
     task.categoryId = categoryId;
 
-    await DownloadService.to.addTask(task);
+    await DownloadService.to.addTask(task, silent: true);
     onTaskCreated?.call();
 
     // 记住这次成功下载用的清晰度 + 分类，作为下次默认值。
@@ -415,39 +435,37 @@ Future<void> _downloadVideoWithSource(
     );
   } catch (e) {
     LogUtils.e('添加下载任务失败: $e', tag: 'MediaDownloadLauncher', error: e);
-    String message;
-    if (e.toString().contains(t.download.errors.downloadTaskAlreadyExists)) {
-      message = t.download.errors.downloadTaskAlreadyExists;
-    } else if (e.toString().contains(
-      t.download.errors.videoAlreadyDownloaded,
-    )) {
-      message = t.download.errors.videoAlreadyDownloaded;
-    } else {
-      message = t.download.errors.downloadFailed;
-    }
-    showAppToast(message, type: AppToastType.error);
+    showAppToast(_addTaskFailureMessage(t, e), type: AppToastType.error);
   }
+}
+
+/// 入队失败时给用户看的那一句。按异常类型认，不去比对文案。
+String _addTaskFailureMessage(slang.Translations t, Object error) {
+  if (error is DuplicateDownloadTaskException) {
+    return switch (error.type) {
+      DownloadTaskConflictType.media =>
+        t.download.errors.downloadTaskAlreadyExists,
+      DownloadTaskConflictType.savePath =>
+        t.download.errors.downloadTaskSavePathConflict,
+      DownloadTaskConflictType.id => t.download.errors.downloadFailed,
+    };
+  }
+  return t.download.errors.downloadFailed;
 }
 
 Future<bool> _confirmDuplicateTask(
   BuildContext context, {
-  required bool hasSameQuality,
   required List<String> existingQualities,
 }) async {
   if (!context.mounted) return false;
   final t = slang.Translations.of(context);
 
-  final String message;
-  if (hasSameQuality) {
-    message = t.download.alreadyDownloadedWithQuality;
-  } else {
-    final qualitiesText = existingQualities.isNotEmpty
-        ? existingQualities.join('、')
-        : t.download.otherQualities;
-    message = t.download.alreadyDownloadedWithQualities(
-      qualities: qualitiesText,
-    );
-  }
+  final qualitiesText = existingQualities.isNotEmpty
+      ? existingQualities.join('、')
+      : t.download.otherQualities;
+  final message = t.download.alreadyDownloadedWithQualities(
+    qualities: qualitiesText,
+  );
 
   // 走 showAppDialog 而不是裸 showDialog：液态档与出入场都供在那条路由上
   // （glass_style_guard_test 有零容忍闸门）。搬家之前那份用的是裸 showDialog，

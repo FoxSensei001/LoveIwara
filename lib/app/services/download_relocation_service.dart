@@ -430,6 +430,102 @@ class DownloadRelocationService extends GetxService {
     return parent.isEmpty ? name : p.join(parent, name);
   }
 
+  /// 一条布局最多保留几段（`作者/标题/文件` 是三段，留一段余量给自定义模板）。
+  static const _maxPreservedSegments = 4;
+
+  static bool _isSaneLayout(
+    String relative, {
+    int maxSegments = _maxPreservedSegments,
+  }) {
+    if (relative.isEmpty || p.isAbsolute(relative)) return false;
+    final parts = p.split(relative);
+    return parts.length <= maxSegments && !parts.contains('..');
+  }
+
+  /// 这批任务搬到新文件夹后各自要保留的相对路径（任务 id → 相对路径）。
+  /// 不在表里的按 [relativeLayoutOf] 的老规则放。
+  ///
+  /// ⛔ 为什么不能一律用 [relativeLayoutOf]：它对视频、图库只取最后一段名字，
+  /// 而文件名模板默认是 `作者/标题_清晰度`——搬一次家作者文件夹就全被拍平，
+  /// 不同作者的同名作品挤在一层被改名成 `(1)`，旧位置还剩一堆空的作者目录。
+  ///
+  /// 「相对谁」按三条认，前一条认上了就不看后面的：
+  /// 0. 源本来就在目标文件夹里（不管第几层）→ 原地不动。不然会被再套一层、
+  ///    或者从作者文件夹里被拎出来拍平。
+  /// 1. 源在某个已知下载根里 → 相对那个根（最深的那个）。
+  /// 2. 不在任何已知根里（典型：下载目录改过，旧目录已不在已知根里）→ 取这批
+  ///    里这类任务的公共上级目录当根。只有一条时没有「公共」可言，按老规则放。
+  /// 第 2 条是猜的，所以卡得紧：公共上级太浅（退到了盘符根 / 用户主目录之上）
+  /// 或者算出来的层数超过「作者/标题/文件」三段，都不采用。
+  Future<Map<String, String>> _preservedLayouts(
+    List<DownloadTask> tasks,
+    String destinationDir,
+  ) async {
+    final destination = canonicalStoragePath(p.normalize(destinationDir));
+    final roots = <String>[];
+    if (Get.isRegistered<DownloadPathService>()) {
+      try {
+        for (final root in await DownloadPathService.to.knownDownloadRoots()) {
+          roots.add(canonicalStoragePath(p.normalize(root)));
+        }
+      } catch (e) {
+        LogUtils.w('取不到已知下载根，按老规则排布: $e', _tag);
+      }
+    }
+
+    final layouts = <String, String>{};
+    final unrooted = <String, String>{};
+    for (final task in tasks) {
+      final source = canonicalStoragePath(p.normalize(task.savePath));
+      if (p.isWithin(destination, source)) {
+        layouts[task.id] = p.relative(source, from: destination);
+        continue;
+      }
+      String? base;
+      for (final root in roots) {
+        if (p.isWithin(root, source) &&
+            (base == null || root.length > base.length)) {
+          base = root;
+        }
+      }
+      if (base == null) {
+        unrooted[task.id] = source;
+        continue;
+      }
+      final relative = p.relative(source, from: base);
+      if (_isSaneLayout(relative)) layouts[task.id] = relative;
+    }
+
+    if (unrooted.length >= 2) {
+      List<String>? common;
+      for (final source in unrooted.values) {
+        final parts = p.split(p.dirname(source));
+        if (common == null) {
+          common = parts;
+          continue;
+        }
+        var shared = 0;
+        while (shared < common.length &&
+            shared < parts.length &&
+            common[shared] == parts[shared]) {
+          shared++;
+        }
+        common = common.sublist(0, shared);
+      }
+      // 根 + 至少两级目录才算一个像样的「旧下载目录」。
+      if (common != null && common.length >= 3) {
+        final base = p.joinAll(common);
+        for (final entry in unrooted.entries) {
+          final relative = p.relative(entry.value, from: base);
+          if (_isSaneLayout(relative, maxSegments: 3)) {
+            layouts[entry.key] = relative;
+          }
+        }
+      }
+    }
+    return layouts;
+  }
+
   Future<RelocationPlan> plan(
     Iterable<String> taskIds,
     String destinationDir,
@@ -440,9 +536,14 @@ class DownloadRelocationService extends GetxService {
     final reserved = <String>{};
     final cache = MissingDiagnosisCache();
 
+    final tasks = <DownloadTask>[];
     for (final id in taskIds) {
       final task = await _repository.getTaskById(id);
-      if (task == null) continue;
+      if (task != null) tasks.add(task);
+    }
+    final layouts = await _preservedLayouts(tasks, destination);
+
+    for (final task in tasks) {
       final source = p.normalize(task.savePath);
       final type = await FileSystemEntity.type(source, followLinks: false);
       final hasSource = type != FileSystemEntityType.notFound;
@@ -480,7 +581,7 @@ class DownloadRelocationService extends GetxService {
       }
       final desired = p.join(
         destination,
-        relativeLayoutOf(task, isDirectory: isDirectory),
+        layouts[task.id] ?? relativeLayoutOf(task, isDirectory: isDirectory),
       );
       if (p.equals(
         canonicalStoragePath(desired),
@@ -935,12 +1036,14 @@ class DownloadRelocationService extends GetxService {
       isDirectory,
     );
     final temp = '$destination$_tempSuffix';
-    final removedMediaPaths = isDirectory
-        ? MediaScanService.listFilesForRemoval(source)
-        : <String>[source];
 
     // 还没落盘的未完成任务：没东西可搬，只改保存位置。
-    if (!entry.hasSource) {
+    // ⛔ 「有没有落盘」看**此刻**的磁盘，不看规划时的快照：用户在确认页停留的
+    // 那一会儿，排队的任务可能已经开始下、落了半截文件。照快照只改路径的话，
+    // 旧位置那半截成了孤儿，续传到新路径又得从 0 开始。
+    if (!entry.hasSource &&
+        await FileSystemEntity.type(source, followLinks: false) ==
+            FileSystemEntityType.notFound) {
       _repository.relocateTaskPath(
         taskId: entry.task.id,
         oldPath: entry.task.savePath,
@@ -948,6 +1051,10 @@ class DownloadRelocationService extends GetxService {
       );
       return (destination: destination, leftover: false);
     }
+
+    final removedMediaPaths = isDirectory
+        ? MediaScanService.listFilesForRemoval(source)
+        : <String>[source];
 
     _repository.recordRelocation(
       taskId: entry.task.id,
@@ -1013,7 +1120,14 @@ class DownloadRelocationService extends GetxService {
           await File(source).delete();
         }
       } on FileSystemException catch (e) {
-        if (!isDirectory) {
+        if (!isDirectory &&
+            await FileSystemEntity.type(source, followLinks: false) ==
+                FileSystemEntityType.notFound) {
+          // ⛔ 删不掉是因为它已经不在了（被外部删走 / 同步盘挪走）。这时绝不能
+          // 走下面的「撤回」：那会把库改回一个不存在的路径，再把新位置这份
+          // 唯一完整的副本删掉。源既然没了，这一条就是搬成了。
+          LogUtils.w('原文件已不在，按搬运完成处理: $source ($e)', _tag);
+        } else if (!isDirectory) {
           // 单个文件删不掉（正在播放 / Windows 占用）就整条撤回：库改回旧路径，
           // 新复制的那份删掉。宁可这一条没搬，也不留两份。
           LogUtils.w('原文件被占用，撤回本条移动: $source ($e)', _tag);
@@ -1030,10 +1144,11 @@ class DownloadRelocationService extends GetxService {
           );
           await _deleteQuietly(destination);
           throw const _SourceLocked();
+        } else {
+          // 文件夹可能已删掉一部分，撤不回了：新位置那份是完整的，以它为准。
+          LogUtils.w('旧图库文件夹没删干净，以新位置为准: $source ($e)', _tag);
+          leftover = true;
         }
-        // 文件夹可能已删掉一部分，撤不回了：新位置那份是完整的，以它为准。
-        LogUtils.w('旧图库文件夹没删干净，以新位置为准: $source ($e)', _tag);
-        leftover = true;
       }
       _repository.clearRelocation(entry.task.id);
       unawaited(MediaScanService.scan([...removedMediaPaths, destination]));
@@ -1108,7 +1223,16 @@ class DownloadRelocationService extends GetxService {
     RelocationCancelToken? cancelToken,
   ) async {
     final reader = await source.open();
-    final writer = await File(destination).open(mode: FileMode.write);
+    // 目标打不开（没写权限 / 路径过长）时要把已经打开的读句柄关掉：下面的
+    // try/finally 还没进，不关的话源文件在 Windows 上会一直被占用到重启，
+    // 之后删除、移动都失败。
+    final RandomAccessFile writer;
+    try {
+      writer = await File(destination).open(mode: FileMode.write);
+    } catch (_) {
+      await reader.close();
+      rethrow;
+    }
     final buffer = Uint8List(_copyChunkSize);
     try {
       while (true) {
@@ -1315,12 +1439,20 @@ class DownloadRelocationService extends GetxService {
   Future<bool> relinkFromFolder(DownloadTask task, String folder) async {
     final isGallery = task.extData?.type == DownloadTaskExtDataType.gallery;
     final name = p.basename(task.savePath);
-    final candidates = <String>[
+    // 用户常常是把整个下载目录连同里面的作者文件夹一起挪走，再来选新的根：
+    // 这时文件在 `folder/作者/名字`，所以原路径的末尾几段也都试一遍。每个候选
+    // 都要过 [relinkTo] 的核对（视频比大小、图库比内容），多试不会认错。
+    final segments = p.split(p.normalize(task.savePath));
+    final candidates = <String>{
       p.join(folder, name),
       if (!isGallery)
         p.join(folder, relativeLayoutOf(task, isDirectory: false)),
+      for (var keep = 2;
+          keep <= _maxPreservedSegments && keep < segments.length;
+          keep++)
+        p.joinAll([folder, ...segments.sublist(segments.length - keep)]),
       if (isGallery) folder,
-    ];
+    };
     for (final candidate in candidates) {
       if (await relinkTo(task, candidate)) return true;
     }

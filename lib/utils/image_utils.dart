@@ -117,7 +117,8 @@ class ImageUtils {
       // 单图保存沿用记住的「下载到分类」默认值
       task.categoryId = DownloadService.to.stickyDownloadCategoryId;
 
-      await DownloadService.to.addTask(task);
+      // 失败提示由下面的 catch 统一给，不让服务再弹一条。
+      await DownloadService.to.addTask(task, silent: true);
 
       showAppToast(
         slang.t.download.downloading,

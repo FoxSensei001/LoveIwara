@@ -451,12 +451,13 @@ Future<bool> runDownloadAction(
       }
       return true;
     case DownloadAction.pause:
-      for (final t in tasks) {
-        if (t.status == DownloadStatus.pending ||
-            t.status == DownloadStatus.downloading) {
-          await service.pauseTask(t.id);
-        }
-      }
+      // 一批一起暂停时按住队列，否则排队的会被挨个启动再取消。
+      await service.pauseTasks([
+        for (final t in tasks)
+          if (t.status == DownloadStatus.pending ||
+              t.status == DownloadStatus.downloading)
+            t.id,
+      ]);
       return true;
     case DownloadAction.resume:
       for (final t in tasks) {

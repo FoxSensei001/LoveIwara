@@ -180,7 +180,11 @@ class DownloadService extends GetxService {
     return defaultConcurrentDownloads;
   }
 
-  final dio = Dio()..options.persistentConnection = false;
+  final dio = Dio()
+    ..options.persistentConnection = false
+    // 不设的话建连只受系统 TCP 超时管（最长可到两分钟），这期间任务干挂在
+    // 「下载中」、白占一个并发位。
+    ..options.connectTimeout = const Duration(seconds: 30);
 
   DownloadTaskRepository get repository => _repository;
 
@@ -360,6 +364,24 @@ class DownloadService extends GetxService {
 
   // 队列处理锁，防止并发调用 _processQueue 导致超过最大并发数
   bool _isProcessingQueue = false;
+
+  // 批量操作（全部暂停 / 批量删除）期间按住队列，见 [_withQueueHeld]。
+  int _queueHoldDepth = 0;
+
+  /// 批量暂停 / 批量删除期间不许队列往前走，做完再统一推进一次。
+  ///
+  /// ⛔ 不按住的话：每暂停（删掉）一条正在下的任务就空出一个并发位，队列立刻把
+  /// 下一条排队任务启动起来——而它正是这一批里马上要被暂停（删掉）的。于是排队的
+  /// 任务被挨个启动、发出请求、再取消，排了 30 条就白发 30 次请求。
+  Future<T> _withQueueHeld<T>(Future<T> Function() body) async {
+    _queueHoldDepth++;
+    try {
+      return await body();
+    } finally {
+      _queueHoldDepth--;
+      if (_queueHoldDepth == 0) _processQueue();
+    }
+  }
 
   // 正在处理中的任务ID集合（用于 loading 状态）
   final _processingTaskIds = <String>{}.obs;
@@ -626,7 +648,12 @@ class DownloadService extends GetxService {
   }
 
   // 添加任务
-  Future<void> addTask(DownloadTask task) async {
+  ///
+  /// [silent] 为 true 时这里不弹任何提示，重复冲突按原类型
+  /// （[DuplicateDownloadTaskException]）抛给调用方——调用方自己有提示 / 汇总时
+  /// 用它，否则同一次失败会弹两条（这里一条、调用方 catch 里又一条），批量
+  /// 下载则是每条失败各刷一条。
+  Future<void> addTask(DownloadTask task, {bool silent = false}) async {
     LogUtils.d('添加任务: ${task.id}', 'DownloadService');
 
     final requestedSavePath = CommonUtils.formatSavePathUriByPath(
@@ -672,6 +699,7 @@ class DownloadService extends GetxService {
       LogUtils.i('添加下载任务: ${task.fileName}', 'DownloadService');
       _processQueue();
     } on DuplicateDownloadTaskException catch (e) {
+      if (silent) rethrow;
       final message = switch (e.type) {
         DownloadTaskConflictType.media =>
           slang.t.download.errors.downloadTaskAlreadyExists,
@@ -686,12 +714,14 @@ class DownloadService extends GetxService {
       throw Exception(message);
     } catch (e) {
       LogUtils.e('添加下载任务失败', tag: 'DownloadService', error: e);
-      _showMessage(
-        slang.t.download.errors.downloadFailedForMessage(
-          errorInfo: _getErrorMessage(e),
-        ),
-        Colors.red,
-      );
+      if (!silent) {
+        _showMessage(
+          slang.t.download.errors.downloadFailedForMessage(
+            errorInfo: _getErrorMessage(e),
+          ),
+          Colors.red,
+        );
+      }
       rethrow;
     }
   }
@@ -762,6 +792,15 @@ class DownloadService extends GetxService {
           await _repository.getTaskById(taskId);
       if (task == null) {
         LogUtils.d('任务不存在: $taskId', 'DownloadService');
+        return;
+      }
+
+      // ⛔ 只有「下载中 / 等待中」才谈得上暂停。「全部暂停」是逐条做的，轮到某一条
+      // 时它可能刚好下完：不挡住的话，这里会把一条**已完成**的任务从库里读出来
+      // 改成暂停，文件明明是完整的，记录却回到了活跃区。
+      if (task.status != DownloadStatus.downloading &&
+          task.status != DownloadStatus.pending) {
+        LogUtils.d('任务不在下载 / 等待中，无需暂停: $taskId (${task.status.name})', 'DownloadService');
         return;
       }
 
@@ -894,9 +933,17 @@ class DownloadService extends GetxService {
     } catch (e) {
       LogUtils.w('全部暂停时获取待暂停任务失败: $e', 'DownloadService');
     }
-    for (final id in ids) {
-      await pauseTask(id);
-    }
+    await pauseTasks(ids);
+  }
+
+  /// 暂停一批任务。期间按住队列，排队的任务不会被挨个启动再取消。
+  Future<void> pauseTasks(Iterable<String> taskIds) {
+    final ids = taskIds.toList();
+    return _withQueueHeld(() async {
+      for (final id in ids) {
+        await pauseTask(id);
+      }
+    });
   }
 
   /// 全部开始：恢复所有「已暂停」的任务
@@ -1322,6 +1369,9 @@ class DownloadService extends GetxService {
       return true;
     } finally {
       _processingTaskIds.remove(taskId);
+      // 删掉的若是正在下载的那条，它占的并发位空出来了，让排队的接上
+      // （批量删除期间队列被按住，这里是空操作，由批量入口统一推进）。
+      _processQueue();
     }
   }
 
@@ -1331,14 +1381,16 @@ class DownloadService extends GetxService {
     bool ignoreFileDeleteError = false,
   }) async {
     final removed = <String>[];
-    for (final taskId in taskIds) {
-      final ok = await deleteTask(
-        taskId,
-        ignoreFileDeleteError: ignoreFileDeleteError,
-        notify: false,
-      );
-      if (ok) removed.add(taskId);
-    }
+    await _withQueueHeld(() async {
+      for (final taskId in taskIds) {
+        final ok = await deleteTask(
+          taskId,
+          ignoreFileDeleteError: ignoreFileDeleteError,
+          notify: false,
+        );
+        if (ok) removed.add(taskId);
+      }
+    });
     // 统一从内存真源移除一次，列表相应的行随之消失（滚动位置不受影响）。
     if (removed.isNotEmpty) {
       store.removeAll(removed);
@@ -1373,33 +1425,35 @@ class DownloadService extends GetxService {
     final skippedIds = <String>[];
 
     onProgress?.call(0, total);
-    for (var i = 0; i < tasks.length; i++) {
-      bool ok;
-      try {
-        ok = await deleteTask(
-          tasks[i].id,
-          ignoreFileDeleteError: ignoreFileDeleteError,
-          silent: true,
-          notify: false,
-          deleteFiles: deleteFiles,
-        );
-      } catch (e) {
-        ok = false;
-        LogUtils.e(
-          '按日期批量删除单个任务失败: ${tasks[i].id}',
-          tag: 'DownloadService',
-          error: e,
-        );
+    await _withQueueHeld(() async {
+      for (var i = 0; i < tasks.length; i++) {
+        bool ok;
+        try {
+          ok = await deleteTask(
+            tasks[i].id,
+            ignoreFileDeleteError: ignoreFileDeleteError,
+            silent: true,
+            notify: false,
+            deleteFiles: deleteFiles,
+          );
+        } catch (e) {
+          ok = false;
+          LogUtils.e(
+            '按日期批量删除单个任务失败: ${tasks[i].id}',
+            tag: 'DownloadService',
+            error: e,
+          );
+        }
+        if (ok) {
+          deleted++;
+          removedIds.add(tasks[i].id);
+        } else {
+          skipped++;
+          skippedIds.add(tasks[i].id);
+        }
+        onProgress?.call(i + 1, total);
       }
-      if (ok) {
-        deleted++;
-        removedIds.add(tasks[i].id);
-      } else {
-        skipped++;
-        skippedIds.add(tasks[i].id);
-      }
-      onProgress?.call(i + 1, total);
-    }
+    });
 
     // 统一从内存真源移除一次。只移除真正删掉的那些——被占用而跳过的任务记录仍在
     // 库里，把它们一并移出内存会让这些行凭空消失，直到下次启动才回来。
@@ -1434,15 +1488,16 @@ class DownloadService extends GetxService {
 
   // 处理下载队列
   void _processQueue() async {
-    // 防止并发调用导致超过最大并发数
-    if (_isProcessingQueue) {
+    // 防止并发调用导致超过最大并发数；批量操作按住队列期间也不往前走。
+    if (_isProcessingQueue || _queueHoldDepth > 0) {
       return;
     }
     _isProcessingQueue = true;
 
     try {
       // 使用 while 循环持续处理队列，直到达到并发上限或队列为空
-      while (_activeDownloads.length < maxConcurrentDownloads &&
+      while (_queueHoldDepth == 0 &&
+          _activeDownloads.length < maxConcurrentDownloads &&
           _downloadQueue.isNotEmpty) {
         // 先「同步」从队首取出并移除任务 id，再去 await 查库。
         // 关键：不能「读队首 -> await -> removeAt(0)」，因为 await 期间用户
@@ -1485,15 +1540,55 @@ class DownloadService extends GetxService {
     CancelToken cancelToken,
   ) async {
     // CancelToken 已在 _processQueue 中创建并添加到 _activeDownloads
-
-    // 如果是图库下载
-    if (task.extData?.type == DownloadTaskExtDataType.gallery) {
-      await _startGalleryDownload(task, cancelToken);
-      return;
+    try {
+      if (task.extData?.type == DownloadTaskExtDataType.gallery) {
+        await _startGalleryDownload(task, cancelToken);
+      } else {
+        await _runFileDownload(task, cancelToken);
+      }
+    } catch (e, s) {
+      // 各条失败路径都在里面自己收尾；能漏到这里的只有收尾本身又抛了（写库失败
+      // 之类）。不兜的话这条任务会永远挂在「下载中」，并发位也回不来。
+      LogUtils.e(
+        '下载流程异常退出: ${task.id}',
+        tag: 'DownloadService',
+        error: e,
+        stackTrace: s,
+      );
+      if (!cancelToken.isCancelled &&
+          task.status == DownloadStatus.downloading) {
+        task.status = DownloadStatus.failed;
+        _recordFailure(task, e);
+        try {
+          await _updateTaskStatus(task);
+        } catch (_) {
+          _activeTasks.remove(task.id);
+          _publishTask(task, 'crashed');
+        }
+      }
+    } finally {
+      // ⛔ 这一轮不管怎么结束（下完 / 失败 / 被取消），都要交还并发位、让排队的
+      // 接上。此前图库下载走的是提前 return，整条路径上没有一处推进队列：三个
+      // 图库下完之后，后面排队的会一直停在「等待中」。收在这里，以后新增的
+      // 结束路径不会再漏。
+      // 只交还**自己**这一轮的令牌：暂停后很快又继续时，位置上已是新一轮的。
+      if (identical(_activeDownloads[task.id], cancelToken)) {
+        _activeDownloads.remove(task.id);
+      }
+      _processQueue();
     }
+  }
 
+  /// 单文件（视频 / 单图）下载：断点续传 + 有限次重试。
+  Future<void> _runFileDownload(
+    DownloadTask task,
+    CancelToken cancelToken,
+  ) async {
     RandomAccessFile? raf;
     StreamSubscription? subscription;
+    // 正在进行的那一次写盘。取消时必须等它落定再关文件：dart:io 在有异步操作
+    // 未完成时 close() 直接报错且**不关**句柄，见 [_releaseResources]。
+    Future<void>? pendingWrite;
     int retryCount = 0;
     const maxRetries = 3;
     const retryDelay = Duration(seconds: 3);
@@ -1501,13 +1596,21 @@ class DownloadService extends GetxService {
     // 取消处理只注册一次。绝不能放进重试循环：否则每轮重试都会注册一个
     // whenCancel 回调，取消时会触发 N 次清理与状态写入，造成状态抖动。
     // 闭包按引用捕获 raf/subscription，取消触发时读到的是最新一轮的值。
+    // 当前这一轮数据流的完成信号。取消时由 whenCancel 兜底完成它，见下。
+    Completer<void>? streamCompleter;
     bool cancelHandled = false;
     cancelToken.whenCancel.then((_) {
       if (cancelHandled) return;
       cancelHandled = true;
       final cleanup = () async {
         LogUtils.i('下载已取消: ${task.fileName}', 'DownloadService');
-        await _cleanupDownload(task, raf, subscription);
+        await _cleanupDownload(
+          task,
+          raf,
+          subscription,
+          cancelToken: cancelToken,
+          pendingWrite: pendingWrite,
+        );
         // 取消即视为暂停。pauseTask 可能已先把状态写成 paused，这里幂等确保一次；
         // 但若调用方已将其置为 completed/failed 等终态，则不覆盖。
         if (task.status != DownloadStatus.completed &&
@@ -1517,10 +1620,24 @@ class DownloadService extends GetxService {
         }
       }();
       _cancelCleanupFutures[task.id] = cleanup;
+      // 订阅在清理里被取消后，数据流不一定还会把「已取消」这个错误送出来；
+      // 不兜底的话，下载循环会永远停在等数据流结束的那一行。
+      cleanup.whenComplete(() {
+        final pending = streamCompleter;
+        if (pending != null && !pending.isCompleted) {
+          pending.completeError(StateError('download cancelled'));
+        }
+      });
       cleanup.whenComplete(() => _cancelCleanupFutures.remove(task.id));
     });
 
     while (retryCount < maxRetries) {
+      // ⛔ 每一轮开头先看有没有被取消。重试之间要等 3 秒，这期间任务可能已被
+      // 暂停或删除——不看的话，醒来第一步就是把状态写成「下载中」并发布：被删的
+      // 任务会在列表里重新冒出来（库里已经没有它，点继续就永远停在等待中），
+      // 被暂停后又继续的任务则会被旧的这一轮改回暂停。取消后的状态统一由上面的
+      // whenCancel 写，这里只管退出。
+      if (cancelToken.isCancelled) return;
       try {
         LogUtils.i(
           '开始下载任务: ${task.fileName} (重试次数: $retryCount)',
@@ -1542,6 +1659,24 @@ class DownloadService extends GetxService {
             );
             task.downloadedBytes = 0;
             await file.delete();
+          } else if (task.totalBytes > 0 && fileSize == task.totalBytes) {
+            // 文件已经是完整的（写完最后一块的那一刻被暂停 / 进程被杀，状态没来得
+            // 及改）。再发 `Range: bytes=<总大小>-` 只会拿到 416，被当成死链反复
+            // 刷新后失败，只能删掉重下——直接按完成收尾。
+            LogUtils.i('本地文件已完整，直接标记完成: ${task.fileName}', 'DownloadService');
+            await _cleanupDownload(
+              task,
+              raf,
+              subscription,
+              cancelToken: cancelToken,
+            );
+            task.status = DownloadStatus.completed;
+            task.downloadedBytes = task.totalBytes;
+            task.error = null;
+            task.errorType = null;
+            task.completedAt = DateTime.now();
+            await _updateTaskStatus(task);
+            return;
           } else {
             // 以磁盘实际大小为准续传（含 fileSize 大于/小于记录两种情况）
             task.downloadedBytes = fileSize;
@@ -1582,13 +1717,9 @@ class DownloadService extends GetxService {
             }
           }
         } catch (e) {
-          // 如果是取消操作，直接返回
-          if (e is DioException && e.type == DioExceptionType.cancel) {
-            // 取消操作，更新状态
-            task.status = DownloadStatus.paused; // [更新内存状态]
-            await _updateTaskStatus(task); // [更新持久化信息]
-            return;
-          }
+          // 取消：状态由 whenCancel 统一写，这里只管退出（自己再写一遍的话，
+          // 被删除的任务会被重新发布进列表）。
+          if (cancelToken.isCancelled) return;
           LogUtils.w('Range请求获取文件大小失败: $e', 'DownloadService');
         }
 
@@ -1625,9 +1756,11 @@ class DownloadService extends GetxService {
         if (task.extData?.type == DownloadTaskExtDataType.video) {
           if (!contentType.toLowerCase().startsWith('video')) {
             LogUtils.w('下载响应类型异常: $contentType', 'DownloadService');
-            throw FileSystemException(
+            // 这是服务端给了一张错误页 / 挑战页，不是本地文件出了问题：归到
+            // 「服务端拒绝」，重试时会强制重新索取下载地址。
+            throw NetworkException(
               message: 'Request Response Type Error: $contentType',
-              type: FileErrorType.ioError,
+              type: NetworkErrorType.serverError,
             );
           }
         }
@@ -1686,7 +1819,8 @@ class DownloadService extends GetxService {
           _repository.updateTask(task); // 每隔1秒 [更新一次持久化信息]
         });
 
-        final completer = Completer();
+        final completer = Completer<void>();
+        streamCompleter = completer;
 
         // 数据流处理
         subscription = response.data.stream.listen(
@@ -1698,9 +1832,12 @@ class DownloadService extends GetxService {
                 // 同时避免 writeFromSync 同步写大块时卡住 UI 线程（Windows 上
                 // 杀毒实时扫描会让同步写偶发阻塞数秒）。
                 subscription?.pause();
+                final write = localRaf.writeFrom(chunk);
+                pendingWrite = write;
                 try {
-                  await localRaf.writeFrom(chunk);
+                  await write;
                 } finally {
+                  if (identical(pendingWrite, write)) pendingWrite = null;
                   subscription?.resume();
                 }
                 // chunk.length 在该 stream 中被推断为 num，需显式转 int
@@ -1719,12 +1856,20 @@ class DownloadService extends GetxService {
               // downloading 状态、raf 与 _taskTimers 泄漏。
               await _releaseResources(task, raf, subscription);
               if (!completer.isCompleted) {
+                // 包一层换文案，但**死因分类要带过去**：一律写成 ioError 的话，
+                // 磁盘满了会被归成「文件被占用」，还要白白重试三次。
                 completer.completeError(
                   FileSystemException(
                     message: slang.t.download.errors.writeFileFailedForMessage(
                       errorInfo: '$e',
                     ),
-                    type: FileErrorType.ioError,
+                    type: switch (classifyError(e)) {
+                      DownloadErrorType.diskFull =>
+                        FileErrorType.insufficientSpace,
+                      DownloadErrorType.permission =>
+                        FileErrorType.accessDenied,
+                      _ => FileErrorType.ioError,
+                    },
                   ),
                 );
               }
@@ -1744,24 +1889,33 @@ class DownloadService extends GetxService {
                   ? await localRaf.length()
                   : await file.length();
               if (task.totalBytes > 0 && finalSize != task.totalBytes) {
-                final integrityError = FileSystemException(
+                // 字节没收全是传输中断，不是本地文件的问题：归到网络类，重试时按
+                // 磁盘上已有的字节续传。
+                final integrityError = NetworkException(
                   message: '文件大小不匹配，预期: ${task.totalBytes}，实际: $finalSize',
-                  type: FileErrorType.ioError,
+                  type: NetworkErrorType.noNetwork,
                 );
 
                 // 先释放资源，再把错误交给外层处理（重试或失败）
                 await _releaseResources(task, raf, subscription);
-                completer.completeError(integrityError);
+                if (!completer.isCompleted) {
+                  completer.completeError(integrityError);
+                }
                 return; // 必须 return，避免继续走“成功完成”的逻辑
               }
             } catch (e) {
               await _releaseResources(task, raf, subscription);
-              completer.completeError(e);
+              if (!completer.isCompleted) completer.completeError(e);
               return;
             }
 
             // 正常完成路径
-            await _cleanupDownload(task, raf, subscription);
+            await _cleanupDownload(
+              task,
+              raf,
+              subscription,
+              cancelToken: cancelToken,
+            );
             task.status = DownloadStatus.completed;
             // 若服务端未提供大小（totalBytes==0，无法做完整性校验），以磁盘
             // 实际写入大小作为最终大小，避免把 downloadedBytes/totalBytes 错误
@@ -1778,83 +1932,43 @@ class DownloadService extends GetxService {
             }
             task.completedAt = DateTime.now();
             await _updateTaskStatus(task);
-            completer.complete();
-            _processQueue();
+            if (!completer.isCompleted) completer.complete();
           },
           onError: (error) async {
-            // 取消（pause/delete）会让 stream 抛出 DioException(cancel)。
-            // 取消的状态写入统一交给上面的 whenCancel 路径处理，这里绝不能把
-            // 取消当成 failed 写库——否则会与 whenCancel 写 paused 形成竞态，
-            // 最终状态不确定（“取消后却显示失败”）。
-            if (error is DioException &&
-                error.type == DioExceptionType.cancel) {
-              await _releaseResources(task, raf, subscription);
-              if (!completer.isCompleted) {
-                completer.completeError(error);
-              }
-              return;
+            // ⛔ 这里只放资源、把错误交给下面的重试逻辑，**不写状态、不计次数**。
+            // 此前它在这里就把任务写成失败并弹出「下载失败」，而外层随后照常重试
+            // ——网络抖一下，用户先收到失败的 toast 和系统通知，3 秒后任务又自己
+            // 接着下。重试计数也在这里和外层各加了一次，实际少重试一轮。
+            // 取消（pause/delete）同理：状态统一由 whenCancel 写。
+            if (!cancelToken.isCancelled) {
+              LogUtils.w('下载数据流出错: $error', 'DownloadService');
             }
-            LogUtils.e('下载出错: $error', tag: 'DownloadService', error: error);
             try {
               await _releaseResources(task, raf, subscription);
-
-              // 如果是连接中断错误，尝试重试
-              if (error is HttpException &&
-                  error.message.contains('Connection closed')) {
-                if (retryCount < maxRetries - 1) {
-                  retryCount++;
-                  await Future.delayed(retryDelay);
-                  completer.completeError(error); // 通过completer传递错误
-                  return;
-                }
-              }
-
-              task.status = DownloadStatus.failed;
-              _recordFailure(task, error);
-              await _updateTaskStatus(task);
-              completer.completeError(error);
-            } catch (e) {
-              LogUtils.e('处理下载错误时发生异常: $e', tag: 'DownloadService', error: e);
-              task.status = DownloadStatus.failed;
-              _recordFailure(task, e);
-              await _updateTaskStatus(task);
-              completer.completeError(e);
             } finally {
-              _processQueue();
+              if (!completer.isCompleted) completer.completeError(error);
             }
           },
           cancelOnError: true,
         );
 
-        try {
-          await completer.future;
-          break; // 下载成功，跳出重试循环
-        } catch (e) {
-          // 如果是取消操作，completer.future会抛出DioException(cancel)
-          // 但我们已经在whenCancel中处理了取消操作，这里直接返回
-          if (e is DioException && e.type == DioExceptionType.cancel) {
-            return;
-          }
-
-          // 如果是最后一次重试或不是连接中断错误，则抛出错误
-          if (retryCount >= maxRetries - 1 ||
-              !(e is HttpException &&
-                  e.message.contains('Connection closed'))) {
-            rethrow;
-          }
-
-          // 否则继续重试
-          retryCount++;
-          await Future.delayed(retryDelay);
-          continue;
-        }
+        await completer.future;
+        break; // 下载成功，跳出重试循环
       } catch (e) {
+        // 被取消（暂停 / 删除）：状态由 whenCancel 写，不重试、不记失败。
+        if (cancelToken.isCancelled) return;
+
         // 针对网络类错误做一点「智能重试」：
         // 1) 链接已死（403 签名失效、404/410 资源换了地址）：视频任务必须强制
         //    向 API 重新索取一份下载地址再重试。这类失败重试同一个 URL 永远是
         //    同样的错——判定统一走 [isDeadLinkErrorType]，不要再按状态码零散判断。
         // 2) 连接中断: 尝试像 resumeTask 一样刷新下载链接后再重试一次。
-        final isDeadLinkError = isDeadLinkErrorType(classifyError(e));
+        final errorType = classifyError(e);
+        final isDeadLinkError = isDeadLinkErrorType(errorType);
+        // 磁盘满 / 没权限：隔 3 秒再试结果不会变，直接收尾，别白等两轮。
+        final isUnrecoverable =
+            errorType == DownloadErrorType.diskFull ||
+            errorType == DownloadErrorType.permission;
         final isConnectionClosedError =
             e is HttpException && e.message.contains('Connection closed');
         final isVideoTask = task.extData?.type == DownloadTaskExtDataType.video;
@@ -1869,10 +1983,12 @@ class DownloadService extends GetxService {
               // 「还没过期」的判断会把任务永远钉死在同一个死链上。
               force: isDeadLinkError,
             );
+            // 索取新地址要联网几秒，这期间可能已被暂停 / 删除。
+            if (cancelToken.isCancelled) return;
             if (refreshResult.isSuccess) {
               LogUtils.w(
                 isDeadLinkError
-                    ? '检测到链接失效(${classifyError(e).name})，已强制刷新视频下载链接，准备重试: ${task.id}'
+                    ? '检测到链接失效(${errorType.name})，已强制刷新视频下载链接，准备重试: ${task.id}'
                     : '检测到连接中断，已刷新视频下载链接，准备重试: ${task.id}',
                 'DownloadService',
               );
@@ -1889,11 +2005,15 @@ class DownloadService extends GetxService {
                 'DownloadService',
               );
               _showMessage(refreshResult.message, Colors.red);
-              await _cleanupDownload(task, raf, subscription);
+              await _cleanupDownload(
+                task,
+                raf,
+                subscription,
+                cancelToken: cancelToken,
+              );
               task.status = DownloadStatus.failed;
               _recordRefreshFailure(task, refreshResult);
               await _updateTaskStatus(task);
-              _processQueue();
               return;
             }
           } catch (refreshError) {
@@ -1904,7 +2024,9 @@ class DownloadService extends GetxService {
           }
         }
 
-        if (retryCount >= maxRetries - 1) {
+        if (cancelToken.isCancelled) return;
+
+        if (retryCount >= maxRetries - 1 || isUnrecoverable) {
           if (e is DioException) {
             final errorMsg = _getErrorMessage(e);
             LogUtils.e('下载失败: $errorMsg', tag: 'DownloadService', error: e);
@@ -1915,6 +2037,9 @@ class DownloadService extends GetxService {
             );
             LogUtils.e(errorMsg, tag: 'DownloadService', error: e);
             _showMessage(errorMsg, Colors.red);
+          } else if (e is NetworkException) {
+            LogUtils.e('下载失败: ${e.message}', tag: 'DownloadService', error: e);
+            _showMessage(_getErrorMessage(e), Colors.red);
           } else {
             final errorMsg = slang.t.download.errors.unknownError(
               errorInfo: e.toString(),
@@ -1923,11 +2048,15 @@ class DownloadService extends GetxService {
             _showMessage(errorMsg, Colors.red);
           }
 
-          await _cleanupDownload(task, raf, subscription);
+          await _cleanupDownload(
+            task,
+            raf,
+            subscription,
+            cancelToken: cancelToken,
+          );
           task.status = DownloadStatus.failed;
           _recordFailure(task, e);
           await _updateTaskStatus(task);
-          _processQueue();
           return;
         }
 
@@ -1937,21 +2066,31 @@ class DownloadService extends GetxService {
         continue;
       }
     }
-
-    // 确保在任务结束时（无论成功还是失败）都会检查队列
-    if (_activeDownloads.length < maxConcurrentDownloads &&
-        _downloadQueue.isNotEmpty) {
-      _processQueue();
-    }
+    // 交还并发位、推进队列统一在 [_startRealDownload] 的 finally 里做。
   }
 
   // 释放资源（不移除 activeDownloads）
+  ///
+  /// [pendingWrite] 是调用那一刻还没落定的写盘。⛔ 必须先等它：`RandomAccessFile`
+  /// 同一时刻只允许一个异步操作，写到一半时调 `close()` 会直接报
+  /// 「An async operation is currently pending」并且**不关**句柄——那个句柄要等
+  /// 垃圾回收才释放，Windows 上表现为暂停后马上删除 / 移动报「文件被占用」。
+  /// 取消是从外面打进来的，正好落在写盘中间的概率不低。
   Future<void> _releaseResources(
     DownloadTask task,
     RandomAccessFile? raf,
-    StreamSubscription? subscription,
-  ) async {
+    StreamSubscription? subscription, {
+    Future<void>? pendingWrite,
+  }) async {
     await subscription?.cancel();
+
+    if (pendingWrite != null) {
+      try {
+        await pendingWrite;
+      } catch (_) {
+        // 写失败由数据回调自己上报，这里只是等它结束。
+      }
+    }
 
     if (raf != null) {
       try {
@@ -1971,11 +2110,21 @@ class DownloadService extends GetxService {
   Future<void> _cleanupDownload(
     DownloadTask task,
     RandomAccessFile? raf,
-    StreamSubscription? subscription,
-  ) async {
-    await _releaseResources(task, raf, subscription);
+    StreamSubscription? subscription, {
+    required CancelToken cancelToken,
+    Future<void>? pendingWrite,
+  }) async {
+    await _releaseResources(
+      task,
+      raf,
+      subscription,
+      pendingWrite: pendingWrite,
+    );
 
-    _activeDownloads.remove(task.id);
+    // 只交还自己这一轮的令牌：暂停后很快又继续时，位置上已是新一轮的。
+    if (identical(_activeDownloads[task.id], cancelToken)) {
+      _activeDownloads.remove(task.id);
+    }
 
     // 清理进度节流记录
     _lastNotifyTime.remove(task.id);
@@ -2206,6 +2355,8 @@ class DownloadService extends GetxService {
     } else if (error is SocketException) {
       return slang.t.download.errors.connectionFailed;
     } else if (error is HttpException) {
+      return error.message;
+    } else if (error is NetworkException) {
       return error.message;
     }
     return error.toString();
@@ -2854,6 +3005,13 @@ class DownloadService extends GetxService {
         unawaited(MediaScanService.scan([task.savePath]));
       }
 
+      // 这一轮到此已经收尾：先交还并发位、让排队的接上，别让下面那 1 秒
+      // （只是为了让界面把最后的进度画完）白占着位置。
+      if (identical(_activeDownloads[task.id], cancelToken)) {
+        _activeDownloads.remove(task.id);
+      }
+      _processQueue();
+
       // 等待一段时间后清理进度状态
       await Future.delayed(const Duration(seconds: 1));
       _galleryDownloadProgress.remove(task.id);
@@ -2913,6 +3071,10 @@ class DownloadService extends GetxService {
           responseType: ResponseType.stream,
           followRedirects: true,
           headers: {'Accept': '*/*'}, // 接受所有类型的响应
+          // ⛔ 不设超时的话，连接半死（没数据也没断开）时这张图永远读不完，
+          // 整个图库卡在「下载中」、白占一个并发位。
+          sendTimeout: const Duration(seconds: 30),
+          receiveTimeout: const Duration(seconds: 30),
         ),
       );
 

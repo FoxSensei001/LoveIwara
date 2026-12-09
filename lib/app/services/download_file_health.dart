@@ -229,7 +229,10 @@ class DownloadFileHealth extends GetxService {
         return;
       }
       absorbFullScan(found);
-      await refreshOutside();
+      // 全量扫描要逐条 stat、耗时不短，[found] 是它开始那一刻的样子：这期间被
+      // 删掉 / 重新定位的记录会被它整体盖回失效集合里。按库里的最新状况再核
+      // 一遍刚收下的这几条（顺带重算目录外的那一组）。
+      await recheckKnown();
     } catch (e, s) {
       _fullScanStarted = false;
       LogUtils.e('全量检查下载文件失败', tag: _tag, error: e, stackTrace: s);

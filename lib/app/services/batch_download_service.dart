@@ -5,6 +5,7 @@ import 'package:i_iwara/app/models/download/download_task_ext_data.model.dart';
 import 'package:i_iwara/app/models/video.model.dart';
 import 'package:i_iwara/app/models/image.model.dart';
 import 'package:i_iwara/app/models/video_source.model.dart';
+import 'package:i_iwara/app/repositories/download_task_repository.dart';
 import 'package:i_iwara/app/services/api_service.dart';
 import 'package:i_iwara/app/services/download_path_service.dart';
 import 'package:i_iwara/app/services/download_service.dart';
@@ -186,6 +187,11 @@ class BatchDownloadService extends GetxService {
             ),
           );
         } catch (e) {
+          // 用户取消打断的这一条不算失败。
+          if (_cancelToken?.isCancelled ?? false) {
+            LogUtils.i('批量下载已取消', 'BatchDownloadService');
+            break;
+          }
           failedCount.value++;
           failures.add(
             BatchDownloadFailure(
@@ -283,6 +289,21 @@ class BatchDownloadService extends GetxService {
       throw Exception(slang.t.download.batchDownload.reasonNoSource);
     }
 
+    // ⛔ 查重要按**实际要下的那一档**再查一次。上面第 2 步查的是用户选的清晰度；
+    // 这条视频没有那一档、降到了别的档时，降到的那一档可能早就下过——不再查的话
+    // 会一路走到写库才被拒，被记成「其他错误」而不是「已存在」。
+    final actualQuality = targetSource.name ?? quality;
+    if (actualQuality.toLowerCase() != quality.toLowerCase()) {
+      final actualCheck = await _downloadService.checkVideoTaskDuplicate(
+        video.id,
+        actualQuality,
+      );
+      if (actualCheck.hasSameVideoSameQuality) {
+        throw DuplicateTaskException();
+      }
+    }
+    _throwIfCancelled();
+
     // 5. 获取保存路径（批量下载专用，不弹对话框）
     final savePath = await _downloadPathService.getVideoDownloadPathForBatch(
       video: videoInfo,
@@ -323,7 +344,7 @@ class BatchDownloadService extends GetxService {
     );
     task.categoryId = categoryId;
 
-    await _downloadService.addTask(task);
+    await _addTask(task);
     LogUtils.d('批量下载：添加任务成功 - ${videoInfo.title}', 'BatchDownloadService');
   }
 
@@ -332,33 +353,39 @@ class BatchDownloadService extends GetxService {
     List<VideoSource> sources,
     String preferredQuality,
   ) {
-    // 清晰度优先级列表
-    final priorityList = ['source', '1080', '720', '540', '360'];
+    // 清晰度从高到低。preview 是站点给的最低档，必须在表里：不在的话选了它
+    // 却没有这一档时，会掉到下面「从最高档挑」那条路上去。
+    const priorityList = ['source', '1080', '720', '540', '360', 'preview'];
+
+    VideoSource? sourceAt(int index) {
+      final source = sources.firstWhereOrNull(
+        (s) => s.name?.toLowerCase() == priorityList[index],
+      );
+      return (source != null && source.download != null) ? source : null;
+    }
 
     // 找到首选清晰度在优先级列表中的位置
-    final preferredIndex = priorityList.indexWhere(
-      (q) => q.toLowerCase() == preferredQuality.toLowerCase(),
+    final preferredIndex = priorityList.indexOf(
+      preferredQuality.toLowerCase(),
     );
 
     if (preferredIndex != -1) {
-      // 从首选清晰度开始，依次降级查找
+      // 先往低找（选低档的人要的是省空间），低的都没有再往高找**最近**的一档。
+      // ⛔ 此前低档找不到就从最高档重新挑：选 360 而没有 360 时，下回来的是
+      // 最大的 Source。
       for (int i = preferredIndex; i < priorityList.length; i++) {
-        final source = sources.firstWhereOrNull(
-          (s) => s.name?.toLowerCase() == priorityList[i].toLowerCase(),
-        );
-        if (source != null && source.download != null) {
-          return source;
-        }
+        final source = sourceAt(i);
+        if (source != null) return source;
       }
-    }
-
-    // 如果没找到，尝试从最高清晰度开始查找
-    for (final q in priorityList) {
-      final source = sources.firstWhereOrNull(
-        (s) => s.name?.toLowerCase() == q.toLowerCase(),
-      );
-      if (source != null && source.download != null) {
-        return source;
+      for (int i = preferredIndex - 1; i >= 0; i--) {
+        final source = sourceAt(i);
+        if (source != null) return source;
+      }
+    } else {
+      // 认不出的清晰度名：从最高档开始挑
+      for (int i = 0; i < priorityList.length; i++) {
+        final source = sourceAt(i);
+        if (source != null) return source;
       }
     }
 
@@ -425,6 +452,11 @@ class BatchDownloadService extends GetxService {
             ),
           );
         } catch (e) {
+          // 用户取消打断的这一条不算失败。
+          if (_cancelToken?.isCancelled ?? false) {
+            LogUtils.i('批量下载已取消', 'BatchDownloadService');
+            break;
+          }
           failedCount.value++;
           failures.add(
             BatchDownloadFailure(
@@ -539,8 +571,26 @@ class BatchDownloadService extends GetxService {
     );
     task.categoryId = categoryId;
 
-    await _downloadService.addTask(task);
+    _throwIfCancelled();
+    await _addTask(task);
     LogUtils.d('批量下载：添加图库任务成功 - ${galleryInfo.title}', 'BatchDownloadService');
+  }
+
+  void _throwIfCancelled() {
+    if (_cancelToken?.isCancelled ?? false) throw const _BatchCancelled();
+  }
+
+  /// 入队。不让下载服务逐条弹提示（批量有自己的结果汇总），并把「已存在」
+  /// 归到跳过那一类。
+  Future<void> _addTask(DownloadTask task) async {
+    try {
+      await _downloadService.addTask(task, silent: true);
+    } on DuplicateDownloadTaskException catch (e) {
+      if (e.type == DownloadTaskConflictType.media) {
+        throw DuplicateTaskException();
+      }
+      rethrow;
+    }
   }
 
   /// 重置状态
@@ -554,4 +604,9 @@ class BatchDownloadService extends GetxService {
     currentProcessingTitle.value = '';
     failures.clear();
   }
+}
+
+/// 用户取消时用来打断当前这一条的内部信号；外层循环见到已取消就直接收工。
+class _BatchCancelled implements Exception {
+  const _BatchCancelled();
 }
