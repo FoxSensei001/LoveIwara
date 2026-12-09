@@ -9,6 +9,7 @@ import 'dart:ui' as ui;
 
 import 'package:crypto/crypto.dart';
 import 'package:ffi/ffi.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:media_kit/generated/libmpv/bindings.dart' as mpv_bindings;
@@ -148,6 +149,41 @@ class LocalMediaDerivationService extends GetxService {
     String job,
   ) => '$itemId:${size ?? -1}:${modifiedAt ?? -1}:$job';
 
+  /// 读文件的权限回来了（「设备视频」重新授权）时加一：露在外面的卡片听它，
+  /// 把之前因为没权限没做成的封面重新要一次。
+  ///
+  /// ⛔ 用 ValueNotifier 不用 Rx + ever：卡片一批批挂上又卸下，GetX 的 ever 在
+  /// 最后一个订阅取消后再订阅会永久收不到（见 [[getx-ever-deaf-after-resubscribe]]）。
+  final ValueNotifier<int> retryEpoch = ValueNotifier<int>(0);
+
+  /// 读文件的权限刚恢复：没权限那段时间记下的失败都不作数（那时候是读不到，
+  /// 不是文件坏了），清掉后让露在外面的卡片重新要封面。
+  ///
+  /// ⛔ 2026-12-09 用户报：「所有视频」不自动出封面，非得去「添加来源 › 扫描
+  /// 设备视频」授权一次才出来。真因是媒体权限没了（系统自动撤销 / 重装），
+  /// 抓帧全部 Permission denied 并记进负缓存；权限回来以后，已经露在外面的卡片
+  /// 不会再问第二次。
+  void retryAfterAccessRestored() {
+    _failedJobKeys.clear();
+    _accessEpoch++;
+    retryEpoch.value++;
+  }
+
+  /// 每恢复一次权限加一。正在跑的那一条开跑时还没权限，它的失败不作数，
+  /// 见 [_drain] 里的重跑。
+  int _accessEpoch = 0;
+
+  /// 「设备视频」因为没权限被标成离线：这时候它的条目一个也读不了，派生只会白开
+  /// 播放器、再把失败记进负缓存。
+  bool _accessBlocked(LocalMediaItem item) {
+    if (item.sourceId != kAndroidMediaStoreSourceId) return false;
+    try {
+      return _repository.getSource(item.sourceId)?.offline ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
   void _markJobFailed(String itemId, int? size, int? modifiedAt, String job) {
     _failedJobKeys.add(_jobKey(itemId, size, modifiedAt, job));
     while (_failedJobKeys.length > _maxFailedJobKeys) {
@@ -220,7 +256,7 @@ class LocalMediaDerivationService extends GetxService {
     bool generateThumbnail = false,
     bool background = false,
   }) {
-    if (item.missing) return Future<void>.value();
+    if (item.missing || _accessBlocked(item)) return Future<void>.value();
     // ⛔ NAS 条目每派生一条都要走网络（拉同名图 / 开无头 Player 抽帧），只接
     // **前台**请求（卡片真的滚进了视野）。扫描发起的后台批量一律不入队：一个
     // 几千条的目录全排进来，NAS 慢的时候会把本地卡片的封面饿死。熔断中的源也不接。
@@ -394,6 +430,7 @@ class LocalMediaDerivationService extends GetxService {
         final request = _pending[id];
         if (request == null) continue;
         var threw = false;
+        final accessEpoch = _accessEpoch;
         try {
           await _derive(request);
         } catch (error, stackTrace) {
@@ -419,12 +456,26 @@ class LocalMediaDerivationService extends GetxService {
           // 正撞上扫描为同一条发起的元数据轮）——抓帧的决定点早就过去了，而两位
           // 调用方共享同一个 completer，那位会以为封面已经做过、再也不会来问第二
           // 次。补排一轮，且只补一轮。
+          // ⛔ 这一轮开跑时还没权限、跑的途中权限回来了：它刚记下的失败是
+          // 「读不到」不是「文件坏了」，而卡片补的那次请求已经并进了这一轮的
+          // completer。作废它的失败记录、原样再跑一轮（只一轮）。
+          final rerunForAccess =
+              accessEpoch != _accessEpoch && !request.rerunAfterAccess;
+          if (rerunForAccess) {
+            request.rerunAfterAccess = true;
+            request.thumbnailHandled = false;
+            _failedJobKeys.removeWhere(
+              (key) => key.startsWith('${request.item.id}:'),
+            );
+          }
           final needsThumbnailPass =
               !threw &&
               request.generateThumbnail &&
               !request.thumbnailHandled &&
               !request.requeuedForThumbnail;
-          if (needsThumbnailPass) {
+          if (rerunForAccess) {
+            _foregroundIds.addFirst(id);
+          } else if (needsThumbnailPass) {
             request.requeuedForThumbnail = true;
             // 放回它所在那条队列的最前面：抓帧意图本来就是卡片刚提的。
             if (request.background) {
@@ -2359,6 +2410,9 @@ class _DerivationRequest {
 
   /// 已经为「迟到的抓帧意图」补排过一轮了，不再补第二次。
   bool requeuedForThumbnail = false;
+
+  /// 跑这一轮期间读文件的权限恢复了，已经因此重跑过一次。
+  bool rerunAfterAccess = false;
 }
 
 class _ImageDerivationRequest {

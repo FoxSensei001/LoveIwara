@@ -1109,6 +1109,7 @@ class LocalMediaScanService extends GetxService {
     int? afterMediaStoreId;
     var discovered = 0;
     String? failure;
+    var restoredAccess = false;
 
     // ⛔ 占闸之后的同步写读库都要落在 try 里，抛出去就是闸门永远不还，见 [_scanTree]。
     try {
@@ -1134,11 +1135,16 @@ class LocalMediaScanService extends GetxService {
         // [_finish] 已经把 running 收尾了。
         return;
       }
+      final wasOffline = (_repository.getSource(source.id) ?? source).offline;
       _repository.upsertSource(
         (_repository.getSource(source.id) ?? source).copyWith(
           scanState: LocalMediaScanState.scanning,
         ),
       );
+      // 从「没权限、离线」回到读得到：没权限那段时间没做成的封面（抓帧全是
+      // Permission denied）作废重来，露在外面的卡片会再要一次。放在这里而不是
+      // 授权回调里：要等源先摘掉离线标记，派生那边才肯接这些条目。
+      if (wasOffline) restoredAccess = true;
       final known = _repository.fingerprints(source.id);
       while (_isCurrent(generation, running)) {
         final records = await mediaStore.queryVideos(
@@ -1259,6 +1265,7 @@ class LocalMediaScanService extends GetxService {
           generation: generation,
           allowMissing: !changedDuringScan,
         );
+        if (restoredAccess) _derivationService?.retryAfterAccessRestored();
       }
     } catch (e, s) {
       failure = '$e';

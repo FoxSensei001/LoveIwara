@@ -148,6 +148,9 @@ class _LocalMediaItemCardState extends State<LocalMediaItemCard> {
   /// [didUpdateWidget] 里那段。
   bool _visible = false;
 
+  /// 封面同一路径上的文件换过了，要整个重读时加一（见 [_ensureDerived]）。
+  int _coverEpoch = 0;
+
   LocalMediaItem get _item => _derivedItem ?? widget.item;
 
   String get _title {
@@ -177,6 +180,19 @@ class _LocalMediaItemCardState extends State<LocalMediaItemCard> {
     _progressSub = LocalMediaRepository.progressChanges.listen((id) {
       if (id == '*' || id == widget.item.id) _loadProgress(rebuild: true);
     });
+    // 读文件的权限刚恢复：之前没做成的封面，露在外面的这张现在再要一次。
+    if (Get.isRegistered<LocalMediaDerivationService>()) {
+      _retrySignal = LocalMediaDerivationService.to.retryEpoch
+        ..addListener(_onRetry);
+    }
+  }
+
+  ValueNotifier<int>? _retrySignal;
+
+  void _onRetry() {
+    if (!_visible || !mounted) return;
+    _derivationRequested = true;
+    unawaited(_ensureDerived());
   }
 
   /// 这一条的观看进度。视频才有；一次主键查询，只在挂上、换条目、进度变了时读。
@@ -210,6 +226,7 @@ class _LocalMediaItemCardState extends State<LocalMediaItemCard> {
 
   @override
   void dispose() {
+    _retrySignal?.removeListener(_onRetry);
     _progressSub?.cancel();
     super.dispose();
   }
@@ -280,7 +297,20 @@ class _LocalMediaItemCardState extends State<LocalMediaItemCard> {
       // 这里只表达"允许抓"，不在调用点复制一份同样的判断。
       generateThumbnail: true,
     );
-    if (!mounted || updated == null || updated.id != widget.item.id) return;
+    if (!mounted) return;
+    if (updated == null) {
+      // 封面文件被系统清掉（缓存目录）后重抓，写回的是**同一个路径**：库里那一行
+      // 没变，上面判不出「更全了」，卡片就一直停在读失败时的占位图上
+      // （2026-12-09 真机：派生日志 thumb=true，墙上全是占位）。文件现在在了就
+      // 换个 key 让封面重新读一次。
+      if (!hasCover &&
+          item.id == widget.item.id &&
+          await _fileExists(item.thumbPath)) {
+        if (mounted) setState(() => _coverEpoch++);
+      }
+      return;
+    }
+    if (updated.id != widget.item.id) return;
     // 派生结果是行内变化，就地 setState 重绘即可——绝不惊动整面墙。
     setState(() => _derivedItem = updated);
   }
@@ -395,7 +425,11 @@ class _LocalMediaItemCardState extends State<LocalMediaItemCard> {
         _derivationRequested = true;
         unawaited(_ensureDerived());
       },
-      child: _Cover(item: item, remoteCover: _remoteCover),
+      child: _Cover(
+        key: ValueKey<int>(_coverEpoch),
+        item: item,
+        remoteCover: _remoteCover,
+      ),
     );
   }
 
@@ -573,7 +607,7 @@ class _LocalMediaItemCardState extends State<LocalMediaItemCard> {
 }
 
 class _Cover extends StatelessWidget {
-  const _Cover({required this.item, this.remoteCover});
+  const _Cover({super.key, required this.item, this.remoteCover});
 
   final LocalMediaItem item;
   final String? remoteCover;

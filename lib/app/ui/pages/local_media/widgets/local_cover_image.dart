@@ -118,16 +118,24 @@ class _LocalCoverImageState extends State<LocalCoverImage> {
 
   Widget _buildFile(String path) {
     return LayoutBuilder(
-      builder: (context, constraints) => Image.file(
-        File(path),
-        fit: widget.fit,
-        cacheWidth: LocalCoverImage.cacheWidthFor(
-          context,
-          constraints.maxWidth,
-        ),
-        errorBuilder: (context, error, stackTrace) =>
-            widget.errorBuilder?.call(context) ?? widget.placeholder,
-      ),
+      builder: (context, constraints) {
+        final provider = ResizeImage.resizeIfNeeded(
+          LocalCoverImage.cacheWidthFor(context, constraints.maxWidth),
+          null,
+          FileImage(File(path)),
+        );
+        return Image(
+          image: provider,
+          fit: widget.fit,
+          errorBuilder: (context, error, stackTrace) {
+            // ⛔ 读失败的那次结果会一直挂在图片缓存的「在用」表里：文件之后在
+            // **同一路径**上重新生成（封面缓存被系统清掉后重抓），新挂上的
+            // Image 照样拿到那次失败。丢掉它，下次挂上才会真去读文件。
+            unawaited(provider.evict());
+            return widget.errorBuilder?.call(context) ?? widget.placeholder;
+          },
+        );
+      },
     );
   }
 }

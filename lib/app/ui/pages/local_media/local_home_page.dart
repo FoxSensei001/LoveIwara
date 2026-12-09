@@ -19,6 +19,7 @@ import 'package:i_iwara/app/services/download_service.dart';
 import 'package:i_iwara/app/services/downloads_library_sync_service.dart';
 import 'package:i_iwara/app/services/ios_folder_picker_service.dart';
 import 'package:i_iwara/app/services/local_media_scan_service.dart';
+import 'package:i_iwara/app/services/local_media_derivation_service.dart';
 import 'package:i_iwara/app/services/permission_service.dart';
 import 'package:i_iwara/app/services/playback_queue_service.dart';
 import 'package:i_iwara/app/services/webdav/webdav_service.dart';
@@ -332,6 +333,13 @@ class _LocalHomePageState extends State<LocalHomePage>
   /// 系统媒体库现在读不读得到（只查不弹）。头显上「扫描设备视频」入口靠它决定露不露。
   bool _mediaStoreReadable = false;
 
+  /// 这个进程里已经替用户弹过一次「重新授权」了。拒了就不再追着弹，来源卡上
+  /// 那句「需要授权」还在。
+  static bool _mediaStoreRegrantAsked = false;
+
+  /// 上一次查到的「读不读得到」；null 是这一页还没查过。
+  bool? _lastMediaStoreReadable;
+
   /// 进页面 / 回前台时：补一轮「设备视频」刷新；头显上第一次进来时替用户接入它。
   ///
   /// # 为什么头显上要自动接入
@@ -351,8 +359,31 @@ class _LocalHomePageState extends State<LocalHomePage>
         !Get.isRegistered<LocalMediaScanService>()) {
       return;
     }
-    final readable = await PermissionService.to.canReadMediaStore();
+    var readable = await PermissionService.to.canReadMediaStore();
     if (!mounted) return;
+    // 这一次之前读不读得到：弹窗前已经查到读不到，就当 false。
+    var wasReadable = _lastMediaStoreReadable;
+    // 「设备视频」加过、可现在读不到了（系统长期不用自动撤销、重装、换机恢复）：
+    // 直接弹系统授权，别让用户去「添加来源 › 扫描设备视频」绕一圈才能找回封面
+    // （2026-12-09 用户报）。头显上不弹：那张系统页在 Horizon OS 上是一片品红。
+    if (!readable &&
+        !_mediaStoreRegrantAsked &&
+        !DeviceFormFactorUtils.isXrDevice &&
+        _repository.getSource(kAndroidMediaStoreSourceId) != null) {
+      _mediaStoreRegrantAsked = true;
+      wasReadable = false;
+      readable = await PermissionService.to.requestMediaStoreAccess();
+      if (!mounted) return;
+    }
+    // 刚从读不到变成读得到（上面弹窗给了、或从系统设置里开了回来）：没权限
+    // 那段时间没做成的封面作废重来。源被标过离线的那种情况，扫描恢复在线时
+    // 还会再触发一次；这里管的是「还没来得及扫、源没被标离线」的那种。
+    if (readable &&
+        !(wasReadable ?? true) &&
+        Get.isRegistered<LocalMediaDerivationService>()) {
+      LocalMediaDerivationService.to.retryAfterAccessRestored();
+    }
+    _lastMediaStoreReadable = readable;
     if (readable != _mediaStoreReadable) {
       setState(() => _mediaStoreReadable = readable);
     }
