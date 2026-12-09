@@ -1328,7 +1328,7 @@ class _MediaPreviewDialogState extends State<MediaPreviewDialog>
           top: 0,
           bottom: 0,
           width: _wideCoverWidth,
-          // 封面贴满整条，所以按 BoxFit.cover 裁（[stretch]）。
+          // 封面占满整条的高；画面整帧放进去（contain），空处露黑底。
           child: _buildCoverSlot(
             const BorderRadius.horizontal(left: Radius.circular(_panelRadius)),
             stretch: true,
@@ -1819,6 +1819,10 @@ class _MediaPreviewCoverState extends State<MediaPreviewCover> {
 
   bool _spinnerVisible = false;
 
+  /// 整帧放进盒子里、空出来的地方露黑底，不裁（用户 2026-12-09 要求「fit 这种」）。
+  /// 竖屏 / 非 16:9 的封面和动图以前按 cover 裁掉了大半。
+  static const BoxFit _fit = BoxFit.contain;
+
   String get _thumbnailUrl {
     final String url =
         widget.video?.thumbnailUrl ?? widget.gallery!.thumbnailUrl;
@@ -1903,7 +1907,7 @@ class _MediaPreviewCoverState extends State<MediaPreviewCover> {
           LayoutBuilder(
             builder: (context, constraints) => Image.file(
               File(Uri.parse(_thumbnailUrl).toFilePath()),
-              fit: BoxFit.cover,
+              fit: _fit,
               // ⛔ 必须给 cacheWidth。本机图片的"封面"是 `thumbPath ?? path`
               // （见 `LocalLibraryPlaybackQueue._coverUriOf`）——还没派生出缩略
               // 图时它就是**原图**。一张 6000×4000 按原尺寸解码是 ~96MB，而这
@@ -1921,7 +1925,7 @@ class _MediaPreviewCoverState extends State<MediaPreviewCover> {
         else
           CachedNetworkImage(
             imageUrl: _thumbnailUrl,
-            fit: BoxFit.cover,
+            fit: _fit,
             fadeInDuration: const Duration(milliseconds: 50),
             placeholderFadeInDuration: Duration.zero,
             fadeOutDuration: Duration.zero,
@@ -1930,7 +1934,7 @@ class _MediaPreviewCoverState extends State<MediaPreviewCover> {
         if (animated != null)
           CachedNetworkImage(
             imageUrl: animated,
-            fit: BoxFit.cover,
+            fit: _fit,
             fadeInDuration: const Duration(milliseconds: 300),
             // 还没到就让下面那张缩略图顶着，不要占位灰块——那会在
             // Hero 落地的瞬间闪一下白。
@@ -1940,7 +1944,7 @@ class _MediaPreviewCoverState extends State<MediaPreviewCover> {
             },
             imageBuilder: (context, provider) {
               _note(_AnimatedPreviewPhase.loaded);
-              return Image(image: provider, fit: BoxFit.cover);
+              return Image(image: provider, fit: _fit);
             },
             errorWidget: (context, url, error) {
               _note(_AnimatedPreviewPhase.failed);
