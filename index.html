@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<title>Love Iwara</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    var d = document.documentElement, t = null, l = null;
+    try { t = localStorage.getItem('li-theme'); l = localStorage.getItem('li-lang'); } catch (e) {}
+    if (t === 'light' || t === 'dark') d.dataset.theme = t;
+    if (l !== 'zh' && l !== 'en' && l !== 'ja') {
+      l = 'en';
+      var list = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']);
+      for (var i = 0; i < list.length; i++) { var c = String(list[i]).toLowerCase().slice(0, 2); if (c === 'zh' || c === 'ja' || c === 'en') { l = c; break; } }
+    }
+    d.dataset.lang = l; d.lang = l === 'zh' ? 'zh-CN' : l; d.classList.add('js');
+  })();
+</script>
+<style>
+  @font-face { font-family: "Geist"; src: url(Geist-Variable.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+  @font-face { font-family: "Geist Mono"; src: url(GeistMono-Variable.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+
+  :root {
+    --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --r: 12px; --ease: cubic-bezier(.2,.8,.2,1); --hdr: 64px;
+    --bg: #000; --bg-1: #0a0a0a; --bg-2: #141414; --bg-3: #1c1c1c; --line: #1f1f1f; --line-2: #2e2e2e; --line-3: #454545;
+    --fg: #ededed; --fg-2: #a1a1a1; --fg-3: #707070; --inv: #ededed; --inv-fg: #0a0a0a;
+    --grid: rgba(255,255,255,.06); --glow: rgba(37,99,235,.30); --spot: rgba(255,255,255,.06);
+    --ok: #45d483; --info: #52a8ff; --ac: #5b8def; --ac-soft: rgba(91,141,239,.14); --menu: #0f0f0f;
+    --shadow: 0 0 0 1px rgba(255,255,255,.06), 0 24px 80px -24px rgba(0,0,0,.9);
+  }
+  :root[data-theme="light"] {
+    --bg: #fff; --bg-1: #fafafa; --bg-2: #f2f2f2; --bg-3: #ebebeb; --line: #ebebeb; --line-2: #e0e0e0; --line-3: #c9c9c9;
+    --fg: #171717; --fg-2: #5e5e5e; --fg-3: #8f8f8f; --inv: #171717; --inv-fg: #fff;
+    --grid: rgba(0,0,0,.055); --glow: rgba(37,99,235,.18); --spot: rgba(0,0,0,.035);
+    --ok: #1a9e55; --info: #0068d6; --ac: #2563eb; --ac-soft: rgba(37,99,235,.08); --menu: #fff;
+    --shadow: 0 0 0 1px rgba(0,0,0,.06), 0 24px 60px -28px rgba(0,0,0,.35);
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #fff; --bg-1: #fafafa; --bg-2: #f2f2f2; --bg-3: #ebebeb; --line: #ebebeb; --line-2: #e0e0e0; --line-3: #c9c9c9;
+      --fg: #171717; --fg-2: #5e5e5e; --fg-3: #8f8f8f; --inv: #171717; --inv-fg: #fff;
+      --grid: rgba(0,0,0,.055); --glow: rgba(37,99,235,.18); --spot: rgba(0,0,0,.035);
+      --ok: #1a9e55; --info: #0068d6; --ac: #2563eb; --ac-soft: rgba(37,99,235,.08); --menu: #fff;
+      --shadow: 0 0 0 1px rgba(0,0,0,.06), 0 24px 60px -28px rgba(0,0,0,.35);
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--hdr) + 16px); }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; height: auto; }
+  svg.i { display: block; flex: none; }
+  button { font: inherit; color: inherit; }
+  code { font: .92em var(--mono); padding: 1px 5px; border-radius: 5px; background: var(--bg-2); border: 1px solid var(--line); }
+  ::selection { background: var(--fg); color: var(--bg); }
+  [data-l] { display: none; }
+  [data-lang="zh"] [data-l="zh"], [data-lang="en"] [data-l="en"], [data-lang="ja"] [data-l="ja"] { display: inline; }
+  .wrap { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+  :focus-visible { outline: 2px solid var(--info); outline-offset: 2px; border-radius: 6px; }
+  [data-lang="zh"] :is(h1, h2, h3, .lead, .sub, .detect), [data-lang="ja"] :is(h1, h2, h3, .lead, .sub, .detect) { word-break: keep-all; overflow-wrap: anywhere; line-break: strict; }
+
+  /* ── header ── */
+  header.top { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid transparent; transition: border-color .2s, background .2s; }
+  header.top.scrolled { border-bottom-color: var(--line); background: color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter: saturate(180%) blur(12px); -webkit-backdrop-filter: saturate(180%) blur(12px); }
+  .bar { height: var(--hdr); display: flex; align-items: center; gap: 4px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.015em; line-height: 1; margin-right: 8px; white-space: nowrap; }
+  .brand img { width: 26px; height: 26px; border-radius: 7px; box-shadow: 0 0 0 1px var(--line-2); }
+  .ver { display: inline-flex; align-items: center; height: 22px; font: 12px/1 var(--mono); color: var(--fg-2); border: 1px solid var(--line-2); border-radius: 999px; padding: 0 8px; }
+  nav.links { display: flex; align-items: center; gap: 2px; margin-left: 12px; }
+  nav.links a { display: inline-flex; align-items: center; height: 32px; font-size: 14px; line-height: 1; color: var(--fg-2); padding: 0 10px; border-radius: 8px; transition: color .15s, background .15s; }
+  nav.links a:hover { color: var(--fg); background: var(--bg-2); }
+  .grow-x { flex: 1; }
+  .tool { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 34px; min-width: 34px; padding: 0 8px; border-radius: 8px; border: 0; background: none; color: var(--fg-2); cursor: pointer; font-size: 13px; line-height: 1; transition: color .15s, background .15s; }
+  .tool:hover, .tool[aria-expanded="true"] { color: var(--fg); background: var(--bg-2); }
+  .tool .ic { display: grid; place-items: center; }
+  .tool .chev { opacity: .6; margin-left: -2px; }
+  .dd { position: relative; display: flex; }
+  .menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 60; min-width: 200px; padding: 6px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--menu);
+    box-shadow: 0 16px 40px -12px rgba(0,0,0,.45), 0 4px 12px -4px rgba(0,0,0,.2); transform-origin: top right; animation: pop .14s var(--ease); }
+  .menu[hidden] { display: none; }
+  @keyframes pop { from { opacity: 0; transform: scale(.96) translateY(-4px); } }
+  .menu .mi { width: 100%; display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border: 0; border-radius: 8px; background: none; color: var(--fg-2); font-size: 14px; line-height: 1; text-align: left; cursor: pointer; }
+  .menu .mi:hover, .menu .mi:focus-visible { background: var(--bg-2); color: var(--fg); outline: none; }
+  .menu .mi .sp { width: 16px; flex: none; }
+  .menu .mi .ck { margin-left: auto; opacity: 0; color: var(--fg); }
+  .menu .mi[aria-checked="true"] { color: var(--fg); }
+  .menu .mi[aria-checked="true"] .ck { opacity: 1; }
+  .menu .sep { height: 1px; margin: 6px 4px; background: var(--line); }
+  .menu .hint { font: 11px/1 var(--mono); color: var(--fg-3); margin-left: auto; }
+  .menu .hint + .ck { margin-left: 8px; }
+  .menu .mi[aria-checked="true"] .hint { display: none; }
+  .menu .mi[aria-checked="true"] .hint + .ck { margin-left: auto; }
+
+  /* ── buttons ── */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 42px; padding: 0 18px; border-radius: 10px; font-weight: 500; font-size: 14px; line-height: 1; white-space: nowrap;
+    border: 1px solid var(--line-2); background: var(--bg); color: var(--fg); cursor: pointer; transition: background .15s, border-color .15s, transform .15s var(--ease); }
+  .btn:hover { background: var(--bg-2); border-color: var(--line-3); }
+  .btn:active { transform: scale(.98); }
+  .btn.primary { background: var(--inv); color: var(--inv-fg); border-color: var(--inv); }
+  .btn.primary:hover { background: color-mix(in srgb, var(--inv) 86%, var(--bg)); }
+  .btn.lg { height: 48px; padding: 0 22px; font-size: 15px; border-radius: 12px; }
+  .btn.sm { height: 36px; padding: 0 14px; font-size: 13px; border-radius: 9px; gap: 6px; }
+  .btn-hdr { height: 34px; padding: 0 12px; font-size: 13px; margin-left: 6px; }
+  .btn .size { font: 12px/1 var(--mono); opacity: .62; }
+  .btn .size:empty { display: none; }
+
+  /* ── hero ── */
+  .hero { position: relative; isolation: isolate; padding: 72px 0 0; overflow-x: clip; }
+  .hero::before { content: ""; position: absolute; inset: calc(var(--hdr) * -1) 0 0; z-index: -2; pointer-events: none;
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 64px 64px; background-position: center -1px;
+    -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 18%, #000 20%, transparent 72%); mask-image: radial-gradient(ellipse 60% 50% at 50% 18%, #000 20%, transparent 72%); }
+  .hero::after { content: ""; position: absolute; z-index: -1; left: 50%; top: 300px; width: min(1100px, 100%); height: 520px; transform: translateX(-50%); pointer-events: none;
+    background: radial-gradient(closest-side, var(--glow), transparent); filter: blur(20px); }
+  .hero-txt { text-align: center; }
+  .badge-link { display: inline-flex; align-items: center; gap: 10px; height: 32px; padding: 0 6px 0 12px; border-radius: 999px; border: 1px solid var(--line-2); background: color-mix(in srgb, var(--bg) 70%, transparent);
+    font-size: 13px; line-height: 1; color: var(--fg-2); transition: border-color .15s, color .15s; }
+  .badge-link:hover { border-color: var(--line-3); color: var(--fg); }
+  .badge-link .pill { font: 12px/1 var(--mono); color: var(--fg); background: var(--bg-2); border-radius: 999px; padding: 5px 8px; display: inline-flex; gap: 4px; align-items: center; }
+  h1 { margin: 26px auto 0; max-width: 14em; font-size: clamp(40px, 7vw, 72px); line-height: 1.02; font-weight: 650; letter-spacing: -.05em; text-wrap: balance;
+    background: linear-gradient(180deg, var(--fg) 30%, color-mix(in srgb, var(--fg) 62%, var(--bg))); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .06em; }
+  [data-lang="zh"] h1, [data-lang="ja"] h1 { letter-spacing: -.03em; line-height: 1.1; }
+  .lead { margin: 22px auto 0; max-width: 36em; color: var(--fg-2); font-size: 18px; line-height: 1.6; text-wrap: pretty; }
+  .cta { margin-top: 34px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .cta .btn.primary .meta { font: 12px/1 var(--mono); opacity: .6; padding-left: 10px; margin-left: 2px; border-left: 1px solid color-mix(in srgb, var(--inv-fg) 22%, transparent); }
+  .cta .btn.primary .meta:empty { display: none; }
+  .detect { margin: 16px auto 0; min-height: 22px; font-size: 13px; color: var(--fg-3); display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; }
+  .detect a { text-decoration: underline; text-underline-offset: 3px; color: var(--fg-2); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--fg-3); flex: none; }
+  .dot.ok { background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 22%, transparent); }
+  .os-strip { margin: 22px auto 0; display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; color: var(--fg-3); }
+  .os-strip a { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 999px; font-size: 12.5px; line-height: 1; border: 1px solid transparent; transition: color .15s, border-color .15s, background .15s; }
+  .os-strip a:hover { color: var(--fg); border-color: var(--line-2); }
+  .os-strip a.is-you { color: var(--fg); border-color: var(--line-2); background: var(--bg-1); }
+
+  .shot { position: relative; margin: 56px auto 0; max-width: 1060px; border-radius: 14px; padding: 6px; background: color-mix(in srgb, var(--bg-1) 80%, transparent); box-shadow: var(--shadow); border: 1px solid var(--line); }
+  .shot img { border-radius: 9px; width: 100%; }
+  .shot .q { position: absolute; right: -28px; bottom: -36px; width: 38%; border-radius: 12px; padding: 5px; background: var(--bg-1); border: 1px solid var(--line-2); box-shadow: var(--shadow); }
+  .shot .q img { border-radius: 8px; }
+
+  /* ── sections ── */
+  section.block { padding: 120px 0 0; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font: 12px/1 var(--mono); color: var(--fg-3); text-transform: uppercase; letter-spacing: .1em; }
+  .eyebrow::before { content: ""; width: 14px; height: 1px; background: var(--fg-3); }
+  h2 { margin: 14px 0 0; font-size: clamp(28px, 4vw, 40px); line-height: 1.12; font-weight: 650; letter-spacing: -.04em; text-wrap: balance; }
+  [data-lang="zh"] h2, [data-lang="ja"] h2 { letter-spacing: -.02em; }
+  .sub { margin: 12px 0 0; color: var(--fg-2); font-size: 16px; max-width: 40em; text-wrap: pretty; }
+  .sub a { text-decoration: underline; text-underline-offset: 3px; }
+  .spot { isolation: isolate; position: relative; }
+  .spot::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .3s; pointer-events: none; border-radius: inherit;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), var(--spot), transparent 60%); }
+  @media (hover: hover) { .spot:hover::before { opacity: 1; } }
+  .tag { font: 500 11px/1 var(--mono); font-style: normal; letter-spacing: 0; padding: 4px 7px; border-radius: 999px; white-space: nowrap; }
+
+  /* download */
+  .rel-meta { margin-top: 14px; display: flex; gap: 8px 16px; flex-wrap: wrap; font: 12.5px/1.4 var(--mono); color: var(--fg-3); }
+  .rel-meta a { color: var(--fg-2); display: inline-flex; gap: 5px; align-items: center; }
+  .rel-meta a:hover { color: var(--fg); }
+  .plats { margin-top: 36px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .plat { display: flex; flex-direction: column; gap: 16px; padding: 20px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg-1); transition: border-color .2s, box-shadow .2s; }
+  .plat:hover { border-color: var(--line-2); }
+  .plat.is-you { order: -1; border-color: color-mix(in srgb, var(--ac) 55%, var(--line-2)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ac) 40%, transparent), 0 20px 60px -30px var(--glow); background: linear-gradient(180deg, var(--ac-soft), var(--bg-1) 60%); }
+  .pf-hd { display: flex; gap: 12px; align-items: center; }
+  .pf-ic { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 10px; border: 1px solid var(--line-2); background: var(--bg); }
+  .plat.is-you .pf-ic { color: var(--ac); }
+  .pf-hd h3 { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -.015em; line-height: 1.3; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pf-hd small { display: block; font: 12px/1.4 var(--mono); color: var(--fg-3); margin-top: 2px; }
+  .you-tag { display: none; color: var(--ac); background: var(--ac-soft); }
+  .plat.is-you .you-tag { display: inline-block; }
+  .pf-main { display: flex; }
+  .pf-main .btn { width: 100%; justify-content: flex-start; }
+  .pf-main .btn .size { margin-left: auto; }
+  .plat:not(.is-you) .pf-main .btn.primary { background: var(--bg); color: var(--fg); border-color: var(--line-2); }
+  .plat:not(.is-you) .pf-main .btn.primary:hover { background: var(--bg-2); border-color: var(--line-3); }
+  .pf-note { margin: -4px 0 0; font-size: 13px; color: var(--fg-2); }
+  .pf-note[hidden] { display: none; }
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+  .abis { margin-top: -6px; }
+  .abis summary, .tip summary { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--fg-2); padding: 2px 0; }
+  .abis summary:hover, .tip summary:hover { color: var(--fg); }
+  .abis summary svg, .tip summary .chev { transition: transform .2s var(--ease); opacity: .7; }
+  .abis[open] summary svg, .tip[open] summary .chev { transform: rotate(180deg); }
+  .abis ul { list-style: none; margin: 10px 0 0; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--bg); }
+  .abis li + li { border-top: 1px solid var(--line); }
+  .abis a { display: grid; grid-template-columns: 1fr auto auto; grid-template-rows: auto auto; column-gap: 10px; align-items: center; padding: 9px 12px; transition: background .15s; }
+  .abis a:hover { background: var(--bg-2); }
+  .abis b { font: 500 13px/1.3 var(--mono); display: flex; gap: 6px; align-items: center; }
+  .abis small { grid-column: 1; font-size: 12px; color: var(--fg-3); }
+  .abis .size { grid-row: 1 / span 2; grid-column: 2; font: 12px var(--mono); color: var(--fg-3); }
+  .abis svg { grid-row: 1 / span 2; grid-column: 3; color: var(--fg-3); }
+  .rec-tag { display: none; color: var(--ac); background: var(--ac-soft); }
+  .abis li.is-rec .rec-tag { display: inline-block; }
+  .tip { margin-top: auto; border-top: 1px dashed var(--line-2); padding-top: 12px; }
+  .tip summary { width: 100%; }
+  .tip summary .chev { margin-left: auto; }
+  .tip p { margin: 8px 0 0; font-size: 13px; color: var(--fg-2); line-height: 1.65; }
+  .plat.is-you .tip:not([open]) summary { color: var(--fg); }
+
+  /* features */
+  .feats { margin-top: 40px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .feat { display: flex; flex-direction: column; border-radius: 16px; border: 1px solid var(--line); background: var(--bg-1); overflow: hidden; }
+  .ft-txt { padding: 24px 26px 18px; }
+  .gl { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 9px; border: 1px solid var(--line-2); background: var(--bg); color: var(--fg); }
+  .feat h3, .cell h3 { margin: 16px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -.015em; }
+  .feat p, .cell p { margin: 6px 0 0; font-size: 14px; color: var(--fg-2); text-wrap: pretty; }
+  .ft-img { margin: auto 0 0 26px; border-top-left-radius: 10px; overflow: hidden; border: 1px solid var(--line-2); border-right: 0; border-bottom: 0; max-height: 300px; }
+  .ft-img img { width: 100%; object-fit: cover; object-position: left top; }
+  .feat.dark .ft-img { margin-left: 0; border-radius: 0; border: 0; border-top: 1px solid var(--line); max-height: 330px; }
+  .feat.dark .ft-img img { object-position: 70% 60%; }
+  .bento { margin-top: 12px; display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--line); gap: 1px; }
+  .cell { position: relative; background: var(--bg); padding: 24px 26px; }
+  .cell h3 { font-size: 15.5px; }
+
+  /* enhanced */
+  .enh { margin-top: 0; display: grid; grid-template-columns: auto 1fr auto; gap: 18px 22px; align-items: center; padding: 26px 28px; border-radius: 16px; border: 1px solid var(--line); background: var(--bg-1); }
+  .enh .gl { width: 44px; height: 44px; border-radius: 11px; }
+  .enh h3 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
+  .enh p { margin: 6px 0 0; color: var(--fg-2); font-size: 14px; max-width: 52em; text-wrap: pretty; }
+  .enh .acts { display: flex; gap: 8px; }
+
+  /* faq */
+  .faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 48px; align-items: start; }
+  @media (min-width: 1024px) { .faq-grid > div:first-child { position: sticky; top: calc(var(--hdr) + 40px); } }
+  .faq { border-top: 1px solid var(--line); }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 4px; font-size: 16px; font-weight: 500; letter-spacing: -.01em; }
+  .faq summary svg { color: var(--fg-3); transition: transform .25s var(--ease); }
+  .faq details[open] summary svg { transform: rotate(180deg); }
+  .faq .a { padding: 0 4px 22px; color: var(--fg-2); max-width: 46em; }
+
+  footer { margin-top: 120px; border-top: 1px solid var(--line); padding: 32px 0 calc(40px + env(safe-area-inset-bottom)); color: var(--fg-3); font-size: 13px; }
+  footer .wrap { display: flex; gap: 12px 24px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+  footer .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  footer img { width: 20px; height: 20px; border-radius: 5px; }
+  footer a { display: inline-flex; gap: 6px; align-items: center; }
+  footer a:hover { color: var(--fg); }
+
+  .dock { display: none; }
+  .js .rv { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+  .js .rv.in { opacity: 1; transform: none; }
+
+  @media (max-width: 1023px) {
+    nav.links { display: none; }
+    .plats { grid-template-columns: repeat(2, 1fr); }
+    .bento { grid-template-columns: repeat(2, 1fr); }
+    .faq-grid { grid-template-columns: 1fr; gap: 0; }
+    .shot .q { right: -8px; }
+  }
+  @media (max-width: 640px) {
+    :root { --hdr: 56px; }
+    .wrap { padding: 0 16px; }
+    .ver, .tool .lbl, .btn-hdr, .tool .chev { display: none; }
+    .brand { margin-right: 0; }
+    .hero { padding-top: 44px; }
+    h1 { font-size: clamp(34px, 10.5vw, 46px); }
+    .lead { font-size: 16px; margin-top: 18px; }
+    .cta { margin-top: 28px; flex-direction: column; align-items: stretch; }
+    .cta .btn { height: 52px; }
+    .shot { margin-top: 40px; padding: 4px; border-radius: 12px; }
+    .shot .q { width: 52%; right: -6px; bottom: -28px; }
+    section.block { padding-top: 88px; }
+    .plats, .feats, .bento { grid-template-columns: 1fr; }
+    .plat { padding: 16px; }
+    .pf-main .btn { height: 46px; }
+    .ft-txt { padding: 20px 20px 16px; }
+    .ft-img { margin-left: 20px; }
+    .cell { padding: 18px 18px 20px; display: grid; grid-template-columns: auto 1fr; column-gap: 14px; }
+    .cell .gl { grid-row: span 2; }
+    .cell h3 { margin: 4px 0 0; }
+    .enh { grid-template-columns: 1fr; padding: 20px; }
+    .enh .acts { flex-direction: column; }
+    .enh .acts .btn { height: 44px; }
+    .faq summary { padding: 18px 2px; font-size: 15px; min-height: 56px; }
+    .menu { position: fixed; left: auto; right: 12px; top: calc(var(--hdr) + 6px); }
+    footer { margin-top: 88px; padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+    footer .wrap { flex-direction: column; align-items: flex-start; }
+    .dock { display: flex; position: fixed; z-index: 50; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); padding: 8px; border-radius: 16px;
+      border: 1px solid var(--line-2); background: color-mix(in srgb, var(--bg-1) 85%, transparent); backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px);
+      box-shadow: 0 10px 40px -10px rgba(0,0,0,.5); transform: translateY(140%); transition: transform .35s var(--ease); }
+    .dock.show { transform: none; }
+    .dock .btn { flex: 1; height: 46px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .js .rv { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<header class="top" id="hdr">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Love Iwara"><img src="icon.png" alt="" width="26" height="26">Love Iwara</a>
+    <span class="ver" data-ver>v0.6.1</span>
+    <nav class="links" aria-label="Sections">
+      <a href="#download"><span data-l="zh">下载</span><span data-l="en">Download</span><span data-l="ja">ダウンロード</span></a>
+      <a href="#features"><span data-l="zh">功能</span><span data-l="en">Features</span><span data-l="ja">機能</span></a>
+      <a href="#faq"><span data-l="zh">常见问题</span><span data-l="en">FAQ</span><span data-l="ja">よくある質問</span></a>
+    </nav>
+    <span class="grow-x"></span>
+    <div class="dd" id="dd-lang">
+      <button class="tool" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Language"><svg class="i" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg><span class="lbl" id="lang-lbl">中文</span><svg class="i chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="menu" role="menu" hidden>
+        <button class="mi" type="button" role="menuitemradio" data-val="auto" aria-checked="false"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg><span data-l="zh">自动</span><span data-l="en">Automatic</span><span data-l="ja">自動</span><span class="hint"><span data-l="zh">跟随浏览器</span><span data-l="en">browser</span><span data-l="ja">ブラウザ</span></span><svg class="i ck" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button>
+        <div class="sep" role="separator"></div>
+        <button class="mi" type="button" role="menuitemradio" data-val="zh" aria-checked="false" lang="zh-CN"><span class="sp"></span>中文<svg class="i ck" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button>
+        <button class="mi" type="button" role="menuitemradio" data-val="en" aria-checked="false" lang="en"><span class="sp"></span>English<svg class="i ck" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button>
+        <button class="mi" type="button" role="menuitemradio" data-val="ja" aria-checked="false" lang="ja"><span class="sp"></span>日本語<svg class="i ck" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button>
+      </div>
+    </div>
+    <div class="dd" id="dd-theme">
+      <button class="tool" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Theme"><span class="ic" id="theme-ic"><svg class="i" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><svg class="i chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="menu" role="menu" hidden>
+        <button class="mi" type="button" role="menuitemradio" data-val="system" aria-checked="false"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span data-l="zh">跟随系统</span><span data-l="en">System</span><span data-l="ja">システム</span><svg class="i ck" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button>
+        <button class="mi" type="button" role="menuitemradio" data-val="light" aria-checked="false"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span data-l="zh">浅色</span><span data-l="en">Light</span><span data-l="ja">ライト</span><svg class="i ck" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button>
+        <button class="mi" type="button" role="menuitemradio" data-val="dark" aria-checked="false"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg><span data-l="zh">深色</span><span data-l="en">Dark</span><span data-l="ja">ダーク</span><svg class="i ck" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button>
+      </div>
+    </div>
+    <a class="tool" href="https://github.com/FoxSensei001/LoveIwara" rel="noopener" aria-label="GitHub"><svg class="i" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+    <a class="btn primary btn-hdr" href="#download"><span data-l="zh">下载</span><span data-l="en">Download</span><span data-l="ja">ダウンロード</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-txt">
+        <a class="badge-link rv" href="https://github.com/FoxSensei001/LoveIwara/releases/tag/0.6.1" rel="noopener" data-rel-url><span><span data-l="zh">最新版本</span><span data-l="en">Latest release</span><span data-l="ja">最新バージョン</span></span><span class="pill"><span data-ver>v0.6.1</span><svg class="i" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <h1 class="rv"><span data-l="zh">Iwara 第三方客户端<br>全平台都能用</span><span data-l="en">The third-party Iwara client, everywhere</span><span data-l="ja">どの端末でも使える<br>Iwara クライアント</span></h1>
+        <p class="lead rv"><span data-l="zh">用 Flutter 写成，同一套代码跑在 Android、Meta Quest、iPhone、Mac、Windows 和 Linux 上。播放更顺、筛选更细，能下载、能本地收藏，在 Quest 里还能把视频放上一块幕布。</span><span data-l="en">Built with Flutter, one codebase runs on Android, Meta Quest, iPhone, Mac, Windows and Linux. A smoother player, finer filters, downloads and local favorites — and on Quest, a screen you can place in your room.</span><span data-l="ja">Flutter 製。ひとつのコードで Android・Meta Quest・iPhone・Mac・Windows・Linux に対応。なめらかな再生、細かな絞り込み、ダウンロードとローカルお気に入り。Quest では動画を好きな場所のスクリーンで。</span></p>
+        <div class="cta rv">
+          <a class="btn primary lg" href="#download" id="hero-cta"><svg class="i" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span id="cta-label"><span data-l="zh">下载</span><span data-l="en">Download</span><span data-l="ja">ダウンロード</span></span><span class="meta" id="cta-meta"></span></a>
+          <a class="btn lg" href="#download" id="cta-all"><span data-l="zh">全部平台</span><span data-l="en">All platforms</span><span data-l="ja">すべてのプラットフォーム</span></a>
+        </div>
+        <p class="detect rv" id="detect" aria-live="polite"></p>
+        <nav class="os-strip rv" aria-label="Platforms"><a href="#pf-android" data-os="android"><svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11a7 7 0 0 1 14 0v5Z"/><path d="M5 16h14v1a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2ZM7.5 5.5 6 3.5M16.5 5.5 18 3.5"/><circle cx="9.5" cy="11" r=".6"/><circle cx="14.5" cy="11" r=".6"/></svg>Android</a><a href="#pf-quest" data-os="quest"><svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5A3.5 3.5 0 0 1 6.5 6h11A3.5 3.5 0 0 1 21 9.5v4a3.5 3.5 0 0 1-3.5 3.5h-2.2a2 2 0 0 1-1.6-.8l-.9-1.2a1 1 0 0 0-1.6 0l-.9 1.2a2 2 0 0 1-1.6.8H6.5A3.5 3.5 0 0 1 3 13.5Z"/></svg>Meta Quest</a><a href="#pf-ios" data-os="ios"><svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>iPhone / iPad</a><a href="#pf-macos" data-os="macos"><svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 12.6c0-2.3 1.9-3.4 2-3.5a4.3 4.3 0 0 0-3.4-1.8c-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8a4.5 4.5 0 0 0-3.8 2.3c-1.6 2.8-.4 7 1.2 9.2.8 1.1 1.7 2.3 2.9 2.3 1.1 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.8-2.2a9.7 9.7 0 0 0 1.2-2.6 4 4 0 0 1-2.4-3.8ZM14.3 5.6A4 4 0 0 0 15.2 2.7a4.1 4.1 0 0 0-2.7 1.4 3.8 3.8 0 0 0-1 2.8 3.4 3.4 0 0 0 2.8-1.3Z"/></svg>macOS</a><a href="#pf-windows" data-os="windows"><svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5.8 10.5 4.8v6.7h-7ZM12.5 4.5l8-1.2v8.2h-8ZM3.5 12.5h7v6.7l-7-1ZM12.5 12.5h8v8.2l-8-1.2Z"/></svg>Windows</a><a href="#pf-linux" data-os="linux"><svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M12.5 15H17"/></svg>Linux</a></nav>
+      </div>
+      <figure class="shot rv" style="margin-bottom:0">
+        <img src="home_screen.jpg" alt="" width="1600" height="983" fetchpriority="high">
+        <div class="q"><img src="gallery_quest.jpg" alt="" width="1280" height="720" loading="lazy"></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block" id="download">
+    <div class="wrap">
+      <div class="eyebrow rv">Download</div>
+      <h2 class="rv"><span data-l="zh">下载安装</span><span data-l="en">Download</span><span data-l="ja">ダウンロード</span></h2>
+      <p class="sub rv"><span data-l="zh">安装包都来自 GitHub Release，下面的按钮始终指向最新的正式版。已按你的设备排好，排在最前面的就是推荐的那个。</span><span data-l="en">Every package comes from GitHub Releases, and these buttons always point at the latest stable version. The one for your device is listed first.</span><span data-l="ja">パッケージはすべて GitHub Release から。ボタンは常に最新の正式版を指します。お使いの端末向けを先頭に並べています。</span></p>
+      <div class="rel-meta rv">
+        <span><span data-ver>v0.6.1</span> · <span data-date>2026-09-16</span></span>
+        <a href="https://github.com/FoxSensei001/LoveIwara/releases/tag/0.6.1" rel="noopener" data-rel-url><span data-l="zh">发布说明</span><span data-l="en">Release notes</span><span data-l="ja">リリースノート</span><svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+        <a href="https://github.com/FoxSensei001/LoveIwara/releases" rel="noopener"><span data-l="zh">历史版本</span><span data-l="en">Older versions</span><span data-l="ja">過去のバージョン</span><svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+      </div>
+      <div class="plats">
+      <article class="plat spot" data-p="android" id="pf-android">
+        <div class="pf-hd">
+          <span class="pf-ic"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11a7 7 0 0 1 14 0v5Z"/><path d="M5 16h14v1a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2ZM7.5 5.5 6 3.5M16.5 5.5 18 3.5"/><circle cx="9.5" cy="11" r=".6"/><circle cx="14.5" cy="11" r=".6"/></svg></span>
+          <div><h3>Android<i class="tag you-tag"><span data-l="zh">你的设备</span><span data-l="en">Your device</span><span data-l="ja">お使いの端末</span></i></h3><small><span data-l="zh">Android 7.0 及以上</span><span data-l="en">Android 7.0 or later</span><span data-l="ja">Android 7.0 以降</span></small></div>
+        </div>
+        
+      <div class="pf-main"><a class="btn primary" data-file="arm64" href="https://github.com/FoxSensei001/LoveIwara/releases/download/0.6.1/i_iwara-0.6.1-arm64-v8a.apk" rel="noopener" id="and-main"><svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="lbl-abi" data-abi-label>arm64-v8a</span><span class="size" data-size="arm64">30.8 MB</span></a></div>
+      <details class="abis">
+        <summary><span data-l="zh">其他 CPU 架构</span><span data-l="en">Other CPU types</span><span data-l="ja">ほかの CPU</span><svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <ul>
+          <li data-abi="arm64"><a data-file="arm64" href="https://github.com/FoxSensei001/LoveIwara/releases/download/0.6.1/i_iwara-0.6.1-arm64-v8a.apk" rel="noopener"><b>arm64-v8a<i class="tag rec-tag"><span data-l="zh">推荐</span><span data-l="en">Suggested</span><span data-l="ja">おすすめ</span></i></b><small><span data-l="zh">近几年的绝大多数手机</span><span data-l="en">Almost every recent phone</span><span data-l="ja">ここ数年のほぼすべてのスマホ</span></small><span class="size" data-size="arm64">30.8 MB</span><svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></li><li data-abi="v7a"><a data-file="v7a" href="https://github.com/FoxSensei001/LoveIwara/releases/download/0.6.1/i_iwara-0.6.1-armeabi-v7a.apk" rel="noopener"><b>armeabi-v7a<i class="tag rec-tag"><span data-l="zh">推荐</span><span data-l="en">Suggested</span><span data-l="ja">おすすめ</span></i></b><small><span data-l="zh">32 位的老手机、电视盒子</span><span data-l="en">Older 32-bit phones and TV boxes</span><span data-l="ja">古い 32 ビット端末・TV ボックス</span></small><span class="size" data-size="v7a">30.9 MB</span><svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></li><li data-abi="x64"><a data-file="x64" href="https://github.com/FoxSensei001/LoveIwara/releases/download/0.6.1/i_iwara-0.6.1-x86_64.apk" rel="noopener"><b>x86_64<i class="tag rec-tag"><span data-l="zh">推荐</span><span data-l="en">Suggested</span><span data-l="ja">おすすめ</span></i></b><small><span data-l="zh">电脑上的安卓模拟器、Chromebook</span><span data-l="en">Emulators on PC, some Chromebooks</span><span data-l="ja">PC のエミュレーター・一部の Chromebook</span></small><span class="size" data-size="x64">31.8 MB</span><svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></li><li data-abi="universal"><a data-file="universal" href="https://github.com/FoxSensei001/LoveIwara/releases/download/0.6.1/i_iwara-0.6.1-universal.apk" rel="noopener"><b><span data-l="zh">通用版</span><span data-l="en">Universal</span><span data-l="ja">ユニバーサル</span><i class="tag rec-tag"><span data-l="zh">推荐</span><span data-l="en">Suggested</span><span data-l="ja">おすすめ</span></i></b><small><span data-l="zh">不确定就选它，体积大一些</span><span data-l="en">Not sure? Pick this — it’s just bigger</span><span data-l="ja">迷ったらこれ（サイズ大きめ）</span></small><span class="size" data-size="universal">76.7 MB</span><svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></li>
+        </ul>
+      </details>
+        <details class="tip"><summary><svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span data-l="zh">怎么安装</span><span data-l="en">How to install</span><span data-l="ja">インストール方法</span><svg class="i chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p><span data-l="zh">用浏览器下载后点开安装。第一次会要求允许这个浏览器「安装未知应用」，允许后返回继续即可。</span><span data-l="en">Download it in your browser and open it. The first time, Android asks you to let the browser “install unknown apps” — allow it, then go back.</span><span data-l="ja">ブラウザでダウンロードして開きます。初回は「不明なアプリのインストール」の許可を求められるので、許可して戻ります。</span></p></details>
+      </article>
+      <article class="plat spot" data-p="quest" id="pf-quest">
+        <div class="pf-hd">
+          <span class="pf-ic"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5A3.5 3.5 0 0 1 6.5 6h11A3.5 3.5 0 0 1 21 9.5v4a3.5 3.5 0 0 1-3.5 3.5h-2.2a2 2 0 0 1-1.6-.8l-.9-1.2a1 1 0 0 0-1.6 0l-.9 1.2a2 2 0 0 1-1.6.8H6.5A3.5 3.5 0 0 1 3 13.5Z"/></svg></span>
+          <div><h3>Meta Quest<i class="tag you-tag"><span data-l="zh">你的设备</span><span data-l="en">Your device</span><span data-l="ja">お使いの端末</span></i></h3><small><span data-l="zh">Horizon OS · 独立的 Quest 版</span><span data-l="en">Horizon OS · separate Quest build</span><span data-l="ja">Horizon OS・Quest 専用版</span></small></div>
+        </div>
+        <div class="pf-main"><a class="btn primary" data-file="quest" href="https://github.com/FoxSensei001/LoveIwara/releases/download/0.6.1/i_iwara-0.6.1-quest-arm64-v8a.apk" rel="noopener"><svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-l="zh">Quest 版 APK</span><span data-l="en">Quest APK</span><span data-l="ja">Quest 版 APK</span><span class="size" data-size="quest">104.1 MB</span></a></div>
+      <p class="pf-note"><span data-l="zh">整个应用住在空间环境里，视频变成可以摆放的幕布。</span><span data-l="en">The whole app lives in a spatial room; videos play on a screen you can place.</span><span data-l="ja">アプリ全体が空間に入り、動画は好きな位置に置けるスクリーンで再生。</span></p>
+        <details class="tip"><summary><svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span data-l="zh">怎么安装</span><span data-l="en">How to install</span><span data-l="ja">インストール方法</span><svg class="i chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p><span data-l="zh">头显需开启开发者模式，再用 SideQuest 或 <code>adb install</code> 安装。普通安卓包装在头显上只是一块平面窗口，没有空间功能。</span><span data-l="en">Turn on developer mode on the headset, then install with SideQuest or <code>adb install</code>. The regular Android build runs only as a flat window without the spatial features.</span><span data-l="ja">ヘッドセットで開発者モードを有効にし、SideQuest か <code>adb install</code> で入れます。通常の Android 版は平面ウィンドウのみで、空間機能はありません。</span></p></details>
+      </article>
+      <article class="plat spot" data-p="ios" id="pf-ios">
+        <div class="pf-hd">
+          <span class="pf-ic"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span>
+          <div><h3>iPhone / iPad<i class="tag you-tag"><span data-l="zh">你的设备</span><span data-l="en">Your device</span><span data-l="ja">お使いの端末</span></i></h3><small><span data-l="zh">iOS / iPadOS 15 及以上</span><span data-l="en">iOS / iPadOS 15 or later</span><span data-l="ja">iOS / iPadOS 15 以降</span></small></div>
+        </div>
+        <div class="pf-main"><a class="btn primary" data-file="ipa" href="https://github.com/FoxSensei001/LoveIwara/releases/download/0.6.1/i_iwara-0.6.1-ios.ipa" rel="noopener"><svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>IPA<span class="size" data-size="ipa">26.4 MB</span></a></div>
+        <details class="tip"><summary><svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span data-l="zh">怎么安装</span><span data-l="en">How to install</span><span data-l="ja">インストール方法</span><svg class="i chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p><span data-l="zh">IPA 没有签名，不能直接安装。用 AltStore、SideStore 等侧载工具用你自己的 Apple ID 签名后安装。</span><span data-l="en">The IPA isn’t signed, so it can’t be installed directly. Sideload it with AltStore, SideStore or a similar tool, which signs it with your own Apple ID.</span><span data-l="ja">IPA は未署名のため直接はインストールできません。AltStore や SideStore などで自分の Apple ID で署名してサイドロードします。</span></p></details>
+      </article>
+      <article class="plat spot" data-p="macos" id="pf-macos">
+        <div class="pf-hd">
+          <span class="pf-ic"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 12.6c0-2.3 1.9-3.4 2-3.5a4.3 4.3 0 0 0-3.4-1.8c-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8a4.5 4.5 0 0 0-3.8 2.3c-1.6 2.8-.4 7 1.2 9.2.8 1.1 1.7 2.3 2.9 2.3 1.1 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.8-2.2a9.7 9.7 0 0 0 1.2-2.6 4 4 0 0 1-2.4-3.8ZM14.3 5.6A4 4 0 0 0 15.2 2.7a4.1 4.1 0 0 0-2.7 1.4 3.8 3.8 0 0 0-1 2.8 3.4 3.4 0 0 0 2.8-1.3Z"/></svg></span>
+          <div><h3>macOS<i class="tag you-tag"><span data-l="zh">你的设备</span><span data-l="en">Your device</span><span data-l="ja">お使いの端末</span></i></h3><small><span data-l="zh">macOS 12 及以上</span><span data-l="en">macOS 12 or later</span><span data-l="ja">macOS 12 以降</span></small></div>
+        </div>
+        <div class="pf-main"><a class="btn primary" data-file="dmg" href="https://github.com/FoxSensei001/LoveIwara/releases/download/0.6.1/i_iwara-0.6.1-macos.dmg" rel="noopener"><svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>DMG<span class="size" data-size="dmg">57.2 MB</span></a></div>
+        <details class="tip"><summary><svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span data-l="zh">怎么安装</span><span data-l="en">How to install</span><span data-l="ja">インストール方法</span><svg class="i chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p><span data-l="zh">打开 DMG，把应用拖进「应用程序」。第一次打开如果提示无法验证开发者，到「系统设置 › 隐私与安全性」点「仍要打开」。</span><span data-l="en">Open the DMG and drag the app into Applications. If the first launch says the developer can’t be verified, go to System Settings › Privacy & Security and click “Open Anyway”.</span><span data-l="ja">DMG を開いてアプリを「アプリケーション」へドラッグ。初回に開発元を確認できないと表示されたら、「システム設定 › プライバシーとセキュリティ」で「このまま開く」を押します。</span></p></details>
+      </article>
+      <article class="plat spot" data-p="windows" id="pf-windows">
+        <div class="pf-hd">
+          <span class="pf-ic"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5.8 10.5 4.8v6.7h-7ZM12.5 4.5l8-1.2v8.2h-8ZM3.5 12.5h7v6.7l-7-1ZM12.5 12.5h8v8.2l-8-1.2Z"/></svg></span>
+          <div><h3>Windows<i class="tag you-tag"><span data-l="zh">你的设备</span><span data-l="en">Your device</span><span data-l="ja">お使いの端末</span></i></h3><small><span data-l="zh">Windows 10 / 11 · x64</span><span data-l="en">Windows 10 / 11 · x64</span><span data-l="ja">Windows 10 / 11・x64</span></small></div>
+        </div>
+        <div class="pf-main"><a class="btn primary" data-file="exe" href="https://github.com/FoxSensei001/LoveIwara/releases/download/0.6.1/i_iwara-0.6.1-windows-setup.exe" rel="noopener"><svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-l="zh">安装程序</span><span data-l="en">Installer</span><span data-l="ja">インストーラー</span><span class="size" data-size="exe">31.5 MB</span></a></div>
+      <p class="pf-note for-winarm" hidden><span data-l="zh">检测到 ARM 版 Windows：x64 版可以在 Windows 11 上通过仿真运行。</span><span data-l="en">ARM Windows detected: the x64 build runs on Windows 11 through emulation.</span><span data-l="ja">ARM 版 Windows を検出：x64 版は Windows 11 のエミュレーションで動きます。</span></p>
+        <details class="tip"><summary><svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span data-l="zh">怎么安装</span><span data-l="en">How to install</span><span data-l="ja">インストール方法</span><svg class="i chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p><span data-l="zh">安装程序没有代码签名，SmartScreen 会提示「已保护你的电脑」，点「更多信息 › 仍要运行」。开启了「智能应用控制」的电脑会直接拦下未签名的程序。</span><span data-l="en">The installer isn’t code-signed, so SmartScreen shows “Windows protected your PC” — click “More info › Run anyway”. PCs with Smart App Control turned on block unsigned apps outright.</span><span data-l="ja">インストーラーはコード署名されていないため SmartScreen が「PC を保護しました」と表示します。「詳細情報 › 実行」を押してください。スマート アプリ コントロールが有効な PC では未署名アプリはブロックされます。</span></p></details>
+      </article>
+      <article class="plat spot" data-p="linux" id="pf-linux">
+        <div class="pf-hd">
+          <span class="pf-ic"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M12.5 15H17"/></svg></span>
+          <div><h3>Linux<i class="tag you-tag"><span data-l="zh">你的设备</span><span data-l="en">Your device</span><span data-l="ja">お使いの端末</span></i></h3><small><span data-l="zh">x64 · 未经充分测试</span><span data-l="en">x64 · not well tested</span><span data-l="ja">x64・十分に未検証</span></small></div>
+        </div>
+        <div class="pf-main"><a class="btn primary" data-file="linux" href="https://github.com/FoxSensei001/LoveIwara/releases/download/0.6.1/i_iwara-linux-0.6.1.tar.gz.zip" rel="noopener"><svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>tar.gz<span class="size" data-size="linux">21.5 MB</span></a></div>
+        <details class="tip"><summary><svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span data-l="zh">怎么安装</span><span data-l="en">How to install</span><span data-l="ja">インストール方法</span><svg class="i chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p><span data-l="zh">先解压 zip 得到 tar.gz，再解压出 <code>bundle</code> 目录，运行其中的 <code>i_iwara</code>。缺少测试设备，遇到问题欢迎到 GitHub 反馈。</span><span data-l="en">Unzip to get the tar.gz, extract the <code>bundle</code> folder from it, and run <code>i_iwara</code> inside. We have no test machine, so please report problems on GitHub.</span><span data-l="ja">zip を展開して tar.gz を取り出し、さらに <code>bundle</code> フォルダーを展開して中の <code>i_iwara</code> を実行します。検証環境がないため、問題は GitHub へお知らせください。</span></p></details>
+      </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="features">
+    <div class="wrap">
+      <div class="eyebrow rv">Features</div>
+      <h2 class="rv"><span data-l="zh">能做的事</span><span data-l="en">What it does</span><span data-l="ja">できること</span></h2>
+      <p class="sub rv"><span data-l="zh">浏览、观看、讨论、收藏，Iwara 上常用的事情都能在应用里做完。</span><span data-l="en">Browse, watch, discuss and collect — everything you do on Iwara, in an app.</span><span data-l="ja">閲覧・視聴・交流・お気に入り。Iwara でいつもすることをアプリで。</span></p>
+      <div class="feats">
+      <article class="feat spot rv">
+        <div class="ft-txt"><span class="gl"><svg class="i" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3Z"/></svg></span><h3><span data-l="zh">顺滑的播放器</span><span data-l="en">A smooth player</span><span data-l="ja">なめらかなプレーヤー</span></h3><p><span data-l="zh">基于 libmpv：清晰度、倍速、进度条预览图、可点击的时间戳、「接着看」。VR180 / 360° 的片子能在平面屏上拖动环视。</span><span data-l="en">Built on libmpv: quality, speed, seek-bar previews, clickable timestamps and “Up next”. VR180 / 360° videos become a window you can drag around on a flat screen.</span><span data-l="ja">libmpv ベース。画質・速度・シークバーのプレビュー・クリックできるタイムスタンプ・「続けて見る」。VR180 / 360° も平面画面でドラッグして見回せます。</span></p></div>
+        <div class="ft-img"><img src="video_preview.jpg" alt="" loading="lazy" decoding="async" width="1600" height="983"></div>
+      </article>
+      <article class="feat spot rv dark">
+        <div class="ft-txt"><span class="gl"><svg class="i" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5A3.5 3.5 0 0 1 6.5 6h11A3.5 3.5 0 0 1 21 9.5v4a3.5 3.5 0 0 1-3.5 3.5h-2.2a2 2 0 0 1-1.6-.8l-.9-1.2a1 1 0 0 0-1.6 0l-.9 1.2a2 2 0 0 1-1.6.8H6.5A3.5 3.5 0 0 1 3 13.5Z"/></svg></span><h3><span data-l="zh">在 Quest 里看</span><span data-l="en">Watch on Meta Quest</span><span data-l="ja">Meta Quest で見る</span></h3><p><span data-l="zh">独立的 Quest 版：整个应用住在空间环境里，视频变成可以调远近、曲率和格式的幕布，手势和手柄都能操作。</span><span data-l="en">A dedicated Quest build: the whole app lives in a spatial room, and videos play on a screen whose distance, curve and format you control — by hand or controller.</span><span data-l="ja">Quest 専用版。アプリ全体が空間に入り、動画は距離・曲率・形式を変えられるスクリーンで再生。ハンドでもコントローラーでも。</span></p></div>
+        <div class="ft-img"><img src="vr_video.jpg" alt="" loading="lazy" decoding="async" width="1600" height="900"></div>
+      </article>
+      <article class="feat spot rv">
+        <div class="ft-txt"><span class="gl"><svg class="i" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><h3><span data-l="zh">搜索与筛选</span><span data-l="en">Search and filters</span><span data-l="ja">検索とフィルター</span></h3><p><span data-l="zh">视频、图库、帖子、用户、论坛分类搜索，丰富的筛选；可以在 iwara.tv 和 iwara.ai 之间切换。</span><span data-l="en">Search videos, galleries, posts, users and the forum with detailed filters, and switch between iwara.tv and iwara.ai.</span><span data-l="ja">動画・ギャラリー・投稿・ユーザー・フォーラムを細かく絞り込んで検索。iwara.tv と iwara.ai を切り替えられます。</span></p></div>
+        <div class="ft-img"><img src="search_result_page.jpg" alt="" loading="lazy" decoding="async" width="1600" height="983"></div>
+      </article>
+      <article class="feat spot rv">
+        <div class="ft-txt"><span class="gl"><svg class="i" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-9 9"/></svg></span><h3><span data-l="zh">图库</span><span data-l="en">Galleries</span><span data-l="ja">ギャラリー</span></h3><p><span data-l="zh">顺滑缩放和平移，可选画质。</span><span data-l="en">Smooth zoom and pan, with a quality setting.</span><span data-l="ja">なめらかな拡大・移動、画質も選べます。</span></p></div>
+        <div class="ft-img"><img src="gallery_detail.jpg" alt="" loading="lazy" decoding="async" width="1600" height="983"></div>
+      </article>
+      <article class="feat spot rv">
+        <div class="ft-txt"><span class="gl"><svg class="i" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4Z"/></svg></span><h3><span data-l="zh">社区</span><span data-l="en">Community</span><span data-l="ja">コミュニティ</span></h3><p><span data-l="zh">论坛发帖回帖、评论、私信、站内通知都能在应用里完成。</span><span data-l="en">Post and reply on the forum, comment, and handle messages and notifications in the app.</span><span data-l="ja">フォーラムの投稿・返信、コメント、メッセージ、通知までアプリで。</span></p></div>
+        <div class="ft-img"><img src="forum_page.jpg" alt="" loading="lazy" decoding="async" width="1600" height="983"></div>
+      </article>
+      <article class="feat spot rv">
+        <div class="ft-txt"><span class="gl"><svg class="i" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg></span><h3><span data-l="zh">本地与下载</span><span data-l="en">Local and downloads</span><span data-l="ja">ローカルとダウンロード</span></h3><p><span data-l="zh">下载视频和图库，本地收藏夹、浏览历史都存在你的设备上。</span><span data-l="en">Download videos and galleries; local favorites and history stay on your device.</span><span data-l="ja">動画とギャラリーをダウンロード。お気に入りと履歴は端末に保存。</span></p></div>
+        <div class="ft-img"><img src="local_page.jpg" alt="" loading="lazy" decoding="async" width="1600" height="983"></div>
+      </article>
+      </div>
+      <div class="bento rv"><div class="cell spot"><span class="gl"><svg class="i" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h8M8 3v2M11 5c-1 4-3.6 7-7 8M6 9c1.4 2 3.4 3.4 6 4M13 21l4-9 4 9M14.5 18h5"/></svg></span><h3><span data-l="zh">12 种界面语言</span><span data-l="en">12 interface languages</span><span data-l="ja">12 の表示言語</span></h3><p><span data-l="zh">包括 Quest 上的空间面板。</span><span data-l="en">Including the Quest spatial panels.</span><span data-l="ja">Quest の空間パネルも含めて。</span></p></div><div class="cell spot"><span class="gl"><svg class="i" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h12M9 3v2M4 13c3-1 5.5-4 6-8M7 9c1 2 3 3.5 5 4"/><path d="m13 21 4-9 4 9M14.5 18h5"/></svg></span><h3><span data-l="zh">一键翻译</span><span data-l="en">Translation</span><span data-l="ja">ワンタップ翻訳</span></h3><p><span data-l="zh">简介、评论、帖子、私信都能翻译。</span><span data-l="en">Descriptions, comments, posts and messages.</span><span data-l="ja">説明・コメント・投稿・メッセージを翻訳。</span></p></div><div class="cell spot"><span class="gl"><svg class="i" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></span><h3><span data-l="zh">本地收藏</span><span data-l="en">Local favorites</span><span data-l="ja">ローカルお気に入り</span></h3><p><span data-l="zh">自定义收藏夹，按标签筛选。</span><span data-l="en">Custom folders, filter by tag.</span><span data-l="ja">フォルダー分けとタグで絞り込み。</span></p></div><div class="cell spot"><span class="gl"><svg class="i" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3ZM4 7v5c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12v5c0 1.7 3.6 3 8 3s8-1.3 8-3v-5"/></svg></span><h3><span data-l="zh">备份与恢复</span><span data-l="en">Backup & restore</span><span data-l="ja">バックアップと復元</span></h3><p><span data-l="zh">配置和历史记录导出、导入。</span><span data-l="en">Export and import settings and history.</span><span data-l="ja">設定と履歴を書き出し・読み込み。</span></p></div><div class="cell spot"><span class="gl"><svg class="i" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><h3><span data-l="zh">应用锁</span><span data-l="en">App lock</span><span data-l="ja">アプリロック</span></h3><p><span data-l="zh">PIN 码或生物识别。</span><span data-l="en">PIN or biometrics.</span><span data-l="ja">PIN または生体認証。</span></p></div><div class="cell spot"><span class="gl"><svg class="i" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10H7z"/><path d="M4 12h3M17 12h3M12 4v3M12 17v3"/></svg></span><h3><span data-l="zh">桌面也好用</span><span data-l="en">Made for desktop too</span><span data-l="ja">デスクトップでも快適</span></h3><p><span data-l="zh">响应式布局、快捷键、拖入本地文件直接播放。</span><span data-l="en">Responsive layouts, shortcuts, drop a file to play it.</span><span data-l="ja">レスポンシブ、ショートカット、ファイルをドロップして再生。</span></p></div></div>
+    </div>
+  </section>
+
+  <section class="block" id="enhanced">
+    <div class="wrap">
+      <div class="enh spot rv">
+        <span class="gl"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8Z"/></svg></span>
+        <div>
+          <h3><span data-l="zh">还是习惯用网页？试试 Iwara Enhanced</span><span data-l="en">Prefer the website? Try Iwara Enhanced</span><span data-l="ja">ウェブ派なら Iwara Enhanced を</span></h3>
+          <p><span data-l="zh">我们的浏览器插件。给创作者做了内容管理系统（分步发布、草稿、模板、多语言标签、作品管理墙），还有搜索、筛选、翻译、卡片预览等一批网页优化，原来的用法一点不变。</span><span data-l="en">Our browser add-on. It gives creators a content studio (step-by-step publishing, drafts, templates, multilingual tags, a works wall), plus search, filters, translation, card previews and more — without changing how the site works.</span><span data-l="ja">私たちのブラウザー拡張。クリエイター向けの管理機能（段階的な投稿、下書き、テンプレート、多言語タグ、作品一覧）に加え、検索・フィルター・翻訳・カードプレビューなど。サイトの使い方はそのまま。</span></p>
+        </div>
+        <div class="acts">
+          <a class="btn" href="https://foxsensei001.github.io/iwara-enhanced/" rel="noopener"><span data-l="zh">下载与安装</span><span data-l="en">Get it</span><span data-l="ja">入手する</span><svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn" href="https://github.com/FoxSensei001/iwara-enhanced" rel="noopener" aria-label="Iwara Enhanced on GitHub"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="wrap faq-grid">
+      <div>
+        <div class="eyebrow rv">FAQ</div>
+        <h2 class="rv"><span data-l="zh">常见问题</span><span data-l="en">Questions</span><span data-l="ja">よくある質問</span></h2>
+        <p class="sub rv"><span data-l="zh">没找到答案？到 <a href="https://github.com/FoxSensei001/LoveIwara/issues" rel="noopener">GitHub</a> 提问，或加入 <a href="https://t.me/+ITH4CV6Z_sc2ZWVl" rel="noopener">Telegram 群</a>。</span><span data-l="en">Not answered here? Ask on <a href="https://github.com/FoxSensei001/LoveIwara/issues" rel="noopener">GitHub</a> or join the <a href="https://t.me/+ITH4CV6Z_sc2ZWVl" rel="noopener">Telegram group</a>.</span><span data-l="ja">見つからなければ <a href="https://github.com/FoxSensei001/LoveIwara/issues" rel="noopener">GitHub</a> か <a href="https://t.me/+ITH4CV6Z_sc2ZWVl" rel="noopener">Telegram グループ</a>へ。</span></p>
+      </div>
+      <div class="faq rv">
+        <details open><summary><span data-l="zh">要钱吗？是官方的吗？</span><span data-l="en">Is it free? Is it official?</span><span data-l="ja">無料ですか？公式ですか？</span><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="a"><span data-l="zh">免费、开源（MIT）。这是社区做的非官方客户端，与 Iwara 没有关联，也不托管任何内容。</span><span data-l="en">Free and open source (MIT). It’s an unofficial community client, not affiliated with Iwara, and it hosts no content.</span><span data-l="ja">無料・オープンソース（MIT）です。コミュニティによる非公式クライアントで、Iwara とは無関係、コンテンツも一切ホストしません。</span></div></details><details><summary><span data-l="zh">会收集我的数据吗？</span><span data-l="en">Does it collect my data?</span><span data-l="ja">データを収集しますか？</span><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="a"><span data-l="zh">不会。应用里没有统计或崩溃上报。联网只为加载 Iwara 的内容，以及你用到的功能：检查更新（GitHub）、标签词库（jsDelivr）、翻译（你选的翻译服务）、Oreno3d 标签等。历史、收藏、下载都只存在你的设备上。</span><span data-l="en">No. There’s no analytics or crash reporting in the app. It only goes online to load Iwara’s content and for features you use: update checks (GitHub), the tag dictionary (jsDelivr), translation (the service you pick), Oreno3d tags and so on. History, favorites and downloads stay on your device.</span><span data-l="ja">いいえ。解析やクラッシュ送信はありません。通信するのは Iwara のコンテンツの読み込みと、使う機能（更新確認＝GitHub、タグ辞書＝jsDelivr、翻訳＝選んだサービス、Oreno3d タグなど）だけです。履歴・お気に入り・ダウンロードは端末にだけ保存されます。</span></div></details><details><summary><span data-l="zh">怎么更新？</span><span data-l="en">How do I update?</span><span data-l="ja">更新するには？</span><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="a"><span data-l="zh">应用默认每 24 小时检查一次新版本（可在设置里关掉），也可以在「关于」里手动检查。有新版时下载新的安装包覆盖安装即可。</span><span data-l="en">By default the app checks for a new version every 24 hours (you can turn this off in settings), or check by hand under About. When there is one, download the new package and install it over the old one.</span><span data-l="ja">アプリは既定で 24 時間ごとに新しいバージョンを確認します（設定でオフ可）。「このアプリについて」から手動でも確認できます。新しい版が出たらパッケージをダウンロードして上書きインストールします。</span></div></details><details><summary><span data-l="zh">安卓该下哪个包？</span><span data-l="en">Which Android package should I get?</span><span data-l="ja">Android はどれをダウンロードすれば？</span><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="a"><span data-l="zh">本页已按你的设备选好。一般是 arm64-v8a；32 位老设备用 armeabi-v7a；模拟器用 x86_64；实在不确定就下通用版，只是体积大一些。Quest 请用 Quest 版。</span><span data-l="en">This page picks one for your device. Usually it’s arm64-v8a; older 32-bit devices need armeabi-v7a; emulators need x86_64. If you’re unsure, the universal build works everywhere — it’s just bigger. On Quest, use the Quest build.</span><span data-l="ja">このページがお使いの端末に合わせて選んでいます。通常は arm64-v8a、古い 32 ビット端末は armeabi-v7a、エミュレーターは x86_64。迷ったらユニバーサル版（サイズ大きめ）を。Quest は Quest 版を使ってください。</span></div></details><details><summary><span data-l="zh">为什么系统提示有风险？</span><span data-l="en">Why does my system warn me?</span><span data-l="ja">なぜ警告が出るのですか？</span><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="a"><span data-l="zh">安装包没有经过应用商店分发，也没有商业代码签名，所以 Android、Windows、macOS 都会提示一次。安装包都由 GitHub Actions 从公开源码构建，可以到 Release 页核对。</span><span data-l="en">The packages aren’t distributed through an app store and aren’t commercially code-signed, so Android, Windows and macOS warn once. They’re built by GitHub Actions from the public source — check them on the Release page.</span><span data-l="ja">アプリストア経由ではなく、商用のコード署名もないため、Android・Windows・macOS で一度警告が出ます。パッケージは公開ソースから GitHub Actions でビルドされており、Release ページで確認できます。</span></div></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row"><img src="icon.png" alt="" width="20" height="20"><span>Love Iwara <span data-ver>v0.6.1</span> · MIT</span></div>
+    <div class="row">
+      <span><span data-l="zh">非官方项目，与 Iwara 无关联</span><span data-l="en">Unofficial, not affiliated with Iwara</span><span data-l="ja">非公式・Iwara とは無関係</span></span>
+      <span aria-hidden="true">·</span>
+      <span><span data-l="zh">本页无 Cookie、无统计</span><span data-l="en">No cookies, no analytics</span><span data-l="ja">Cookie・解析なし</span></span>
+      <span aria-hidden="true">·</span>
+      <a href="https://github.com/FoxSensei001/LoveIwara" rel="noopener"><svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</a>
+      <a href="https://t.me/+ITH4CV6Z_sc2ZWVl" rel="noopener"><svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 4-3 16-6-5-3 3v-5l9-8-11 7-5-2Z"/></svg>Telegram</a>
+    </div>
+  </div>
+</footer>
+
+<div class="dock" id="dock" aria-hidden="true">
+  <a class="btn primary" id="dock-main" href="#download" tabindex="-1"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span id="dock-label"><span data-l="zh">下载</span><span data-l="en">Download</span><span data-l="ja">ダウンロード</span></span></a>
+</div>
+
+<script type="application/json" id="rel-data">{"tag":"0.6.1","name":"0.6.1","date":"2026-09-16","url":"https://github.com/FoxSensei001/LoveIwara/releases/tag/0.6.1","assets":[{"name":"i_iwara-0.6.1-arm64-v8a.apk","size":32327518,"url":"https://github.com/FoxSensei001/LoveIwara/releases/download/0.6.1/i_iwara-0.6.1-arm64-v8a.apk"},{"name":"i_iwara-0.6.1-armeabi-v7a.apk","size":32449330,"url":"https://github.com/FoxSensei001/LoveIwara/releases/download/0.6.1/i_iwara-0.6.1-armeabi-v7a.apk"},{"name":"i_iwara-0.6.1-ios.ipa","size":27713409,"url":"https://github.com/FoxSensei001/LoveIwara/releases/download/0.6.1/i_iwara-0.6.1-ios.ipa"},{"name":"i_iwara-0.6.1-macos.dmg","size":59928264,"url":"https://github.com/FoxSensei001/LoveIwara/releases/download/0.6.1/i_iwara-0.6.1-macos.dmg"},{"name":"i_iwara-0.6.1-quest-arm64-v8a.apk","size":109132445,"url":"https://github.com/FoxSensei001/LoveIwara/releases/download/0.6.1/i_iwara-0.6.1-quest-arm64-v8a.apk"},{"name":"i_iwara-0.6.1-universal.apk","size":80389044,"url":"https://github.com/FoxSensei001/LoveIwara/releases/download/0.6.1/i_iwara-0.6.1-universal.apk"},{"name":"i_iwara-0.6.1-windows-setup.exe","size":32997104,"url":"https://github.com/FoxSensei001/LoveIwara/releases/download/0.6.1/i_iwara-0.6.1-windows-setup.exe"},{"name":"i_iwara-0.6.1-x86_64.apk","size":33311666,"url":"https://github.com/FoxSensei001/LoveIwara/releases/download/0.6.1/i_iwara-0.6.1-x86_64.apk"},{"name":"i_iwara-linux-0.6.1.tar.gz.zip","size":22548440,"url":"https://github.com/FoxSensei001/LoveIwara/releases/download/0.6.1/i_iwara-linux-0.6.1.tar.gz.zip"}]}</script>
+<script>
+(() => {
+  const d = document.documentElement, $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
+  const store = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
+  const read = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const span = (t) => '<span data-l="zh">' + t[0] + '</span><span data-l="en">' + t[1] + '</span><span data-l="ja">' + t[2] + '</span>';
+
+  // ── 下拉菜单 ──
+  const menus = [];
+  const dropdown = (root, onPick) => {
+    const btn = $('button.tool', root), menu = $('.menu', root), items = $$('.mi', menu);
+    const close = (focus) => { if (menu.hidden) return; menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); if (focus) btn.focus(); };
+    const open = () => { menus.forEach((c) => c !== close && c()); menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); (items.find((i) => i.getAttribute('aria-checked') === 'true') || items[0]).focus(); };
+    menus.push(close);
+    btn.addEventListener('click', (e) => { e.stopPropagation(); menu.hidden ? open() : close(); });
+    btn.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' && menu.hidden) { e.preventDefault(); open(); } });
+    menu.addEventListener('click', (e) => e.stopPropagation());
+    items.forEach((it, i) => {
+      it.addEventListener('click', () => { onPick(it.dataset.val); close(true); });
+      it.addEventListener('keydown', (e) => {
+        const k = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+        if (k) { e.preventDefault(); items[(i + k + items.length) % items.length].focus(); }
+        else if (e.key === 'Home') { e.preventDefault(); items[0].focus(); }
+        else if (e.key === 'End') { e.preventDefault(); items[items.length - 1].focus(); }
+        else if (e.key === 'Tab') close();
+      });
+    });
+    return items;
+  };
+  document.addEventListener('click', () => menus.forEach((c) => c()));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') menus.forEach((c) => c(true)); });
+
+  // ── 语言 ──
+  const NAMES = { zh: '中文', en: 'English', ja: '日本語' };
+  const TITLES = { zh: 'Iwara 第三方客户端', en: 'The third-party Iwara client', ja: 'Iwara クライアント' };
+  const browserLang = () => {
+    const list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    for (const x of list) { const c = String(x).toLowerCase().slice(0, 2); if (c === 'zh' || c === 'ja' || c === 'en') return c; }
+    return 'en';
+  };
+  let applyLang = () => {};
+  const langItems = dropdown($('#dd-lang'), (val) => { store('li-lang', val === 'auto' ? null : val); applyLang(); });
+  applyLang = () => {
+    const saved = read('li-lang'), manual = !!NAMES[saved], l = manual ? saved : browserLang();
+    d.dataset.lang = l; d.lang = l === 'zh' ? 'zh-CN' : l; document.title = 'Love Iwara — ' + TITLES[l];
+    $('#lang-lbl').textContent = NAMES[l];
+    langItems.forEach((it) => it.setAttribute('aria-checked', String(manual ? it.dataset.val === saved : it.dataset.val === 'auto')));
+  };
+  applyLang();
+  addEventListener('languagechange', applyLang);
+
+  // ── 主题 ──
+  const ICONS = { system: "<svg class=\"i\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M8 20h8M12 16v4\"/></svg>", light: "<svg class=\"i\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4\"/></svg>", dark: "<svg class=\"i\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z\"/></svg>" };
+  let applyTheme = () => {};
+  const themeItems = dropdown($('#dd-theme'), (val) => { store('li-theme', val === 'system' ? null : val); applyTheme(); });
+  applyTheme = () => {
+    const t = read('li-theme'), cur = t === 'light' || t === 'dark' ? t : 'system';
+    if (cur === 'system') delete d.dataset.theme; else d.dataset.theme = cur;
+    $('#theme-ic').innerHTML = ICONS[cur];
+    themeItems.forEach((it) => it.setAttribute('aria-checked', String(it.dataset.val === cur)));
+  };
+  applyTheme();
+
+  const hdr = $('#hdr');
+  const onScroll = () => hdr.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // ── 访客环境 → 推荐哪个安装包 ──
+  const ua = navigator.userAgent, uad = navigator.userAgentData;
+  const iPadOS = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+  const quest = /OculusBrowser|Quest/i.test(ua);
+  const plat = quest ? 'quest' : /Android/i.test(ua) ? 'android' : (/iPhone|iPad|iPod/.test(ua) || iPadOS) ? 'ios'
+    : /Windows/i.test(ua) ? 'windows' : /Macintosh|Mac OS X/.test(ua) ? 'macos' : /Linux|X11|CrOS/i.test(ua) ? 'linux' : '';
+  // Android：armv7l / armv8l 是 32 位用户态（armv8l = 64 位 CPU 跑 32 位系统），x86 是模拟器
+  let abi = /x86_64|i686|x86|amd64/i.test(ua) ? 'x64' : /armv7l|armv8l|armeabi/i.test(ua) ? 'v7a' : 'arm64';
+  const PNAME = { android: 'Android', quest: 'Meta Quest', ios: iPadOS || /iPad/.test(ua) ? 'iPad' : 'iPhone', macos: 'macOS', windows: 'Windows', linux: 'Linux' };
+  const FILE_FOR = { quest: 'quest', ios: 'ipa', macos: 'dmg', windows: 'exe', linux: 'linux' };
+  const fileKey = () => (plat === 'android' ? abi : FILE_FOR[plat]);
+  const ABI_NAME = { arm64: 'arm64-v8a', v7a: 'armeabi-v7a', x64: 'x86_64', universal: 'Universal' };
+  d.dataset.plat = plat || 'other';
+
+  // ── 发布数据：先用构建时的快照，再向 GitHub 取最新的 ──
+  const RULES = [["quest","-quest-arm64-v8a\\.apk$"],["arm64","-arm64-v8a\\.apk$"],["v7a","-armeabi-v7a\\.apk$"],["x64","-x86_64\\.apk$"],["universal","-universal\\.apk$"],["ipa","\\.ipa$"],["dmg","\\.dmg$"],["exe","\\.exe$"],["linux","linux.*\\.(tar\\.gz|tar\\.gz\\.zip|zip|AppImage|deb)$"]].map(([k, re]) => [k, new RegExp(re, 'i')]);
+  const classify = (assets) => { const out = {}; for (const a of assets || []) for (const [k, re] of RULES) if (!out[k] && re.test(a.name)) { out[k] = a; break; } return out; };
+  const mb = (n) => (n ? (n / 1048576).toFixed(1) + ' MB' : '');
+  let rel = JSON.parse($('#rel-data').textContent), files = classify(rel.assets);
+
+  const paint = () => {
+    $$('[data-ver]').forEach((el) => { el.textContent = 'v' + rel.tag; });
+    $$('[data-date]').forEach((el) => { el.textContent = rel.date; });
+    $$('[data-rel-url]').forEach((el) => { el.href = rel.url; });
+    $$('[data-file]').forEach((a) => { const f = files[a.dataset.file]; a.href = f ? f.url : rel.url; });
+    $$('[data-size]').forEach((s) => { const el = s, f = files[el.dataset.size]; el.textContent = f ? mb(f.size) : ''; });
+    // Android 主按钮跟着推荐的架构走
+    const am = $('#and-main');
+    if (am) {
+      const k = plat === 'android' ? abi : 'arm64', f = files[k];
+      am.dataset.file = k; am.href = f ? f.url : rel.url;
+      $('[data-abi-label]', am).textContent = ABI_NAME[k];
+      $('.size', am).dataset.size = k; $('.size', am).textContent = f ? mb(f.size) : '';
+      $$('.abis li').forEach((li) => li.classList.toggle('is-rec', li.dataset.abi === k));
+    }
+    // 首屏主按钮
+    const cta = $('#hero-cta'), dock = $('#dock-main'), k = fileKey(), f = k && files[k];
+    if (plat) {
+      const name = PNAME[plat];
+      const label = span(['下载 ' + name + ' 版', 'Download for ' + name, name + ' 版をダウンロード']);
+      $('#cta-label').innerHTML = label; $('#dock-label').innerHTML = label;
+      $('#cta-meta').textContent = 'v' + rel.tag + (f ? ' · ' + mb(f.size) : '');
+      cta.href = dock.href = f ? f.url : rel.url;
+      if (!f) cta.rel = dock.rel = 'noopener';
+    }
+  };
+
+  if (plat) {
+    $('#pf-' + plat).classList.add('is-you');
+    const osA = $('.os-strip a[data-os="' + plat + '"]'); if (osA) osA.classList.add('is-you');
+    const extra = plat === 'android' ? ' · ' + ABI_NAME[abi] : '';
+    $('#detect').innerHTML = '<i class="dot ok"></i>' + span([
+      '检测到 ' + PNAME[plat] + extra + '。不是这台设备？', PNAME[plat] + extra + ' detected. Not this device?', PNAME[plat] + extra + ' を検出しました。別の端末？']) +
+      '<a href="#download">' + span(['选别的平台', 'Pick another platform', 'ほかを選ぶ']) + '</a>';
+  }
+  paint();
+
+  // 高熵 UA：Android 上 bitness=32 → armeabi-v7a；Windows on ARM 提示走仿真
+  if (uad && uad.getHighEntropyValues) {
+    uad.getHighEntropyValues(['architecture', 'bitness']).then((h) => {
+      if (plat === 'android' && h.bitness === '32' && abi === 'arm64') { abi = 'v7a'; paint(); }
+      if (plat === 'windows' && h.architecture === 'arm') { const n = $('.for-winarm'); if (n) n.hidden = false; }
+    }).catch(() => {});
+  }
+
+  // 向 GitHub 取最新正式版（不带 Cookie；本次会话内 10 分钟缓存，避免撞匿名限额）
+  const fresh = (r) => r && r.tag && Array.isArray(r.assets) && r.assets.length;
+  const apply = (r) => { if (!fresh(r)) return; rel = r; files = classify(r.assets); paint(); };
+  let cached = null; try { cached = JSON.parse(sessionStorage.getItem('li-rel') || 'null'); } catch (e) {}
+  if (cached && Date.now() - cached.t < 600000) apply(cached.r);
+  else fetch('https://api.github.com/repos/FoxSensei001/LoveIwara/releases/latest', { credentials: 'omit', referrerPolicy: 'no-referrer', headers: { Accept: 'application/vnd.github+json' } })
+    .then((res) => (res.ok ? res.json() : null))
+    .then((j) => {
+      // 查不到（多半是同一出口 IP 撞了 GitHub 匿名限额）：记下来，10 分钟内不再重试，继续用快照
+      if (!j || !j.tag_name) { try { sessionStorage.setItem('li-rel', JSON.stringify({ t: Date.now(), r: null })); } catch (e) {} return; }
+      const r = { tag: j.tag_name, name: j.name || j.tag_name, date: String(j.published_at || '').slice(0, 10), url: j.html_url,
+        assets: (j.assets || []).map((a) => ({ name: a.name, size: a.size, url: a.browser_download_url })) };
+      if (!/^https:\/\/github\.com\//.test(r.url) || r.assets.some((a) => !/^https:\/\/github\.com\//.test(a.url))) return;
+      try { sessionStorage.setItem('li-rel', JSON.stringify({ t: Date.now(), r })); } catch (e) {}
+      apply(r);
+    })
+    .catch(() => {});
+
+  // ── 手机底部下载栏：首屏按钮滚出后出现，到了下载区收起 ──
+  const dock = $('#dock'), dockBtn = $('#dock-main'), seen = { hero: true, dl: false };
+  const paintDock = () => { const on = !seen.hero && !seen.dl; dock.classList.toggle('show', on); dock.setAttribute('aria-hidden', String(!on)); dockBtn.tabIndex = on ? 0 : -1; };
+  new IntersectionObserver(([e]) => { seen.hero = e.isIntersecting; paintDock(); }).observe($('#hero-cta'));
+  new IntersectionObserver(([e]) => { seen.dl = e.isIntersecting; paintDock(); }, { rootMargin: '0px 0px -30% 0px' }).observe($('#download'));
+
+  // 点平台标签：展开该卡片的安装说明
+  $$('.os-strip a').forEach((a) => a.addEventListener('click', () => { const t = $('#pf-' + a.dataset.os + ' .tip'); if (t) t.open = true; }));
+
+  const rio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  $$('.rv').forEach((el) => rio.observe(el));
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    $$('.spot').forEach((el) => el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }));
+  }
+  if (reduce) $$('.rv').forEach((el) => el.classList.add('in'));
+})();
+</script>
+</body>
+</html>
