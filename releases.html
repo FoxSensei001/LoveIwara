@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<title>Love Iwara — Release notes</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    var LC = ["zh","tw","en","ja","ko","de","es","fr","id","ru","th","vi"], LT = {"zh":"zh-CN","tw":"zh-TW","en":"en","ja":"ja","ko":"ko","de":"de","es":"es","fr":"fr","id":"id","ru":"ru","th":"th","vi":"vi"};
+    window.liPickLang = function () {
+      var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+      for (var i = 0; i < list.length; i++) {
+        var x = String(list[i]).toLowerCase();
+        if (/^zh-(tw|hk|mo)|^zh-hant/.test(x)) return 'tw';
+        if (LC.indexOf(x.slice(0, 2)) >= 0) return x.slice(0, 2);
+      }
+      return 'en';
+    };
+    window.liLangTag = function (l) { return LT[l] || l; };
+    var d = document.documentElement, t = null, l = null;
+    try { t = localStorage.getItem('li-theme'); l = localStorage.getItem('li-lang'); } catch (e) {}
+    if (t === 'light' || t === 'dark') d.dataset.theme = t;
+    if (LC.indexOf(l) < 0) l = liPickLang();
+    d.dataset.lang = l; d.lang = liLangTag(l); d.classList.add('js');
+  })();
+</script>
+<style>
+
+  @font-face { font-family: "Geist"; src: url(Geist-Variable.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+  @font-face { font-family: "Geist Mono"; src: url(GeistMono-Variable.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+
+  :root {
+    --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --r: 12px; --ease: cubic-bezier(.2,.8,.2,1); --hdr: 64px;
+    --bg: #000; --bg-1: #0a0a0a; --bg-2: #141414; --bg-3: #1c1c1c; --line: #1f1f1f; --line-2: #2e2e2e; --line-3: #454545;
+    --fg: #ededed; --fg-2: #a1a1a1; --fg-3: #707070; --inv: #ededed; --inv-fg: #0a0a0a;
+    --grid: rgba(255,255,255,.06); --glow: rgba(37,99,235,.30); --spot: rgba(255,255,255,.06);
+    --ok: #45d483; --info: #52a8ff; --ac: #5b8def; --ac-soft: rgba(91,141,239,.14); --menu: #0f0f0f;
+    --shadow: 0 0 0 1px rgba(255,255,255,.06), 0 24px 80px -24px rgba(0,0,0,.9);
+  }
+  :root[data-theme="light"] {
+    --bg: #fff; --bg-1: #fafafa; --bg-2: #f2f2f2; --bg-3: #ebebeb; --line: #ebebeb; --line-2: #e0e0e0; --line-3: #c9c9c9;
+    --fg: #171717; --fg-2: #5e5e5e; --fg-3: #8f8f8f; --inv: #171717; --inv-fg: #fff;
+    --grid: rgba(0,0,0,.055); --glow: rgba(37,99,235,.18); --spot: rgba(0,0,0,.035);
+    --ok: #1a9e55; --info: #0068d6; --ac: #2563eb; --ac-soft: rgba(37,99,235,.08); --menu: #fff;
+    --shadow: 0 0 0 1px rgba(0,0,0,.06), 0 24px 60px -28px rgba(0,0,0,.35);
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #fff; --bg-1: #fafafa; --bg-2: #f2f2f2; --bg-3: #ebebeb; --line: #ebebeb; --line-2: #e0e0e0; --line-3: #c9c9c9;
+      --fg: #171717; --fg-2: #5e5e5e; --fg-3: #8f8f8f; --inv: #171717; --inv-fg: #fff;
+      --grid: rgba(0,0,0,.055); --glow: rgba(37,99,235,.18); --spot: rgba(0,0,0,.035);
+      --ok: #1a9e55; --info: #0068d6; --ac: #2563eb; --ac-soft: rgba(37,99,235,.08); --menu: #fff;
+      --shadow: 0 0 0 1px rgba(0,0,0,.06), 0 24px 60px -28px rgba(0,0,0,.35);
+    }
+  }
+
+  [data-lang="tw"] { --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", sans-serif; }
+  [data-lang="ja"] { --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Noto Sans CJK JP", "Meiryo", sans-serif; }
+  [data-lang="ko"] { --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", sans-serif; }
+  [data-lang="th"] { --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Thonburi", "Leelawadee UI", "Noto Sans Thai", sans-serif; }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--hdr) + 16px); }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; height: auto; }
+  svg.i { display: block; flex: none; }
+  button { font: inherit; color: inherit; }
+  code { font: .92em var(--mono); padding: 1px 5px; border-radius: 5px; background: var(--bg-2); border: 1px solid var(--line); }
+  ::selection { background: var(--fg); color: var(--bg); }
+  [data-lang="zh"] [data-l]:not([data-l~="zh"]),
+  [data-lang="tw"] [data-l]:not([data-l~="tw"]),
+  [data-lang="en"] [data-l]:not([data-l~="en"]),
+  [data-lang="ja"] [data-l]:not([data-l~="ja"]),
+  [data-lang="ko"] [data-l]:not([data-l~="ko"]),
+  [data-lang="de"] [data-l]:not([data-l~="de"]),
+  [data-lang="es"] [data-l]:not([data-l~="es"]),
+  [data-lang="fr"] [data-l]:not([data-l~="fr"]),
+  [data-lang="id"] [data-l]:not([data-l~="id"]),
+  [data-lang="ru"] [data-l]:not([data-l~="ru"]),
+  [data-lang="th"] [data-l]:not([data-l~="th"]),
+  [data-lang="vi"] [data-l]:not([data-l~="vi"]) { display: none !important; }
+  .wrap { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+  :focus-visible { outline: 2px solid var(--info); outline-offset: 2px; border-radius: 6px; }
+  :is([data-lang="zh"], [data-lang="tw"], [data-lang="ja"], [data-lang="ko"]) :is(h1, h2, h3, .lead, .sub, .detect) { word-break: keep-all; overflow-wrap: anywhere; line-break: strict; }
+
+  /* ── header ── */
+  header.top { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid transparent; transition: border-color .2s, background .2s; }
+  header.top.scrolled { border-bottom-color: var(--line); background: color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter: saturate(180%) blur(12px); -webkit-backdrop-filter: saturate(180%) blur(12px); }
+  .bar { height: var(--hdr); display: flex; align-items: center; gap: 4px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.015em; line-height: 1; margin-right: 8px; white-space: nowrap; }
+  .brand img { width: 26px; height: 26px; border-radius: 7px; box-shadow: 0 0 0 1px var(--line-2); }
+  .ver { display: inline-flex; align-items: center; height: 22px; font: 12px/1 var(--mono); color: var(--fg-2); border: 1px solid var(--line-2); border-radius: 999px; padding: 0 8px; }
+  nav.links { display: flex; align-items: center; gap: 2px; margin-left: 12px; }
+  nav.links a { display: inline-flex; align-items: center; height: 32px; font-size: 14px; line-height: 1; color: var(--fg-2); padding: 0 10px; border-radius: 8px; transition: color .15s, background .15s; }
+  nav.links a:hover { color: var(--fg); background: var(--bg-2); }
+  .grow-x { flex: 1; }
+  .tool { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 34px; min-width: 34px; padding: 0 8px; border-radius: 8px; border: 0; background: none; color: var(--fg-2); cursor: pointer; font-size: 13px; line-height: 1; transition: color .15s, background .15s; }
+  .tool:hover, .tool[aria-expanded="true"] { color: var(--fg); background: var(--bg-2); }
+  .tool .ic { display: grid; place-items: center; }
+  .tool .chev { opacity: .6; margin-left: -2px; }
+  .dd { position: relative; display: flex; }
+  .menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 60; min-width: 200px; padding: 6px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--menu);
+    box-shadow: 0 16px 40px -12px rgba(0,0,0,.45), 0 4px 12px -4px rgba(0,0,0,.2); transform-origin: top right; animation: pop .14s var(--ease); }
+  .menu[hidden] { display: none; }
+  @keyframes pop { from { opacity: 0; transform: scale(.96) translateY(-4px); } }
+  .menu .mi { width: 100%; display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border: 0; border-radius: 8px; background: none; color: var(--fg-2); font-size: 14px; line-height: 1; text-align: left; cursor: pointer; }
+  .menu .mi:hover, .menu .mi:focus-visible { background: var(--bg-2); color: var(--fg); outline: none; }
+  .menu .mi .sp { width: 16px; flex: none; }
+  .menu .mi .ck { margin-left: auto; opacity: 0; color: var(--fg); }
+  .menu .mi[aria-checked="true"] { color: var(--fg); }
+  .menu .mi[aria-checked="true"] .ck { opacity: 1; }
+  .menu .sep { height: 1px; margin: 6px 4px; background: var(--line); }
+  .menu .hint { font: 11px/1 var(--mono); color: var(--fg-3); margin-left: auto; }
+  .menu .hint + .ck { margin-left: 8px; }
+  .menu .mi[aria-checked="true"] .hint { display: none; }
+  .menu .mi[aria-checked="true"] .hint + .ck { margin-left: auto; }
+
+  /* ── buttons ── */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 42px; padding: 0 18px; border-radius: 10px; font-weight: 500; font-size: 14px; line-height: 1; white-space: nowrap;
+    border: 1px solid var(--line-2); background: var(--bg); color: var(--fg); cursor: pointer; transition: background .15s, border-color .15s, transform .15s var(--ease); }
+  .btn:hover { background: var(--bg-2); border-color: var(--line-3); }
+  .btn:active { transform: scale(.98); }
+  .btn.primary { background: var(--inv); color: var(--inv-fg); border-color: var(--inv); }
+  .btn.primary:hover { background: color-mix(in srgb, var(--inv) 86%, var(--bg)); }
+  .btn.lg { height: 48px; padding: 0 22px; font-size: 15px; border-radius: 12px; }
+  .btn.sm { height: 36px; padding: 0 14px; font-size: 13px; border-radius: 9px; gap: 6px; }
+  .btn-hdr { height: 34px; padding: 0 12px; font-size: 13px; margin-left: 6px; }
+  .btn .size { font: 12px/1 var(--mono); opacity: .62; }
+  .btn .size:empty { display: none; }
+
+  /* ── hero ── */
+  .hero { position: relative; isolation: isolate; padding: 72px 0 0; overflow-x: clip; }
+  .hero::before { content: ""; position: absolute; inset: calc(var(--hdr) * -1) 0 0; z-index: -2; pointer-events: none;
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 64px 64px; background-position: center -1px;
+    -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 18%, #000 20%, transparent 72%); mask-image: radial-gradient(ellipse 60% 50% at 50% 18%, #000 20%, transparent 72%); }
+  .hero::after { content: ""; position: absolute; z-index: -1; left: 50%; top: 300px; width: min(1100px, 100%); height: 520px; transform: translateX(-50%); pointer-events: none;
+    background: radial-gradient(closest-side, var(--glow), transparent); filter: blur(20px); }
+  .hero-txt { text-align: center; }
+  .badge-link { display: inline-flex; align-items: center; gap: 10px; height: 32px; padding: 0 6px 0 12px; border-radius: 999px; border: 1px solid var(--line-2); background: color-mix(in srgb, var(--bg) 70%, transparent);
+    font-size: 13px; line-height: 1; color: var(--fg-2); transition: border-color .15s, color .15s; }
+  .badge-link:hover { border-color: var(--line-3); color: var(--fg); }
+  .badge-link .pill { font: 12px/1 var(--mono); color: var(--fg); background: var(--bg-2); border-radius: 999px; padding: 5px 8px; display: inline-flex; gap: 4px; align-items: center; }
+  h1 { margin: 26px auto 0; max-width: 14em; font-size: clamp(40px, 7vw, 72px); line-height: 1.02; font-weight: 650; letter-spacing: -.05em; text-wrap: balance;
+    background: linear-gradient(180deg, var(--fg) 30%, color-mix(in srgb, var(--fg) 62%, var(--bg))); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .06em; }
+  :is([data-lang="zh"], [data-lang="tw"], [data-lang="ja"], [data-lang="ko"]) h1 { letter-spacing: -.03em; line-height: 1.1; }
+  .lead { margin: 22px auto 0; max-width: 36em; color: var(--fg-2); font-size: 18px; line-height: 1.6; text-wrap: pretty; }
+  .cta { margin-top: 34px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .cta .btn.primary .meta { font: 12px/1 var(--mono); opacity: .6; padding-left: 10px; margin-left: 2px; border-left: 1px solid color-mix(in srgb, var(--inv-fg) 22%, transparent); }
+  .cta .btn.primary .meta:empty { display: none; }
+  .detect { margin: 16px auto 0; min-height: 22px; font-size: 13px; color: var(--fg-3); display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; }
+  .detect a { text-decoration: underline; text-underline-offset: 3px; color: var(--fg-2); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--fg-3); flex: none; }
+  .dot.ok { background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 22%, transparent); }
+  .os-strip { margin: 22px auto 0; display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; color: var(--fg-3); }
+  .os-strip a { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 999px; font-size: 12.5px; line-height: 1; border: 1px solid transparent; transition: color .15s, border-color .15s, background .15s; }
+  .os-strip a:hover { color: var(--fg); border-color: var(--line-2); }
+  .os-strip a.is-you { color: var(--fg); border-color: var(--line-2); background: var(--bg-1); }
+
+  .shot { position: relative; margin: 56px auto 0; max-width: 1060px; border-radius: 14px; padding: 6px; background: color-mix(in srgb, var(--bg-1) 80%, transparent); box-shadow: var(--shadow); border: 1px solid var(--line); }
+  .shot img { border-radius: 9px; width: 100%; }
+  .shot .q { position: absolute; right: -28px; bottom: -36px; width: 38%; border-radius: 12px; padding: 5px; background: var(--bg-1); border: 1px solid var(--line-2); box-shadow: var(--shadow); }
+  .shot .q img { border-radius: 8px; }
+
+  /* ── sections ── */
+  section.block { padding: 120px 0 0; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font: 12px/1 var(--mono); color: var(--fg-3); text-transform: uppercase; letter-spacing: .1em; }
+  .eyebrow::before { content: ""; width: 14px; height: 1px; background: var(--fg-3); }
+  h2 { margin: 14px 0 0; font-size: clamp(28px, 4vw, 40px); line-height: 1.12; font-weight: 650; letter-spacing: -.04em; text-wrap: balance; }
+  :is([data-lang="zh"], [data-lang="tw"], [data-lang="ja"], [data-lang="ko"]) h2 { letter-spacing: -.02em; }
+  .sub { margin: 12px 0 0; color: var(--fg-2); font-size: 16px; max-width: 40em; text-wrap: pretty; }
+  .sub a { text-decoration: underline; text-underline-offset: 3px; }
+  .spot { isolation: isolate; position: relative; }
+  .spot::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .3s; pointer-events: none; border-radius: inherit;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), var(--spot), transparent 60%); }
+  @media (hover: hover) { .spot:hover::before { opacity: 1; } }
+  .tag { font: 500 11px/1 var(--mono); font-style: normal; letter-spacing: 0; padding: 4px 7px; border-radius: 999px; white-space: nowrap; }
+
+  /* download */
+  .rel-meta { margin-top: 14px; display: flex; gap: 8px 16px; flex-wrap: wrap; font: 12.5px/1.4 var(--mono); color: var(--fg-3); }
+  .rel-meta a { color: var(--fg-2); display: inline-flex; gap: 5px; align-items: center; }
+  .rel-meta a:hover { color: var(--fg); }
+  .plats { margin-top: 36px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .plat { display: flex; flex-direction: column; gap: 16px; padding: 20px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg-1); transition: border-color .2s, box-shadow .2s; }
+  .plat:hover { border-color: var(--line-2); }
+  .plat.is-you { order: -1; border-color: color-mix(in srgb, var(--ac) 55%, var(--line-2)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ac) 40%, transparent), 0 20px 60px -30px var(--glow); background: linear-gradient(180deg, var(--ac-soft), var(--bg-1) 60%); }
+  .pf-hd { display: flex; gap: 12px; align-items: center; }
+  .pf-ic { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 10px; border: 1px solid var(--line-2); background: var(--bg); }
+  .plat.is-you .pf-ic { color: var(--ac); }
+  .pf-hd h3 { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -.015em; line-height: 1.3; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pf-hd small { display: block; font: 12px/1.4 var(--mono); color: var(--fg-3); margin-top: 2px; }
+  .you-tag { display: none; color: var(--ac); background: var(--ac-soft); }
+  .plat.is-you .you-tag { display: inline-block; }
+  .pf-main { display: flex; }
+  .pf-main .btn { width: 100%; justify-content: flex-start; }
+  .pf-main .btn .size { margin-left: auto; }
+  .plat:not(.is-you) .pf-main .btn.primary { background: var(--bg); color: var(--fg); border-color: var(--line-2); }
+  .plat:not(.is-you) .pf-main .btn.primary:hover { background: var(--bg-2); border-color: var(--line-3); }
+  .pf-note { margin: -4px 0 0; font-size: 13px; color: var(--fg-2); }
+  .pf-note[hidden] { display: none; }
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+  .abis { margin-top: -6px; }
+  .abis summary, .tip summary { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--fg-2); padding: 2px 0; }
+  .abis summary:hover, .tip summary:hover { color: var(--fg); }
+  .abis summary svg, .tip summary .chev { transition: transform .2s var(--ease); opacity: .7; }
+  .abis[open] summary svg, .tip[open] summary .chev { transform: rotate(180deg); }
+  .abis ul { list-style: none; margin: 10px 0 0; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--bg); }
+  .abis li + li { border-top: 1px solid var(--line); }
+  .abis a { display: grid; grid-template-columns: 1fr auto auto; grid-template-rows: auto auto; column-gap: 10px; align-items: center; padding: 9px 12px; transition: background .15s; }
+  .abis a:hover { background: var(--bg-2); }
+  .abis b { font: 500 13px/1.3 var(--mono); display: flex; gap: 6px; align-items: center; }
+  .abis small { grid-column: 1; font-size: 12px; color: var(--fg-3); }
+  .abis .size { grid-row: 1 / span 2; grid-column: 2; font: 12px var(--mono); color: var(--fg-3); }
+  .abis svg { grid-row: 1 / span 2; grid-column: 3; color: var(--fg-3); }
+  .rec-tag { display: none; color: var(--ac); background: var(--ac-soft); }
+  .abis li.is-rec .rec-tag { display: inline-block; }
+  .tip { margin-top: auto; border-top: 1px dashed var(--line-2); padding-top: 12px; }
+  .tip summary { width: 100%; }
+  .tip summary .chev { margin-left: auto; }
+  .tip p { margin: 8px 0 0; font-size: 13px; color: var(--fg-2); line-height: 1.65; }
+  .plat.is-you .tip:not([open]) summary { color: var(--fg); }
+
+  /* features */
+  .feats { margin-top: 40px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .feat { display: flex; flex-direction: column; border-radius: 16px; border: 1px solid var(--line); background: var(--bg-1); overflow: hidden; }
+  .ft-txt { padding: 24px 26px 18px; }
+  .gl { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 9px; border: 1px solid var(--line-2); background: var(--bg); color: var(--fg); }
+  .feat h3, .cell h3 { margin: 16px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -.015em; }
+  .feat p, .cell p { margin: 6px 0 0; font-size: 14px; color: var(--fg-2); text-wrap: pretty; }
+  .ft-img { margin: auto 0 0 26px; border-top-left-radius: 10px; overflow: hidden; border: 1px solid var(--line-2); border-right: 0; border-bottom: 0; max-height: 300px; }
+  .ft-img img { width: 100%; object-fit: cover; object-position: left top; }
+  .feat.dark .ft-img { margin-left: 0; border-radius: 0; border: 0; border-top: 1px solid var(--line); max-height: 330px; }
+  .feat.dark .ft-img img { object-position: 70% 60%; }
+  .bento { margin-top: 12px; display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--line); gap: 1px; }
+  .cell { position: relative; background: var(--bg); padding: 24px 26px; }
+  .cell h3 { font-size: 15.5px; }
+
+  /* enhanced */
+  .enh { margin-top: 0; display: grid; grid-template-columns: auto 1fr auto; gap: 18px 22px; align-items: center; padding: 26px 28px; border-radius: 16px; border: 1px solid var(--line); background: var(--bg-1); }
+  .enh .gl { width: 44px; height: 44px; border-radius: 11px; }
+  .enh h3 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
+  .enh p { margin: 6px 0 0; color: var(--fg-2); font-size: 14px; max-width: 52em; text-wrap: pretty; }
+  .enh .acts { display: flex; gap: 8px; }
+
+  /* faq */
+  .faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 48px; align-items: start; }
+  @media (min-width: 1024px) { .faq-grid > div:first-child { position: sticky; top: calc(var(--hdr) + 40px); } }
+  .faq { border-top: 1px solid var(--line); }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 4px; font-size: 16px; font-weight: 500; letter-spacing: -.01em; }
+  .faq summary svg { color: var(--fg-3); transition: transform .25s var(--ease); }
+  .faq details[open] summary svg { transform: rotate(180deg); }
+  .faq .a { padding: 0 4px 22px; color: var(--fg-2); max-width: 46em; }
+
+  footer { margin-top: 120px; border-top: 1px solid var(--line); padding: 32px 0 calc(40px + env(safe-area-inset-bottom)); color: var(--fg-3); font-size: 13px; }
+  footer .wrap { display: flex; gap: 12px 24px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+  footer .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  footer img { width: 20px; height: 20px; border-radius: 5px; }
+  footer a { display: inline-flex; gap: 6px; align-items: center; }
+  footer a:hover { color: var(--fg); }
+
+  .dock { display: none; }
+  .js .rv { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+  .js .rv.in { opacity: 1; transform: none; }
+
+  @media (max-width: 1023px) {
+    nav.links { display: none; }
+    .plats { grid-template-columns: repeat(2, 1fr); }
+    .bento { grid-template-columns: repeat(2, 1fr); }
+    .faq-grid { grid-template-columns: 1fr; gap: 0; }
+    .shot .q { right: -8px; }
+  }
+  @media (max-width: 640px) {
+    :root { --hdr: 56px; }
+    .wrap { padding: 0 16px; }
+    .ver, .tool .lbl, .btn-hdr, .tool .chev { display: none; }
+    .brand { margin-right: 0; }
+    .hero { padding-top: 44px; }
+    h1 { font-size: clamp(34px, 10.5vw, 46px); }
+    .lead { font-size: 16px; margin-top: 18px; }
+    .cta { margin-top: 28px; flex-direction: column; align-items: stretch; }
+    .cta .btn { height: 52px; }
+    .shot { margin-top: 40px; padding: 4px; border-radius: 12px; }
+    .shot .q { width: 52%; right: -6px; bottom: -28px; }
+    section.block { padding-top: 88px; }
+    .plats, .feats, .bento { grid-template-columns: 1fr; }
+    .plat { padding: 16px; }
+    .pf-main .btn { height: 46px; }
+    .ft-txt { padding: 20px 20px 16px; }
+    .ft-img { margin-left: 20px; }
+    .cell { padding: 18px 18px 20px; display: grid; grid-template-columns: auto 1fr; column-gap: 14px; }
+    .cell .gl { grid-row: span 2; }
+    .cell h3 { margin: 4px 0 0; }
+    .enh { grid-template-columns: 1fr; padding: 20px; }
+    .enh .acts { flex-direction: column; }
+    .enh .acts .btn { height: 44px; }
+    .faq summary { padding: 18px 2px; font-size: 15px; min-height: 56px; }
+    .menu { position: fixed; left: auto; right: 12px; top: calc(var(--hdr) + 6px); }
+    footer { margin-top: 88px; padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+    footer .wrap { flex-direction: column; align-items: flex-start; }
+    .dock { display: flex; position: fixed; z-index: 50; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); padding: 8px; border-radius: 16px;
+      border: 1px solid var(--line-2); background: color-mix(in srgb, var(--bg-1) 85%, transparent); backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px);
+      box-shadow: 0 10px 40px -10px rgba(0,0,0,.5); transform: translateY(140%); transition: transform .35s var(--ease); }
+    .dock.show { transform: none; }
+    .dock .btn { flex: 1; height: 46px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .js .rv { opacity: 1; transform: none; }
+  }
+  .menu .mi-scroll { max-height: min(60vh, 440px); overflow: auto; }
+
+  .rn-hero { padding-bottom: 0; }
+  .rn-hero h1 { max-width: none; }
+  .rn-note { margin: 18px auto 0; display: inline-flex; gap: 8px; align-items: center; font-size: 13px; color: var(--fg-2); padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--bg-1); text-align: left; }
+  .rn-block { padding-top: 72px; }
+  .rn-grid { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 56px; align-items: start; }
+  .rn-side { position: sticky; top: calc(var(--hdr) + 28px); max-height: calc(100vh - var(--hdr) - 56px); overflow: auto; scrollbar-width: thin; }
+  .rn-side ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
+  .rn-side a { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 6px 12px; margin-left: -1px; border-left: 1px solid transparent; font: 13px/1.3 var(--mono); color: var(--fg-3); transition: color .15s, border-color .15s; }
+  .rn-side a:hover { color: var(--fg); }
+  .rn-side a.on { color: var(--fg); border-left-color: var(--ac); }
+  .rn-side b { font-weight: 500; }
+  .rn-side small { font-size: 11px; opacity: .75; }
+  .rn { padding: 36px 0; border-top: 1px solid var(--line); scroll-margin-top: calc(var(--hdr) + 16px); }
+  .rn.first { padding-top: 0; border-top: 0; }
+  .rn-hd { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .rn-hd h2 { margin: 0; font: 600 26px/1.2 var(--mono); letter-spacing: -.03em; }
+  .rn-hd h2 a:hover { color: var(--ac); }
+  .rn-hd time { font: 12.5px/1 var(--mono); color: var(--fg-3); }
+  .rn-gh { margin-left: auto; display: inline-flex; gap: 5px; align-items: center; font-size: 13px; color: var(--fg-2); }
+  .rn-gh:hover { color: var(--fg); }
+  .latest-tag { color: var(--ac); background: var(--ac-soft); }
+  .pre-tag { color: var(--fg-2); background: var(--bg-2); }
+  .rn-items { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .rn-items li { position: relative; padding-left: 20px; color: var(--fg-2); font-size: 15px; line-height: 1.7; text-wrap: pretty; overflow-wrap: anywhere; }
+  .rn-items li::before { content: ""; position: absolute; left: 3px; top: .78em; width: 5px; height: 5px; border-radius: 50%; background: var(--line-3); }
+  .rn-items a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-3); }
+  .rn.first .rn-items li { color: var(--fg); }
+  .rn-fold { margin-top: 12px; }
+  .rn-fold summary { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--fg-2); padding: 4px 0; }
+  .rn-fold summary:hover { color: var(--fg); }
+  .rn-fold summary svg { transition: transform .2s var(--ease); opacity: .7; }
+  .rn-fold[open] summary svg { transform: rotate(180deg); }
+  .rn-fold .rn-items { margin-top: 10px; }
+  @media (max-width: 1023px) {
+    .rn-grid { grid-template-columns: minmax(0, 1fr); }
+    .rn-side { display: none; }
+  }
+  @media (max-width: 640px) {
+    .rn-block { padding-top: 48px; }
+    .rn { padding: 28px 0; }
+    .rn-hd h2 { font-size: 22px; }
+    .rn-gh { margin-left: 0; }
+    .rn-items li { font-size: 14.5px; }
+  }
+</style>
+</head>
+<body>
+<header class="top" id="hdr">
+  <div class="wrap bar">
+    <a class="brand" href="index.html#top" aria-label="Love Iwara"><img src="icon.png" alt="" width="26" height="26">Love Iwara</a>
+    <span class="ver" data-ver>v0.6.1</span>
+    <nav class="links" aria-label="Sections">
+      <a href="index.html#download"><span data-l="zh">下载</span><span data-l="tw">下載</span><span data-l="en de">Download</span><span data-l="ja">ダウンロード</span><span data-l="ko">다운로드</span><span data-l="es">Descargar</span><span data-l="fr">Télécharger</span><span data-l="id">Unduh</span><span data-l="ru">Скачать</span><span data-l="th">ดาวน์โหลด</span><span data-l="vi">Tải xuống</span></a>
+      <a href="index.html#features"><span data-l="zh tw">功能</span><span data-l="en">Features</span><span data-l="ja">機能</span><span data-l="ko">기능</span><span data-l="de">Funktionen</span><span data-l="es">Funciones</span><span data-l="fr">Fonctionnalités</span><span data-l="id">Fitur</span><span data-l="ru">Возможности</span><span data-l="th">ฟีเจอร์</span><span data-l="vi">Tính năng</span></a>
+      <a href="releases.html" aria-current="page"><span data-l="zh">更新日志</span><span data-l="tw">更新日誌</span><span data-l="en">Release notes</span><span data-l="ja">更新履歴</span><span data-l="ko">릴리스 노트</span><span data-l="de">Versionshinweise</span><span data-l="es">Notas de la versión</span><span data-l="fr">Notes de version</span><span data-l="id">Catatan rilis</span><span data-l="ru">Список изменений</span><span data-l="th">บันทึกการเปลี่ยนแปลง</span><span data-l="vi">Ghi chú phát hành</span></a>
+      <a href="index.html#faq"><span data-l="zh">常见问题</span><span data-l="tw">常見問題</span><span data-l="en ko de fr id">FAQ</span><span data-l="ja">よくある質問</span><span data-l="es">Preguntas frecuentes</span><span data-l="ru">Вопросы и ответы</span><span data-l="th">คำถามที่พบบ่อย</span><span data-l="vi">Hỏi đáp</span></a>
+    </nav>
+    <span class="grow-x"></span>
+    <div class="dd" id="dd-lang">
+      <button class="tool" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Language"><svg class="i" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg><span class="lbl" id="lang-lbl">简体中文</span><svg class="i chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="menu" role="menu" hidden>
+        <button class="mi" type="button" role="menuitemradio" data-val="auto" aria-checked="false"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg><span data-l="zh">自动</span><span data-l="tw ja">自動</span><span data-l="en">Automatic</span><span data-l="ko">자동</span><span data-l="de">Automatisch</span><span data-l="es">Automático</span><span data-l="fr">Automatique</span><span data-l="id">Otomatis</span><span data-l="ru">Авто</span><span data-l="th">อัตโนมัติ</span><span data-l="vi">Tự động</span><span class="hint"><span data-l="zh">跟随浏览器</span><span data-l="tw">跟隨瀏覽器</span><span data-l="en id">browser</span><span data-l="ja">ブラウザ</span><span data-l="ko">브라우저</span><span data-l="de">Browser</span><span data-l="es">navegador</span><span data-l="fr">navigateur</span><span data-l="ru">браузер</span><span data-l="th">เบราว์เซอร์</span><span data-l="vi">trình duyệt</span></span><svg class="i ck" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button>
+        <div class="sep" role="separator"></div>
+        <div class="mi-scroll"><button class="mi" type="button" role="menuitemradio" data-val="zh" aria-checked="false" lang="zh-CN"><span class="sp"></span>简体中文<svg class="i ck" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button><button class="mi" type="button" role="menuitemradio" data-val="tw" aria-checked="false" lang="zh-TW"><span class="sp"></span>繁體中文<svg class="i ck" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button><button class="mi" type="button" role="menuitemradio" data-val="en" aria-checked="false" lang="en"><span class="sp"></span>English<svg class="i ck" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button><button class="mi" type="button" role="menuitemradio" data-val="ja" aria-checked="false" lang="ja"><span class="sp"></span>日本語<svg class="i ck" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button><button class="mi" type="button" role="menuitemradio" data-val="ko" aria-checked="false" lang="ko"><span class="sp"></span>한국어<svg class="i ck" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button><button class="mi" type="button" role="menuitemradio" data-val="de" aria-checked="false" lang="de"><span class="sp"></span>Deutsch<svg class="i ck" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button><button class="mi" type="button" role="menuitemradio" data-val="es" aria-checked="false" lang="es"><span class="sp"></span>Español<svg class="i ck" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button><button class="mi" type="button" role="menuitemradio" data-val="fr" aria-checked="false" lang="fr"><span class="sp"></span>Français<svg class="i ck" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button><button class="mi" type="button" role="menuitemradio" data-val="id" aria-checked="false" lang="id"><span class="sp"></span>Bahasa Indonesia<svg class="i ck" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button><button class="mi" type="button" role="menuitemradio" data-val="ru" aria-checked="false" lang="ru"><span class="sp"></span>Русский<svg class="i ck" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button><button class="mi" type="button" role="menuitemradio" data-val="th" aria-checked="false" lang="th"><span class="sp"></span>ไทย<svg class="i ck" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button><button class="mi" type="button" role="menuitemradio" data-val="vi" aria-checked="false" lang="vi"><span class="sp"></span>Tiếng Việt<svg class="i ck" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div>
+      </div>
+    </div>
+    <div class="dd" id="dd-theme">
+      <button class="tool" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Theme"><span class="ic" id="theme-ic"><svg class="i" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><svg class="i chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="menu" role="menu" hidden>
+        <button class="mi" type="button" role="menuitemradio" data-val="system" aria-checked="false"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span data-l="zh">跟随系统</span><span data-l="tw">跟隨系統</span><span data-l="en de">System</span><span data-l="ja">システム</span><span data-l="ko">시스템</span><span data-l="es">Sistema</span><span data-l="fr">Système</span><span data-l="id">Sistem</span><span data-l="ru">Система</span><span data-l="th">ระบบ</span><span data-l="vi">Hệ thống</span><svg class="i ck" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button>
+        <button class="mi" type="button" role="menuitemradio" data-val="light" aria-checked="false"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span data-l="zh">浅色</span><span data-l="tw">淺色</span><span data-l="en">Light</span><span data-l="ja">ライト</span><span data-l="ko">라이트</span><span data-l="de">Hell</span><span data-l="es">Claro</span><span data-l="fr">Clair</span><span data-l="id">Terang</span><span data-l="ru">Светлая</span><span data-l="th">สว่าง</span><span data-l="vi">Sáng</span><svg class="i ck" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button>
+        <button class="mi" type="button" role="menuitemradio" data-val="dark" aria-checked="false"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg><span data-l="zh tw">深色</span><span data-l="en">Dark</span><span data-l="ja">ダーク</span><span data-l="ko">다크</span><span data-l="de">Dunkel</span><span data-l="es">Oscuro</span><span data-l="fr">Sombre</span><span data-l="id">Gelap</span><span data-l="ru">Тёмная</span><span data-l="th">มืด</span><span data-l="vi">Tối</span><svg class="i ck" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button>
+      </div>
+    </div>
+    <a class="tool" href="https://github.com/FoxSensei001/LoveIwara" rel="noopener" aria-label="GitHub"><svg class="i" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+    <a class="btn primary btn-hdr" href="index.html#download"><span data-l="zh">下载</span><span data-l="tw">下載</span><span data-l="en de">Download</span><span data-l="ja">ダウンロード</span><span data-l="ko">다운로드</span><span data-l="es">Descargar</span><span data-l="fr">Télécharger</span><span data-l="id">Unduh</span><span data-l="ru">Скачать</span><span data-l="th">ดาวน์โหลด</span><span data-l="vi">Tải xuống</span></a>
+  </div>
+</header>
+
+
+<main id="top">
+  <section class="hero rn-hero">
+    <div class="wrap hero-txt">
+      <a class="badge-link rv" href="index.html#download"><span><span data-l="zh">下载最新版</span><span data-l="tw">下載最新版</span><span data-l="en">Get the latest</span><span data-l="ja">最新版をダウンロード</span><span data-l="ko">최신 버전 받기</span><span data-l="de">Neueste Version holen</span><span data-l="es">Consigue la última versión</span><span data-l="fr">Obtenir la dernière version</span><span data-l="id">Dapatkan versi terbaru</span><span data-l="ru">Скачать последнюю версию</span><span data-l="th">รับเวอร์ชันล่าสุด</span><span data-l="vi">Tải bản mới nhất</span></span><span class="pill">v0.6.1<svg class="i" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <h1 class="rv"><span data-l="zh">更新日志</span><span data-l="tw">更新日誌</span><span data-l="en">Release notes</span><span data-l="ja">更新履歴</span><span data-l="ko">릴리스 노트</span><span data-l="de">Versionshinweise</span><span data-l="es">Notas de la versión</span><span data-l="fr">Notes de version</span><span data-l="id">Catatan rilis</span><span data-l="ru">Список изменений</span><span data-l="th">บันทึกการเปลี่ยนแปลง</span><span data-l="vi">Ghi chú phát hành</span></h1>
+      <p class="lead rv"><span data-l="zh">每个正式版都改了什么。和应用里「关于 › 历代更新日志」是同一份。</span><span data-l="tw">每個正式版改了什麼。與應用程式中「關於 › 歷代更新日誌」是同一份內容。</span><span data-l="en">What changed in every release — the same notes the app shows under About › History Update Logs.</span><span data-l="ja">各リリースの変更点。アプリの「アバウト › 歴代アップデートログ」と同じ内容です。</span><span data-l="ko">릴리스마다 무엇이 바뀌었는지 보여 줍니다. 앱의 「정보 › 업데이트 기록」과 같은 내용입니다.</span><span data-l="de">Was sich in jeder Version geändert hat – dieselben Hinweise, die die App unter Über › Update-Verlauf zeigt.</span><span data-l="es">Qué cambió en cada versión: las mismas notas que la app muestra en Acerca de › Registros de actualización del historial.</span><span data-l="fr">Ce qui a changé dans chaque version : les mêmes notes que l’app affiche dans À propos › Historique des mises à jour.</span><span data-l="id">Perubahan di setiap rilis — sama dengan catatan yang ditampilkan aplikasi di Tentang › Log Pembaruan Riwayat.</span><span data-l="ru">Что изменилось в каждом выпуске — те же заметки, что приложение показывает в разделе «О приложении › История обновлений».</span><span data-l="th">ทุกการเปลี่ยนแปลงในแต่ละเวอร์ชัน เหมือนกับบันทึกที่แอปแสดงใน เกี่ยวกับ › บันทึกการอัปเดตประวัติ</span><span data-l="vi">Mỗi bản phát hành đã thay đổi gì — cùng nội dung với mục Giới thiệu › Nhật ký cập nhật lịch sử trong ứng dụng.</span></p>
+      <p class="rn-note rv" data-l="tw"><svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span data-l="zh">更新日志只有简体中文、英文和日文版，这里显示简体中文。</span><span data-l="tw">更新日誌只有簡體中文、英文和日文版，這裡顯示簡體中文。</span><span data-l="en">Release notes are written in Simplified Chinese, English and Japanese, so they are shown in Simplified Chinese here.</span><span data-l="ja">更新履歴は簡体字中国語・英語・日本語のみのため、ここでは簡体字中国語で表示しています。</span><span data-l="ko">릴리스 노트는 중국어 간체, 영어, 일본어로만 작성되어 있어 여기에서는 중국어 간체로 표시합니다.</span><span data-l="de">Die Versionshinweise sind auf Vereinfachtem Chinesisch, Englisch und Japanisch verfasst und werden hier daher auf Vereinfachtem Chinesisch angezeigt.</span><span data-l="es">Las notas de la versión están escritas en chino simplificado, inglés y japonés, por eso aquí se muestran en chino simplificado.</span><span data-l="fr">Les notes de version sont rédigées en chinois simplifié, anglais et japonais ; elles s’affichent donc ici en chinois simplifié.</span><span data-l="id">Catatan rilis ditulis dalam bahasa Tionghoa Sederhana, Inggris, dan Jepang, jadi di sini ditampilkan dalam bahasa Tionghoa Sederhana.</span><span data-l="ru">Список изменений ведётся на упрощённом китайском, английском и японском, поэтому здесь он показан на упрощённом китайском.</span><span data-l="th">บันทึกการเปลี่ยนแปลงเขียนเป็นภาษาจีนตัวย่อ อังกฤษ และญี่ปุ่น จึงแสดงเป็นภาษาจีนตัวย่อที่นี่</span><span data-l="vi">Ghi chú phát hành chỉ có tiếng Trung giản thể, tiếng Anh và tiếng Nhật, nên ở đây hiển thị bằng tiếng Trung giản thể.</span></p>
+      <p class="rn-note rv" data-l="ko de es fr id ru th vi"><svg class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span data-l="zh">更新日志只有中文、英文和日文版，这里显示英文。</span><span data-l="tw">更新日誌只有中文、英文和日文版，這裡顯示英文。</span><span data-l="en">Release notes are written in Chinese, English and Japanese, so they are shown in English here.</span><span data-l="ja">更新履歴は中国語・英語・日本語のみのため、ここでは英語で表示しています。</span><span data-l="ko">릴리스 노트는 중국어, 영어, 일본어로만 작성되어 있어 여기에서는 영어로 표시합니다.</span><span data-l="de">Die Versionshinweise sind auf Chinesisch, Englisch und Japanisch verfasst und werden hier daher auf Englisch angezeigt.</span><span data-l="es">Las notas de la versión están escritas en chino, inglés y japonés, por eso aquí se muestran en inglés.</span><span data-l="fr">Les notes de version sont rédigées en chinois, anglais et japonais ; elles s’affichent donc ici en anglais.</span><span data-l="id">Catatan rilis ditulis dalam bahasa Tionghoa, Inggris, dan Jepang, jadi di sini ditampilkan dalam bahasa Inggris.</span><span data-l="ru">Список изменений ведётся на китайском, английском и японском, поэтому здесь он показан на английском.</span><span data-l="th">บันทึกการเปลี่ยนแปลงเขียนเป็นภาษาจีน อังกฤษ และญี่ปุ่น จึงแสดงเป็นภาษาอังกฤษที่นี่</span><span data-l="vi">Ghi chú phát hành chỉ có tiếng Trung, tiếng Anh và tiếng Nhật, nên ở đây hiển thị bằng tiếng Anh.</span></p>
+    </div>
+  </section>
+  <section class="block rn-block">
+    <div class="wrap rn-grid">
+      <nav class="rn-side" aria-label="Versions"><ol><li><a href="#v0.6.1" data-v="v0.6.1"><b>v0.6.1</b><small>2026-09</small></a></li><li><a href="#v0.5.1" data-v="v0.5.1"><b>v0.5.1</b><small>2026-08</small></a></li><li><a href="#v0.5.0" data-v="v0.5.0"><b>v0.5.0</b><small>2026-07</small></a></li><li><a href="#v0.4.4" data-v="v0.4.4"><b>v0.4.4</b><small>2026-03</small></a></li><li><a href="#v0.4.3" data-v="v0.4.3"><b>v0.4.3</b><small>2026-03</small></a></li><li><a href="#v0.4.2" data-v="v0.4.2"><b>v0.4.2</b><small>2026-02</small></a></li><li><a href="#v0.4.1" data-v="v0.4.1"><b>v0.4.1</b><small>2025-12</small></a></li><li><a href="#v0.4.0" data-v="v0.4.0"><b>v0.4.0</b><small>2025-12</small></a></li><li><a href="#v0.3.18" data-v="v0.3.18"><b>v0.3.18</b><small>2025-08</small></a></li><li><a href="#v0.3.17" data-v="v0.3.17"><b>v0.3.17</b><small>2025-08</small></a></li><li><a href="#v0.3.16" data-v="v0.3.16"><b>v0.3.16</b><small>2025-08</small></a></li><li><a href="#v0.3.15" data-v="v0.3.15"><b>v0.3.15</b><small>2025-07</small></a></li><li><a href="#v0.3.14" data-v="v0.3.14"><b>v0.3.14</b><small>2025-07</small></a></li><li><a href="#v0.3.13" data-v="v0.3.13"><b>v0.3.13</b><small>2025-06</small></a></li><li><a href="#v0.3.12" data-v="v0.3.12"><b>v0.3.12</b><small>2025-03</small></a></li><li><a href="#v0.3.11" data-v="v0.3.11"><b>v0.3.11</b><small>2025-02</small></a></li><li><a href="#v0.3.10" data-v="v0.3.10"><b>v0.3.10</b><small>2025-02</small></a></li><li><a href="#v0.3.9" data-v="v0.3.9"><b>v0.3.9</b><small>2025-02</small></a></li><li><a href="#v0.3.0" data-v="v0.3.0"><b>v0.3.0</b><small>2025-02</small></a></li><li><a href="#v0.2.0" data-v="v0.2.0"><b>v0.2.0</b><small>2025-01</small></a></li><li><a href="#v0.1.0" data-v="v0.1.0"><b>v0.1.0</b><small>2025-01</small></a></li><li><a href="#v0.0.1" data-v="v0.0.1"><b>v0.0.1</b><small>2025-01</small></a></li></ol></nav>
+      <div class="rn-list">
+      <article class="rn first" id="v0.6.1">
+        <header class="rn-hd">
+          <h2><a href="#v0.6.1">v0.6.1</a></h2>
+          <i class="tag latest-tag"><span data-l="zh tw ja">最新</span><span data-l="en">Latest</span><span data-l="ko">최신</span><span data-l="de">Neueste</span><span data-l="es">Última</span><span data-l="fr">Dernière</span><span data-l="id">Terbaru</span><span data-l="ru">Последняя</span><span data-l="th">ล่าสุด</span><span data-l="vi">Mới nhất</span></i>
+          
+          <time datetime="2026-09-16">2026-09-16</time>
+          <a class="rn-gh" href="https://github.com/FoxSensei001/LoveIwara/releases/tag/0.6.1" rel="noopener">GitHub<svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+        </header>
+        <ul class="rn-items" data-l="zh tw"><li>新增「本机文件」顶栏主栏目：可直接在应用内管理与播放设备本地的视频与图片，支持在导航设置中自由开启或隐藏</li><li>「本机文件」提供七大分类：文件目录、常用目录（长按文件夹置顶）、精选视频、所有视频、所有图片、下载完成视频、下载完成图库</li><li>本地文件全面支持自然数字排序（如 ep1, ep2, ep10 正确递增），并支持按名称、修改时间、时长、大小、分辨率、文件类型、帧率、精选时间等多维排序</li><li>本地文件夹支持自定义封面：可在目录中任选一帧或图片作为封面，亦可随时一键恢复自动封面</li><li>文件夹支持查看详细信息（路径、占用空间、文件数、最近扫描时间）、复制路径，并支持安全彻底删除磁盘上的文件或从库中移除</li><li>本地视频播放无缝记录播放进度，并支持在管理菜单中一键清理全部本地播放进度</li><li>下载完成的视频与图库自动同步汇入本机文件对应栏目，实现线上下载与离线管理无缝统一</li><li>VR180、VR360、左右 3D（SBS）、上下 3D（TB）片源智能识别：结合标题与简介语义、标签、视频宽高比，以及 MP4 容器立体元数据（sv3d / st3d）与本地文件名进行两阶段高精度推断</li><li>检测到疑似 VR 视频时在进度条上方提供温和建议提示（如「这可能是 VR180 左右片源」），杜绝因误判导致普通视频被强行拆分</li><li>播放器新增「播放模式」菜单：支持在普通视频、左右 3D、上下 3D、VR180（左右/单目）、VR360（单目/上下）之间自由切换，支持记忆手动指定与一键重置为自动识别</li><li>手机、平板与桌面端支持全景实时环视（Panorama Shader）：播放 VR180/360 视频时，拖拽画面即可 360° 环视视角，双指捏合可缩放视野角（FOV）</li><li>常规设备播放左右 3D / 上下 3D 片源时，自动执行单眼智能裁切并精确还原原生画面比例，告别被挤扁的画面</li><li>Quest 空间沉浸式观影体系（Meta Quest 版）：视频与图库脱离 2D 浮板进入原生 3D 虚拟空间，在独立空间幕布（平面、弧面、180°/360° 全天球）中呈现</li><li>内置星空轨道（Orbital）、深空月球与地球、极光（Aurora）、日落（Sunset）、云海（Clouds）、薄雾（Mist）等多种高精度 3D 沉浸背景环境</li><li>空间动态媒体氛围光（Media Ambience）：幕布向周围空间投射随画面实时变化的柔和氛围光与光晕特效（Halo / Bloom）</li><li>空间画廊（Spatial Gallery）：在空间中展开全本画廊弧形幕布，支持摇杆翻页、缩略图胶片点选，以及 3/5/10/20 秒多档自动幻灯片播放</li><li>完整支持 Quest 控制器与纯手势追踪（Hand Tracking）：侧握键抓取与挪动幕布、双手侧握拉开/缩放幕布、摇杆推拉调节观看距离与进度、双手捏合缩放</li><li>交互式手柄操作指引（Quest Gesture Guide）：内置大图矢量手势与按键动画教学，直观演示每个按键与手势功能</li><li>Quest 2D 面板视频详情页升级为剧院式模糊展台封面，一键平滑交接至空间幕布播放</li><li>长按 / 右键呼出「媒体预览弹窗」（“凑近看一眼”）：大尺寸高清封面、动态预览动图、完整标题、作者信息、数据统计及全部标签一目了然，三点按钮专注呼出操作菜单</li><li>图库卡片预览支持在弹窗内直接横滑翻阅整本画廊的所有图片，并在图片上点击或直接向下拖动即可无缝流转进入全屏大图查看器</li><li>卡片与媒体预览弹窗之间支持流畅完整的卡片展开与收起 Hero 动效</li><li>全屏大图页底部新增自适应宽高比的缩略图胶片条（Filmstrip），当前浏览图片自动居中，千张超大图库毫秒级极速渲染与拖拽，桌面端支持滚轮横向滚动</li><li>图库内视频新增专属悬浮玻璃控制条，提供播放/暂停、精准进度控制、浮动时间预览窗口、静音切换以及一键横屏全屏/竖屏旋转切换</li><li>图库大图双击可在 2.5× 放大与原图间快速切换，提供重置缩放按钮；新增图库播放/暂停、快退快进、静音等快捷键</li><li>界面材质选项规范为「液态玻璃」与「Material」两档：切换为 Material 模式时，顶栏、菜单、弹窗与底部导航栏全部换为标准 Material 3 实心样式（无模糊、无 shader、无阴影），大幅降低发热并提升续航</li><li>优化液态玻璃淡入淡出动画（Materialize），消除弹窗与菜单展开时“文字先出现、玻璃背景后到”的视觉瑕疵</li><li>底部浮动导航栏智能适配 4 格与 5 格布局，针对中、英、日、繁中不同文字长度动态调整间距与字号，杜绝标签截断省略</li><li>搜索胶囊输入框交互优化，长按移动光标时禁用跟手弹性形变，输入体验更扎实</li><li>全新 Material 3 全局轻提示（AppToast）：实心浮起卡片设计，字数自适应停留时长，支持滑走与悬停暂停，自动避让顶底栏</li><li>在本地文件、下载任务详情等长列表页面加入全新玻璃悬浮返回顶部按钮（ScrollToTopFab）</li><li>订阅页顶部的「特别关注」首次引导卡片采用动态主题配色与清晰的步骤轨指引重绘</li><li>界面语言扩展至 12 门：新增德语、西班牙语、法语、印尼语、韩语、俄语、泰语、越南语，与原有的英文、日文、简体中文、繁体中文并列（标签词库暂未同步扩容，新增语言下标签会回退显示英文译名）</li></ul><ul class="rn-items" data-l="en ko de es fr id ru th vi"><li>New &quot;Local Media&quot; top-level section: browse and play videos and images stored on your device directly within the app, with the ability to show or hide the tab in navigation settings</li><li>Local Media categorized into seven dedicated views: Folders, Pinned Folders (long-press to pin), Favorite Videos, All Videos, All Images, Downloaded Videos, and Downloaded Galleries</li><li>Natural numeric sorting for local files (e.g., ep1, ep2, ep10 properly ordered), with multi-dimensional sorting by name, date modified, duration, file size, resolution, file type, fps, and favorite date</li><li>Custom folder covers: pick any video frame or image inside a folder to use as its cover, or restore automatic cover generation at any time</li><li>In-place file management: view folder details (path, disk size, item count, last scanned), copy path, safely delete files from disk, or remove folders from the library</li><li>Playback progress is automatically remembered for local videos, with an option to clear all local watch history in one tap</li><li>Completed video and gallery downloads are automatically synchronized into the corresponding Local Media tabs for seamless offline browsing</li><li>Intelligent VR &amp; 3D video detection: two-phase inference supporting VR180, VR360, Side-by-Side 3D, and Top-Bottom 3D based on title, description, tags, aspect ratio, MP4 container stereo boxes (sv3d / st3d), and filename rules</li><li>Gentle VR suggestions: displays an unobtrusive tip above the seekbar when a VR format is suspected (e.g. &quot;Might be VR180 Side-by-Side&quot;), avoiding aggressive false-positive screen splits</li><li>Dedicated &quot;Playback Mode&quot; menu: switch freely between Flat, SBS 3D, Top-Bottom 3D, VR180 (SBS/Mono), and VR360 (Mono/TB), with support for user override memory or resetting to auto-detection</li><li>360° Panorama Shader on phones, tablets, and desktops: drag the screen to look around in 360° and pinch to adjust Field of View (FOV) when watching VR180/VR360 videos</li><li>Single-eye cropping and aspect ratio restoration for SBS and Top-Bottom 3D videos on standard devices, eliminating squished side-by-side images</li><li>Quest XR Immersive Experience (Meta Quest build): videos and galleries leave the 2D floating panel and render on independent spatial canvases (flat, curved, 180°/360° dome) in native 3D space</li><li>High-fidelity 3D virtual environments: choose between Orbital starfield, Deep Space Earth &amp; Moon, Aurora, Sunset, Clouds, and Mist backgrounds</li><li>Dynamic Media Ambience: video canvases project soft ambient illumination and halo bloom effects into the surrounding space in real time</li><li>Spatial Gallery: spreads galleries onto curved spatial canvases with thumbstick paging, filmstrip item picking, and automatic slideshows (3/5/10/20s intervals)</li><li>Full Quest controller and hand-tracking support: grip to grab/move screens, dual-grip to scale, thumbstick for distance and scrubbing, and pinch gestures</li><li>Interactive Quest Gesture Guide: large animated vector demonstrations explaining every controller button and hand gesture</li><li>Theatre-style blurred cover display on Quest 2D detail panels, seamlessly handing off playback to the spatial canvas</li><li>Long-press / right-click Media Preview Dialog: preview cards without leaving the list with large cover art, animated GIF preview, stats, and complete tags; three-dot button is dedicated to the action menu</li><li>Browse entire galleries inside the preview modal: swipe horizontally through all images, and tap or drag down on an image to smoothly transition into the fullscreen photo viewer</li><li>Smooth Hero morphing transition expanding from the card into the preview dialog and collapsing back on dismiss</li><li>Fullscreen photo viewer bottom filmstrip: adaptive aspect ratio thumbnail strip pinned to the bottom with fast binary-search scrolling for thousands of images and desktop mouse wheel support</li><li>Dedicated in-gallery video control bar: glass playback controls with seekbar, hover time preview, mute toggle, and one-tap landscape/portrait orientation switching</li><li>Double-tap photo zoom toggling between 2.5× and 1.0×, with zoom reset button and keyboard shortcuts for gallery playback, seeking, and mute</li><li>Interface Material options streamlined to &quot;Liquid Glass&quot; and &quot;Material&quot;: switching to Material mode converts top bar, menus, dialogs, and bottom navigation bar into standard M3 solid styles with no blur, no shaders, and no shadows for maximum battery life</li><li>Refined liquid glass fade animations (Materialize), eliminating visual glitches where text would appear before the glass backdrop finished rendering</li><li>Adaptive bottom floating tab bar layout adjusting between 4 and 5 tabs, preventing label truncation across all supported languages</li><li>Refined search capsule input, disabling elastic stretching when long-pressing to reposition the cursor</li><li>New AppToast notification system: solid Material 3 elevated cards with text-length reading duration estimation, swipe-to-dismiss, hover pause, and automatic obstacle avoidance</li><li>Added a glass floating back-to-top button (ScrollToTopFab) on long list pages</li><li>Redesigned the Special Follow introductory card in subscriptions with theme-adaptive styling and a clear step track</li><li>UI now speaks 12 languages: added German, Spanish, French, Indonesian, Korean, Russian, Thai, and Vietnamese alongside the existing English, Japanese, Simplified Chinese, and Traditional Chinese (the tag dictionary hasn&#39;t caught up yet — tags fall back to their English name in the new languages)</li></ul><ul class="rn-items" data-l="ja"><li>「ローカルファイル」タブを新設：デバイス内の動画や画像をアプリ内で直接管理・再生できるようになり、ナビゲーション設定から表示／非表示を切り替えられます</li><li>ローカルファイルに 7 つの分類を追加：「フォルダ」「よく使うフォルダ（長押しでピン留め）」「厳選動画」「すべての動画」「すべての画像」「ダウンロード完了動画」「ダウンロード完了ギャラリー」から閲覧できます</li><li>ローカルファイルが自然順ソートに対応（ep1, ep2, ep10 が正しく整列）。名前・更新日時・再生時間・ファイルサイズ・解像度・形式・フレームレート・厳選追加日時など多角的な並び替えが可能です</li><li>ローカルフォルダのカバー画像を自由にカスタマイズ可能に。フォルダ内の任意のコマや画像を選択して設定でき、いつでも自動生成に戻せます</li><li>フォルダの詳細情報表示（パス・使用容量・ファイル数・最終スキャン日時）、パスのコピー、ファイルの安全な完全削除およびライブラリからの削除に対応しました</li><li>ローカル動画の再生位置を自動記録し、管理メニューからローカルの視聴履歴を一括消去できるようにしました</li><li>ダウンロード完了済みの動画とギャラリーがローカルファイルへ自動的に同期・反映されるようになりました</li><li>VR180・VR360・左右 3D（SBS）・上下 3D（TB）の自動判定に対応。タイトル・概要欄・タグ・動画のアスペクト比、MP4 の立体メタデータ（sv3d / st3d）やファイル名規則から 2 段階で高精度に推定します</li><li>VR の可能性がある動画ではシークバー上に控えめな提案バナー（例: 「VR180 左右の可能性があります」）を表示し、誤判定で通常の動画が分割されてしまうのを防ぎます</li><li>プレイヤーに「再生モード」メニューを追加：通常動画・左右 3D・上下 3D・VR180（左右／単眼）・VR360（単眼／上下）を手動で切り替えられ、指定の記憶や自動判定への復帰も可能です</li><li>スマホ・タブレット・PC での VR 全天球見回し（Panorama Shader）に対応：画面をドラッグして 360° 視点を動かせ、ピンチ操作で視野角（FOV）を調整できます</li><li>通常のデバイスで左右 3D や上下 3D の動画を再生する際、片目を自動でトリミングし本来のアスペクト比に復元して表示できるようにしました</li><li>Quest 空間での没入型視聴体系（Meta Quest 版）：動画やギャラリーが 2D パネルから飛び出し、仮想 3D 空間の独立したスクリーン（平面・曲面・180°/360° 全天球）で再生されます</li><li>高精度な 3D 仮想環境を搭載：軌道星空（Orbital）・深宇宙の月と地球・オーロラ（Aurora）・夕焼け（Sunset）・雲海（Clouds）・霧（Mist）などの背景を選択できます</li><li>動的アンビエントライティング（Media Ambience）：スクリーンの映像に合わせて周囲の空間へ柔らかな環境光とハロー（Halo）エフェクトを投射します</li><li>空間ギャラリー（Spatial Gallery）：全編の画像を曲面スクリーンで展開し、スティック送り・サムネイル選択・自動スライドショー（3/5/10/20秒間隔）に対応しました</li><li>Quest コントローラーとハンドトラッキングに完全対応：グリップでスクリーンの掴み・移動、両手グリップで拡縮、スティックで視聴距離やシーク調整、手でのピンチ操作に対応しています</li><li>インタラクティブな Quest 操作ガイドを追加：手柄の各ボタンやハンドジェスチャーの役割をベクターアニメーションでわかりやすく解説します</li><li>Quest 2D パネル内の動画詳細ページを劇場風のぼかしカバー展示に刷新し、空間スクリーンへスムーズに再生を引き継げます</li><li>長押し／右クリックの「メディアプレビュー」ダイアログ：カード長押しやデスクトップの右クリックで、詳細を開かずに大判カバー・プレビューGIF・統計・タグを一括確認できます</li><li>ギャラリーのプレビュー内で全画像を直接スワイプ閲覧できるようになり、画像をタップまたは下ドラッグするだけで全画面ビューアへスムーズに移行できます。3 点ボタンは操作メニュー専用になりました</li><li>カードからプレビュー画面へ滑らかに変形する Hero アニメーションを追加しました</li><li>全画面画像ビューアの最下部にサムネイルフィルムストリップを追加：各画像本来の縦横比を維持したまま中央揃えで配置され、数千枚の巨大ギャラリーでもミリ秒単位で高速スクロールできます。デスクトップではマウスホイールの横スクロールに対応しました</li><li>ギャラリー内の動画に専用のガラスコントロールバーを追加：再生／一時停止・シークバー・時間プレビュー・ミュート切り替え、縦横画面のワンタップ回転に対応しました</li><li>画像ビューアのダブルタップで 2.5 倍拡大と等倍を瞬時に切り替えられるようにし、ズーム復帰ボタンや再生／一時停止・シーク・ミュートのショートカットキーを追加しました</li><li>UI 質感の選択肢を「リキッドグラス」と「Material」に整理：Material モード時はヘッダー・メニュー・ダイアログ・下部バーがすべて M3 標準の不透明フラットスタイルになり、省電力とパフォーマンスを最優先できます</li><li>リキッドグラスのフェードアニメーション（Materialize）を改善し、メニュー展開時に「文字が先に現れてガラスが後から遅れて表示される」ちらつきを解消しました</li><li>下部フローティングタブバーが 4 項目と 5 項目のレイアウトに自動適応し、多言語でもラベル文字が省略されにくくなりました</li><li>検索入力欄の質感を改善し、カーソル移動の長押し時に不要なぐにゃぐにゃとした変形が起きないようにしました</li><li>新しいトースト通知（AppToast）：Material 3 のソリッドカード形式に刷新し、文字数に応じた表示時間計算、スワイプ消去、ホバーによる一時停止、ヘッダー・フッターの自動回避に対応しました</li><li>長いリストページにガラス質感の「トップへ戻る」フローティングボタンを追加しました</li><li>購読ページの「特別フォロー」初回ガイドカードをテーマ連動カラーとわかりやすいステップ表示に刷新しました</li><li>UI 対応言語を 12 言語に拡張：ドイツ語・スペイン語・フランス語・インドネシア語・韓国語・ロシア語・タイ語・ベトナム語を、既存の英語・日本語・簡体字中国語・繁体字中国語に追加しました（タグ辞書はまだ対応拡張が済んでおらず、新規言語ではタグが英語表記にフォールバックします）</li></ul>
+      </article>
+      <article class="rn" id="v0.5.1">
+        <header class="rn-hd">
+          <h2><a href="#v0.5.1">v0.5.1</a></h2>
+          
+          
+          <time datetime="2026-08-30">2026-08-30</time>
+          <a class="rn-gh" href="https://github.com/FoxSensei001/LoveIwara/releases/tag/0.5.1" rel="noopener">GitHub<svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+        </header>
+        <ul class="rn-items" data-l="zh tw"><li>全新液态玻璃界面：悬浮玻璃头部 + 浮动底栏，全站弹窗、菜单、开关、滑块、输入框、下拉、分页栏与批量选择统一玻璃化，并带按压蠕动、长按跟手拖拽等反馈</li><li>主题设置新增「玻璃质感」开关：可在液态玻璃（模糊 + 折射）与轻量半透明（零 shader、更省电）之间切换，即时生效无需重启</li><li>玻璃菜单支持「按住不放、直接划到某一条松手选中」；长按评论、楼层、私信正文与图库图片也能就地弹出操作菜单</li><li>论坛与新闻合并为「社区」栏目，页内下拉切换</li><li>设置页的返回操作更贴近系统原生：一层层往回退，手势与转场都和应用里其他页面一样</li><li>播放器设置由底部弹窗改为整页右侧抽屉，并带分区导航；全屏横屏下不再被挤成窄窄一条</li><li>新增「自动进入全屏」设置：可选「播放时」或「进入详情页时」自动全屏，桌面端还可选系统全屏或应用全屏，默认关闭</li><li>恢复「已从上次位置继续播放」提示，并新增「从头播放」的反悔按钮</li><li>进度条预览窗口重做：窗口大小跟随播放器与视频比例（竖屏视频给竖窗口），并新增「预览窗口大小」三档</li><li>优化自定义快捷键的效果，让自定义快捷键能够被更准确地触发</li><li>新增「用其他应用打开」：可把当前视频交给 MX Player / VLC，VR 头显交给 Skybox、Pigasus 等播放器，桌面端可自定义外部播放器（带 Steam 库自动探测）；优先使用本地或已下载的文件，并提供「复制视频链接」兜底</li><li>播放器锁定状态现在也会拦住键盘与鼠标操作</li><li>修复 Anime4K 在部分移动 GPU 上导致的「有声音没画面」黑屏：渲染失败会自动关闭并提示</li><li>播放错误提示不再遮挡和吞掉播放条，并修正了把 FFmpeg 调试信息误报成播放失败的问题</li><li>新增「稍后再看」，以及卡片操作菜单（下载 / 稍后再看 / 播放列表 / 本地收藏 / 分享 / 点赞 / 作者主页），三点按钮、右键与长按都能唤出</li><li>「接着看」全面重做：改为竖排侧边抽屉，全屏与非全屏都能打开；可播的池也从单一的「来源」扩展到订阅、我的播放列表、他人的播放列表、作者的播放列表、作者的视频、最爱、本地收藏、已下载与稍后再看；「来源」本身还会顺着你正在看的那份列表（含筛选条件）一直往下翻，不再只有进来时的那几十条。图库同样支持</li><li>下载分类条改为下拉胶囊，并显示每个分类的数量</li><li>下载失败原因改为分类展示（网络、服务器拒绝、资源失效、磁盘空间不足、文件被占用、权限等），一眼看出该不该重试；异常原文仍可长按复制</li><li>应用重启后未完成的下载一律暂停，列表顶部提示条可一键全部继续，不再在你不知情时消耗流量</li><li>下载的暂停 / 继续 / 重试改为即时响应，失败会自动回滚并提示</li><li>修复下载遇到失效链接时反复重试却不刷新地址的问题；远端换了文件会重新下载，而不是拼出一个损坏文件</li><li>修复下载完成后任务从「下载中」消失、却不出现在历史区的问题</li><li>搜索弹窗重构为多端自适应的搜索页面；长按搜索按钮可直接挑选八种搜索模式；「已保存搜索」从二级菜单提到常驻入口</li><li>标签列表页改为单行悬浮头部，并接入筛选抽屉</li><li>标签中文词库大规模补全与纠错：oreno3d 补回 3500+ 个此前抓不到的角色（共 6144 条），iwara 更新至 2942 条，两份词库的中文译名已无日文假名残留</li><li>Oreno3D 匹配的请求量与卡顿大幅下降并加入结果缓存；Oreno3D 视频卡片版式与站内其他卡片对齐</li><li>新增应用锁：PIN（4–8 位）与生物识别解锁，可设置离开应用多久后锁定、系统锁屏后是否需要重新验证，并自动隐藏后台预览画面；隐私模式与应用锁合并为同一张「隐私」卡片，并按平台如实说明能力</li><li>修复 Quest 上应用被锁死宽度上限的问题</li><li>侧滑返回不再和页内的左右滑动打架：在标签页、横向列表、进度条上会先让给内容，滑到头才触发返回，整页跟手返回的手感保持不变</li><li>修复重装或换新机后首次引导不再出现、更新提示与引导页互相遮挡，以及每次启动都弹更新提示的问题</li><li>修复主站与 AI 站跨站切换、以及通过链接冷启动时的站点异常</li><li>DLNA 投屏操作串行化，并过滤掉不支持播控的设备</li><li>修复 Windows 11 下关闭窗口弹出 &quot;Unknown Hard Error&quot; 的问题；统一各处清晰度排序与画质文案</li><li>日志系统性能整改，并修复诊断页「日志丢弃较多」的永久误报</li><li>升级到 Flutter 3.47；构建产物改为每个安装包单独一项，下载时不必整包拖回；新增繁体中文与日文 README</li></ul><ul class="rn-items" data-l="en ko de es fr id ru th vi"><li>A brand-new liquid-glass interface: overlay glass headers and a floating tab bar, with dialogs, menus, switches, sliders, inputs, dropdowns, pagination bars and batch selection all unified in glass — plus press-and-stretch and long-press drag-to-follow feedback</li><li>Theme settings gained a &quot;Glass material&quot; switch: choose between liquid glass (blur + refraction) and lightweight translucency (no shaders, easier on the battery), applied instantly with no restart</li><li>Glass menus now support &quot;hold, slide to an item, release to pick it&quot;; long-pressing comments, forum replies, private-message bodies and gallery images opens an action menu right where your finger is</li><li>Forum and News merged into a single Community section, with an in-page dropdown to switch between them</li><li>Back navigation in settings now feels like the rest of the system: it steps back one level at a time, with the same gesture and transition as every other page in the app</li><li>Player settings moved from a bottom sheet to a full-height right-side drawer with section navigation, so it is no longer squeezed into a sliver in landscape fullscreen</li><li>New &quot;Auto-enter fullscreen&quot; setting: trigger on playback start or on opening the detail page; on desktop you can also pick system fullscreen or in-app fullscreen (off by default)</li><li>Restored the &quot;resumed from your last position&quot; tip, and added a &quot;Play from start&quot; button to undo it</li><li>The seek preview window was rebuilt: it now sizes itself from the player and the video&#39;s own aspect ratio (portrait videos get a portrait window), with a new three-step preview window size setting</li><li>Improved custom shortcuts so they are triggered more accurately and reliably</li><li>New &quot;Open with another app&quot;: hand the current video to MX Player / VLC, to Skybox or Pigasus on a VR headset, or to a custom external player on desktop (with automatic Steam library detection); it prefers local or already-downloaded files, and offers &quot;Copy video link&quot; as a fallback</li><li>The player&#39;s locked state now also blocks keyboard and mouse input</li><li>Fixed Anime4K causing &quot;sound but no picture&quot; black screens on some mobile GPUs — it now switches itself off and tells you when shader rendering fails</li><li>Playback error messages no longer cover or swallow the playback bar, and FFmpeg debug output is no longer misreported as a playback failure</li><li>Added Watch Later, along with a card action menu (download / watch later / playlist / local favorites / share / like / go to author) reachable from the three-dot button, right-click and long-press</li><li>Up Next was rebuilt: it is now a vertical side drawer that opens both in and out of fullscreen, and the queues you can play from grew from a single &quot;Source&quot; to subscriptions, your own playlists, other people&#39;s playlists, the author&#39;s playlists, the author&#39;s videos, favorites, local favorite folders, downloads and Watch Later. Source itself also keeps paging through the very list you came from — filters included — instead of stopping at the few dozen items loaded at the time. Galleries are supported too</li><li>The download category bar became a dropdown pill and shows the item count for each category</li><li>Download failures are now shown by category (network, server rejected, resource gone, disk full, file in use, permission, and more) so you can tell at a glance whether retrying will help; the raw error is still available via long-press to copy</li><li>Unfinished downloads are all paused after an app restart, with a banner at the top of the list to resume them all in one tap — no more silently using your data</li><li>Pause / resume / retry now respond instantly, rolling back with a message if the operation fails</li><li>Fixed downloads retrying a dead link over and over without refreshing the address; if the remote file actually changed, it is re-downloaded instead of stitched into a corrupted file</li><li>Fixed completed downloads vanishing from the active section without ever appearing in history</li><li>The search dialog was rebuilt as a search page that adapts across screen sizes; long-pressing the search button lets you pick any of the eight search modes directly; saved searches was promoted from the overflow menu to a permanent entry</li><li>Tag list pages now use a single-row overlay header and the shared filter drawer</li><li>A large pass over the Chinese tag dictionaries: oreno3d regained 3,500+ characters that were previously unreachable (6,144 entries total), iwara was refreshed to 2,942 entries, and neither dictionary&#39;s Chinese names contain leftover Japanese kana any more</li><li>Oreno3D matching makes far fewer requests, costs far less main-thread time and now caches results; Oreno3D video cards were aligned with the rest of the app&#39;s card layout</li><li>New App Lock: a 4–8 digit PIN plus biometric unlock, with settings for how long after leaving the app it locks and whether a system screen-off requires re-authentication, and automatic hiding of the background preview; privacy mode and App Lock were merged into one Privacy card that states honestly what each platform can actually do</li><li>Fixed the app being stuck at a width limit on Quest</li><li>Swipe-back no longer fights with horizontal scrolling inside a page: on tabs, horizontal lists and sliders the content gets the gesture first, and the back swipe only takes over once you have reached the end. Full-page follow-your-finger back navigation feels exactly as before</li><li>Fixed the first-run guide never showing again after a reinstall or on a new phone, the update dialog and the guide covering each other, and the update prompt appearing on every launch</li><li>Fixed site switching between the main site and the AI site, and the site chosen when cold-starting from a link</li><li>DLNA casting operations are now serialized, and devices that cannot control playback are filtered out of discovery</li><li>Fixed the &quot;Unknown Hard Error&quot; dialog when closing the window on Windows 11; unified quality ordering and quality labels everywhere</li><li>Reworked logging performance and fixed the diagnostics page permanently claiming that too many logs were dropped</li><li>Upgraded to Flutter 3.47; build artifacts are now one per installer so you no longer have to download the whole bundle; added Traditional Chinese and Japanese READMEs</li></ul><ul class="rn-items" data-l="ja"><li>全面刷新のリキッドグラス UI：フローティングのガラスヘッダーとタブバーに加え、ダイアログ・メニュー・スイッチ・スライダー・入力欄・ドロップダウン・ページャー・一括選択までガラス表現で統一し、押し込みの変形や長押しドラッグの追従も追加しました</li><li>テーマ設定に「ガラス質感」スイッチを追加：リキッドグラス（ぼかし＋屈折）と軽量半透明（シェーダーなし・省電力）を切り替えられ、再起動なしで即反映されます</li><li>ガラスメニューが「押したまま項目までスライドして離すと選択」に対応。コメント・スレッド・DM 本文・ギャラリー画像も長押しでその場に操作メニューが開きます</li><li>フォーラムとニュースを「コミュニティ」に統合し、ページ内のドロップダウンで切り替えられるようにしました</li><li>設定画面の「戻る」がシステム標準の挙動に近づきました。1 階層ずつ戻り、ジェスチャーや遷移もアプリの他のページと同じです</li><li>プレイヤー設定をボトムシートから全画面高さの右サイドドロワーに変更し、セクションナビゲーションを追加。横向き全画面でも潰れなくなりました</li><li>「自動で全画面にする」設定を追加：再生開始時／詳細ページを開いた時から選べ、デスクトップではシステム全画面かアプリ内全画面かも選択できます（既定はオフ）</li><li>「前回の位置から再生を再開しました」の通知を復活させ、「最初から再生」で取り消せるようにしました</li><li>シークプレビューを作り直しました。ウィンドウサイズはプレイヤーと動画自身の比率に追従し（縦動画には縦のウィンドウ）、「プレビューウィンドウのサイズ」を 3 段階から選べます</li><li>カスタムショートカットの動作を改善し、より正確に反応するようになりました</li><li>「他のアプリで開く」を追加：現在の動画を MX Player / VLC、VR ヘッドセットでは Skybox や Pigasus、デスクトップでは任意の外部プレイヤー（Steam ライブラリの自動検出付き）に渡せます。ローカル・ダウンロード済みファイルを優先し、「動画リンクをコピー」も用意しました</li><li>プレイヤーのロック中はキーボードとマウス操作もブロックするようになりました</li><li>一部のモバイル GPU で Anime4K が「音は出るが映像が真っ暗」になる問題を修正。シェーダー描画に失敗すると自動的に無効化して通知します</li><li>再生エラー表示がシークバーを覆って操作を奪わないようにし、FFmpeg のデバッグ出力を再生失敗と誤報していた問題を修正しました</li><li>「あとで見る」を追加。カードの操作メニュー（ダウンロード／あとで見る／プレイリスト／ローカルお気に入り／共有／いいね／作者ページ）も、3 点ボタン・右クリック・長押しから開けます</li><li>「続けて見る」を全面的に作り直しました。縦並びのサイドドロワーになり全画面でもそれ以外でも開けるほか、再生元が「ソース」だけだったものが、購読・自分のプレイリスト・他の人のプレイリスト・作者のプレイリスト・作者の動画・お気に入り・ローカルお気に入り・ダウンロード済み・あとで見るへと広がりました。「ソース」自体も、いま見ているリスト（絞り込み条件込み）をそのまま辿って読み込み続けます。ギャラリーにも対応しています</li><li>ダウンロードのカテゴリー欄をドロップダウンピルに変更し、各カテゴリーの件数を表示します</li><li>失敗理由を分類表示（ネットワーク／サーバー拒否／リソース消失／空き容量不足／ファイル使用中／権限など）に変更し、再試行すべきか一目で分かるようにしました。元のエラー文言は長押しでコピーできます</li><li>アプリ再起動後は未完了のダウンロードをすべて一時停止し、リスト上部のバナーからまとめて再開できるようにしました。知らないうちに通信量を使うことはなくなります</li><li>一時停止／再開／再試行が即座に反映されるようになり、失敗時は自動で元に戻して通知します</li><li>リンク切れのまま何度も再試行してアドレスを取り直さない問題を修正。リモート側でファイルが変わった場合は、壊れたファイルを継ぎ足さずに再ダウンロードします</li><li>ダウンロード完了後にタスクが「ダウンロード中」から消えたまま履歴にも現れない問題を修正しました</li><li>検索ダイアログをマルチデバイス対応の検索ページに刷新。検索ボタンの長押しで 8 種類の検索モードを直接選べ、「保存した検索条件」をメニューの奥から常設の入口に引き上げました</li><li>タグ一覧ページを 1 行のフローティングヘッダーに変更し、絞り込みドロワーに対応しました</li><li>タグの中国語辞書を大規模に補完・修正しました。oreno3d はこれまで取得できなかったキャラクター 3,500 件以上を回収（合計 6,144 件）、iwara は 2,942 件に更新し、いずれの辞書も中国語訳に仮名が残っていません</li><li>Oreno3D の照合はリクエスト数とメインスレッドの負荷を大幅に削減し、結果をキャッシュするようになりました。Oreno3D の動画カードも他のカードと同じレイアウトに揃えています</li><li>アプリロックを追加：4〜8 桁の PIN と生体認証に対応し、アプリを離れてから何秒でロックするか、画面消灯後に再認証を求めるかを設定でき、バックグラウンドのプレビューも自動的に隠します。プライバシーモードとアプリロックは 1 枚の「プライバシー」カードにまとめ、プラットフォームごとにできること・できないことを正確に表示します</li><li>Quest でアプリの幅が上限で固定されてしまう問題を修正しました</li><li>スワイプで戻る操作がページ内の横スワイプと競合しなくなりました。タブ・横スクロールリスト・スライダーではまず中身が優先され、端まで来てから戻る操作になります。ページ全体の追従的な戻る操作の感触はこれまでどおりです</li><li>再インストール後や機種変更後に初回ガイドが表示されない問題、アップデート通知とガイドが重なる問題、起動のたびにアップデート通知が出る問題を修正しました</li><li>メインサイトと AI サイトの切り替え、およびリンクからのコールドスタート時のサイト判定の不具合を修正しました</li><li>DLNA キャストの操作を直列化し、再生制御に対応していない機器を検出結果から除外しました</li><li>Windows 11 でウィンドウを閉じると &quot;Unknown Hard Error&quot; が表示される問題を修正し、画質の並び順と表記を全体で統一しました</li><li>ログ機構の性能を改善し、診断ページの「ログの破棄が多い」という誤警告が出続ける問題を修正しました</li><li>Flutter 3.47 に更新。ビルド成果物をインストーラーごとに 1 件へ分割し、まとめてダウンロードする必要がなくなりました。繁体字中国語と日本語の README も追加しています</li></ul>
+      </article>
+      <article class="rn" id="v0.5.0">
+        <header class="rn-hd">
+          <h2><a href="#v0.5.0">v0.5.0</a></h2>
+          
+          
+          <time datetime="2026-07-05">2026-07-05</time>
+          <a class="rn-gh" href="https://github.com/FoxSensei001/LoveIwara/releases/tag/0.5.0" rel="noopener">GitHub<svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+        </header>
+        <ul class="rn-items" data-l="zh tw"><li>全应用快捷键支持自定义配置，可自由切换按键，并新增快捷键设置页面供用户管理；播放器长按左/右可直接进入倍速播放（不再像过去那样只触发一次快进/后退）</li><li>播放器画面新增缩放与旋转手势：触控板/触屏支持双指捏合，鼠标支持 Shift 或 Ctrl + 滚轮，实现画面放大、缩小与旋转</li><li>播放器新增画面尺寸调节（适应/拉伸/填充/16:9/4:3，仅对当前播放器生效）</li><li>播放器与图库均新增色觉辅助滤镜（两处开关相互独立），提供三档色盲/色弱辅助模式</li><li>窄屏竖屏播放状态下支持上滑，将播放器收缩至最小高度</li><li>Oreno3d 与 iwara 标签均支持本地化切换、长按查看详情，以及复制与翻译纠错反馈</li><li>下载列表新增自定义分类，下载时可选择分类，删除后保留滚动位置</li><li>下载支持按日期区间/N 天前批量删除任务；完成提示移至底部并支持点击跳转；列表元素按屏宽等比缩放，小屏更紧凑</li><li>搜索弹窗布局优化（Oreno3D 入口/谷歌搜索/历史确认），支持不输入关键词仅凭筛选与排序浏览</li><li>搜索结果页支持保存与还原搜索条件</li><li>热门视频/图库筛选项新增常驻入口与收藏快捷筛选</li><li>AI 翻译新增多服务商接入（OpenAI 及兼容端点 / Anthropic / Google 原生），支持流式输出与思考过程折叠，可在设置中选择服务商预设并拉取模型列表</li><li>新增本地内容屏蔽：可按关键词、正则或作者用户 ID 屏蔽视频与图库，规则仅存本地并随设置备份，也支持屏蔽规则单独导入导出，被屏蔽卡片以磨砂遮罩呈现并可临时显示</li><li>视频简介与评论中的时间节点（如 1:23、1:23:45）自动高亮，点击可直接跳转到对应播放位置</li><li>首次进入视频详情页时新增一次性手势操作指引</li><li>历史记录新增自动清理超期记录开关与保留天数设置，并支持按所选时间范围批量删除</li><li>支持隐藏论坛、新闻导航项，让导航栏更简洁</li><li>新增默认/自动播放速度设置</li><li>下载路径支持选择外置 SD/TF 卡作为自定义存储位置</li><li>（桌面端）恢复“记住上次音量”选项</li><li>作者主页操作按钮改为图标+文字胶囊样式；首页退出增加二次确认</li><li>优化了 iOS 用户在部分页面里的返回操作体验</li><li>补齐安卓 launcher 自适应图标，适配国内圆形图标遮罩</li><li>优化用户网络体验</li><li>修复了视频预览弹窗不能显示的问题</li><li>修复作者主页视频数恒显示 21 的错误</li><li>修复 Windows 端应用内全屏时页面显示异常的问题</li><li>启动时强制进入主站而非记忆中的 AI 站，避免相关异常</li><li>修复嵌套返回导致的返回卡死、下载列表刷新竞态与重复项等问题</li><li>iOS 打包前对内嵌 framework 进行 ad-hoc 签名，修复 AltStore/SideStore 侧载报错</li><li>优化播放器触觉反馈（画面/进度横滑 seek 等），修复若干 bug 并提升整体稳定性</li></ul><ul class="rn-items" data-l="en ko de es fr id ru th vi"><li>All in-app shortcuts are now customizable — reassign keys freely, with a new shortcuts settings page to manage them; long-pressing left/right in the player now enters continuous speed playback instead of only triggering a single fast-forward/rewind as before</li><li>Added zoom and rotate gestures for the player picture: pinch with two fingers on a trackpad/touchscreen, or hold Shift or Ctrl and scroll the mouse wheel, to zoom and rotate the picture</li><li>Added per-player screen fit modes (Fit / Stretch / Fill / 16:9 / 4:3) that apply only to the current player</li><li>Added a color-vision assist filter to both the player and the gallery, each with its own independent switch, offering three color-blindness/color-weakness modes</li><li>On narrow portrait screens you can now swipe up during playback to shrink the player to its minimum height</li><li>Oreno3d and iwara tags now both support localization toggling, long-press for details, and a copy &amp; translation-correction feedback dialog</li><li>The download list now supports custom categories, choosing a category when downloading, and preserving scroll position after deletion</li><li>Downloads support batch deletion by date range / N days ago; the completion toast moved to the bottom and is tappable to jump; list items scale proportionally to screen width for a more compact small-screen layout</li><li>Improved the search dialog layout (Oreno3D entry / Google search / history confirmation) and allowed keyword-less browsing using only filters and sorting</li><li>The search results page now supports saving and restoring search conditions</li><li>Popular video/gallery filters gained a persistent entry and quick favorite-tag filtering</li><li>AI translation now supports multiple providers (OpenAI and compatible endpoints / Anthropic / Google native), with streaming output and collapsible reasoning; you can choose a provider preset and fetch the model list in settings</li><li>Added local content blocking: hide videos and galleries by keyword, regular expression, or author user ID; rules are stored locally (and included in the settings backup) with separate import/export for block rules, and blocked cards show a frosted mask that can be revealed temporarily</li><li>Time codes in video descriptions and comments (e.g. 1:23, 1:23:45) are now highlighted and tappable to jump straight to that point</li><li>Added a one-time gesture guide the first time you open a video detail page</li><li>Watch history gained an auto-cleanup toggle with a retention-days setting, and supports deleting records within a selected date range</li><li>You can now hide the Forum and News navigation items for a cleaner navigation bar</li><li>Added a default / auto playback speed setting</li><li>Custom download path now supports external SD/TF cards as the storage location</li><li>(Desktop) Restored the &quot;remember last volume&quot; option</li><li>Author profile action buttons changed to labeled icon+text pills; exiting from the home root now asks for confirmation</li><li>Improved the back-navigation experience for iOS users on some pages</li><li>Added Android adaptive launcher icons to fit circular icon masks used by some regional ROMs</li><li>Improved the user network experience</li><li>Fixed an issue where the video preview popup could not be displayed</li><li>Fixed the author profile showing a bogus video count stuck at 21</li><li>Fixed a page rendering issue when entering in-app fullscreen on Windows</li><li>On startup the app now always enters the main site instead of the remembered AI site, avoiding related issues</li><li>Fixed back-navigation deadlocks caused by nested back interception, and download-list refresh races and duplicates</li><li>Ad-hoc signed the embedded frameworks before packaging on iOS, fixing AltStore/SideStore sideload errors</li><li>Improved player haptic feedback (screen/progress horizontal-swipe seek, etc.), fixed several bugs, and improved overall stability</li></ul><ul class="rn-items" data-l="ja"><li>アプリ内のすべてのショートカットをカスタマイズ可能にし、キーを自由に再割り当てできるようになりました（管理用のショートカット設定ページも追加）。プレイヤーで左右を長押しすると、従来のように早送り/巻き戻しが一度だけ発動するのではなく、そのまま倍速再生に入るようになりました</li><li>プレイヤー画面にズーム・回転ジェスチャーを追加：トラックパッド/タッチスクリーンでは2本指ピンチ、マウスでは Shift または Ctrl + ホイールで、画面の拡大・縮小・回転が可能に</li><li>プレイヤーに画面サイズ調整（フィット/ストレッチ/フィル/16:9/4:3、現在のプレイヤーのみに適用）を追加</li><li>プレイヤーとギャラリーの両方に色覚補助フィルターを追加（それぞれ独立したスイッチ）し、3段階の色覚異常/色弱補助モードを提供</li><li>ナロー縦画面の再生中に上スワイプでプレイヤーを最小の高さまで収縮できるようにしました</li><li>Oreno3d と iwara のタグがいずれもローカライズ切り替え、長押しで詳細表示、コピーおよび翻訳修正フィードバックに対応</li><li>ダウンロード一覧にカスタムカテゴリを追加し、ダウンロード時にカテゴリを選択可能、削除後もスクロール位置を維持</li><li>ダウンロードで日付範囲/N日前による一括削除に対応。完了通知を下部に移動しタップで遷移可能に。リスト要素を画面幅に応じて等比縮小し小画面でよりコンパクトに</li><li>検索ダイアログのレイアウトを改善（Oreno3D 入口/Google 検索/履歴確認）し、キーワードなしでもフィルターと並べ替えだけで閲覧可能に</li><li>検索結果ページで検索条件の保存と復元に対応</li><li>人気動画/ギャラリーのフィルターに常設入口とお気に入りタグのクイックフィルターを追加</li><li>AI 翻訳が複数プロバイダー（OpenAI および互換エンドポイント / Anthropic / Google ネイティブ）に対応。ストリーミング出力と思考過程の折りたたみ表示に対応し、設定でプロバイダープリセットの選択とモデル一覧の取得が可能になりました</li><li>ローカルコンテンツブロックを追加：キーワード・正規表現・作者ユーザーIDで動画やギャラリーを非表示にできます。ルールはローカル保存（設定バックアップに含む）で、ブロックルールの個別インポート/エクスポートにも対応。ブロックされたカードはすりガラス表示となり一時的に表示できます</li><li>動画の説明文やコメント内のタイムコード（例：1:23、1:23:45）を自動でハイライトし、タップでその再生位置へジャンプできるようにしました</li><li>動画詳細ページを初めて開いたときに、一度だけ操作ジェスチャーのガイドを表示するようにしました</li><li>履歴に期限切れ記録の自動クリーンアップスイッチと保持日数設定を追加し、選択した期間内の記録の一括削除にも対応しました</li><li>フォーラム・ニュースのナビゲーション項目を非表示にでき、ナビゲーションバーをすっきりさせられます</li><li>デフォルト/自動再生速度の設定を追加</li><li>ダウンロード先として外部 SD/TF カードをカスタム保存場所に選べるようにしました</li><li>（デスクトップ）「前回の音量を記憶」オプションを復元しました</li><li>作者プロフィールの操作ボタンをアイコン+テキストのピル型に変更。ホームのルートから終了する際に確認を追加</li><li>一部ページでの iOS ユーザーの戻る操作の体験を改善しました</li><li>Android のランチャー用アダプティブアイコンを追加し、一部地域 ROM の円形アイコンマスクに対応</li><li>ユーザーのネットワーク体験を最適化</li><li>動画プレビューのポップアップが表示されない問題を修正</li><li>作者プロフィールの動画数が誤って常に21と表示される問題を修正</li><li>Windows でアプリ内フルスクリーンにした際にページ表示が乱れる問題を修正</li><li>起動時に記憶された AI サイトではなく常にメインサイトに入るようにし、関連する不具合を回避</li><li>ネストした戻る制御によるデッドロック、ダウンロード一覧の更新競合と重複などの問題を修正</li><li>iOS でパッケージ前に埋め込みフレームワークへ ad-hoc 署名を行い、AltStore/SideStore のサイドロードエラーを修正</li><li>プレイヤーの触覚フィードバック（画面/進捗の横スワイプシークなど）を改善し、いくつかの不具合を修正して全体の安定性を向上</li></ul>
+      </article>
+      <article class="rn" id="v0.4.4">
+        <header class="rn-hd">
+          <h2><a href="#v0.4.4">v0.4.4</a></h2>
+          
+          
+          <time datetime="2026-03-15">2026-03-15</time>
+          <a class="rn-gh" href="https://github.com/FoxSensei001/LoveIwara/releases/tag/0.4.4" rel="noopener">GitHub<svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+        </header>
+        <details class="rn-fold"><summary><span data-l="zh">8 项改动</span><span data-l="tw">8 項異動</span><span data-l="en">8 changes</span><span data-l="ja">8 件の変更</span><span data-l="ko">변경 8건</span><span data-l="de">8 Änderungen</span><span data-l="es">8 cambios</span><span data-l="fr">8 modifications</span><span data-l="id">8 perubahan</span><span data-l="ru">Изменений: 8</span><span data-l="th">8 การเปลี่ยนแปลง</span><span data-l="vi">8 thay đổi</span><svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="rn-items" data-l="zh tw"><li>优化布局断点配置在热门列表、订阅列表、播放列表详情页和历史页中的应用，统一按列表实际可用宽度计算列数与卡片宽度</li><li>新增图库查看器默认画质设置，支持标清/原画切换</li><li>视频详情页新增当前加载速率显示，并优化加载状态展示</li><li>新增 AI 站和主站切换功能</li><li>新增视频图库卡片点赞状态显示</li><li>安卓端由于未知原因，在开启预测返回手势动画后在部分设备上会有应用假死的问题，于是此功能目前已被回滚至默认效果</li><li>修复 deeplink 问题</li><li>修复若干 bug，优化系统稳定性</li></ul><ul class="rn-items" data-l="en ko de es fr id ru th vi"><li>Improved how layout breakpoints are applied across popular lists, subscription lists, playlist detail, and history pages so column counts and card widths are calculated from the actual available list width</li><li>Added a default gallery viewer quality setting with Standard/Original options</li><li>Added real-time video loading speed display on the video detail page and improved loading state feedback</li><li>Added switching between the AI site and the main site</li><li>Added like-state indicators on video and gallery cards</li><li>On Android, the predictive back gesture animation has been rolled back to the default behavior for now due to app-freeze issues on some devices for unknown reasons</li><li>Fixed deep link issues</li><li>Fixed several bugs and optimized system stability</li></ul><ul class="rn-items" data-l="ja"><li>人気一覧・購読一覧・プレイリスト詳細・履歴ページでのレイアウトブレークポイント適用を改善し、列数とカード幅を一覧の実際の利用可能幅に基づいて統一計算するようにしました</li><li>ギャラリービューアーのデフォルト画質設定を追加し、標準/オリジナルを切り替え可能に</li><li>動画詳細ページで現在の読み込み速度表示に対応し、読み込み状態のフィードバックを改善</li><li>AI サイトとメインサイトの切り替え機能を追加</li><li>動画・ギャラリーカードにいいね状態の表示を追加</li><li>Androidでは、原因不明で一部端末にアプリがフリーズしたような状態になる問題が発生したため、予測バックジェスチャーアニメーションを当面の間デフォルトの挙動に戻しました</li><li>ディープリンクの問題を修正</li><li>いくつかの不具合を修正し、システムの安定性を最適化</li></ul></details>
+      </article>
+      <article class="rn" id="v0.4.3">
+        <header class="rn-hd">
+          <h2><a href="#v0.4.3">v0.4.3</a></h2>
+          
+          
+          <time datetime="2026-03-02">2026-03-02</time>
+          <a class="rn-gh" href="https://github.com/FoxSensei001/LoveIwara/releases/tag/0.4.3" rel="noopener">GitHub<svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+        </header>
+        <details class="rn-fold"><summary><span data-l="zh">5 项改动</span><span data-l="tw">5 項異動</span><span data-l="en">5 changes</span><span data-l="ja">5 件の変更</span><span data-l="ko">변경 5건</span><span data-l="de">5 Änderungen</span><span data-l="es">5 cambios</span><span data-l="fr">5 modifications</span><span data-l="id">5 perubahan</span><span data-l="ru">Изменений: 5</span><span data-l="th">5 การเปลี่ยนแปลง</span><span data-l="vi">5 thay đổi</span><svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="rn-items" data-l="zh tw"><li>重构路由体系，为开启预测性返回手势动画的安卓设备提供支持，为 iOS 提供更接近原生的手势返回交互，整体导航更快更流畅</li><li>优化常用列表、详情页的布局和交互</li><li>修复部分机型因 Impeller 配置错误导致的闪退问题</li><li>Windows 版本移除 zip 构建产物，统一使用安装器进行安装，解决视频播放卡死问题</li><li>其他优化和错误修复</li></ul><ul class="rn-items" data-l="en ko de es fr id ru th vi"><li>Refactored routing system to support predictive back gesture animations on Android, and provide more native-like swipe-back interactions on iOS, with smoother overall navigation</li><li>Improved layouts and interactions for common lists and detail pages</li><li>Fixed crashes on some devices caused by incorrect Impeller configuration</li><li>Removed Windows zip build artifacts; now using installer only, fixing video playback freeze issues</li><li>Other optimizations and bug fixes</li></ul><ul class="rn-items" data-l="ja"><li>ルーティングを再構築し、Android の予測戻るジェスチャーアニメーションに対応、iOS ではよりネイティブに近いスワイプバック操作を提供、全体的なナビゲーションがよりスムーズに</li><li>一覧ページと詳細ページのレイアウトと操作性を改善</li><li>Impeller 設定の誤りによる一部端末でのクラッシュを修正</li><li>Windows 版で zip ビルドを廃止し、インストーラーに統一、動画再生時のフリーズ問題を解決</li><li>その他の最適化とバグ修正</li></ul></details>
+      </article>
+      <article class="rn" id="v0.4.2">
+        <header class="rn-hd">
+          <h2><a href="#v0.4.2">v0.4.2</a></h2>
+          
+          
+          <time datetime="2026-02-20">2026-02-20</time>
+          <a class="rn-gh" href="https://github.com/FoxSensei001/LoveIwara/releases/tag/0.4.2" rel="noopener">GitHub<svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+        </header>
+        <details class="rn-fold"><summary><span data-l="zh">6 项改动</span><span data-l="tw">6 項異動</span><span data-l="en">6 changes</span><span data-l="ja">6 件の変更</span><span data-l="ko">변경 6건</span><span data-l="de">6 Änderungen</span><span data-l="es">6 cambios</span><span data-l="fr">6 modifications</span><span data-l="id">6 perubahan</span><span data-l="ru">Изменений: 6</span><span data-l="th">6 การเปลี่ยนแปลง</span><span data-l="vi">6 thay đổi</span><svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="rn-items" data-l="zh tw"><li>适配新版站点接口，保证服务可用</li><li>论坛新增全站公告展示区域，论坛 UI 优化，并增加跳转链接提醒</li><li>视频播放/下载支持 CDN 自动查询与服务端选择；优化播放器体验（实验性功能，后续可能移除）</li><li>下载列表支持批量下载、批量删除；下载页面调整（失败任务更早展示）与 UI 优化</li><li>新增个人信息管理；个人资料页 UI 优化</li><li>Markdown 渲染与多选交互样式优化；多处滚动/布局细节优化</li></ul><ul class="rn-items" data-l="en ko de es fr id ru th vi"><li>Adapted to the new site API for service availability</li><li>Added a sitewide announcement section in the forum, improved the forum UI, and added external link navigation prompts</li><li>Playback &amp; downloads now support automatic CDN lookup and server selection; improved the player experience (experimental, may be removed later)</li><li>Download list now supports batch download and batch delete; download page adjustments (failed tasks shown earlier) and UI polish</li><li>Added personal info management and improved profile page UI</li><li>Improved Markdown rendering and multi-select interactions; various scrolling/layout refinements</li></ul><ul class="rn-items" data-l="ja"><li>新版サイト API に適合し、サービスの利用可能性を確保</li><li>フォーラムに全体告知エリアを追加し、フォーラム UI を改善し、外部リンク遷移時の注意表示を追加しました</li><li>再生/ダウンロードで CDN の自動検索とサーバー選択に対応し、プレイヤー体験を改善しました（実験的機能、今後削除の可能性あり）</li><li>ダウンロード一覧で一括ダウンロード/一括削除に対応し、失敗タスクの表示順などを調整して UI を改善しました</li><li>個人情報管理を追加し、プロフィールページの UI を改善しました</li><li>Markdown 描画と複数選択の操作感を改善し、スクロール/レイアウトの細部を最適化しました</li></ul></details>
+      </article>
+      <article class="rn" id="v0.4.1">
+        <header class="rn-hd">
+          <h2><a href="#v0.4.1">v0.4.1</a></h2>
+          
+          
+          <time datetime="2025-12-15">2025-12-15</time>
+          <a class="rn-gh" href="https://github.com/FoxSensei001/LoveIwara/releases/tag/0.4.1" rel="noopener">GitHub<svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+        </header>
+        <details class="rn-fold"><summary><span data-l="zh">10 项改动</span><span data-l="tw">10 項異動</span><span data-l="en">10 changes</span><span data-l="ja">10 件の変更</span><span data-l="ko">변경 10건</span><span data-l="de">10 Änderungen</span><span data-l="es">10 cambios</span><span data-l="fr">10 modifications</span><span data-l="id">10 perubahan</span><span data-l="ru">Изменений: 10</span><span data-l="th">10 การเปลี่ยนแปลง</span><span data-l="vi">10 thay đổi</span><svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="rn-items" data-l="zh tw"><li>优化播放器的边缘滑动逻辑，避免在下拉状态栏、全面屏返回手势操作时，触发播放器的横向、竖向事件</li><li>下载列表 UI 优化</li><li>下载列表里的视频，支持直接应用内本地打开</li><li>桌面端支持将文件夹内的视频拖拽到应用图标或应用内，以直接播放（linux 系统尚未经过测试，也并不保证拥有或此功能正常）</li><li>桌面端和移动端，支持通过系统的“打开方式-i_iwara”来呼出应用，播放本地视频文件（ios、linux 系统尚未经过测试，也并不保证拥有或此功能正常）</li><li>windwos 打包构建产物新增安装器 (installer)，无需手动解压缩 zip 再替换文件夹</li><li>图库在大图浏览时，会预先加载 3 张图片，以优化多图时的浏览体验</li><li>图库在大图浏览时，如果当前的浏览内容是视频文件，则会取消音量翻页功能，保证可以正常调整音量</li><li>本地收藏列表支持拖拽排序</li><li>回滚 Flutter 版本，以提升应用在部分系统上的稳定性</li></ul><ul class="rn-items" data-l="en ko de es fr id ru th vi"><li>Optimized the player&#39;s edge swipe behavior to avoid triggering horizontal or vertical gestures while pulling down the system status bar or using full-screen back gestures</li><li>Polished the download list UI</li><li>Videos in the download list can now be opened directly as local files within the app</li><li>On desktop platforms, you can drag videos from a folder onto the app icon or into the app to play them directly (Linux has not been tested and is not guaranteed to support or work correctly)</li><li>On both desktop and mobile, you can use the system &quot;Open with → i_iwara&quot; action to launch the app and play local video files (iOS and Linux have not been tested and are not guaranteed to support or work correctly)</li><li>Windows builds now provide an installer, so you no longer need to manually extract the zip and replace folders</li><li>When viewing large images in the gallery, the viewer now preloads 3 images to improve the browsing experience for multi-image posts</li><li>When viewing large images in the gallery, if the current item is a video file, the volume swipe-to-change-page gesture is disabled so that volume can be adjusted normally</li><li>The local favorites list now supports drag-and-drop sorting</li><li>Rolled back the Flutter version to improve app stability on some systems</li></ul><ul class="rn-items" data-l="ja"><li>プレイヤーの端でのスワイプ動作を最適化し、ステータスバーのプルダウンやフルスクリーン戻るジェスチャー操作時に、プレイヤーの横方向・縦方向ジェスチャーが誤って発動しないようにしました</li><li>ダウンロードリストのUIを最適化</li><li>ダウンロードリスト内の動画を、アプリ内でローカルファイルとして直接再生できるようにしました</li><li>デスクトップ版では、フォルダ内の動画をアプリのアイコンまたはアプリウィンドウにドラッグ＆ドロップして、直接再生できるようになりました（Linuxは未検証であり、本機能の有無や正常動作は保証されません）</li><li>デスクトップおよびモバイルでは、システムの「このアプリで開く → i_iwara」機能からアプリを起動し、ローカル動画ファイルを再生できるようになりました（iOSとLinuxは未検証であり、本機能の有無や正常動作は保証されません）</li><li>Windows版のビルド成果物にインストーラーを追加し、zipを手動で解凍してフォルダを差し替える必要がなくなりました</li><li>ギャラリーの大画像ビューでは、複数画像の投稿での閲覧体験を向上させるため、事前に3枚の画像を読み込むようにしました</li><li>ギャラリーの大画像ビューで、現在の表示コンテンツが動画ファイルの場合、音量スワイプによるページ送り機能を無効化し、音量を正常に調整できるようにしました</li><li>ローカルお気に入りリストでドラッグ＆ドロップによる並べ替えをサポートしました</li><li>一部のシステムでのアプリの安定性を向上させるため、Flutterのバージョンをロールバックしました</li></ul></details>
+      </article>
+      <article class="rn" id="v0.4.0">
+        <header class="rn-hd">
+          <h2><a href="#v0.4.0">v0.4.0</a></h2>
+          
+          
+          <time datetime="2025-12-07">2025-12-07</time>
+          <a class="rn-gh" href="https://github.com/FoxSensei001/LoveIwara/releases/tag/0.4.0" rel="noopener">GitHub<svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+        </header>
+        <details class="rn-fold"><summary><span data-l="zh">8 项改动</span><span data-l="tw">8 項異動</span><span data-l="en">8 changes</span><span data-l="ja">8 件の変更</span><span data-l="ko">변경 8건</span><span data-l="de">8 Änderungen</span><span data-l="es">8 cambios</span><span data-l="fr">8 modifications</span><span data-l="id">8 perubahan</span><span data-l="ru">Изменений: 8</span><span data-l="th">8 การเปลี่ยนแปลง</span><span data-l="vi">8 thay đổi</span><svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="rn-items" data-l="zh tw"><li>优化网络</li><li>优化视频、图库详情页布局样式和用户体验</li><li>优化下载列表页(待后续完善分类、搜索功能)</li><li>新增播放器屏幕横向滑动控制开关</li><li>新增播放器长按开启倍速后，左右滑动调整倍速功能</li><li>新增播放器内不同进度画面预览功能</li><li>新增视频详情页播放此清晰度已下载完成的视频而非继续使用网络资源的功能</li><li>Oreno3d 搜索结果默认以最近的进行排序</li></ul><ul class="rn-items" data-l="en ko de es fr id ru th vi"><li>Optimized network connectivity</li><li>Optimized layout and user experience for video and gallery detail pages</li><li>Optimized the download list page (categories and search function will be improved later)</li><li>Added player horizontal swipe control toggle</li><li>Added long-press to enable speed-up, then adjust speed via left/right swipe in player</li><li>Added in-player preview for different progress points</li><li>Video detail page now prefers to play the locally downloaded video of the chosen quality instead of using network resource</li><li>Oreno3d search results are now sorted by latest by default</li></ul><ul class="rn-items" data-l="ja"><li>ネットワークの最適化</li><li>動画・ギャラリー詳細ページのレイアウトやユーザー体験を最適化</li><li>ダウンロードリストページの最適化（今後、カテゴリや検索機能を改善予定）</li><li>プレイヤーの画面横スワイプ操作のON/OFF切り替え機能を追加</li><li>プレイヤーで長押しで倍速、さらに左右スワイプで倍速調整機能を追加</li><li>プレイヤー内で異なる再生位置のプレビュー機能を追加</li><li>動画詳細ページで、該当画質がダウンロード済みの場合はローカル動画を優先再生</li><li>Oreno3dの検索結果はデフォルトで最新順にソート</li></ul></details>
+      </article>
+      <article class="rn" id="v0.3.18">
+        <header class="rn-hd">
+          <h2><a href="#v0.3.18">v0.3.18</a></h2>
+          
+          
+          <time datetime="2025-08-30">2025-08-30</time>
+          <a class="rn-gh" href="https://github.com/FoxSensei001/LoveIwara/releases/tag/0.3.18" rel="noopener">GitHub<svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+        </header>
+        <details class="rn-fold"><summary><span data-l="zh">5 项改动</span><span data-l="tw">5 項異動</span><span data-l="en">5 changes</span><span data-l="ja">5 件の変更</span><span data-l="ko">변경 5건</span><span data-l="de">5 Änderungen</span><span data-l="es">5 cambios</span><span data-l="fr">5 modifications</span><span data-l="id">5 perubahan</span><span data-l="ru">Изменений: 5</span><span data-l="th">5 การเปลี่ยนแปลง</span><span data-l="vi">5 thay đổi</span><svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="rn-items" data-l="zh tw"><li>新增首次加载引导页，帮助新用户了解并进行个性化配置</li><li>新增基于 Anime4k 的超分辨率技术，可在设备性能允许的情况下，优化视频清晰度</li><li>新增视频投屏功能（除Linux 平台）</li><li>新增直接以复制链接的方式来分享的功能</li><li>针对窄屏视频详情页优化交互体验：当视频处于暂停状态时，用户在列表任意位置执行上滑操作，即可灵活调整播放器上下收窄的幅度</li></ul><ul class="rn-items" data-l="en ko de es fr id ru th vi"><li>Added first-time loading guide page to help new users understand and configure personalized settings</li><li>Added Anime4k-based super-resolution technology that optimizes video clarity when device performance allows</li><li>Added video casting functionality (except Linux platform)</li><li>Added direct sharing via copy link functionality</li><li>Optimized interaction experience for narrow-screen video detail pages: When video is paused, users can flexibly adjust the player expansion/contraction amplitude by performing swipe-up gestures anywhere in the list</li></ul><ul class="rn-items" data-l="ja"><li>初回読み込みガイドページを追加し、新しいユーザーが理解し、パーソナライズ設定を行えるようにしました</li><li>Anime4kベースの超解像技術を追加し、デバイスのパフォーマンスが許す場合にビデオの鮮明度を最適化します</li><li>ビデオキャスト機能を追加（Linuxプラットフォームを除く）</li><li>リンクコピーを介した直接共有機能を追加</li><li>ナロースクリーン動画詳細ページのインタラクション体験を最適化：動画が一時停止状態の場合、リストの任意の位置で上スワイプジェスチャーを行うことで、プレイヤーの上下収縮振幅を柔軟に調整できます</li></ul></details>
+      </article>
+      <article class="rn" id="v0.3.17">
+        <header class="rn-hd">
+          <h2><a href="#v0.3.17">v0.3.17</a></h2>
+          
+          
+          <time datetime="2025-08-16">2025-08-16</time>
+          <a class="rn-gh" href="https://github.com/FoxSensei001/LoveIwara/releases/tag/0.3.17" rel="noopener">GitHub<svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+        </header>
+        <details class="rn-fold"><summary><span data-l="zh">6 项改动</span><span data-l="tw">6 項異動</span><span data-l="en">6 changes</span><span data-l="ja">6 件の変更</span><span data-l="ko">변경 6건</span><span data-l="de">6 Änderungen</span><span data-l="es">6 cambios</span><span data-l="fr">6 modifications</span><span data-l="id">6 perubahan</span><span data-l="ru">Изменений: 6</span><span data-l="th">6 การเปลี่ยนแปลง</span><span data-l="vi">6 thay đổi</span><svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="rn-items" data-l="zh tw"><li>适配新版搜索功能</li><li>评论列表支持按发布时间倒序排列</li><li>新增布局设置功能，支持设置视频、图库卡片列数布局配置</li><li>新增导航排序设置功能，支持自定义底部导航栏和侧边栏的页面显示顺序</li><li>修复 neko 表情包无法渲染的问题</li><li>优化设置页的返回交互反馈</li></ul><ul class="rn-items" data-l="en ko de es fr id ru th vi"><li>Adapt to new search function</li><li>Comment list supports sorting by publish time in descending order</li><li>Added layout settings function, supports setting video and gallery card column layout configuration</li><li>Added navigation order settings function, supports customizing the display order of pages in the bottom navigation bar and sidebar</li><li>Fixed the issue where neko emoji pack could not be rendered</li><li>Optimized the return interaction feedback of the settings page</li></ul><ul class="rn-items" data-l="ja"><li>新しい検索機能に適応</li><li>コメントリストで公開日時で並べ替える機能を追加</li><li>レイアウト設定機能を追加し、ビデオとギャラリーのカード列数レイアウト設定をサポート</li><li>ナビゲーション順序設定機能を追加し、ボトムナビゲーションバーとサイドバーのページ表示順をカスタマイズできるようにしました</li><li>neko 絵文字パックが正常にレンダリングされない問題を修正</li><li>設定ページの戻るインタラクションフィードバックを最適化</li></ul></details>
+      </article>
+      <article class="rn" id="v0.3.16">
+        <header class="rn-hd">
+          <h2><a href="#v0.3.16">v0.3.16</a></h2>
+          
+          
+          <time datetime="2025-08-03">2025-08-03</time>
+          <a class="rn-gh" href="https://github.com/FoxSensei001/LoveIwara/releases/tag/0.3.16" rel="noopener">GitHub<svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+        </header>
+        <details class="rn-fold"><summary><span data-l="zh">21 项改动</span><span data-l="tw">21 項異動</span><span data-l="en">21 changes</span><span data-l="ja">21 件の変更</span><span data-l="ko">변경 21건</span><span data-l="de">21 Änderungen</span><span data-l="es">21 cambios</span><span data-l="fr">21 modifications</span><span data-l="id">21 perubahan</span><span data-l="ru">Изменений: 21</span><span data-l="th">21 การเปลี่ยนแปลง</span><span data-l="vi">21 thay đổi</span><svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="rn-items" data-l="zh tw"><li>PC 端新增窗口位置和大小记忆与恢复功能</li><li>播放器新增音视频配置功能，支持缓冲区、同步模式、硬解、硬件加速等选项</li><li>播放器新增控制选项，可自定义双击、滑动手势行为的启用状态</li><li>PC 端播放器新增鼠标悬停时自动显示工具栏功能，并提供配置选项开关</li><li>图库页面现已支持 WebP 格式图片渲染</li><li>图库浏览大图时，点击左右两侧翻页新增动画反馈，提升用户体验</li><li>下载模块支持选择默认下载文件地址，并支持自定义存储文件名格式</li><li>Android 平台的下载目录默认设置为 /storage/emulated/0/Android/data/应用包名下，方便用户直接通过系统文件夹找到资源</li><li>搜索列表新增 oreno3d 搜索功能</li><li>视频详情页会自动反显 oreno3d 里记录的该视频的标签</li><li>支持通过点击 oreno3d 的标签，自动跳往搜索列表页查询关联视频</li><li>新增点击iwara标签，自动跳转到相关视频列表功能</li><li>新增表情包功能</li><li>修复私密视频无法正常渲染的问题</li><li>优化视频详情页的骨架图加载顺序</li><li>修复播放列表详情页在编辑模式下的国际化和布局问题</li><li>修复深色模式下搜索弹窗的样式问题</li><li>修复视频详情页的布局问题</li><li>优化图库页面 AppBar 的显示效果</li><li>优化设置选择对话框，添加滚动功能和高度限制，防止内容溢出</li><li>更多优化和修复待发现</li></ul><ul class="rn-items" data-l="en ko de es fr id ru th vi"><li>PC: Added window position and size memory and restoration feature</li><li>Added comprehensive audio/video configuration for player, including buffer, sync modes, hardware decoding, and acceleration options</li><li>Added player control options to customize the enablement of double-click and swipe gestures</li><li>PC: Added auto-show toolbar feature when hovering over the player, with configuration option to toggle</li><li>Gallery page now supports WebP format image rendering</li><li>Added animation feedback when flipping pages by clicking on the left and right sides while viewing large images in the gallery</li><li>Download module now supports selecting default download directory and custom file naming formats</li><li>The default download directory for Android platforms is set to /storage/emulated/0/Android/data/application package name, making it easier for users to find resources directly through the system folder</li><li>Added oreno3d search functionality to search lists</li><li>Video detail pages now automatically display oreno3d tags associated with the video</li><li>Support clicking on oreno3d tags to automatically navigate to search list page for related videos</li><li>Added support for clicking on iwara tags to automatically navigate to related video lists</li><li>Added emoji pack functionality</li><li>Fixed issue where private videos could not render properly</li><li>Optimized skeleton loading sequence for video detail pages</li><li>Fixed internationalization and layout issues in playlist detail page edit mode</li><li>Fixed style issues with the search popup in dark mode</li><li>Fixed layout issues on the video detail page</li><li>Optimized the display effect of the AppBar on the gallery page</li><li>Optimized settings selection dialogs with scroll functionality and height limits to prevent content overflow</li><li>More optimizations and bug fixes to be discovered</li></ul><ul class="rn-items" data-l="ja"><li>PC版にウィンドウの位置とサイズを記憶・復元する機能を追加しました</li><li>プレイヤーに包括的な音声・動画設定機能を追加（バッファ、同期モード、ハードウェアデコード、アクセラレーションオプションを含む）</li><li>プレーヤーにコントロールオプションを追加し、ダブルクリックやスワイプジェスチャーの有効化をカスタマイズ可能にしました</li><li>PC版プレーヤーに、マウスオーバー時にツールバーを自動表示する機能を追加し、設定オプションで切り替え可能にしました</li><li>ギャラリーページでWebP形式の画像レンダリングをサポートしました</li><li>ギャラリーで大画像を表示中に左右の側面をクリックしてページをめくる際に、アニメーションフィードバックを追加し、ユーザーエクスペリエンスを向上させました</li><li>ダウンロードモジュールでデフォルトダウンロードディレクトリの選択とカスタムファイル名フォーマットをサポート</li><li>Android プラットフォームのデフォルトダウンロードディレクトリは /storage/emulated/0/Android/data/アプリパッケージ名 に設定され、ユーザーがシステムフォルダから直接リソースを見つけやすくなりました</li><li>検索リストにoreno3d検索機能を追加</li><li>ビデオ詳細ページでoreno3dに記録されたビデオのタグを自動表示</li><li>oreno3dタグをクリックして検索リストページで関連ビデオを自動検索する機能をサポート</li><li>iwaraタグをクリックして関連ビデオリストに自動ジャンプする機能を追加</li><li>絵文字パック機能を追加</li><li>プライベートビデオが正常にレンダリングされない問題を修正</li><li>ビデオ詳細ページのスケルトン読み込み順序を最適化</li><li>プレイリスト詳細ページの編集モードでの国際化とレイアウトの問題を修正</li><li>ダークモード時の検索ポップアップのスタイル問題を修正しました</li><li>ビデオ詳細ページのレイアウト問題を修正しました</li><li>ギャラリーページのAppBar表示効果を最適化しました</li><li>設定選択ダイアログを最適化し、スクロール機能と高さ制限を追加してコンテンツのオーバーフローを防止</li><li>さらなる最適化とバグ修正を発見</li></ul></details>
+      </article>
+      <article class="rn" id="v0.3.15">
+        <header class="rn-hd">
+          <h2><a href="#v0.3.15">v0.3.15</a></h2>
+          
+          
+          <time datetime="2025-07-25">2025-07-25</time>
+          <a class="rn-gh" href="https://github.com/FoxSensei001/LoveIwara/releases/tag/0.3.15" rel="noopener">GitHub<svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+        </header>
+        <details class="rn-fold"><summary><span data-l="zh">6 项改动</span><span data-l="tw">6 項異動</span><span data-l="en">6 changes</span><span data-l="ja">6 件の変更</span><span data-l="ko">변경 6건</span><span data-l="de">6 Änderungen</span><span data-l="es">6 cambios</span><span data-l="fr">6 modifications</span><span data-l="id">6 perubahan</span><span data-l="ru">Изменений: 6</span><span data-l="th">6 การเปลี่ยนแปลง</span><span data-l="vi">6 thay đổi</span><svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="rn-items" data-l="zh tw"><li>新增语言切换功能</li><li>优化首页和订阅页的UI和交互体验</li><li>视频、图库的搜索新增排序功能</li><li>新的视频详情页UI</li><li>修复关闭循环播放时，播放器仍会循环播放的问题</li><li>安卓平台下关闭 Flutter Impeller 渲染引擎，切换为 Skia 渲染，以解决部分高通处理器设备上的性能问题</li></ul><ul class="rn-items" data-l="en ko de es fr id ru th vi"><li>Added language switching function</li><li>Optimized the UI and interaction experience of the home page and subscription page</li><li>Added sorting function to video and gallery search</li><li>New video detail page UI</li><li>Fixed the issue where the player would still loop when the loop playback was closed</li><li>On Android platforms, Flutter Impeller rendering engine is disabled and switched to Skia rendering to address performance issues on some Qualcomm devices</li></ul><ul class="rn-items" data-l="ja"><li>言語切り替え機能を追加</li><li>ホームページと購読ページのUIとインタラクション体験を最適化</li><li>ビデオとギャラリーの検索に並べ替え機能を追加</li><li>新しいビデオ詳細ページUI</li><li>ループ再生を閉じた場合でもプレイヤーがループ再生する問題を修正</li><li>Android プラットフォームで Flutter Impeller レンダリングエンジンを無効化し、Skia レンダリングに切り替えて、一部の Qualcomm プロセッサー搭載デバイスのパフォーマンス問題を解決</li></ul></details>
+      </article>
+      <article class="rn" id="v0.3.14">
+        <header class="rn-hd">
+          <h2><a href="#v0.3.14">v0.3.14</a></h2>
+          
+          
+          <time datetime="2025-07-19">2025-07-19</time>
+          <a class="rn-gh" href="https://github.com/FoxSensei001/LoveIwara/releases/tag/0.3.14" rel="noopener">GitHub<svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+        </header>
+        <details class="rn-fold"><summary><span data-l="zh">1 项改动</span><span data-l="tw">1 項異動</span><span data-l="en">1 changes</span><span data-l="ja">1 件の変更</span><span data-l="ko">변경 1건</span><span data-l="de">1 Änderungen</span><span data-l="es">1 cambios</span><span data-l="fr">1 modifications</span><span data-l="id">1 perubahan</span><span data-l="ru">Изменений: 1</span><span data-l="th">1 การเปลี่ยนแปลง</span><span data-l="vi">1 thay đổi</span><svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="rn-items" data-l="zh tw"><li>解决部分网络环境下无法访问的问题</li></ul><ul class="rn-items" data-l="en ko de es fr id ru th vi"><li>Fixed the issue where the app cannot be accessed in some network environments</li></ul><ul class="rn-items" data-l="ja"><li>一部ネットワーク環境でアプリがアクセスできない問題を修正</li></ul></details>
+      </article>
+      <article class="rn" id="v0.3.13">
+        <header class="rn-hd">
+          <h2><a href="#v0.3.13">v0.3.13</a></h2>
+          
+          <i class="tag pre-tag"><span data-l="zh">预发布</span><span data-l="tw">預發布</span><span data-l="en">Pre-release</span><span data-l="ja">プレリリース</span><span data-l="ko">프리릴리스</span><span data-l="de">Vorabversion</span><span data-l="es">Versión preliminar</span><span data-l="fr">Préversion</span><span data-l="id">Pra-rilis</span><span data-l="ru">Предварительная версия</span><span data-l="th">ก่อนวางจำหน่าย</span><span data-l="vi">Bản tiền phát hành</span></i>
+          <time datetime="2025-06-16">2025-06-16</time>
+          <a class="rn-gh" href="https://github.com/FoxSensei001/LoveIwara/releases/tag/0.3.13" rel="noopener">GitHub<svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+        </header>
+        <details class="rn-fold"><summary><span data-l="zh">3 项改动</span><span data-l="tw">3 項異動</span><span data-l="en">3 changes</span><span data-l="ja">3 件の変更</span><span data-l="ko">변경 3건</span><span data-l="de">3 Änderungen</span><span data-l="es">3 cambios</span><span data-l="fr">3 modifications</span><span data-l="id">3 perubahan</span><span data-l="ru">Изменений: 3</span><span data-l="th">3 การเปลี่ยนแปลง</span><span data-l="vi">3 thay đổi</span><svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="rn-items" data-l="zh tw"><li>新增日志导出功能</li><li>优化部分UI样式</li><li>修复在部分设备上观看视频会导致应用崩溃的问题</li></ul><ul class="rn-items" data-l="en ko de es fr id ru th vi"><li>Added log export function</li><li>Optimized some UI styles</li><li>Fixed the issue where watching videos on some devices could cause the app to crash</li></ul><ul class="rn-items" data-l="ja"><li>ログエクスポート機能を追加</li><li>一部UIスタイルを最適化</li><li>部分デバイスでのビデオ視聴時にアプリがクラッシュする問題を修正</li></ul></details>
+      </article>
+      <article class="rn" id="v0.3.12">
+        <header class="rn-hd">
+          <h2><a href="#v0.3.12">v0.3.12</a></h2>
+          
+          
+          <time datetime="2025-03-21">2025-03-21</time>
+          <a class="rn-gh" href="https://github.com/FoxSensei001/LoveIwara/releases/tag/0.3.12" rel="noopener">GitHub<svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+        </header>
+        <details class="rn-fold"><summary><span data-l="zh">5 项改动</span><span data-l="tw">5 項異動</span><span data-l="en">5 changes</span><span data-l="ja">5 件の変更</span><span data-l="ko">변경 5건</span><span data-l="de">5 Änderungen</span><span data-l="es">5 cambios</span><span data-l="fr">5 modifications</span><span data-l="id">5 perubahan</span><span data-l="ru">Изменений: 5</span><span data-l="th">5 การเปลี่ยนแปลง</span><span data-l="vi">5 thay đổi</span><svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="rn-items" data-l="zh tw"><li>为部分列表新增分页模式切换功能</li><li>优化订阅列表页</li><li>去除列表的最高300条加载数量限制</li><li>还原回之前的下载逻辑</li><li>修复有时候UI会变成乱码的问题</li></ul><ul class="rn-items" data-l="en ko de es fr id ru th vi"><li>Added pagination mode switching function to some lists</li><li>Optimized subscription list page</li><li>Removed the limit of 300 items on the list</li><li>Restored the previous download logic</li><li>Fixed the issue where the UI sometimes becomes unreadable</li></ul><ul class="rn-items" data-l="ja"><li>部分リストにページネーションモード切り替え機能を追加</li><li>購読リストページを最適化</li><li>リストの上限300件の制限を削除</li><li>以前のダウンロードロジックに戻す</li><li>UIが時々読めない問題を修正</li></ul></details>
+      </article>
+      <article class="rn" id="v0.3.11">
+        <header class="rn-hd">
+          <h2><a href="#v0.3.11">v0.3.11</a></h2>
+          
+          
+          <time datetime="2025-02-27">2025-02-27</time>
+          <a class="rn-gh" href="https://github.com/FoxSensei001/LoveIwara/releases/tag/0.3.11" rel="noopener">GitHub<svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+        </header>
+        <details class="rn-fold"><summary><span data-l="zh">1 项改动</span><span data-l="tw">1 項異動</span><span data-l="en">1 changes</span><span data-l="ja">1 件の変更</span><span data-l="ko">변경 1건</span><span data-l="de">1 Änderungen</span><span data-l="es">1 cambios</span><span data-l="fr">1 modifications</span><span data-l="id">1 perubahan</span><span data-l="ru">Изменений: 1</span><span data-l="th">1 การเปลี่ยนแปลง</span><span data-l="vi">1 thay đổi</span><svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="rn-items" data-l="zh tw"><li>修复进入图库详情页，错误的调用了新增特殊关注用户功能</li></ul><ul class="rn-items" data-l="en ko de es fr id ru th vi"><li>Fixed the issue where the add special attention user function was incorrectly called in the image detail page</li></ul><ul class="rn-items" data-l="ja"><li>画像詳細ページで、特殊な注目ユーザーを追加する機能が誤って呼び出されていた問題を修正</li></ul></details>
+      </article>
+      <article class="rn" id="v0.3.10">
+        <header class="rn-hd">
+          <h2><a href="#v0.3.10">v0.3.10</a></h2>
+          
+          
+          <time datetime="2025-02-26">2025-02-26</time>
+          <a class="rn-gh" href="https://github.com/FoxSensei001/LoveIwara/releases/tag/0.3.10" rel="noopener">GitHub<svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+        </header>
+        <details class="rn-fold"><summary><span data-l="zh">5 项改动</span><span data-l="tw">5 項異動</span><span data-l="en">5 changes</span><span data-l="ja">5 件の変更</span><span data-l="ko">변경 5건</span><span data-l="de">5 Änderungen</span><span data-l="es">5 cambios</span><span data-l="fr">5 modifications</span><span data-l="id">5 perubahan</span><span data-l="ru">Изменений: 5</span><span data-l="th">5 การเปลี่ยนแปลง</span><span data-l="vi">5 thay đổi</span><svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="rn-items" data-l="zh tw"><li>新增跳转链接功能，可以帮助你将复制来的网站链接，尝试在应用内打开</li><li>新增谷歌搜索辅助功能，可以帮助你通过谷歌搜索来对站内内容进行检索</li><li>AI翻译功能支持流式输出内容</li><li>新增修改播放器锁定按钮位置配置，目前支持显示在左侧、右侧、两侧</li><li>播放视频时默认开启硬件加速</li></ul><ul class="rn-items" data-l="en ko de es fr id ru th vi"><li>Added link jump function, which helps you try to open the copied website link in the app</li><li>Added Google Search assistant function, which helps you search for content on the site through Google Search</li><li>AI translation supports streaming output content</li><li>Added configuration to modify the position of the player lock button, currently supports display on the left, right, or both sides</li><li>Play videos with hardware acceleration enabled by default</li></ul><ul class="rn-items" data-l="ja"><li>リンクジャンプ機能を追加しました。コピーしたウェブサイトのリンクをアプリ内で開くことができます。</li><li>Google検索のサポート機能を追加しました。サイト内のコンテンツをGoogle検索で検索できます。</li><li>AI翻訳はストリーミング出力をサポートします。</li><li>プレイヤーのロックボタン位置を変更する設定を追加しました。現在は左、右、両側に表示できます。</li><li>ハードウェアアクセラレーションをデフォルトで有効にします。</li></ul></details>
+      </article>
+      <article class="rn" id="v0.3.9">
+        <header class="rn-hd">
+          <h2><a href="#v0.3.9">v0.3.9</a></h2>
+          
+          
+          <time datetime="2025-02-17">2025-02-17</time>
+          <a class="rn-gh" href="https://github.com/FoxSensei001/LoveIwara/releases/tag/0.3.9" rel="noopener">GitHub<svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+        </header>
+        <details class="rn-fold"><summary><span data-l="zh">13 项改动</span><span data-l="tw">13 項異動</span><span data-l="en">13 changes</span><span data-l="ja">13 件の変更</span><span data-l="ko">변경 13건</span><span data-l="de">13 Änderungen</span><span data-l="es">13 cambios</span><span data-l="fr">13 modifications</span><span data-l="id">13 perubahan</span><span data-l="ru">Изменений: 13</span><span data-l="th">13 การเปลี่ยนแปลง</span><span data-l="vi">13 thay đổi</span><svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="rn-items" data-l="zh tw"><li>本次更新主要聚焦于性能和体验优化，推荐更新✨</li><li>大幅优化播放器页面和整体性能</li><li>新增特别关注管理页(和关注列表页同层)</li><li>新增锁定播放器控制功能</li><li>新增震动控制开关</li><li>新增初次进入页面播放器工具栏常驻开关</li><li>主页页面添加保活效果</li><li>为常用列表页面新增下拉刷新</li><li>优化Markdown文本的处理逻辑</li><li>修复已知问题🔧:</li><li>播放器性能过低</li><li>好友列表和申请页存在的错误交互</li><li>其他细节优化...</li></ul><ul class="rn-items" data-l="en ko de es fr id ru th vi"><li>This update mainly focuses on performance and experience optimization, recommended update✨</li><li>Significantly optimized player page and overall performance</li><li>Added special attention management page (at the same level as the follow list page)</li><li>Added player control lock function</li><li>Added vibration control setting</li><li>Added a switch to keep the player toolbar always visible when entering the page for the first time</li><li>Added keep-alive effect to home page</li><li>Added pull-down refresh for frequently used list pages</li><li>Optimized Markdown text processing logic</li><li>Fixed known issues🔧:</li><li>Low player performance</li><li>Incorrect interaction in friend list and application page</li><li>Other detail optimizations...</li></ul><ul class="rn-items" data-l="ja"><li>今回のアップデートは主にパフォーマンスとユーザー体験の最適化に焦点を当てています。アップデートをお勧めします✨</li><li>プレイヤーページと全体のパフォーマンスを大幅に最適化</li><li>特別な注目管理ページを追加（フォローリストページと同階層）</li><li>プレイヤーのコントロールロック機能を追加</li><li>設定にバイブレーション制御スイッチを追加</li><li>初回ページ進入時にプレイヤーツールバーを常に表示するスイッチを追加</li><li>ホームページに保活効果を追加</li><li>よく使うリストページにプルダウン更新機能を追加</li><li>Markdownテキストの処理ロジックを最適化</li><li>既知の問題を修正🔧:</li><li>プレイヤーのパフォーマンスが低い</li><li>フレンドリストと申請ページに存在していたインタラクションの不具合</li><li>その他の細かい最適化...</li></ul></details>
+      </article>
+      <article class="rn" id="v0.3.0">
+        <header class="rn-hd">
+          <h2><a href="#v0.3.0">v0.3.0</a></h2>
+          
+          
+          <time datetime="2025-02-03">2025-02-03</time>
+          <a class="rn-gh" href="https://github.com/FoxSensei001/LoveIwara/releases/tag/0.3.0" rel="noopener">GitHub<svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+        </header>
+        <details class="rn-fold"><summary><span data-l="zh">16 项改动</span><span data-l="tw">16 項異動</span><span data-l="en">14 changes</span><span data-l="ja">14 件の変更</span><span data-l="ko">변경 14건</span><span data-l="de">14 Änderungen</span><span data-l="es">14 cambios</span><span data-l="fr">14 modifications</span><span data-l="id">14 perubahan</span><span data-l="ru">Изменений: 14</span><span data-l="th">14 การเปลี่ยนแปลง</span><span data-l="vi">14 thay đổi</span><svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="rn-items" data-l="zh tw"><li>本次更新带来多项新功能和优化✨:</li><li>新增应用配置的导入和导出功能（不含下载记录）</li><li>新增AI翻译功能</li><li>新增主动翻译功能</li><li>新增回复小尾巴功能</li><li>新增查看最近更新的论坛帖子功能</li><li>新增记住用户名和密码功能</li><li>安卓播放器新增画中画功能</li><li>优化播放器相关功能：</li><li>优化记住亮度和记住音量的逻辑，提升用户体验</li><li>修复播放器在第一次加载时会转圈然后跳到第0帧重新播放的问题</li><li>优化自动播放的逻辑</li><li>修复从音量侧横向滑动不能调整播放进度的问题</li><li>优化播放器性能（很少）</li><li>修复已知问题🔧:</li><li>带来很多bug修复，以及新增很多隐藏bug</li></ul><ul class="rn-items" data-l="en ko de es fr id ru th vi"><li>Added import and export of app settings (excluding download history)</li><li>Added AI translation</li><li>Added proactive translation</li><li>Added reply signature feature</li><li>Added view recently updated forum posts</li><li>Added remember username and password</li><li>Added Picture-in-Picture (PiP) for Android player</li><li>Optimized player-related features:</li><li>Improved logic for remembering brightness and volume, enhancing user experience</li><li>Fixed issue where player would spin and restart from frame 0 on first load</li><li>Optimized auto-play logic</li><li>Fixed issue where horizontal swipe from volume side couldn&#39;t adjust playback progress</li><li>Optimized player performance (minor)</li><li>Fixed many bugs and introduced many hidden bugs</li></ul><ul class="rn-items" data-l="ja"><li>アプリ設定のインポートとエクスポート機能を追加（ダウンロード履歴を除く）</li><li>AI翻訳機能を追加</li><li>能動的翻訳機能を追加</li><li>返信時の署名機能を追加</li><li>最近更新されたフォーラム投稿を表示する機能を追加</li><li>ユーザー名とパスワードを記憶する機能を追加</li><li>Androidプレイヤーにピクチャーインピクチャー機能を追加</li><li>プレイヤー関連機能の最適化:</li><li>明るさと音量を記憶するロジックを最適化し、ユーザーエクスペリエンスを向上</li><li>初回読み込み時にプレイヤーが回転し、0フレームに戻る問題を修正</li><li>自動再生のロジックを最適化</li><li>音量側からの横スワイドで再生進度を調整できない問題を修正</li><li>プレイヤーのパフォーマンスを最適化（軽微）</li><li>多くのバグを修正し、多くの隠れたバグを追加</li></ul></details>
+      </article>
+      <article class="rn" id="v0.2.0">
+        <header class="rn-hd">
+          <h2><a href="#v0.2.0">v0.2.0</a></h2>
+          
+          
+          <time datetime="2025-01-18">2025-01-18</time>
+          <a class="rn-gh" href="https://github.com/FoxSensei001/LoveIwara/releases/tag/0.2.0" rel="noopener">GitHub<svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+        </header>
+        <details class="rn-fold"><summary><span data-l="zh">10 项改动</span><span data-l="tw">10 項異動</span><span data-l="en">9 changes</span><span data-l="ja">10 件の変更</span><span data-l="ko">변경 9건</span><span data-l="de">9 Änderungen</span><span data-l="es">9 cambios</span><span data-l="fr">9 modifications</span><span data-l="id">9 perubahan</span><span data-l="ru">Изменений: 9</span><span data-l="th">9 การเปลี่ยนแปลง</span><span data-l="vi">9 thay đổi</span><svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="rn-items" data-l="zh tw"><li>本次更新带来多项新功能和优化✨:</li><li>新增论坛系统</li><li>新增私信系统</li><li>新增站内消息通知系统</li><li>新增视频、图库、单个文件的下载功能</li><li>新增本地收藏功能</li><li>新增黑名单管理</li><li>修复已知问题🔧:</li><li>修复了好多好多问题，想不出来了，就这样吧 :/</li><li>多项功能和性能优化💻</li></ul><ul class="rn-items" data-l="en ko de es fr id ru th vi"><li>新增论坛系统</li><li>新增私信系统</li><li>新增站内消息通知系统</li><li>新增视频、图库、单个文件的下载功能</li><li>新增本地收藏功能</li><li>新增黑名单管理</li><li>修复已知问题🔧:</li><li>修复了好多好多问题，想不出来了，就这样吧 :/</li><li>多项功能和性能优化💻</li></ul><ul class="rn-items" data-l="ja"><li>新しい機能とパフォーマンスの向上</li><li>フォーラムシステムを追加</li><li>プライベートメッセージシステムを追加</li><li>サイト内メッセージ通知システムを追加</li><li>ビデオ、ギャラリー、個々のファイルのダウンロード機能を追加</li><li>ローカルコレクション機能を追加</li><li>ブラックリスト管理機能を追加</li><li>既知の問題を修正🔧:</li><li>多くの問題を修正しました。思いつかないので、これでいいでしょう :/</li><li>機能とパフォーマンスの向上💻</li></ul></details>
+      </article>
+      <article class="rn" id="v0.1.0">
+        <header class="rn-hd">
+          <h2><a href="#v0.1.0">v0.1.0</a></h2>
+          
+          
+          <time datetime="2025-01-04">2025-01-04</time>
+          <a class="rn-gh" href="https://github.com/FoxSensei001/LoveIwara/releases/tag/0.1.0" rel="noopener">GitHub<svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+        </header>
+        <details class="rn-fold"><summary><span data-l="zh">4 项改动</span><span data-l="tw">4 項異動</span><span data-l="en">4 changes</span><span data-l="ja">4 件の変更</span><span data-l="ko">변경 4건</span><span data-l="de">4 Änderungen</span><span data-l="es">4 cambios</span><span data-l="fr">4 modifications</span><span data-l="id">4 perubahan</span><span data-l="ru">Изменений: 4</span><span data-l="th">4 การเปลี่ยนแปลง</span><span data-l="vi">4 thay đổi</span><svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="rn-items" data-l="zh"><li>新增自动更新检查功能</li><li>新增帖子和相关功能</li><li>提高软件稳定性</li><li>优化软件流畅度</li></ul><ul class="rn-items" data-l="tw"><li>新增自動更新檢查功能</li><li>新增貼文和相關功能</li><li>提高軟體穩定性</li><li>優化軟體流暢度</li></ul><ul class="rn-items" data-l="en ko de es fr id ru th vi"><li>Added automatic update check</li><li>Added posts and related features</li><li>Improved app stability</li><li>Enhanced app performance</li></ul><ul class="rn-items" data-l="ja"><li>自動更新チェック機能を追加</li><li>投稿と関連機能を追加</li><li>アプリの安定性を向上</li><li>アプリのパフォーマンスを改善</li></ul></details>
+      </article>
+      <article class="rn" id="v0.0.1">
+        <header class="rn-hd">
+          <h2><a href="#v0.0.1">v0.0.1</a></h2>
+          
+          <i class="tag pre-tag"><span data-l="zh">预发布</span><span data-l="tw">預發布</span><span data-l="en">Pre-release</span><span data-l="ja">プレリリース</span><span data-l="ko">프리릴리스</span><span data-l="de">Vorabversion</span><span data-l="es">Versión preliminar</span><span data-l="fr">Préversion</span><span data-l="id">Pra-rilis</span><span data-l="ru">Предварительная версия</span><span data-l="th">ก่อนวางจำหน่าย</span><span data-l="vi">Bản tiền phát hành</span></i>
+          <time datetime="2025-01-01">2025-01-01</time>
+          <a class="rn-gh" href="https://github.com/FoxSensei001/LoveIwara/releases/tag/0.0.1" rel="noopener">GitHub<svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+        </header>
+        <details class="rn-fold"><summary><span data-l="zh">1 项改动</span><span data-l="tw">1 項異動</span><span data-l="en">1 changes</span><span data-l="ja">1 件の変更</span><span data-l="ko">변경 1건</span><span data-l="de">1 Änderungen</span><span data-l="es">1 cambios</span><span data-l="fr">1 modifications</span><span data-l="id">1 perubahan</span><span data-l="ru">Изменений: 1</span><span data-l="th">1 การเปลี่ยนแปลง</span><span data-l="vi">1 thay đổi</span><svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="rn-items" data-l="zh"><li>初始版本发布</li></ul><ul class="rn-items" data-l="tw"><li>初始版本發布</li></ul><ul class="rn-items" data-l="en ko de es fr id ru th vi"><li>Initial release</li></ul><ul class="rn-items" data-l="ja"><li>初期バージョンリリース</li></ul></details>
+      </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row"><img src="icon.png" alt="" width="20" height="20"><span>Love Iwara <span data-ver>v0.6.1</span> · MIT</span></div>
+    <div class="row">
+      <span><span data-l="zh">非官方项目，与 Iwara 无关联</span><span data-l="tw">非官方專案，與 Iwara 無關聯</span><span data-l="en">Unofficial, not affiliated with Iwara</span><span data-l="ja">非公式・Iwara とは無関係</span><span data-l="ko">비공식 프로젝트 · Iwara와 무관</span><span data-l="de">Inoffiziell, nicht mit Iwara verbunden</span><span data-l="es">No oficial, sin relación con Iwara</span><span data-l="fr">Non officielle, sans lien avec Iwara</span><span data-l="id">Tidak resmi, tidak berafiliasi dengan Iwara</span><span data-l="ru">Неофициальный проект, не связан с Iwara</span><span data-l="th">ไม่เป็นทางการ ไม่เกี่ยวข้องกับ Iwara</span><span data-l="vi">Không chính thức, không liên kết với Iwara</span></span>
+      <span aria-hidden="true">·</span>
+      <span><span data-l="zh">本页无 Cookie、无统计</span><span data-l="tw">本頁無 Cookie、無統計</span><span data-l="en">No cookies, no analytics</span><span data-l="ja">Cookie・解析なし</span><span data-l="ko">쿠키·분석 없음</span><span data-l="de">Keine Cookies, keine Analyse</span><span data-l="es">Sin cookies, sin analíticas</span><span data-l="fr">Pas de cookies, pas d’analyse</span><span data-l="id">Tanpa cookie, tanpa analitik</span><span data-l="ru">Без cookie и аналитики</span><span data-l="th">ไม่มีคุกกี้ ไม่มีระบบวิเคราะห์</span><span data-l="vi">Không cookie, không phân tích</span></span>
+      <span aria-hidden="true">·</span>
+      <a href="https://github.com/FoxSensei001/LoveIwara" rel="noopener"><svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</a>
+      <a href="https://t.me/+ITH4CV6Z_sc2ZWVl" rel="noopener"><svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 4-3 16-6-5-3 3v-5l9-8-11 7-5-2Z"/></svg>Telegram</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const PAGE_TITLE = {"zh":"更新日志","en":"Release notes","ja":"更新履歴","tw":"更新日誌","ko":"릴리스 노트","de":"Versionshinweise","es":"Notas de la versión","fr":"Notes de version","id":"Catatan rilis","ru":"Список изменений","th":"บันทึกการเปลี่ยนแปลง","vi":"Ghi chú phát hành"};
+  const d = document.documentElement, $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
+  const store = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
+  const read = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 运行时拼出来的多语言文字：{name} 之类的占位符先填好，内容相同的语言合并成一个 span
+  const LC = ["zh","tw","en","ja","ko","de","es","fr","id","ru","th","vi"];
+  const span = (o, v) => {
+    const g = new Map();
+    for (const c of LC) { let t = o[c] || o.en; for (const k in v || {}) t = t.split('{' + k + '}').join(v[k]); if (!g.has(t)) g.set(t, []); g.get(t).push(c); }
+    return [...g].map(([t, cs]) => '<span data-l="' + cs.join(' ') + '">' + t + '</span>').join('');
+  };
+
+  // ── 下拉菜单 ──
+  const menus = [];
+  const dropdown = (root, onPick) => {
+    const btn = $('button.tool', root), menu = $('.menu', root), items = $$('.mi', menu);
+    const close = (focus) => { if (menu.hidden) return; menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); if (focus) btn.focus(); };
+    const open = () => { menus.forEach((c) => c !== close && c()); menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); (items.find((i) => i.getAttribute('aria-checked') === 'true') || items[0]).focus(); };
+    menus.push(close);
+    btn.addEventListener('click', (e) => { e.stopPropagation(); menu.hidden ? open() : close(); });
+    btn.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' && menu.hidden) { e.preventDefault(); open(); } });
+    menu.addEventListener('click', (e) => e.stopPropagation());
+    items.forEach((it, i) => {
+      it.addEventListener('click', () => { onPick(it.dataset.val); close(true); });
+      it.addEventListener('keydown', (e) => {
+        const k = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+        if (k) { e.preventDefault(); items[(i + k + items.length) % items.length].focus(); }
+        else if (e.key === 'Home') { e.preventDefault(); items[0].focus(); }
+        else if (e.key === 'End') { e.preventDefault(); items[items.length - 1].focus(); }
+        else if (e.key === 'Tab') close();
+      });
+    });
+    return items;
+  };
+  document.addEventListener('click', () => menus.forEach((c) => c()));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') menus.forEach((c) => c(true)); });
+
+  // ── 语言 ──
+  const NAMES = {"zh":"简体中文","tw":"繁體中文","en":"English","ja":"日本語","ko":"한국어","de":"Deutsch","es":"Español","fr":"Français","id":"Bahasa Indonesia","ru":"Русский","th":"ไทย","vi":"Tiếng Việt"};
+  let applyLang = () => {};
+  const langItems = dropdown($('#dd-lang'), (val) => { store('li-lang', val === 'auto' ? null : val); applyLang(); });
+  applyLang = () => {
+    const saved = read('li-lang'), manual = !!NAMES[saved], l = manual ? saved : liPickLang();
+    d.dataset.lang = l; d.lang = liLangTag(l); document.title = 'Love Iwara — ' + (PAGE_TITLE[l] || PAGE_TITLE.en);
+    $('#lang-lbl').textContent = NAMES[l];
+    langItems.forEach((it) => it.setAttribute('aria-checked', String(manual ? it.dataset.val === saved : it.dataset.val === 'auto')));
+  };
+  applyLang();
+  addEventListener('languagechange', applyLang);
+
+  // ── 主题 ──
+  const ICONS = { system: "<svg class=\"i\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M8 20h8M12 16v4\"/></svg>", light: "<svg class=\"i\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4\"/></svg>", dark: "<svg class=\"i\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z\"/></svg>" };
+  let applyTheme = () => {};
+  const themeItems = dropdown($('#dd-theme'), (val) => { store('li-theme', val === 'system' ? null : val); applyTheme(); });
+  applyTheme = () => {
+    const t = read('li-theme'), cur = t === 'light' || t === 'dark' ? t : 'system';
+    if (cur === 'system') delete d.dataset.theme; else d.dataset.theme = cur;
+    $('#theme-ic').innerHTML = ICONS[cur];
+    themeItems.forEach((it) => it.setAttribute('aria-checked', String(it.dataset.val === cur)));
+  };
+  applyTheme();
+
+  const hdr = $('#hdr');
+  const onScroll = () => hdr.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+
+  const side = $$('.rn-side a');
+  const vis = new Set();
+  const mark = () => { const first = $$('.rn').find((el) => vis.has(el.id)); side.forEach((a) => a.classList.toggle('on', !!first && a.dataset.v === first.id)); };
+  const io = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? vis.add(e.target.id) : vis.delete(e.target.id))); mark(); }, { rootMargin: '-20% 0px -60% 0px' });
+  $$('.rn').forEach((el) => io.observe(el));
+  const openHash = () => { const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); const f = el && $('.rn-fold', el); if (f) f.open = true; };
+  openHash(); addEventListener('hashchange', openHash);
+
+  const rio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  $$('.rv').forEach((el) => rio.observe(el));
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    $$('.spot').forEach((el) => el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }));
+  }
+  if (reduce) $$('.rv').forEach((el) => el.classList.add('in'));
+})();
+</script>
+</body>
+</html>
