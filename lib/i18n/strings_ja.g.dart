@@ -5205,6 +5205,12 @@ class _TranslationsFrameInterpRemoteJa extends TranslationsFrameInterpRemoteEn {
 	@override String get firstUseClientLocal => 'このスマホで補間';
 	@override String get firstUseClientConnect => 'PCに接続';
 	@override String get checkDesktopService => 'PCでこのアプリを開き、「設定 › LAN フレーム補間」で「LAN フレーム補間サービス」をオンにします';
+	@override String get hostHelpTitle => 'このページについて';
+	@override String get hostHelpWhat => '同じ Wi-Fi にいるスマホのフレーム補間をこのパソコンで処理します。パソコンの方がずっと速く、スマホも熱くなりません。';
+	@override String get hostHelpStep1 => 'ここで「LAN フレーム補間サービス」をオンにします';
+	@override String get hostHelpStep2 => 'スマホで「設定 › LAN フレーム補間」を開き、このパソコンを選んで、ここに表示されたペアリングコードを入力します';
+	@override String get hostHelpStep3 => '以降、スマホで始めた補間はこのパソコンで処理され、終わるとスマホが結果を自動で受け取ります';
+	@override String get hostHelpKeepOpen => '処理中はこのアプリを起動したままにしてください。スマホとパソコンは同じ Wi-Fi に接続してください';
 	@override String fromDevice({required Object name}) => '${name} から';
 	@override String uploading({required Object percent}) => 'PC に送信中 · ${percent}%';
 	@override String queued({required Object count}) => 'PC で待機中 · 前に ${count} 件';
@@ -9389,6 +9395,12 @@ extension on TranslationsJa {
 			'frameInterp.remote.firstUseClientLocal' => 'このスマホで補間',
 			'frameInterp.remote.firstUseClientConnect' => 'PCに接続',
 			'frameInterp.remote.checkDesktopService' => 'PCでこのアプリを開き、「設定 › LAN フレーム補間」で「LAN フレーム補間サービス」をオンにします',
+			'frameInterp.remote.hostHelpTitle' => 'このページについて',
+			'frameInterp.remote.hostHelpWhat' => '同じ Wi-Fi にいるスマホのフレーム補間をこのパソコンで処理します。パソコンの方がずっと速く、スマホも熱くなりません。',
+			'frameInterp.remote.hostHelpStep1' => 'ここで「LAN フレーム補間サービス」をオンにします',
+			'frameInterp.remote.hostHelpStep2' => 'スマホで「設定 › LAN フレーム補間」を開き、このパソコンを選んで、ここに表示されたペアリングコードを入力します',
+			'frameInterp.remote.hostHelpStep3' => '以降、スマホで始めた補間はこのパソコンで処理され、終わるとスマホが結果を自動で受け取ります',
+			'frameInterp.remote.hostHelpKeepOpen' => '処理中はこのアプリを起動したままにしてください。スマホとパソコンは同じ Wi-Fi に接続してください',
 			'frameInterp.remote.fromDevice' => ({required Object name}) => '${name} から',
 			'frameInterp.remote.uploading' => ({required Object percent}) => 'PC に送信中 · ${percent}%',
 			'frameInterp.remote.queued' => ({required Object count}) => 'PC で待機中 · 前に ${count} 件',

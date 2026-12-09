@@ -5205,6 +5205,12 @@ class _TranslationsFrameInterpRemoteFr extends TranslationsFrameInterpRemoteEn {
 	@override String get firstUseClientLocal => 'Sur ce téléphone';
 	@override String get firstUseClientConnect => 'Connecter un ordinateur';
 	@override String get checkDesktopService => 'Sur l\'ordinateur, ouvrez cette app, allez dans Réglages › Interpolation d\'images en réseau local et activez le Service d\'interpolation en réseau local';
+	@override String get hostHelpTitle => 'À quoi sert cette page ?';
+	@override String get hostHelpWhat => 'Les téléphones du même Wi-Fi peuvent confier l’interpolation à cet ordinateur. C’est bien plus rapide ici, et le téléphone ne chauffe pas.';
+	@override String get hostHelpStep1 => 'Activez ici le « Service d\'interpolation en réseau local »';
+	@override String get hostHelpStep2 => 'Sur le téléphone, allez dans Réglages › Interpolation d\'images en réseau local, touchez cet ordinateur et saisissez le code d\'association affiché ici';
+	@override String get hostHelpStep3 => 'Ensuite, l’interpolation lancée sur le téléphone s’exécute sur cet ordinateur et le téléphone récupère le résultat à la fin';
+	@override String get hostHelpKeepOpen => 'Laissez l’app ouverte pendant le traitement. Le téléphone et l’ordinateur doivent être sur le même Wi-Fi.';
 	@override String fromDevice({required Object name}) => 'De ${name}';
 	@override String uploading({required Object percent}) => 'Envoi vers l\'ordinateur · ${percent}%';
 	@override String queued({required Object count}) => 'En file sur l\'ordinateur · ${count} avant';
@@ -9389,6 +9395,12 @@ extension on TranslationsFr {
 			'frameInterp.remote.firstUseClientLocal' => 'Sur ce téléphone',
 			'frameInterp.remote.firstUseClientConnect' => 'Connecter un ordinateur',
 			'frameInterp.remote.checkDesktopService' => 'Sur l\'ordinateur, ouvrez cette app, allez dans Réglages › Interpolation d\'images en réseau local et activez le Service d\'interpolation en réseau local',
+			'frameInterp.remote.hostHelpTitle' => 'À quoi sert cette page ?',
+			'frameInterp.remote.hostHelpWhat' => 'Les téléphones du même Wi-Fi peuvent confier l’interpolation à cet ordinateur. C’est bien plus rapide ici, et le téléphone ne chauffe pas.',
+			'frameInterp.remote.hostHelpStep1' => 'Activez ici le « Service d\'interpolation en réseau local »',
+			'frameInterp.remote.hostHelpStep2' => 'Sur le téléphone, allez dans Réglages › Interpolation d\'images en réseau local, touchez cet ordinateur et saisissez le code d\'association affiché ici',
+			'frameInterp.remote.hostHelpStep3' => 'Ensuite, l’interpolation lancée sur le téléphone s’exécute sur cet ordinateur et le téléphone récupère le résultat à la fin',
+			'frameInterp.remote.hostHelpKeepOpen' => 'Laissez l’app ouverte pendant le traitement. Le téléphone et l’ordinateur doivent être sur le même Wi-Fi.',
 			'frameInterp.remote.fromDevice' => ({required Object name}) => 'De ${name}',
 			'frameInterp.remote.uploading' => ({required Object percent}) => 'Envoi vers l\'ordinateur · ${percent}%',
 			'frameInterp.remote.queued' => ({required Object count}) => 'En file sur l\'ordinateur · ${count} avant',

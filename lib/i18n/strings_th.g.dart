@@ -5205,6 +5205,12 @@ class _TranslationsFrameInterpRemoteTh extends TranslationsFrameInterpRemoteEn {
 	@override String get firstUseClientLocal => 'ใช้โทรศัพท์นี้';
 	@override String get firstUseClientConnect => 'เชื่อมต่อคอมพิวเตอร์';
 	@override String get checkDesktopService => 'บนคอมพิวเตอร์ เปิดแอปนี้ ไปที่ การตั้งค่า › เพิ่มเฟรมผ่าน LAN แล้วเปิดบริการเพิ่มเฟรมผ่าน LAN';
+	@override String get hostHelpTitle => 'หน้านี้มีไว้ทำอะไร?';
+	@override String get hostHelpWhat => 'ให้มือถือที่อยู่ใน Wi-Fi เดียวกันส่งงานเพิ่มเฟรมมาให้คอมพิวเตอร์เครื่องนี้ทำ เร็วกว่ามากและมือถือไม่ร้อน';
+	@override String get hostHelpStep1 => 'เปิด "บริการเพิ่มเฟรมผ่าน LAN" ที่นี่';
+	@override String get hostHelpStep2 => 'บนมือถือ ไปที่ ตั้งค่า › เพิ่มเฟรมผ่าน LAN แตะคอมพิวเตอร์เครื่องนี้ แล้วใส่รหัสจับคู่ที่แสดงอยู่ที่นี่';
+	@override String get hostHelpStep3 => 'จากนั้นงานเพิ่มเฟรมที่เริ่มบนมือถือจะทำงานบนคอมพิวเตอร์เครื่องนี้ และมือถือจะดึงผลลัพธ์กลับไปเองเมื่อเสร็จ';
+	@override String get hostHelpKeepOpen => 'เปิดแอปนี้ค้างไว้ระหว่างประมวลผล มือถือและคอมพิวเตอร์ต้องอยู่ใน Wi-Fi เดียวกัน';
 	@override String fromDevice({required Object name}) => 'จาก ${name}';
 	@override String uploading({required Object percent}) => 'กำลังส่งไปคอมพิวเตอร์ · ${percent}%';
 	@override String queued({required Object count}) => 'รอคิวบนคอมพิวเตอร์ · ข้างหน้า ${count} งาน';
@@ -9389,6 +9395,12 @@ extension on TranslationsTh {
 			'frameInterp.remote.firstUseClientLocal' => 'ใช้โทรศัพท์นี้',
 			'frameInterp.remote.firstUseClientConnect' => 'เชื่อมต่อคอมพิวเตอร์',
 			'frameInterp.remote.checkDesktopService' => 'บนคอมพิวเตอร์ เปิดแอปนี้ ไปที่ การตั้งค่า › เพิ่มเฟรมผ่าน LAN แล้วเปิดบริการเพิ่มเฟรมผ่าน LAN',
+			'frameInterp.remote.hostHelpTitle' => 'หน้านี้มีไว้ทำอะไร?',
+			'frameInterp.remote.hostHelpWhat' => 'ให้มือถือที่อยู่ใน Wi-Fi เดียวกันส่งงานเพิ่มเฟรมมาให้คอมพิวเตอร์เครื่องนี้ทำ เร็วกว่ามากและมือถือไม่ร้อน',
+			'frameInterp.remote.hostHelpStep1' => 'เปิด "บริการเพิ่มเฟรมผ่าน LAN" ที่นี่',
+			'frameInterp.remote.hostHelpStep2' => 'บนมือถือ ไปที่ ตั้งค่า › เพิ่มเฟรมผ่าน LAN แตะคอมพิวเตอร์เครื่องนี้ แล้วใส่รหัสจับคู่ที่แสดงอยู่ที่นี่',
+			'frameInterp.remote.hostHelpStep3' => 'จากนั้นงานเพิ่มเฟรมที่เริ่มบนมือถือจะทำงานบนคอมพิวเตอร์เครื่องนี้ และมือถือจะดึงผลลัพธ์กลับไปเองเมื่อเสร็จ',
+			'frameInterp.remote.hostHelpKeepOpen' => 'เปิดแอปนี้ค้างไว้ระหว่างประมวลผล มือถือและคอมพิวเตอร์ต้องอยู่ใน Wi-Fi เดียวกัน',
 			'frameInterp.remote.fromDevice' => ({required Object name}) => 'จาก ${name}',
 			'frameInterp.remote.uploading' => ({required Object percent}) => 'กำลังส่งไปคอมพิวเตอร์ · ${percent}%',
 			'frameInterp.remote.queued' => ({required Object count}) => 'รอคิวบนคอมพิวเตอร์ · ข้างหน้า ${count} งาน',

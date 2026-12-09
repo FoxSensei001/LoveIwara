@@ -5205,6 +5205,12 @@ class _TranslationsFrameInterpRemoteVi extends TranslationsFrameInterpRemoteEn {
 	@override String get firstUseClientLocal => 'Dùng điện thoại này';
 	@override String get firstUseClientConnect => 'Kết nối máy tính';
 	@override String get checkDesktopService => 'Trên máy tính, mở ứng dụng này, vào Cài đặt › Nội suy khung hình qua LAN và bật Dịch vụ nội suy qua LAN';
+	@override String get hostHelpTitle => 'Trang này dùng để làm gì?';
+	@override String get hostHelpWhat => 'Cho phép điện thoại cùng Wi-Fi gửi việc nội suy khung hình sang máy tính này. Ở đây chạy nhanh hơn nhiều và điện thoại không bị nóng.';
+	@override String get hostHelpStep1 => 'Bật «Dịch vụ nội suy qua LAN» tại đây';
+	@override String get hostHelpStep2 => 'Trên điện thoại, vào Cài đặt › Nội suy khung hình qua LAN, chạm vào máy tính này và nhập mã ghép đôi hiển thị ở đây';
+	@override String get hostHelpStep3 => 'Từ đó, nội suy bắt đầu trên điện thoại sẽ chạy trên máy tính này và điện thoại tự lấy kết quả khi xong';
+	@override String get hostHelpKeepOpen => 'Giữ ứng dụng này chạy trong lúc xử lý. Điện thoại và máy tính phải cùng một Wi-Fi.';
 	@override String fromDevice({required Object name}) => 'Từ ${name}';
 	@override String uploading({required Object percent}) => 'Đang gửi sang máy tính · ${percent}%';
 	@override String queued({required Object count}) => 'Đang chờ trên máy tính · còn ${count} phía trước';
@@ -9389,6 +9395,12 @@ extension on TranslationsVi {
 			'frameInterp.remote.firstUseClientLocal' => 'Dùng điện thoại này',
 			'frameInterp.remote.firstUseClientConnect' => 'Kết nối máy tính',
 			'frameInterp.remote.checkDesktopService' => 'Trên máy tính, mở ứng dụng này, vào Cài đặt › Nội suy khung hình qua LAN và bật Dịch vụ nội suy qua LAN',
+			'frameInterp.remote.hostHelpTitle' => 'Trang này dùng để làm gì?',
+			'frameInterp.remote.hostHelpWhat' => 'Cho phép điện thoại cùng Wi-Fi gửi việc nội suy khung hình sang máy tính này. Ở đây chạy nhanh hơn nhiều và điện thoại không bị nóng.',
+			'frameInterp.remote.hostHelpStep1' => 'Bật «Dịch vụ nội suy qua LAN» tại đây',
+			'frameInterp.remote.hostHelpStep2' => 'Trên điện thoại, vào Cài đặt › Nội suy khung hình qua LAN, chạm vào máy tính này và nhập mã ghép đôi hiển thị ở đây',
+			'frameInterp.remote.hostHelpStep3' => 'Từ đó, nội suy bắt đầu trên điện thoại sẽ chạy trên máy tính này và điện thoại tự lấy kết quả khi xong',
+			'frameInterp.remote.hostHelpKeepOpen' => 'Giữ ứng dụng này chạy trong lúc xử lý. Điện thoại và máy tính phải cùng một Wi-Fi.',
 			'frameInterp.remote.fromDevice' => ({required Object name}) => 'Từ ${name}',
 			'frameInterp.remote.uploading' => ({required Object percent}) => 'Đang gửi sang máy tính · ${percent}%',
 			'frameInterp.remote.queued' => ({required Object count}) => 'Đang chờ trên máy tính · còn ${count} phía trước',

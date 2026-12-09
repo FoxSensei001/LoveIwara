@@ -5205,6 +5205,12 @@ class _TranslationsFrameInterpRemoteDe extends TranslationsFrameInterpRemoteEn {
 	@override String get firstUseClientLocal => 'Auf dem Telefon';
 	@override String get firstUseClientConnect => 'Computer verbinden';
 	@override String get checkDesktopService => 'Öffne diese App auf dem Computer, gehe zu Einstellungen › Frame-Interpolation im LAN und schalte den Frame-Interpolationsdienst im LAN ein';
+	@override String get hostHelpTitle => 'Wozu ist diese Seite?';
+	@override String get hostHelpWhat => 'Handys im selben WLAN können die Frame-Interpolation an diesen Computer abgeben. Hier geht es viel schneller, und das Handy bleibt kühl.';
+	@override String get hostHelpStep1 => 'Schalte hier den „Frame-Interpolationsdienst im LAN“ ein';
+	@override String get hostHelpStep2 => 'Öffne am Handy Einstellungen › Frame-Interpolation im LAN, tippe auf diesen Computer und gib den hier angezeigten Kopplungscode ein';
+	@override String get hostHelpStep3 => 'Danach läuft jede am Handy gestartete Interpolation auf diesem Computer, und das Handy holt das Ergebnis automatisch ab';
+	@override String get hostHelpKeepOpen => 'Lass die App währenddessen laufen. Handy und Computer müssen im selben WLAN sein.';
 	@override String fromDevice({required Object name}) => 'Von ${name}';
 	@override String uploading({required Object percent}) => 'Wird an Computer gesendet · ${percent}%';
 	@override String queued({required Object count}) => 'Auf Computer in Warteschlange · ${count} davor';
@@ -9389,6 +9395,12 @@ extension on TranslationsDe {
 			'frameInterp.remote.firstUseClientLocal' => 'Auf dem Telefon',
 			'frameInterp.remote.firstUseClientConnect' => 'Computer verbinden',
 			'frameInterp.remote.checkDesktopService' => 'Öffne diese App auf dem Computer, gehe zu Einstellungen › Frame-Interpolation im LAN und schalte den Frame-Interpolationsdienst im LAN ein',
+			'frameInterp.remote.hostHelpTitle' => 'Wozu ist diese Seite?',
+			'frameInterp.remote.hostHelpWhat' => 'Handys im selben WLAN können die Frame-Interpolation an diesen Computer abgeben. Hier geht es viel schneller, und das Handy bleibt kühl.',
+			'frameInterp.remote.hostHelpStep1' => 'Schalte hier den „Frame-Interpolationsdienst im LAN“ ein',
+			'frameInterp.remote.hostHelpStep2' => 'Öffne am Handy Einstellungen › Frame-Interpolation im LAN, tippe auf diesen Computer und gib den hier angezeigten Kopplungscode ein',
+			'frameInterp.remote.hostHelpStep3' => 'Danach läuft jede am Handy gestartete Interpolation auf diesem Computer, und das Handy holt das Ergebnis automatisch ab',
+			'frameInterp.remote.hostHelpKeepOpen' => 'Lass die App währenddessen laufen. Handy und Computer müssen im selben WLAN sein.',
 			'frameInterp.remote.fromDevice' => ({required Object name}) => 'Von ${name}',
 			'frameInterp.remote.uploading' => ({required Object percent}) => 'Wird an Computer gesendet · ${percent}%',
 			'frameInterp.remote.queued' => ({required Object count}) => 'Auf Computer in Warteschlange · ${count} davor',

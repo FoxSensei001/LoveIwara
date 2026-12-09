@@ -15,6 +15,7 @@ import 'package:i_iwara/app/ui/pages/settings/widgets/settings_app_bar.dart';
 import 'package:i_iwara/app/ui/widgets/app_toast.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_alert_dialog.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_bottom_sheet.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_surface.dart';
 import 'package:i_iwara/app/ui/widgets/media_query_insets_fix.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 
@@ -75,6 +76,19 @@ class _FrameInterpRemotePageState extends State<FrameInterpRemotePage> {
           ? t.title
           : t.hostTitle,
       showBack: widget.inSettings ? null : true,
+      actions: [
+        // 手机：同「搜不到电脑？」；电脑：讲清这页是做什么的、怎么用
+        GlassIconButton(
+          standalone: true,
+          icon: const Icon(Icons.help_outline_rounded),
+          tooltip: FrameInterpRemoteHostServer.isDesktop
+              ? t.hostHelpTitle
+              : t.troubleshoot,
+          onPressed: () => FrameInterpRemoteHostServer.isDesktop
+              ? _showHostHelpSheet(context)
+              : _showTroubleshootSheet(context),
+        ),
+      ],
       slivers: [
         SliverPadding(
           padding: EdgeInsets.fromLTRB(12, 8, 12, bottomInset),
@@ -588,15 +602,20 @@ class _ClientSettingsState extends State<_ClientSettings> {
                   ),
                 ],
               ),
-              if (paired == null)
-                AnimatedOpacity(
-                  opacity: _stale && found.isEmpty ? 1 : 0.7,
-                  duration: const Duration(milliseconds: 300),
-                  child: _LinkText(
-                    text: t.troubleshoot,
-                    onTap: _showTroubleshoot,
-                  ),
+              // 配对之后也留着：电脑「连不上」时最需要它。
+              // 搜了一阵没结果、或配对的电脑连不上时提亮。
+              AnimatedOpacity(
+                opacity:
+                    (paired == null && _stale && found.isEmpty) ||
+                        (paired != null && _online == false)
+                    ? 1
+                    : 0.7,
+                duration: const Duration(milliseconds: 300),
+                child: _LinkText(
+                  text: t.troubleshoot,
+                  onTap: _showTroubleshoot,
                 ),
+              ),
             ],
           ),
         ],
@@ -604,15 +623,7 @@ class _ClientSettingsState extends State<_ClientSettings> {
     });
   }
 
-  Future<void> _showTroubleshoot() async {
-    await showGlassBottomSheet<void>(
-      context: context,
-      builder: (context) => GlassBottomSheet(
-        title: slang.t.frameInterp.remote.troubleshoot,
-        child: const _TroubleshootList(),
-      ),
-    );
-  }
+  Future<void> _showTroubleshoot() => _showTroubleshootSheet(context);
 
   /// ⓘ：这台电脑的详情。地址、在线状态，最下面红字取消配对。
   Future<void> _showDetails(FrameInterpRemoteHost paired) async {
@@ -788,6 +799,98 @@ class _PairSheetBody extends StatelessWidget {
 }
 
 /// 搜不到电脑时查什么：一行一个图标加短语。
+Future<void> _showTroubleshootSheet(BuildContext context) {
+  return showGlassBottomSheet<void>(
+    context: context,
+    builder: (context) => GlassBottomSheet(
+      title: slang.t.frameInterp.remote.troubleshoot,
+      child: const _TroubleshootList(),
+    ),
+  );
+}
+
+Future<void> _showHostHelpSheet(BuildContext context) {
+  return showGlassBottomSheet<void>(
+    context: context,
+    builder: (context) => GlassBottomSheet(
+      title: slang.t.frameInterp.remote.hostHelpTitle,
+      child: const _HostHelpList(),
+    ),
+  );
+}
+
+/// 电脑端的「这页是做什么的」：一句用途 + 三步用法 + 一条注意。
+class _HostHelpList extends StatelessWidget {
+  const _HostHelpList();
+
+  @override
+  Widget build(BuildContext context) {
+    final t = slang.Translations.of(context).frameInterp.remote;
+    final cs = Theme.of(context).colorScheme;
+    Widget step(int n, String text) => Padding(
+      padding: const EdgeInsets.symmetric(vertical: 7),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 24,
+            height: 24,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: cs.primary.withValues(alpha: 0.12),
+              shape: BoxShape.circle,
+            ),
+            child: Text(
+              '$n',
+              style: TextStyle(
+                fontSize: 12.5,
+                fontWeight: FontWeight.w700,
+                color: cs.primary,
+              ),
+            ),
+          ),
+          const SizedBox(width: 14),
+          Expanded(child: Text(text, style: const TextStyle(height: 1.45))),
+        ],
+      ),
+    );
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(Icons.lan_outlined, size: 22, color: cs.primary),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Text(t.hostHelpWhat, style: const TextStyle(height: 1.45)),
+            ),
+          ],
+        ),
+        const SizedBox(height: 10),
+        step(1, t.hostHelpStep1),
+        step(2, t.hostHelpStep2),
+        step(3, t.hostHelpStep3),
+        const SizedBox(height: 8),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(Icons.info_outline, size: 18, color: cs.onSurfaceVariant),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                t.hostHelpKeepOpen,
+                style: TextStyle(fontSize: 13, color: cs.onSurfaceVariant),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
 class _TroubleshootList extends StatelessWidget {
   const _TroubleshootList();
 

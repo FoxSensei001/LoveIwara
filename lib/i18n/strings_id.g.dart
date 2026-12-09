@@ -5205,6 +5205,12 @@ class _TranslationsFrameInterpRemoteId extends TranslationsFrameInterpRemoteEn {
 	@override String get firstUseClientLocal => 'Pakai ponsel ini';
 	@override String get firstUseClientConnect => 'Hubungkan komputer';
 	@override String get checkDesktopService => 'Di komputer, buka aplikasi ini, masuk ke Pengaturan › Interpolasi frame lewat LAN, lalu aktifkan Layanan interpolasi frame LAN';
+	@override String get hostHelpTitle => 'Halaman ini untuk apa?';
+	@override String get hostHelpWhat => 'Ponsel di Wi-Fi yang sama bisa menyerahkan interpolasi frame ke komputer ini. Di sini jauh lebih cepat dan ponsel tidak panas.';
+	@override String get hostHelpStep1 => 'Nyalakan "Layanan interpolasi frame LAN" di sini';
+	@override String get hostHelpStep2 => 'Di ponsel, buka Pengaturan › Interpolasi frame lewat LAN, ketuk komputer ini, lalu masukkan kode pasangan yang tampil di sini';
+	@override String get hostHelpStep3 => 'Setelah itu, interpolasi yang dimulai di ponsel berjalan di komputer ini dan ponsel mengambil hasilnya saat selesai';
+	@override String get hostHelpKeepOpen => 'Biarkan aplikasi ini tetap berjalan selama proses. Ponsel dan komputer harus di Wi-Fi yang sama.';
 	@override String fromDevice({required Object name}) => 'Dari ${name}';
 	@override String uploading({required Object percent}) => 'Mengirim ke komputer · ${percent}%';
 	@override String queued({required Object count}) => 'Antre di komputer · ${count} di depan';
@@ -9389,6 +9395,12 @@ extension on TranslationsId {
 			'frameInterp.remote.firstUseClientLocal' => 'Pakai ponsel ini',
 			'frameInterp.remote.firstUseClientConnect' => 'Hubungkan komputer',
 			'frameInterp.remote.checkDesktopService' => 'Di komputer, buka aplikasi ini, masuk ke Pengaturan › Interpolasi frame lewat LAN, lalu aktifkan Layanan interpolasi frame LAN',
+			'frameInterp.remote.hostHelpTitle' => 'Halaman ini untuk apa?',
+			'frameInterp.remote.hostHelpWhat' => 'Ponsel di Wi-Fi yang sama bisa menyerahkan interpolasi frame ke komputer ini. Di sini jauh lebih cepat dan ponsel tidak panas.',
+			'frameInterp.remote.hostHelpStep1' => 'Nyalakan "Layanan interpolasi frame LAN" di sini',
+			'frameInterp.remote.hostHelpStep2' => 'Di ponsel, buka Pengaturan › Interpolasi frame lewat LAN, ketuk komputer ini, lalu masukkan kode pasangan yang tampil di sini',
+			'frameInterp.remote.hostHelpStep3' => 'Setelah itu, interpolasi yang dimulai di ponsel berjalan di komputer ini dan ponsel mengambil hasilnya saat selesai',
+			'frameInterp.remote.hostHelpKeepOpen' => 'Biarkan aplikasi ini tetap berjalan selama proses. Ponsel dan komputer harus di Wi-Fi yang sama.',
 			'frameInterp.remote.fromDevice' => ({required Object name}) => 'Dari ${name}',
 			'frameInterp.remote.uploading' => ({required Object percent}) => 'Mengirim ke komputer · ${percent}%',
 			'frameInterp.remote.queued' => ({required Object count}) => 'Antre di komputer · ${count} di depan',

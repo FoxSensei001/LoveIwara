@@ -5205,6 +5205,12 @@ class _TranslationsFrameInterpRemoteZhTw extends TranslationsFrameInterpRemoteEn
 	@override String get firstUseClientLocal => '在手機上補幀';
 	@override String get firstUseClientConnect => '連接電腦';
 	@override String get checkDesktopService => '在電腦上開啟本應用，進入「設定 › 區域網路補幀」，開啟「區域網路補幀服務」';
+	@override String get hostHelpTitle => '這個頁面是做什麼的？';
+	@override String get hostHelpWhat => '讓同一個 Wi-Fi 下的手機把補幀任務交給這台電腦：電腦算得快，手機不發燙也不耗電。';
+	@override String get hostHelpStep1 => '在這裡開啟「區域網路補幀服務」';
+	@override String get hostHelpStep2 => '在手機上進入「設定 › 區域網路補幀」，點這台電腦，輸入這裡顯示的配對碼';
+	@override String get hostHelpStep3 => '之後手機發起的補幀會在這台電腦上執行，完成後手機自動取回成品';
+	@override String get hostHelpKeepOpen => '處理期間讓本應用保持執行；手機和電腦要連同一個 Wi-Fi';
 	@override String fromDevice({required Object name}) => '來自 ${name}';
 	@override String uploading({required Object percent}) => '正在傳到電腦 · ${percent}%';
 	@override String queued({required Object count}) => '在電腦上排隊 · 前面還有 ${count} 個';
@@ -9389,6 +9395,12 @@ extension on TranslationsZhTw {
 			'frameInterp.remote.firstUseClientLocal' => '在手機上補幀',
 			'frameInterp.remote.firstUseClientConnect' => '連接電腦',
 			'frameInterp.remote.checkDesktopService' => '在電腦上開啟本應用，進入「設定 › 區域網路補幀」，開啟「區域網路補幀服務」',
+			'frameInterp.remote.hostHelpTitle' => '這個頁面是做什麼的？',
+			'frameInterp.remote.hostHelpWhat' => '讓同一個 Wi-Fi 下的手機把補幀任務交給這台電腦：電腦算得快，手機不發燙也不耗電。',
+			'frameInterp.remote.hostHelpStep1' => '在這裡開啟「區域網路補幀服務」',
+			'frameInterp.remote.hostHelpStep2' => '在手機上進入「設定 › 區域網路補幀」，點這台電腦，輸入這裡顯示的配對碼',
+			'frameInterp.remote.hostHelpStep3' => '之後手機發起的補幀會在這台電腦上執行，完成後手機自動取回成品',
+			'frameInterp.remote.hostHelpKeepOpen' => '處理期間讓本應用保持執行；手機和電腦要連同一個 Wi-Fi',
 			'frameInterp.remote.fromDevice' => ({required Object name}) => '來自 ${name}',
 			'frameInterp.remote.uploading' => ({required Object percent}) => '正在傳到電腦 · ${percent}%',
 			'frameInterp.remote.queued' => ({required Object count}) => '在電腦上排隊 · 前面還有 ${count} 個',

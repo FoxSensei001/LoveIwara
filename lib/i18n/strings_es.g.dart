@@ -5205,6 +5205,12 @@ class _TranslationsFrameInterpRemoteEs extends TranslationsFrameInterpRemoteEn {
 	@override String get firstUseClientLocal => 'Usar este teléfono';
 	@override String get firstUseClientConnect => 'Conectar ordenador';
 	@override String get checkDesktopService => 'En el ordenador, abre esta app, ve a Ajustes › Interpolación de fotogramas en LAN y activa el Servicio de interpolación en LAN';
+	@override String get hostHelpTitle => '¿Para qué sirve esta página?';
+	@override String get hostHelpWhat => 'Permite que los móviles de la misma Wi-Fi envíen la interpolación a este ordenador. Aquí va mucho más rápido y el móvil no se calienta.';
+	@override String get hostHelpStep1 => 'Activa aquí el «Servicio de interpolación en LAN»';
+	@override String get hostHelpStep2 => 'En el móvil, ve a Ajustes › Interpolación de fotogramas en LAN, toca este ordenador e introduce el código de emparejamiento que aparece aquí';
+	@override String get hostHelpStep3 => 'A partir de entonces, la interpolación iniciada en el móvil se ejecuta en este ordenador y el móvil recoge el resultado al terminar';
+	@override String get hostHelpKeepOpen => 'Mantén la app abierta mientras trabaja. El móvil y el ordenador deben estar en la misma Wi-Fi.';
 	@override String fromDevice({required Object name}) => 'De ${name}';
 	@override String uploading({required Object percent}) => 'Enviando al ordenador · ${percent}%';
 	@override String queued({required Object count}) => 'En cola en el ordenador · ${count} delante';
@@ -9389,6 +9395,12 @@ extension on TranslationsEs {
 			'frameInterp.remote.firstUseClientLocal' => 'Usar este teléfono',
 			'frameInterp.remote.firstUseClientConnect' => 'Conectar ordenador',
 			'frameInterp.remote.checkDesktopService' => 'En el ordenador, abre esta app, ve a Ajustes › Interpolación de fotogramas en LAN y activa el Servicio de interpolación en LAN',
+			'frameInterp.remote.hostHelpTitle' => '¿Para qué sirve esta página?',
+			'frameInterp.remote.hostHelpWhat' => 'Permite que los móviles de la misma Wi-Fi envíen la interpolación a este ordenador. Aquí va mucho más rápido y el móvil no se calienta.',
+			'frameInterp.remote.hostHelpStep1' => 'Activa aquí el «Servicio de interpolación en LAN»',
+			'frameInterp.remote.hostHelpStep2' => 'En el móvil, ve a Ajustes › Interpolación de fotogramas en LAN, toca este ordenador e introduce el código de emparejamiento que aparece aquí',
+			'frameInterp.remote.hostHelpStep3' => 'A partir de entonces, la interpolación iniciada en el móvil se ejecuta en este ordenador y el móvil recoge el resultado al terminar',
+			'frameInterp.remote.hostHelpKeepOpen' => 'Mantén la app abierta mientras trabaja. El móvil y el ordenador deben estar en la misma Wi-Fi.',
 			'frameInterp.remote.fromDevice' => ({required Object name}) => 'De ${name}',
 			'frameInterp.remote.uploading' => ({required Object percent}) => 'Enviando al ordenador · ${percent}%',
 			'frameInterp.remote.queued' => ({required Object count}) => 'En cola en el ordenador · ${count} delante',

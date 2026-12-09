@@ -5205,6 +5205,12 @@ class _TranslationsFrameInterpRemoteKo extends TranslationsFrameInterpRemoteEn {
 	@override String get firstUseClientLocal => '이 휴대폰에서 보간';
 	@override String get firstUseClientConnect => '컴퓨터 연결';
 	@override String get checkDesktopService => '컴퓨터에서 이 앱을 열고 설정 › LAN 프레임 보간에서 LAN 프레임 보간 서비스를 켜세요';
+	@override String get hostHelpTitle => '이 페이지는 무엇인가요?';
+	@override String get hostHelpWhat => '같은 Wi-Fi에 있는 휴대폰의 프레임 보간을 이 컴퓨터가 대신 처리합니다. 훨씬 빠르고 휴대폰도 뜨거워지지 않습니다.';
+	@override String get hostHelpStep1 => '여기서 「LAN 프레임 보간 서비스」를 켜세요';
+	@override String get hostHelpStep2 => '휴대폰에서 「설정 › LAN 프레임 보간」으로 가서 이 컴퓨터를 누르고 여기 표시된 페어링 코드를 입력하세요';
+	@override String get hostHelpStep3 => '이후 휴대폰에서 시작한 보간은 이 컴퓨터에서 실행되고, 끝나면 휴대폰이 결과를 자동으로 가져갑니다';
+	@override String get hostHelpKeepOpen => '처리 중에는 이 앱을 켜 두세요. 휴대폰과 컴퓨터는 같은 Wi-Fi에 연결되어 있어야 합니다';
 	@override String fromDevice({required Object name}) => '${name}에서';
 	@override String uploading({required Object percent}) => 'PC로 전송 중 · ${percent}%';
 	@override String queued({required Object count}) => 'PC에서 대기 중 · 앞에 ${count}개';
@@ -9389,6 +9395,12 @@ extension on TranslationsKo {
 			'frameInterp.remote.firstUseClientLocal' => '이 휴대폰에서 보간',
 			'frameInterp.remote.firstUseClientConnect' => '컴퓨터 연결',
 			'frameInterp.remote.checkDesktopService' => '컴퓨터에서 이 앱을 열고 설정 › LAN 프레임 보간에서 LAN 프레임 보간 서비스를 켜세요',
+			'frameInterp.remote.hostHelpTitle' => '이 페이지는 무엇인가요?',
+			'frameInterp.remote.hostHelpWhat' => '같은 Wi-Fi에 있는 휴대폰의 프레임 보간을 이 컴퓨터가 대신 처리합니다. 훨씬 빠르고 휴대폰도 뜨거워지지 않습니다.',
+			'frameInterp.remote.hostHelpStep1' => '여기서 「LAN 프레임 보간 서비스」를 켜세요',
+			'frameInterp.remote.hostHelpStep2' => '휴대폰에서 「설정 › LAN 프레임 보간」으로 가서 이 컴퓨터를 누르고 여기 표시된 페어링 코드를 입력하세요',
+			'frameInterp.remote.hostHelpStep3' => '이후 휴대폰에서 시작한 보간은 이 컴퓨터에서 실행되고, 끝나면 휴대폰이 결과를 자동으로 가져갑니다',
+			'frameInterp.remote.hostHelpKeepOpen' => '처리 중에는 이 앱을 켜 두세요. 휴대폰과 컴퓨터는 같은 Wi-Fi에 연결되어 있어야 합니다',
 			'frameInterp.remote.fromDevice' => ({required Object name}) => '${name}에서',
 			'frameInterp.remote.uploading' => ({required Object percent}) => 'PC로 전송 중 · ${percent}%',
 			'frameInterp.remote.queued' => ({required Object count}) => 'PC에서 대기 중 · 앞에 ${count}개',

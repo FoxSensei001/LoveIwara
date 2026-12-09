@@ -5205,6 +5205,12 @@ class _TranslationsFrameInterpRemoteZhCn extends TranslationsFrameInterpRemoteEn
 	@override String get firstUseClientLocal => '在手机上补帧';
 	@override String get firstUseClientConnect => '连接电脑';
 	@override String get checkDesktopService => '在电脑上打开本应用，进入「设置 › 局域网补帧」，打开「局域网补帧服务」';
+	@override String get hostHelpTitle => '这个页面是做什么的？';
+	@override String get hostHelpWhat => '让同一个 Wi-Fi 下的手机把补帧任务交给这台电脑：电脑算得快，手机不发烫也不耗电。';
+	@override String get hostHelpStep1 => '在这里打开「局域网补帧服务」';
+	@override String get hostHelpStep2 => '在手机上进入「设置 › 局域网补帧」，点这台电脑，输入这里显示的配对码';
+	@override String get hostHelpStep3 => '之后手机发起的补帧会在这台电脑上跑，完成后手机自动取回成品';
+	@override String get hostHelpKeepOpen => '处理期间让本应用保持运行；手机和电脑要连同一个 Wi-Fi';
 	@override String fromDevice({required Object name}) => '来自 ${name}';
 	@override String uploading({required Object percent}) => '正在传到电脑 · ${percent}%';
 	@override String queued({required Object count}) => '在电脑上排队 · 前面还有 ${count} 个';
@@ -9389,6 +9395,12 @@ extension on TranslationsZhCn {
 			'frameInterp.remote.firstUseClientLocal' => '在手机上补帧',
 			'frameInterp.remote.firstUseClientConnect' => '连接电脑',
 			'frameInterp.remote.checkDesktopService' => '在电脑上打开本应用，进入「设置 › 局域网补帧」，打开「局域网补帧服务」',
+			'frameInterp.remote.hostHelpTitle' => '这个页面是做什么的？',
+			'frameInterp.remote.hostHelpWhat' => '让同一个 Wi-Fi 下的手机把补帧任务交给这台电脑：电脑算得快，手机不发烫也不耗电。',
+			'frameInterp.remote.hostHelpStep1' => '在这里打开「局域网补帧服务」',
+			'frameInterp.remote.hostHelpStep2' => '在手机上进入「设置 › 局域网补帧」，点这台电脑，输入这里显示的配对码',
+			'frameInterp.remote.hostHelpStep3' => '之后手机发起的补帧会在这台电脑上跑，完成后手机自动取回成品',
+			'frameInterp.remote.hostHelpKeepOpen' => '处理期间让本应用保持运行；手机和电脑要连同一个 Wi-Fi',
 			'frameInterp.remote.fromDevice' => ({required Object name}) => '来自 ${name}',
 			'frameInterp.remote.uploading' => ({required Object percent}) => '正在传到电脑 · ${percent}%',
 			'frameInterp.remote.queued' => ({required Object count}) => '在电脑上排队 · 前面还有 ${count} 个',

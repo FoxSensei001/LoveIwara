@@ -12883,6 +12883,24 @@ class TranslationsFrameInterpRemoteEn {
 	/// en: 'On the computer, open this app, go to Settings › LAN frame interpolation and turn on LAN frame interpolation service'
 	String get checkDesktopService => 'On the computer, open this app, go to Settings › LAN frame interpolation and turn on LAN frame interpolation service';
 
+	/// en: 'What is this page?'
+	String get hostHelpTitle => 'What is this page?';
+
+	/// en: 'Lets phones on the same Wi-Fi send frame interpolation to this computer. It runs much faster here, and the phone stays cool.'
+	String get hostHelpWhat => 'Lets phones on the same Wi-Fi send frame interpolation to this computer. It runs much faster here, and the phone stays cool.';
+
+	/// en: 'Turn on "LAN frame interpolation service" here'
+	String get hostHelpStep1 => 'Turn on "LAN frame interpolation service" here';
+
+	/// en: 'On the phone, go to Settings › LAN frame interpolation, tap this computer, and enter the pairing code shown here'
+	String get hostHelpStep2 => 'On the phone, go to Settings › LAN frame interpolation, tap this computer, and enter the pairing code shown here';
+
+	/// en: 'From then on, interpolation started on the phone runs on this computer, and the phone fetches the result when it's done'
+	String get hostHelpStep3 => 'From then on, interpolation started on the phone runs on this computer, and the phone fetches the result when it\'s done';
+
+	/// en: 'Keep this app running while it works. The phone and computer must be on the same Wi-Fi.'
+	String get hostHelpKeepOpen => 'Keep this app running while it works. The phone and computer must be on the same Wi-Fi.';
+
 	/// en: 'From ${name}'
 	String fromDevice({required Object name}) => 'From ${name}';
 
@@ -17363,6 +17381,12 @@ extension on Translations {
 			'frameInterp.remote.firstUseClientLocal' => 'Use this phone',
 			'frameInterp.remote.firstUseClientConnect' => 'Connect a computer',
 			'frameInterp.remote.checkDesktopService' => 'On the computer, open this app, go to Settings › LAN frame interpolation and turn on LAN frame interpolation service',
+			'frameInterp.remote.hostHelpTitle' => 'What is this page?',
+			'frameInterp.remote.hostHelpWhat' => 'Lets phones on the same Wi-Fi send frame interpolation to this computer. It runs much faster here, and the phone stays cool.',
+			'frameInterp.remote.hostHelpStep1' => 'Turn on "LAN frame interpolation service" here',
+			'frameInterp.remote.hostHelpStep2' => 'On the phone, go to Settings › LAN frame interpolation, tap this computer, and enter the pairing code shown here',
+			'frameInterp.remote.hostHelpStep3' => 'From then on, interpolation started on the phone runs on this computer, and the phone fetches the result when it\'s done',
+			'frameInterp.remote.hostHelpKeepOpen' => 'Keep this app running while it works. The phone and computer must be on the same Wi-Fi.',
 			'frameInterp.remote.fromDevice' => ({required Object name}) => 'From ${name}',
 			'frameInterp.remote.uploading' => ({required Object percent}) => 'Sending to computer · ${percent}%',
 			'frameInterp.remote.queued' => ({required Object count}) => 'Queued on computer · ${count} ahead',

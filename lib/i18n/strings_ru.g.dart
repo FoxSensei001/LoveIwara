@@ -5205,6 +5205,12 @@ class _TranslationsFrameInterpRemoteRu extends TranslationsFrameInterpRemoteEn {
 	@override String get firstUseClientLocal => 'На этом телефоне';
 	@override String get firstUseClientConnect => 'Подключить компьютер';
 	@override String get checkDesktopService => 'На компьютере откройте это приложение, перейдите в Настройки › Интерполяция кадров по локальной сети и включите службу «Сервис интерполяции по локальной сети»';
+	@override String get hostHelpTitle => 'Что это за страница?';
+	@override String get hostHelpWhat => 'Телефоны в той же сети Wi-Fi могут передавать интерполяцию этому компьютеру. Здесь это намного быстрее, а телефон не греется.';
+	@override String get hostHelpStep1 => 'Включите здесь «Сервис интерполяции по локальной сети»';
+	@override String get hostHelpStep2 => 'На телефоне откройте Настройки › Интерполяция кадров по локальной сети, нажмите на этот компьютер и введите показанный здесь код сопряжения';
+	@override String get hostHelpStep3 => 'После этого интерполяция, запущенная на телефоне, выполняется на этом компьютере, а телефон сам забирает результат';
+	@override String get hostHelpKeepOpen => 'Не закрывайте приложение во время работы. Телефон и компьютер должны быть в одной сети Wi-Fi.';
 	@override String fromDevice({required Object name}) => 'От ${name}';
 	@override String uploading({required Object percent}) => 'Отправка на компьютер · ${percent}%';
 	@override String queued({required Object count}) => 'В очереди на компьютере · впереди ${count}';
@@ -9389,6 +9395,12 @@ extension on TranslationsRu {
 			'frameInterp.remote.firstUseClientLocal' => 'На этом телефоне',
 			'frameInterp.remote.firstUseClientConnect' => 'Подключить компьютер',
 			'frameInterp.remote.checkDesktopService' => 'На компьютере откройте это приложение, перейдите в Настройки › Интерполяция кадров по локальной сети и включите службу «Сервис интерполяции по локальной сети»',
+			'frameInterp.remote.hostHelpTitle' => 'Что это за страница?',
+			'frameInterp.remote.hostHelpWhat' => 'Телефоны в той же сети Wi-Fi могут передавать интерполяцию этому компьютеру. Здесь это намного быстрее, а телефон не греется.',
+			'frameInterp.remote.hostHelpStep1' => 'Включите здесь «Сервис интерполяции по локальной сети»',
+			'frameInterp.remote.hostHelpStep2' => 'На телефоне откройте Настройки › Интерполяция кадров по локальной сети, нажмите на этот компьютер и введите показанный здесь код сопряжения',
+			'frameInterp.remote.hostHelpStep3' => 'После этого интерполяция, запущенная на телефоне, выполняется на этом компьютере, а телефон сам забирает результат',
+			'frameInterp.remote.hostHelpKeepOpen' => 'Не закрывайте приложение во время работы. Телефон и компьютер должны быть в одной сети Wi-Fi.',
 			'frameInterp.remote.fromDevice' => ({required Object name}) => 'От ${name}',
 			'frameInterp.remote.uploading' => ({required Object percent}) => 'Отправка на компьютер · ${percent}%',
 			'frameInterp.remote.queued' => ({required Object count}) => 'В очереди на компьютере · впереди ${count}',
