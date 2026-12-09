@@ -354,6 +354,10 @@ class _TranslationsCommonZhTw extends TranslationsCommonEn {
 	@override String get imageQualityOriginal => '原畫';
 	@override String get externalVideo => '站外影片';
 	@override String get originalText => '原文';
+	@override String get translatedTag => '已翻譯';
+	@override String get translationText => '譯文';
+	@override String get alreadyInTargetLanguage => '已經是目標語言，無需翻譯';
+	@override String get translatingShort => '翻譯中';
 	@override String get showOriginalText => '顯示原始文字';
 	@override String get showProcessedText => '顯示處理後文字';
 	@override String get preview => '預覽';
@@ -5614,6 +5618,10 @@ extension on TranslationsZhTw {
 			'common.imageQualityOriginal' => '原畫',
 			'common.externalVideo' => '站外影片',
 			'common.originalText' => '原文',
+			'common.translatedTag' => '已翻譯',
+			'common.translationText' => '譯文',
+			'common.alreadyInTargetLanguage' => '已經是目標語言，無需翻譯',
+			'common.translatingShort' => '翻譯中',
 			'common.showOriginalText' => '顯示原始文字',
 			'common.showProcessedText' => '顯示處理後文字',
 			'common.preview' => '預覽',
@@ -5913,12 +5921,12 @@ extension on TranslationsZhTw {
 			'settings.basicSettings' => '基礎設定',
 			'settings.personalizedSettings' => '個性化設定',
 			'settings.otherSettings' => '其他設定',
+			_ => null,
+		} ?? switch (path) {
 			'settings.searchConfig' => '搜尋設定',
 			'settings.thisConfigurationDeterminesWhetherThePreviousConfigurationWillBeUsedWhenPlayingVideosAgain' => '此設定將決定您之後播放影片時是否會沿用之前的設定。',
 			'settings.playControl' => '播放控制',
 			'settings.playbackSpeedSettings' => '播放與倍速',
-			_ => null,
-		} ?? switch (path) {
 			'settings.playbackBehaviorSettings' => '播放行為',
 			'settings.enhancementSettings' => '劇院與畫質增強',
 			'settings.fastForwardTime' => '快進時間',
@@ -6427,12 +6435,12 @@ extension on TranslationsZhTw {
 			'settings.keybinding.actionGalleryPrevious' => '上一張',
 			'settings.keybinding.actionGalleryZoomIn' => '放大',
 			'settings.keybinding.actionGalleryZoomOut' => '縮小',
+			_ => null,
+		} ?? switch (path) {
 			'settings.keybinding.actionGalleryResetZoom' => '重置縮放',
 			'settings.keybinding.actionGalleryPlayPause' => '播放 / 暫停',
 			'settings.keybinding.actionGallerySeekBackward' => '快退',
 			'settings.keybinding.actionGallerySeekForward' => '快進',
-			_ => null,
-		} ?? switch (path) {
 			'settings.keybinding.actionGalleryToggleMute' => '靜音切換',
 			'settings.keybinding.actionPlayPause' => '播放 / 暫停',
 			'settings.keybinding.actionSpeedUp' => '加快倍速',
@@ -6941,12 +6949,12 @@ extension on TranslationsZhTw {
 			'videoDetail.volume' => '音量',
 			'videoDetail.volumeMuted' => '音量已靜音',
 			'videoDetail.restoreDefaultZoom' => '還原',
+			_ => null,
+		} ?? switch (path) {
 			'videoDetail.gestureGuide.sampleVideo' => '範例影片',
 			'videoDetail.gestureGuide.title' => '手勢與互動指引',
 			'videoDetail.gestureGuide.viewGuide' => '檢視手勢與互動指引',
 			'videoDetail.gestureGuide.firstTimeIntro' => '花幾秒了解播放器手勢，之後可隨時在播放器設定裡再次檢視。',
-			_ => null,
-		} ?? switch (path) {
 			'videoDetail.gestureGuide.startWatching' => '知道了，開始觀看',
 			'videoDetail.gestureGuide.basicTitle' => '基礎操作',
 			'videoDetail.gestureGuide.zoomTitle' => '縮放 / 旋轉 / 平移',
@@ -7455,12 +7463,12 @@ extension on TranslationsZhTw {
 			'download.copy' => '複製',
 			'download.copySuccess' => '已複製',
 			'download.waiting' => '等待中',
+			_ => null,
+		} ?? switch (path) {
 			'download.paused' => '暫停中',
 			'download.downloadingOnlyDownloaded' => ({required Object downloaded}) => '下載中 ${downloaded}',
 			'download.galleryDownloadCompletedWithName' => ({required Object galleryName}) => '圖庫下載完成: ${galleryName}',
 			'download.downloadCompletedWithName' => ({required Object fileName}) => '下載完成: ${fileName}',
-			_ => null,
-		} ?? switch (path) {
 			'download.searchTasks' => '搜尋下載任務...',
 			'download.statusLabel' => ({required Object label}) => '狀態: ${label}',
 			'download.allStatus' => '所有狀態',
@@ -7969,12 +7977,12 @@ extension on TranslationsZhTw {
 			'translation.notEnabled' => '未啟用',
 			'translation.deeplxTranslationService' => 'DeepLX 翻譯服務',
 			'translation.deeplxDescription' => 'DeepLX 是 DeepL 翻譯的開源實現，支援 Free、Pro 和 Official 三種端點模式',
+			_ => null,
+		} ?? switch (path) {
 			'translation.serverAddress' => '伺服器地址',
 			'translation.serverAddressHint' => 'https://api.deeplx.org',
 			'translation.serverAddressHelperText' => 'DeepLX 伺服器的基礎地址',
 			'translation.endpointType' => '端點類型',
-			_ => null,
-		} ?? switch (path) {
 			'translation.freeEndpoint' => 'Free - 免費端點，可能有頻率限制',
 			'translation.proEndpoint' => 'Pro - 需要 dl_session，更穩定',
 			'translation.officialEndpoint' => 'Official - 官方 API 格式',
@@ -8483,12 +8491,12 @@ extension on TranslationsZhTw {
 			'searchFilter.no' => '否',
 			'searchFilter.users' => '使用者',
 			'searchFilter.videos' => '影片',
+			_ => null,
+		} ?? switch (path) {
 			'searchFilter.images' => '圖片',
 			'searchFilter.posts' => '貼文',
 			'searchFilter.forumThreads' => '論壇主題',
 			'searchFilter.forumPosts' => '論壇貼文',
-			_ => null,
-		} ?? switch (path) {
 			'searchFilter.playlists' => '播放清單',
 			'searchFilter.sortTypes.relevance' => '相關性',
 			'searchFilter.sortTypes.latest' => '最新',
@@ -8997,12 +9005,12 @@ extension on TranslationsZhTw {
 			'localMedia.webdav.connectTitle' => '連接 NAS',
 			'localMedia.webdav.editTitle' => '重新登入 NAS',
 			'localMedia.webdav.hint' => '在 NAS 管理頁開啟 WebDAV 服務後，填入它的位址和帳號。',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.address' => '位址',
 			'localMedia.webdav.addressHint' => '例如 192.168.1.10:5005',
 			'localMedia.webdav.username' => '使用者名稱',
 			'localMedia.webdav.password' => '密碼',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.displayName' => '名稱（可選）',
 			'localMedia.webdav.connect' => '連接',
 			'localMedia.webdav.invalidAddress' => '位址格式不對',

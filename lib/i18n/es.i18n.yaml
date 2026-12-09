@@ -219,6 +219,10 @@ common:
   publishedAt: Publicado el
   externalVideo: Vídeo externo
   originalText: Texto original
+  translatedTag: "Traducido"
+  translationText: "Traducción"
+  alreadyInTargetLanguage: "Ya está en el idioma de destino"
+  translatingShort: "Traduciendo"
   showOriginalText: Mostrar texto original
   showProcessedText: Mostrar texto procesado
   preview: Vista previa

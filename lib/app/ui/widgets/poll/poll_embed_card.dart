@@ -88,8 +88,13 @@ class _PollEmbedCardState extends State<PollEmbedCard> {
     final cs = Theme.of(context).colorScheme;
     final configService = Get.find<ConfigService>();
     const height = 28.0;
+    final shown = state.showTranslation && !state.translating;
+    final fg = shown ? cs.onPrimaryContainer : cs.primary;
+    final t = slang.Translations.of(context).common;
     return Material(
-      color: cs.surfaceContainerHighest.withValues(alpha: 0.7),
+      color: shown
+          ? cs.primaryContainer
+          : cs.surfaceContainerHighest.withValues(alpha: 0.7),
       borderRadius: BorderRadius.circular(999),
       child: SizedBox(
         height: height,
@@ -105,23 +110,52 @@ class _PollEmbedCardState extends State<PollEmbedCard> {
                     : () => _runTranslation(
                         () => _service.toggleTranslation(widget.pollId),
                       ),
-                child: Container(
-                  height: height,
-                  padding: const EdgeInsets.only(left: 10, right: 4),
-                  alignment: Alignment.center,
-                  child: state.translating
-                      ? const SizedBox(
-                          width: 14,
-                          height: 14,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : Icon(
-                          Icons.translate,
-                          size: 16,
-                          color: state.showTranslation
-                              ? cs.primary
-                              : cs.onSurfaceVariant,
-                        ),
+                // 与 TranslationPill 同一套状态表达：翻译中 / 已翻（↶ 原文）
+                child: AnimatedSize(
+                  duration: const Duration(milliseconds: 220),
+                  curve: Curves.easeOutCubic,
+                  child: Container(
+                    height: height,
+                    padding: EdgeInsets.only(
+                      left: 10,
+                      right: state.translating || shown ? 6 : 4,
+                    ),
+                    alignment: Alignment.center,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (state.translating)
+                          SizedBox(
+                            width: 13,
+                            height: 13,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: fg,
+                            ),
+                          )
+                        else
+                          Icon(
+                            shown ? Icons.undo_rounded : Icons.translate,
+                            size: 16,
+                            color: fg,
+                          ),
+                        if (state.translating || shown) ...[
+                          const SizedBox(width: 5),
+                          Text(
+                            state.translating
+                                ? t.translatingShort
+                                : t.originalText,
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              color: fg,
+                              height: 1,
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
                 ),
               ),
             ),

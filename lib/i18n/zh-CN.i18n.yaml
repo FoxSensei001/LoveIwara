@@ -221,6 +221,10 @@ common:
   publishedAt: 发布时间
   externalVideo: 站外视频
   originalText: 原文
+  translatedTag: "已翻译"
+  translationText: "译文"
+  alreadyInTargetLanguage: "已经是目标语言，无需翻译"
+  translatingShort: "翻译中"
   showOriginalText: 显示原始文本
   showProcessedText: 显示处理后文本
   preview: 预览

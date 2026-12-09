@@ -219,6 +219,10 @@ common:
   publishedAt: เผยแพร่เมื่อ
   externalVideo: วิดีโอภายนอก
   originalText: ข้อความต้นฉบับ
+  translatedTag: "แปลแล้ว"
+  translationText: "คำแปล"
+  alreadyInTargetLanguage: "เป็นภาษาปลายทางอยู่แล้ว"
+  translatingShort: "กำลังแปล"
   showOriginalText: แสดงข้อความต้นฉบับ
   showProcessedText: แสดงข้อความที่ประมวลผลแล้ว
   preview: ตัวอย่าง

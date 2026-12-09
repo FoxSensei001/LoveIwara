@@ -348,6 +348,10 @@ class _TranslationsCommonRu extends TranslationsCommonEn {
 	@override String get publishedAt => 'Опубликовано';
 	@override String get externalVideo => 'Внешнее видео';
 	@override String get originalText => 'Исходный текст';
+	@override String get translatedTag => 'Переведено';
+	@override String get translationText => 'Перевод';
+	@override String get alreadyInTargetLanguage => 'Текст уже на нужном языке';
+	@override String get translatingShort => 'Перевод…';
 	@override String get showOriginalText => 'Показать оригинал';
 	@override String get showProcessedText => 'Показать обработанный текст';
 	@override String get preview => 'Предпросмотр';
@@ -5608,6 +5612,10 @@ extension on TranslationsRu {
 			'common.publishedAt' => 'Опубликовано',
 			'common.externalVideo' => 'Внешнее видео',
 			'common.originalText' => 'Исходный текст',
+			'common.translatedTag' => 'Переведено',
+			'common.translationText' => 'Перевод',
+			'common.alreadyInTargetLanguage' => 'Текст уже на нужном языке',
+			'common.translatingShort' => 'Перевод…',
 			'common.showOriginalText' => 'Показать оригинал',
 			'common.showProcessedText' => 'Показать обработанный текст',
 			'common.preview' => 'Предпросмотр',
@@ -5913,12 +5921,12 @@ extension on TranslationsRu {
 			'settings.basicSettings' => 'Основные настройки',
 			'settings.personalizedSettings' => 'Персонализация',
 			'settings.otherSettings' => 'Прочие настройки',
+			_ => null,
+		} ?? switch (path) {
 			'settings.searchConfig' => 'Настройки поиска',
 			'settings.thisConfigurationDeterminesWhetherThePreviousConfigurationWillBeUsedWhenPlayingVideosAgain' => 'Использовать ли предыдущие параметры при повторном воспроизведении видео.',
 			'settings.playControl' => 'Управление воспроизведением',
 			'settings.playbackSpeedSettings' => 'Скорость воспроизведения',
-			_ => null,
-		} ?? switch (path) {
 			'settings.playbackBehaviorSettings' => 'Поведение воспроизведения',
 			'settings.enhancementSettings' => 'Кинотеатр и улучшение',
 			'settings.fastForwardTime' => 'Время перемотки вперед',
@@ -6427,12 +6435,12 @@ extension on TranslationsRu {
 			'settings.keybinding.actionGalleryPrevious' => 'Предыдущее фото',
 			'settings.keybinding.actionGalleryZoomIn' => 'Приблизить',
 			'settings.keybinding.actionGalleryZoomOut' => 'Отдалить',
+			_ => null,
+		} ?? switch (path) {
 			'settings.keybinding.actionGalleryResetZoom' => 'Сбросить масштаб',
 			'settings.keybinding.actionGalleryPlayPause' => 'Воспроизведение / Пауза',
 			'settings.keybinding.actionGallerySeekBackward' => 'Назад',
 			'settings.keybinding.actionGallerySeekForward' => 'Вперед',
-			_ => null,
-		} ?? switch (path) {
 			'settings.keybinding.actionGalleryToggleMute' => 'Вкл./Выкл. звук',
 			'settings.keybinding.actionPlayPause' => 'Воспроизведение / Пауза',
 			'settings.keybinding.actionSpeedUp' => 'Увеличить скорость',
@@ -6941,12 +6949,12 @@ extension on TranslationsRu {
 			'videoDetail.gestureGuide.quest.replay' => 'Повторить демо',
 			'videoDetail.gestureGuide.quest.pauseDemo' => 'Пауза демо',
 			'videoDetail.gestureGuide.quest.resumeDemo' => 'Продолжить демо',
+			_ => null,
+		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.looping' => 'Демонстрация',
 			'videoDetail.gestureGuide.quest.still' => 'Иллюстрация',
 			'videoDetail.gestureGuide.quest.done' => 'Понятно, продолжить',
 			'videoDetail.gestureGuide.quest.leftController' => 'Левая рука',
-			_ => null,
-		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.rightController' => 'Правая рука',
 			'videoDetail.gestureGuide.quest.trigger' => 'Триггер (курок)',
 			'videoDetail.gestureGuide.quest.grip' => 'Боковая кнопка (хват)',
@@ -7455,12 +7463,12 @@ extension on TranslationsRu {
 			'download.restoredPaused.banner' => ({required Object num}) => 'Незавершённые задачи из прошлого сеанса (${num}) были приостановлены',
 			'download.restoredPaused.resume' => 'Возобновить все',
 			'download.restoredPaused.dismiss' => 'Закрыть',
+			_ => null,
+		} ?? switch (path) {
 			'download.actions.open' => 'Open',
 			'download.actions.play' => 'Play',
 			'download.actions.openWith' => 'Open with another app',
 			'download.actions.redownload' => 'Download again',
-			_ => null,
-		} ?? switch (path) {
 			'download.actions.relocate' => 'Move files to…',
 			'download.actions.categorize' => 'Categorize…',
 			'download.actions.viewOnline' => 'View online page',
@@ -7969,12 +7977,12 @@ extension on TranslationsRu {
 			'translation.streamingTranslationDataTimeout' => 'Тайм-аут приёма данных потокового перевода',
 			'translation.dataReceptionTimeout' => 'Тайм-аут приёма данных',
 			'translation.streamDataParseError' => 'Ошибка разбора потоковых данных',
+			_ => null,
+		} ?? switch (path) {
 			'translation.streamingTranslationFailed' => 'Потоковый перевод не выполнен',
 			'translation.fallbackTranslationFailed' => 'Резервный обычный перевод также не удался',
 			'translation.translationSettings' => 'Настройки перевода',
 			'translation.enableGoogleTranslation' => 'Включить перевод Google',
-			_ => null,
-		} ?? switch (path) {
 			'translation.thinking' => 'Размышление...',
 			'translation.thoughtProcess' => 'Процесс рассуждения',
 			'translation.modelCompatibility' => 'Совместимость моделей',
@@ -8483,12 +8491,12 @@ extension on TranslationsRu {
 			'firstTimeSetup.completion.description' => 'Прочитайте и примите соответствующие соглашения',
 			'firstTimeSetup.completion.agreementTitle' => 'Пользовательское соглашение и правила сообщества',
 			'firstTimeSetup.completion.agreementDesc' => 'Перед использованием приложения внимательно прочитайте и примите наше пользовательское соглашение и правила сообщества. Эти условия помогают поддерживать здоровую атмосферу.',
+			_ => null,
+		} ?? switch (path) {
 			'firstTimeSetup.completion.checkboxTitle' => 'Я прочитал(а) и принимаю пользовательское соглашение и правила сообщества',
 			'firstTimeSetup.completion.checkboxSubtitle' => 'При несогласии использовать приложение нельзя',
 			'firstTimeSetup.common.settingsChangeableTip' => 'Эти настройки можно изменить в любое время в разделе «Настройки»',
 			'firstTimeSetup.common.previousStep' => 'Назад',
-			_ => null,
-		} ?? switch (path) {
 			'firstTimeSetup.common.nextStep' => 'Далее',
 			'firstTimeSetup.common.finishSetup' => 'Завершить настройку',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => 'Сначала примите пользовательское соглашение и правила сообщества',
@@ -8997,12 +9005,12 @@ extension on TranslationsRu {
 			'localMedia.webdav.connectTitle' => 'Connect NAS',
 			'localMedia.webdav.editTitle' => 'Sign in to NAS again',
 			'localMedia.webdav.hint' => 'Turn on the WebDAV service in your NAS settings, then enter its address and account.',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.address' => 'Address',
 			'localMedia.webdav.addressHint' => 'e.g. 192.168.1.10:5005',
 			'localMedia.webdav.username' => 'Username',
 			'localMedia.webdav.password' => 'Password',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.displayName' => 'Name (optional)',
 			'localMedia.webdav.connect' => 'Connect',
 			'localMedia.webdav.invalidAddress' => 'Invalid address',

@@ -1,3 +1,4 @@
+import 'package:i_iwara/app/ui/widgets/translation_pill.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:i_iwara/app/utils/comment_markup.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_menu.dart';
@@ -23,7 +24,6 @@ import 'package:i_iwara/app/ui/widgets/markdown_translation_controller.dart';
 import 'package:i_iwara/utils/common_utils.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 import 'package:flutter/services.dart';
-import 'package:i_iwara/app/ui/widgets/translation_language_selector.dart';
 import 'package:i_iwara/app/utils/show_app_dialog.dart';
 
 /// 论坛楼层项：与评论区同一套「扁平线程流」语言——无卡片、头像列 + 内容列、
@@ -176,58 +176,10 @@ class _ThreadCommentCardWidgetState extends State<ThreadCommentCardWidget> {
 
   /// 翻译入口：翻译图标（翻译中转菊花）+ 紧凑语言选择器，合装进一个胶囊。
   Widget _buildTranslationControls(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    return Material(
-      color: colorScheme.surfaceContainerHigh,
-      borderRadius: BorderRadius.circular(999),
-      child: SizedBox(
-        height: _actionPillHeight,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Obx(() {
-              final busy = _translationController.isTranslating.value;
-              return InkWell(
-                borderRadius: BorderRadius.circular(999),
-                onTap: busy ? null : _handleTranslation,
-                child: Container(
-                  height: _actionPillHeight,
-                  padding: const EdgeInsets.only(left: 10, right: 4),
-                  alignment: Alignment.center,
-                  child: busy
-                      ? const SizedBox(
-                          width: 14,
-                          height: 14,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : Icon(
-                          Icons.translate,
-                          size: 16,
-                          color: colorScheme.primary,
-                        ),
-                ),
-              );
-            }),
-            // 语言选择器自己不带尺寸，尺寸由这只槽位说了算
-            SizedBox(
-              width: 34,
-              height: _actionPillHeight,
-              child: TranslationLanguageSelector(
-                compact: true,
-                extrimCompact: true,
-                selectedLanguage: _configService.currentTranslationSort,
-                onLanguageSelected: (sort) {
-                  _configService.updateTranslationLanguage(sort);
-                  if (_translationController.hasTranslation) {
-                    _handleTranslation();
-                  }
-                },
-              ),
-            ),
-            const SizedBox(width: 2),
-          ],
-        ),
-      ),
+    return TranslationPill(
+      controller: _translationController,
+      onTranslate: _handleTranslation,
+      height: _actionPillHeight,
     );
   }
 

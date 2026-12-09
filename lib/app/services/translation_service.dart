@@ -105,34 +105,104 @@ class TranslationService extends GetxService {
         return ApiResult.success(message: '', data: '');
       }
 
-      final chunks = _splitTextForGoogle(
-        text,
-        maxChunkChars: _googleMaxChunkChars,
-      );
-
-      // 单段直接调用
-      if (chunks.length == 1) {
-        final translated = await _googleTranslateSingle(
-          chunks.first,
-          targetLanguage,
-        );
-        return ApiResult.success(message: '', data: translated);
+      // ⛔ 不能整段一个 q：sl=auto 对整段只判一次语言，中英混排时判成中文，
+      // 谷歌就把整段原样吐回（英文句子一个字没翻）——「点了翻译显示已翻译，
+      // 正文没变化」的真因。改成按行拆，每行一个 q：同一请求里每个 q 各自
+      // 判语言，再按原来的行拼回去（空行、缩进原样保留）。
+      final lines = text.split('\n');
+      final segments = <String>[];
+      final slots = <List<int>>[]; // 每行对应 segments 里的哪几段
+      for (final line in lines) {
+        final body = line.trim();
+        if (body.isEmpty) {
+          slots.add(const []);
+          continue;
+        }
+        final idx = <int>[];
+        for (final piece in _splitTextForGoogle(
+          body,
+          maxChunkChars: _googleMaxChunkChars,
+        )) {
+          idx.add(segments.length);
+          segments.add(piece);
+        }
+        slots.add(idx);
       }
 
-      // 分段并发翻译（按批次控制并发度，保证顺序拼接）
-      final buffer = StringBuffer();
-      for (int i = 0; i < chunks.length; i += _googleMaxConcurrency) {
-        final end = min(i + _googleMaxConcurrency, chunks.length);
-        final batch = chunks.sublist(i, end);
-        final futures = batch
-            .map((seg) => _googleTranslateSingle(seg, targetLanguage))
-            .toList();
-        final results = await Future.wait(futures);
-        for (final r in results) {
-          buffer.write(r);
+      // 按字数凑批：一批一个 POST 请求
+      final batches = <List<int>>[];
+      var current = <int>[];
+      var size = 0;
+      for (var i = 0; i < segments.length; i++) {
+        final len = segments[i].length;
+        if (current.isNotEmpty && size + len > _googleMaxChunkChars) {
+          batches.add(current);
+          current = <int>[];
+          size = 0;
+        }
+        current.add(i);
+        size += len;
+      }
+      if (current.isNotEmpty) batches.add(current);
+
+      final translated = List<String>.from(segments);
+      for (int i = 0; i < batches.length; i += _googleMaxConcurrency) {
+        final end = min(i + _googleMaxConcurrency, batches.length);
+        final group = batches.sublist(i, end);
+        final results = await Future.wait(
+          group.map(
+            (b) => _googleTranslateBatch([
+              for (final j in b) segments[j],
+            ], targetLanguage),
+          ),
+        );
+        for (int g = 0; g < group.length; g++) {
+          final b = group[g];
+          final r = results[g];
+          for (int k = 0; k < b.length && k < r.length; k++) {
+            if (r[k].isNotEmpty) translated[b[k]] = r[k];
+          }
         }
       }
 
+      // 兜底：某段原样返回、但里面明显有「不是目标语言」的文字（翻英文时
+      // 行里有汉字等）——多半是自动检测把它判成了目标语言。按文字推断源语言、
+      // 指定 sl 再翻一次。
+      final tl = _getCurrentLanguage(targetLanguage).toLowerCase();
+      final retry = <String, List<int>>{};
+      for (var i = 0; i < segments.length; i++) {
+        if (translated[i].trim() != segments[i].trim()) continue;
+        final sl = _guessForeignSource(segments[i], tl);
+        if (sl != null) (retry[sl] ??= <int>[]).add(i);
+      }
+      for (final entry in retry.entries) {
+        try {
+          final r = await _googleTranslateBatch(
+            [for (final j in entry.value) segments[j]],
+            targetLanguage,
+            sourceLanguage: entry.key,
+          );
+          for (var k = 0; k < entry.value.length && k < r.length; k++) {
+            if (r[k].isNotEmpty) translated[entry.value[k]] = r[k];
+          }
+        } catch (_) {
+          // 重试失败就保留第一遍的结果
+        }
+      }
+
+      final buffer = StringBuffer();
+      for (int i = 0; i < lines.length; i++) {
+        if (i > 0) buffer.write('\n');
+        final idx = slots[i];
+        if (idx.isEmpty) {
+          buffer.write(lines[i]);
+          continue;
+        }
+        final line = lines[i];
+        final lead = line.substring(0, line.length - line.trimLeft().length);
+        final joined = idx.map((j) => translated[j]).join(' ');
+        buffer.write('$lead$joined');
+      }
       return ApiResult.success(message: '', data: buffer.toString());
     } catch (e) {
       LogUtils.e(
@@ -202,75 +272,78 @@ class TranslationService extends GetxService {
     return chunks;
   }
 
-  // 单段 Google 翻译，带重试与超时
-  Future<String> _googleTranslateSingle(
-    String text,
-    String? targetLanguage,
-  ) async {
+  /// 按文字推断一段里「不属于目标语言」的那种语言；推不出返回 null。
+  static String? _guessForeignSource(String text, String target) {
+    final hasKana = RegExp(r'[\u3040-\u30ff]').hasMatch(text);
+    final hasHangul = RegExp(r'[\uac00-\ud7af]').hasMatch(text);
+    final hasHan = RegExp(r'[\u4e00-\u9fff]').hasMatch(text);
+    final hasLatin = RegExp(r'[A-Za-z]{2,}').hasMatch(text);
+    if (hasKana && !target.startsWith('ja')) return 'ja';
+    if (hasHangul && !target.startsWith('ko')) return 'ko';
+    if (hasHan && !target.startsWith('zh') && !target.startsWith('ja')) {
+      return 'zh-CN';
+    }
+    if (hasLatin &&
+        (target.startsWith('zh') ||
+            target.startsWith('ja') ||
+            target.startsWith('ko'))) {
+      return 'en';
+    }
+    return null;
+  }
+
+  /// 一次请求翻多段：每段一个 q（POST 表单，免 URL 超长），每段各自判语言。
+  /// 返回与 [segments] 等长、同序的译文（某段缺失则为空串，调用方留原文）。
+  Future<List<String>> _googleTranslateBatch(
+    List<String> segments,
+    String? targetLanguage, {
+    String sourceLanguage = 'auto',
+  }) async {
     const int maxRetries = 2;
     int attempt = 0;
-
+    final body = segments
+        .map((q) => 'q=${Uri.encodeQueryComponent(q)}')
+        .join('&');
     while (true) {
       try {
-        final response = await dio.get(
+        final response = await dio.post(
           "https://translate.googleapis.com/translate_a/t",
           queryParameters: {
             "client": "gtx",
-            "sl": "auto",
+            "sl": sourceLanguage,
             "tl": _getCurrentLanguage(targetLanguage),
             "dt": "t",
-            "q": text,
           },
-          options: Options(receiveTimeout: const Duration(seconds: 20)),
+          data: body,
+          options: Options(
+            contentType: Headers.formUrlEncodedContentType,
+            receiveTimeout: const Duration(seconds: 20),
+          ),
         );
-
-        final res = _parseGoogleResponse(response.data);
-        if (res.isEmpty) {
+        dynamic data = response.data;
+        if (data is String) data = jsonDecode(data);
+        // 结构：[["译文","检测到的语言"], ...]，与 q 一一对应
+        if (data is! List) throw Exception('Unexpected google response');
+        final out = <String>[];
+        for (final item in data) {
+          if (item is List && item.isNotEmpty && item[0] is String) {
+            out.add(item[0] as String);
+          } else if (item is String) {
+            out.add(item);
+          } else {
+            out.add('');
+          }
+        }
+        if (out.every((e) => e.isEmpty)) {
           throw Exception('Empty google translation response');
         }
-        return res;
+        return out;
       } catch (e) {
         attempt++;
-        if (attempt > maxRetries) {
-          rethrow;
-        }
-        // 线性退避
+        if (attempt > maxRetries) rethrow;
         await Future.delayed(Duration(milliseconds: 200 * attempt));
       }
     }
-  }
-
-  // 兼容不同返回格式的解析
-  String _parseGoogleResponse(dynamic data) {
-    try {
-      if (data is List && data.isNotEmpty) {
-        final first = data[0];
-
-        // 典型结构：[[["译文","原文", ...], ["片段2", ...], ...], ...]
-        if (first is List) {
-          final buffer = StringBuffer();
-          for (final item in first) {
-            if (item is List && item.isNotEmpty && item[0] is String) {
-              buffer.write(item[0] as String);
-            }
-          }
-          final text = buffer.toString();
-          if (text.isNotEmpty) {
-            return text;
-          }
-        }
-
-        // 退化结构：data[0][0] 直接是字符串
-        if (data[0] is List &&
-            (data[0] as List).isNotEmpty &&
-            data[0][0] is String) {
-          return data[0][0] as String;
-        }
-      }
-    } catch (_) {
-      // ignore
-    }
-    return '';
   }
 
   /// 一次 AI 翻译请求。流式与非流式共用，**错误措辞因此只有一份**。

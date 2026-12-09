@@ -348,6 +348,10 @@ class _TranslationsCommonZhCn extends TranslationsCommonEn {
 	@override String get publishedAt => '发布时间';
 	@override String get externalVideo => '站外视频';
 	@override String get originalText => '原文';
+	@override String get translatedTag => '已翻译';
+	@override String get translationText => '译文';
+	@override String get alreadyInTargetLanguage => '已经是目标语言，无需翻译';
+	@override String get translatingShort => '翻译中';
 	@override String get showOriginalText => '显示原始文本';
 	@override String get showProcessedText => '显示处理后文本';
 	@override String get preview => '预览';
@@ -5608,6 +5612,10 @@ extension on TranslationsZhCn {
 			'common.publishedAt' => '发布时间',
 			'common.externalVideo' => '站外视频',
 			'common.originalText' => '原文',
+			'common.translatedTag' => '已翻译',
+			'common.translationText' => '译文',
+			'common.alreadyInTargetLanguage' => '已经是目标语言，无需翻译',
+			'common.translatingShort' => '翻译中',
 			'common.showOriginalText' => '显示原始文本',
 			'common.showProcessedText' => '显示处理后文本',
 			'common.preview' => '预览',
@@ -5913,12 +5921,12 @@ extension on TranslationsZhCn {
 			'settings.basicSettings' => '基础设置',
 			'settings.personalizedSettings' => '个性化设置',
 			'settings.otherSettings' => '其他设置',
+			_ => null,
+		} ?? switch (path) {
 			'settings.searchConfig' => '搜索配置',
 			'settings.thisConfigurationDeterminesWhetherThePreviousConfigurationWillBeUsedWhenPlayingVideosAgain' => '此配置决定当你之后播放视频时是否会沿用之前的配置。',
 			'settings.playControl' => '播放控制',
 			'settings.playbackSpeedSettings' => '播放与倍速',
-			_ => null,
-		} ?? switch (path) {
 			'settings.playbackBehaviorSettings' => '播放行为',
 			'settings.enhancementSettings' => '剧院与画质增强',
 			'settings.fastForwardTime' => '快进时间',
@@ -6427,12 +6435,12 @@ extension on TranslationsZhCn {
 			'settings.keybinding.actionGalleryPrevious' => '上一张',
 			'settings.keybinding.actionGalleryZoomIn' => '放大',
 			'settings.keybinding.actionGalleryZoomOut' => '缩小',
+			_ => null,
+		} ?? switch (path) {
 			'settings.keybinding.actionGalleryResetZoom' => '重置缩放',
 			'settings.keybinding.actionGalleryPlayPause' => '播放 / 暂停',
 			'settings.keybinding.actionGallerySeekBackward' => '快退',
 			'settings.keybinding.actionGallerySeekForward' => '快进',
-			_ => null,
-		} ?? switch (path) {
 			'settings.keybinding.actionGalleryToggleMute' => '静音切换',
 			'settings.keybinding.actionPlayPause' => '播放 / 暂停',
 			'settings.keybinding.actionSpeedUp' => '加快倍速',
@@ -6941,12 +6949,12 @@ extension on TranslationsZhCn {
 			'videoDetail.gestureGuide.quest.replay' => '重播示范',
 			'videoDetail.gestureGuide.quest.pauseDemo' => '暂停示范',
 			'videoDetail.gestureGuide.quest.resumeDemo' => '继续示范',
+			_ => null,
+		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.looping' => '操作示范',
 			'videoDetail.gestureGuide.quest.still' => '静态示意',
 			'videoDetail.gestureGuide.quest.done' => '知道了，继续',
 			'videoDetail.gestureGuide.quest.leftController' => '左手',
-			_ => null,
-		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.rightController' => '右手',
 			'videoDetail.gestureGuide.quest.trigger' => '食指扳机',
 			'videoDetail.gestureGuide.quest.grip' => '侧握键',
@@ -7455,12 +7463,12 @@ extension on TranslationsZhCn {
 			'download.restoredPaused.resume' => '全部继续',
 			'download.restoredPaused.dismiss' => '忽略',
 			'download.actions.open' => '打开',
+			_ => null,
+		} ?? switch (path) {
 			'download.actions.play' => '播放',
 			'download.actions.openWith' => '用其他应用打开',
 			'download.actions.redownload' => '重新下载',
 			'download.actions.relocate' => '移动文件到…',
-			_ => null,
-		} ?? switch (path) {
 			'download.actions.categorize' => '归类到…',
 			'download.actions.viewOnline' => '查看在线页面',
 			'download.actions.delete' => '删除…',
@@ -7969,12 +7977,12 @@ extension on TranslationsZhCn {
 			'translation.streamingTranslationDataTimeout' => '流式翻译接收数据超时',
 			'translation.dataReceptionTimeout' => '接收数据超时',
 			'translation.streamDataParseError' => '解析流数据时出错',
+			_ => null,
+		} ?? switch (path) {
 			'translation.streamingTranslationFailed' => '流式翻译失败',
 			'translation.fallbackTranslationFailed' => '降级到普通翻译也失败',
 			'translation.translationSettings' => '翻译设置',
 			'translation.enableGoogleTranslation' => '启用 Google 翻译',
-			_ => null,
-		} ?? switch (path) {
 			'translation.thinking' => '思考中…',
 			'translation.thoughtProcess' => '思考过程',
 			'translation.modelCompatibility' => '模型兼容性',
@@ -8483,12 +8491,12 @@ extension on TranslationsZhCn {
 			'firstTimeSetup.completion.description' => '请阅读并同意相关协议',
 			'firstTimeSetup.completion.agreementTitle' => '用户协议和社区规则',
 			'firstTimeSetup.completion.agreementDesc' => '在使用本应用前，请您仔细阅读并同意我们的用户协议和社区规则。这些条款有助于维护良好的使用环境。',
+			_ => null,
+		} ?? switch (path) {
 			'firstTimeSetup.completion.checkboxTitle' => '我已阅读并同意用户协议和社区规则',
 			'firstTimeSetup.completion.checkboxSubtitle' => '不同意将无法使用本应用',
 			'firstTimeSetup.common.settingsChangeableTip' => '这些设置都可以在应用设置中随时修改',
 			'firstTimeSetup.common.previousStep' => '上一步',
-			_ => null,
-		} ?? switch (path) {
 			'firstTimeSetup.common.nextStep' => '下一步',
 			'firstTimeSetup.common.finishSetup' => '完成设置',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => '请先同意用户协议和社区规则',
@@ -8997,12 +9005,12 @@ extension on TranslationsZhCn {
 			'localMedia.webdav.connectTitle' => '连接 NAS',
 			'localMedia.webdav.editTitle' => '重新登录 NAS',
 			'localMedia.webdav.hint' => '在 NAS 管理页开启 WebDAV 服务后，填入它的地址和账号。',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.address' => '地址',
 			'localMedia.webdav.addressHint' => '例如 192.168.1.10:5005',
 			'localMedia.webdav.username' => '用户名',
 			'localMedia.webdav.password' => '密码',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.displayName' => '名称（可选）',
 			'localMedia.webdav.connect' => '连接',
 			'localMedia.webdav.invalidAddress' => '地址格式不对',

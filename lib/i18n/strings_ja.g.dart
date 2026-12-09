@@ -356,6 +356,10 @@ class _TranslationsCommonJa extends TranslationsCommonEn {
 	@override String get publishedAt => '発表時間';
 	@override String get externalVideo => '站外動画';
 	@override String get originalText => '原文';
+	@override String get translatedTag => '翻訳済み';
+	@override String get translationText => '訳文';
+	@override String get alreadyInTargetLanguage => 'すでに翻訳先の言語です';
+	@override String get translatingShort => '翻訳中';
 	@override String get showOriginalText => '原文を表示';
 	@override String get showProcessedText => '処理後の原文を表示';
 	@override String get preview => 'プレビュー';
@@ -5616,6 +5620,10 @@ extension on TranslationsJa {
 			'common.publishedAt' => '発表時間',
 			'common.externalVideo' => '站外動画',
 			'common.originalText' => '原文',
+			'common.translatedTag' => '翻訳済み',
+			'common.translationText' => '訳文',
+			'common.alreadyInTargetLanguage' => 'すでに翻訳先の言語です',
+			'common.translatingShort' => '翻訳中',
 			'common.showOriginalText' => '原文を表示',
 			'common.showProcessedText' => '処理後の原文を表示',
 			'common.preview' => 'プレビュー',
@@ -5913,12 +5921,12 @@ extension on TranslationsJa {
 			'settings.basicSettings' => '基本設定',
 			'settings.personalizedSettings' => '個性化設定',
 			'settings.otherSettings' => 'その他設定',
+			_ => null,
+		} ?? switch (path) {
 			'settings.searchConfig' => '検索設定',
 			'settings.thisConfigurationDeterminesWhetherThePreviousConfigurationWillBeUsedWhenPlayingVideosAgain' => 'この設定は、今後動画を再生する際に以前の設定を使用するかどうかを決定します。',
 			'settings.playControl' => '再生コントロール',
 			'settings.playbackSpeedSettings' => '再生と速度',
-			_ => null,
-		} ?? switch (path) {
 			'settings.playbackBehaviorSettings' => '再生動作',
 			'settings.enhancementSettings' => 'シアターと画質強化',
 			'settings.fastForwardTime' => '早送り時間',
@@ -6427,12 +6435,12 @@ extension on TranslationsJa {
 			'settings.keybinding.actionGalleryPrevious' => '前の写真',
 			'settings.keybinding.actionGalleryZoomIn' => 'ズームイン',
 			'settings.keybinding.actionGalleryZoomOut' => 'ズームアウト',
+			_ => null,
+		} ?? switch (path) {
 			'settings.keybinding.actionGalleryResetZoom' => 'ズームリセット',
 			'settings.keybinding.actionGalleryPlayPause' => '再生 / 一時停止',
 			'settings.keybinding.actionGallerySeekBackward' => '巻き戻し',
 			'settings.keybinding.actionGallerySeekForward' => '早送り',
-			_ => null,
-		} ?? switch (path) {
 			'settings.keybinding.actionGalleryToggleMute' => 'ミュート切替',
 			'settings.keybinding.actionPlayPause' => '再生 / 一時停止',
 			'settings.keybinding.actionSpeedUp' => '再生速度を上げる',
@@ -6941,12 +6949,12 @@ extension on TranslationsJa {
 			'videoDetail.gestureGuide.quest.replay' => 'もう一度見る',
 			'videoDetail.gestureGuide.quest.pauseDemo' => 'デモを一時停止',
 			'videoDetail.gestureGuide.quest.resumeDemo' => 'デモを再開',
+			_ => null,
+		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.looping' => '操作デモ',
 			'videoDetail.gestureGuide.quest.still' => '静止図',
 			'videoDetail.gestureGuide.quest.done' => '確認して続ける',
 			'videoDetail.gestureGuide.quest.leftController' => '左手',
-			_ => null,
-		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.rightController' => '右手',
 			'videoDetail.gestureGuide.quest.trigger' => '人差し指トリガー',
 			'videoDetail.gestureGuide.quest.grip' => 'グリップボタン',
@@ -7455,12 +7463,12 @@ extension on TranslationsJa {
 			'download.restoredPaused.banner' => ({required Object num}) => '前回終了時に未完了だったタスク ${num} 件を一時停止しました',
 			'download.restoredPaused.resume' => 'すべて再開',
 			'download.restoredPaused.dismiss' => '閉じる',
+			_ => null,
+		} ?? switch (path) {
 			'download.actions.open' => '開く',
 			'download.actions.play' => '再生',
 			'download.actions.openWith' => '他のアプリで開く',
 			'download.actions.redownload' => '再ダウンロード',
-			_ => null,
-		} ?? switch (path) {
 			'download.actions.relocate' => 'ファイルを移動…',
 			'download.actions.categorize' => '分類…',
 			'download.actions.viewOnline' => 'オンラインページを見る',
@@ -7969,12 +7977,12 @@ extension on TranslationsJa {
 			'translation.streamingTranslationDataTimeout' => 'ストリーミング翻訳データ受信タイムアウト',
 			'translation.dataReceptionTimeout' => 'データ受信タイムアウト',
 			'translation.streamDataParseError' => 'ストリームデータ解析エラー',
+			_ => null,
+		} ?? switch (path) {
 			'translation.streamingTranslationFailed' => 'ストリーミング翻訳失敗',
 			'translation.fallbackTranslationFailed' => '通常翻訳へのフォールバックも失敗',
 			'translation.translationSettings' => '翻訳設定',
 			'translation.enableGoogleTranslation' => 'Google翻訳を有効にする',
-			_ => null,
-		} ?? switch (path) {
 			'translation.thinking' => '思考中…',
 			'translation.thoughtProcess' => '思考過程',
 			'translation.modelCompatibility' => 'モデル互換性',
@@ -8483,12 +8491,12 @@ extension on TranslationsJa {
 			'firstTimeSetup.completion.description' => '関連規約をお読みの上ご同意ください',
 			'firstTimeSetup.completion.agreementTitle' => '利用規約とコミュニティルール',
 			'firstTimeSetup.completion.agreementDesc' => '本アプリをご利用になる前に、利用規約とコミュニティルールをよくお読みいただき、同意してください。良好な利用環境の維持に役立ちます。',
+			_ => null,
+		} ?? switch (path) {
 			'firstTimeSetup.completion.checkboxTitle' => '利用規約とコミュニティルールに同意しました',
 			'firstTimeSetup.completion.checkboxSubtitle' => '不同意の場合、アプリを利用できません',
 			'firstTimeSetup.common.settingsChangeableTip' => 'これらの設定はいつでも設定画面で変更できます',
 			'firstTimeSetup.common.previousStep' => '前のステップ',
-			_ => null,
-		} ?? switch (path) {
 			'firstTimeSetup.common.nextStep' => '次のステップ',
 			'firstTimeSetup.common.finishSetup' => '設定を完了',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => 'まず利用規約とコミュニティルールに同意してください',
@@ -8997,12 +9005,12 @@ extension on TranslationsJa {
 			'localMedia.webdav.connectTitle' => 'NAS に接続',
 			'localMedia.webdav.editTitle' => 'NAS に再ログイン',
 			'localMedia.webdav.hint' => 'NAS の管理画面で WebDAV サービスを有効にしてから、アドレスとアカウントを入力してください。',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.address' => 'アドレス',
 			'localMedia.webdav.addressHint' => '例：192.168.1.10:5005',
 			'localMedia.webdav.username' => 'ユーザー名',
 			'localMedia.webdav.password' => 'パスワード',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.displayName' => '名前（任意）',
 			'localMedia.webdav.connect' => '接続',
 			'localMedia.webdav.invalidAddress' => 'アドレスの形式が正しくありません',

@@ -348,6 +348,10 @@ class _TranslationsCommonKo extends TranslationsCommonEn {
 	@override String get publishedAt => '게시일';
 	@override String get externalVideo => '외부 동영상';
 	@override String get originalText => '원문';
+	@override String get translatedTag => '번역됨';
+	@override String get translationText => '번역문';
+	@override String get alreadyInTargetLanguage => '이미 번역할 언어로 되어 있습니다';
+	@override String get translatingShort => '번역 중';
 	@override String get showOriginalText => '원문 표시';
 	@override String get showProcessedText => '처리된 텍스트 표시';
 	@override String get preview => '미리보기';
@@ -5608,6 +5612,10 @@ extension on TranslationsKo {
 			'common.publishedAt' => '게시일',
 			'common.externalVideo' => '외부 동영상',
 			'common.originalText' => '원문',
+			'common.translatedTag' => '번역됨',
+			'common.translationText' => '번역문',
+			'common.alreadyInTargetLanguage' => '이미 번역할 언어로 되어 있습니다',
+			'common.translatingShort' => '번역 중',
 			'common.showOriginalText' => '원문 표시',
 			'common.showProcessedText' => '처리된 텍스트 표시',
 			'common.preview' => '미리보기',
@@ -5913,12 +5921,12 @@ extension on TranslationsKo {
 			'settings.basicSettings' => '기본 설정',
 			'settings.personalizedSettings' => '개인화 설정',
 			'settings.otherSettings' => '기타 설정',
+			_ => null,
+		} ?? switch (path) {
 			'settings.searchConfig' => '검색 설정',
 			'settings.thisConfigurationDeterminesWhetherThePreviousConfigurationWillBeUsedWhenPlayingVideosAgain' => '이 설정은 동영상을 다시 재생할 때 이전 설정을 사용할지 여부를 결정합니다.',
 			'settings.playControl' => '재생 제어',
 			'settings.playbackSpeedSettings' => '재생 및 속도',
-			_ => null,
-		} ?? switch (path) {
 			'settings.playbackBehaviorSettings' => '재생 동작',
 			'settings.enhancementSettings' => '극장 및 향상',
 			'settings.fastForwardTime' => '빨리 감기 시간',
@@ -6427,12 +6435,12 @@ extension on TranslationsKo {
 			'settings.keybinding.actionGalleryPrevious' => '이전 사진',
 			'settings.keybinding.actionGalleryZoomIn' => '확대',
 			'settings.keybinding.actionGalleryZoomOut' => '축소',
+			_ => null,
+		} ?? switch (path) {
 			'settings.keybinding.actionGalleryResetZoom' => '확대/축소 초기화',
 			'settings.keybinding.actionGalleryPlayPause' => '재생 / 일시정지',
 			'settings.keybinding.actionGallerySeekBackward' => '되감기',
 			'settings.keybinding.actionGallerySeekForward' => '빨리 감기',
-			_ => null,
-		} ?? switch (path) {
 			'settings.keybinding.actionGalleryToggleMute' => '음소거 전환',
 			'settings.keybinding.actionPlayPause' => '재생 / 일시정지',
 			'settings.keybinding.actionSpeedUp' => '속도 증가',
@@ -6941,12 +6949,12 @@ extension on TranslationsKo {
 			'videoDetail.gestureGuide.quest.replay' => '시연 다시 재생',
 			'videoDetail.gestureGuide.quest.pauseDemo' => '시연 일시정지',
 			'videoDetail.gestureGuide.quest.resumeDemo' => '시연 재개',
+			_ => null,
+		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.looping' => '컨트롤 시연',
 			'videoDetail.gestureGuide.quest.still' => '정지 일러스트',
 			'videoDetail.gestureGuide.quest.done' => '알겠습니다, 계속',
 			'videoDetail.gestureGuide.quest.leftController' => '왼손',
-			_ => null,
-		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.rightController' => '오른손',
 			'videoDetail.gestureGuide.quest.trigger' => '검지 트리거',
 			'videoDetail.gestureGuide.quest.grip' => '그립 버튼',
@@ -7455,12 +7463,12 @@ extension on TranslationsKo {
 			'download.restoredPaused.banner' => ({required Object num}) => '지난 세션의 미완료 작업 ${num}개가 일시정지되었습니다',
 			'download.restoredPaused.resume' => '모두 재개',
 			'download.restoredPaused.dismiss' => '닫기',
+			_ => null,
+		} ?? switch (path) {
 			'download.actions.open' => 'Open',
 			'download.actions.play' => 'Play',
 			'download.actions.openWith' => 'Open with another app',
 			'download.actions.redownload' => 'Download again',
-			_ => null,
-		} ?? switch (path) {
 			'download.actions.relocate' => 'Move files to…',
 			'download.actions.categorize' => 'Categorize…',
 			'download.actions.viewOnline' => 'View online page',
@@ -7969,12 +7977,12 @@ extension on TranslationsKo {
 			'translation.streamingTranslationDataTimeout' => '스트리밍 번역 데이터 수신 시간 초과',
 			'translation.dataReceptionTimeout' => '데이터 수신 시간 초과',
 			'translation.streamDataParseError' => '스트림 데이터 구문 분석 오류',
+			_ => null,
+		} ?? switch (path) {
 			'translation.streamingTranslationFailed' => '스트리밍 번역에 실패했습니다',
 			'translation.fallbackTranslationFailed' => '일반 번역으로의 대체도 실패했습니다',
 			'translation.translationSettings' => '번역 설정',
 			'translation.enableGoogleTranslation' => 'Google 번역 사용',
-			_ => null,
-		} ?? switch (path) {
 			'translation.thinking' => '생각 중...',
 			'translation.thoughtProcess' => '사고 과정',
 			'translation.modelCompatibility' => '모델 호환성',
@@ -8483,12 +8491,12 @@ extension on TranslationsKo {
 			'firstTimeSetup.completion.description' => '관련 약관을 읽고 동의해 주세요',
 			'firstTimeSetup.completion.agreementTitle' => '사용자 약관 및 커뮤니티 규칙',
 			'firstTimeSetup.completion.agreementDesc' => '이 앱을 사용하기 전에 사용자 약관과 커뮤니티 규칙을 주의 깊게 읽고 동의해 주세요. 이러한 약관은 좋은 환경을 유지하는 데 도움이 됩니다.',
+			_ => null,
+		} ?? switch (path) {
 			'firstTimeSetup.completion.checkboxTitle' => '사용자 약관과 커뮤니티 규칙을 읽었으며 이에 동의합니다',
 			'firstTimeSetup.completion.checkboxSubtitle' => '동의하지 않으면 앱을 사용할 수 없습니다',
 			'firstTimeSetup.common.settingsChangeableTip' => '이 설정은 언제든지 설정에서 변경할 수 있습니다',
 			'firstTimeSetup.common.previousStep' => '이전 단계',
-			_ => null,
-		} ?? switch (path) {
 			'firstTimeSetup.common.nextStep' => '다음 단계',
 			'firstTimeSetup.common.finishSetup' => '설정 완료',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => '먼저 사용자 약관과 커뮤니티 규칙에 동의해 주세요',
@@ -8997,12 +9005,12 @@ extension on TranslationsKo {
 			'localMedia.webdav.connectTitle' => 'Connect NAS',
 			'localMedia.webdav.editTitle' => 'Sign in to NAS again',
 			'localMedia.webdav.hint' => 'Turn on the WebDAV service in your NAS settings, then enter its address and account.',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.address' => 'Address',
 			'localMedia.webdav.addressHint' => 'e.g. 192.168.1.10:5005',
 			'localMedia.webdav.username' => 'Username',
 			'localMedia.webdav.password' => 'Password',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.displayName' => 'Name (optional)',
 			'localMedia.webdav.connect' => 'Connect',
 			'localMedia.webdav.invalidAddress' => 'Invalid address',

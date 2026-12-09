@@ -5,6 +5,7 @@ import 'package:i_iwara/i18n/strings.g.dart' as slang;
 import 'dart:async';
 import 'package:i_iwara/app/utils/markdown_formatter.dart';
 import 'package:i_iwara/utils/logger_utils.dart';
+import 'package:i_iwara/app/ui/widgets/app_toast.dart';
 
 /// 用于控制Markdown翻译功能的控制器
 ///
@@ -34,8 +35,38 @@ class MarkdownTranslationController {
   // 当前翻译的取消令牌：切换语言/销毁时立即中断底层 HTTP
   CancelToken? _cancelToken;
 
+  /// 已出译文时，用户点了「原文」：正文暂时显示原文（译文还留着，再点切回）。
+  /// 翻译胶囊与正文都读它，所以两边永远一致。新一轮翻译 / 清除时归位。
+  final RxBool showingOriginal = false.obs;
+
   // 检查是否有翻译结果
   bool get hasTranslation => translatedText.value != null;
+
+  /// 译文已经完整到手（没失败、有字）。
+  bool get hasCompletedTranslation =>
+      isTranslationComplete.value &&
+      !isTranslationFailed.value &&
+      (translatedText.value?.trim().isNotEmpty ?? false);
+
+  /// 在「译文 / 原文」之间切换（只在已有完整译文时有意义）。
+  void toggleOriginal() {
+    if (!hasCompletedTranslation) return;
+    showingOriginal.value = !showingOriginal.value;
+  }
+
+  String? _sourceText;
+
+  /// 译文与原文实质相同（原文本来就是目标语言）：不进入「已翻译」状态，
+  /// 只提示一句。否则用户点了半天只看到「已翻译」，正文却一字没变。
+  bool _settleIfUnchanged(String? result) {
+    final source = _sourceText;
+    if (source == null || result == null) return false;
+    if (!translationLooksUnchanged(source, result)) return false;
+    clearTranslation();
+    isTranslating.value = false;
+    showAppToast(slang.t.common.alreadyInTargetLanguage);
+    return true;
+  }
 
   // 检查是否正在流式翻译中
   bool get isStreamTranslating =>
@@ -57,6 +88,7 @@ class MarkdownTranslationController {
     isTranslating.value = true;
     isTranslationComplete.value = false;
     isTranslationFailed.value = false;
+    showingOriginal.value = false;
     rawTranslatedText.value = null;
     translatedText.value = null;
     reasoningText.value = null;
@@ -71,6 +103,7 @@ class MarkdownTranslationController {
 
     // 使用原始文本进行翻译，如果没有提供则使用传入的文本
     final textToTranslate = originalText ?? text;
+    _sourceText = textToTranslate;
     LogUtils.d('待翻译文本: $textToTranslate', 'MarkdownTranslationController');
 
     // 尝试使用流式翻译
@@ -106,6 +139,7 @@ class MarkdownTranslationController {
         },
         onDone: () {
           LogUtils.i('流式翻译完成', 'MarkdownTranslationController');
+          if (_settleIfUnchanged(rawTranslatedText.value)) return;
           // 翻译完成后，进行格式化处理
           isTranslationComplete.value = true;
           _processTranslatedText();
@@ -127,6 +161,7 @@ class MarkdownTranslationController {
     );
 
     if (result.isSuccess) {
+      if (_settleIfUnchanged(result.data)) return;
       rawTranslatedText.value = result.data;
       translatedText.value = rawTranslatedText.value;
       isTranslationComplete.value = true;
@@ -196,6 +231,7 @@ class MarkdownTranslationController {
     reasoningText.value = null;
     isTranslationComplete.value = false;
     isTranslationFailed.value = false;
+    showingOriginal.value = false;
   }
 
   void dispose() {
@@ -204,4 +240,17 @@ class MarkdownTranslationController {
       _cancelToken!.cancel('controller disposed');
     }
   }
+}
+
+/// 译文和原文是不是「实质相同」：去掉空白、标点、符号后**整段**完全一致才算
+/// （原文本来就是目标语言，翻译服务原样吐回）。
+///
+/// ⛔ 不能按「九成行没变」算：以英文为主、夹几行中文的帖子翻成英文时，本来就
+/// 只有那几行会变，按比例判会把真正翻好的译文整段丢掉（2026-12-10 用户报
+/// 「中英混排翻英文原样不变」）。
+bool translationLooksUnchanged(String source, String result) {
+  final strip = RegExp(r'[\s\p{P}\p{S}]', unicode: true);
+  String norm(String v) => v.replaceAll(strip, '').toLowerCase();
+  final a = norm(source);
+  return a.isNotEmpty && a == norm(result);
 }

@@ -348,6 +348,10 @@ class _TranslationsCommonTh extends TranslationsCommonEn {
 	@override String get publishedAt => 'เผยแพร่เมื่อ';
 	@override String get externalVideo => 'วิดีโอภายนอก';
 	@override String get originalText => 'ข้อความต้นฉบับ';
+	@override String get translatedTag => 'แปลแล้ว';
+	@override String get translationText => 'คำแปล';
+	@override String get alreadyInTargetLanguage => 'เป็นภาษาปลายทางอยู่แล้ว';
+	@override String get translatingShort => 'กำลังแปล';
 	@override String get showOriginalText => 'แสดงข้อความต้นฉบับ';
 	@override String get showProcessedText => 'แสดงข้อความที่ประมวลผลแล้ว';
 	@override String get preview => 'ตัวอย่าง';
@@ -5608,6 +5612,10 @@ extension on TranslationsTh {
 			'common.publishedAt' => 'เผยแพร่เมื่อ',
 			'common.externalVideo' => 'วิดีโอภายนอก',
 			'common.originalText' => 'ข้อความต้นฉบับ',
+			'common.translatedTag' => 'แปลแล้ว',
+			'common.translationText' => 'คำแปล',
+			'common.alreadyInTargetLanguage' => 'เป็นภาษาปลายทางอยู่แล้ว',
+			'common.translatingShort' => 'กำลังแปล',
 			'common.showOriginalText' => 'แสดงข้อความต้นฉบับ',
 			'common.showProcessedText' => 'แสดงข้อความที่ประมวลผลแล้ว',
 			'common.preview' => 'ตัวอย่าง',
@@ -5913,12 +5921,12 @@ extension on TranslationsTh {
 			'settings.basicSettings' => 'การตั้งค่าพื้นฐาน',
 			'settings.personalizedSettings' => 'การตั้งค่าส่วนบุคคล',
 			'settings.otherSettings' => 'การตั้งค่าอื่นๆ',
+			_ => null,
+		} ?? switch (path) {
 			'settings.searchConfig' => 'การกำหนดค่าการค้นหา',
 			'settings.thisConfigurationDeterminesWhetherThePreviousConfigurationWillBeUsedWhenPlayingVideosAgain' => 'การกำหนดค่านี้กำหนดว่าจะใช้การกำหนดค่าก่อนหน้าซ้ำหรือไม่เมื่อเล่นวิดีโออีกครั้ง',
 			'settings.playControl' => 'การควบคุมการเล่น',
 			'settings.playbackSpeedSettings' => 'การเล่นและความเร็ว',
-			_ => null,
-		} ?? switch (path) {
 			'settings.playbackBehaviorSettings' => 'พฤติกรรมการเล่น',
 			'settings.enhancementSettings' => 'โหมดโรงภาพยนตร์และการเพิ่มประสิทธิภาพ',
 			'settings.fastForwardTime' => 'เวลาเดินหน้าอย่างเร็ว',
@@ -6427,12 +6435,12 @@ extension on TranslationsTh {
 			'settings.keybinding.actionGalleryPrevious' => 'รูปก่อนหน้า',
 			'settings.keybinding.actionGalleryZoomIn' => 'ซูมเข้า',
 			'settings.keybinding.actionGalleryZoomOut' => 'ซูมออก',
+			_ => null,
+		} ?? switch (path) {
 			'settings.keybinding.actionGalleryResetZoom' => 'รีเซ็ตการซูม',
 			'settings.keybinding.actionGalleryPlayPause' => 'เล่น / หยุดชั่วคราว',
 			'settings.keybinding.actionGallerySeekBackward' => 'ย้อนกลับ',
 			'settings.keybinding.actionGallerySeekForward' => 'เดินหน้าอย่างเร็ว',
-			_ => null,
-		} ?? switch (path) {
 			'settings.keybinding.actionGalleryToggleMute' => 'สลับปิด/เปิดเสียง',
 			'settings.keybinding.actionPlayPause' => 'เล่น / หยุดชั่วคราว',
 			'settings.keybinding.actionSpeedUp' => 'เพิ่มความเร็ว',
@@ -6941,12 +6949,12 @@ extension on TranslationsTh {
 			'videoDetail.gestureGuide.quest.replay' => 'เล่นการสาธิตซ้ำ',
 			'videoDetail.gestureGuide.quest.pauseDemo' => 'หยุดการสาธิตชั่วคราว',
 			'videoDetail.gestureGuide.quest.resumeDemo' => 'เล่นการสาธิตต่อ',
+			_ => null,
+		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.looping' => 'สาธิตการควบคุม',
 			'videoDetail.gestureGuide.quest.still' => 'ภาพประกอบนิ่ง',
 			'videoDetail.gestureGuide.quest.done' => 'เข้าใจแล้ว ดำเนินการต่อ',
 			'videoDetail.gestureGuide.quest.leftController' => 'มือซ้าย',
-			_ => null,
-		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.rightController' => 'มือขวา',
 			'videoDetail.gestureGuide.quest.trigger' => 'ไกชี้',
 			'videoDetail.gestureGuide.quest.grip' => 'ปุ่มกริป',
@@ -7455,12 +7463,12 @@ extension on TranslationsTh {
 			'download.restoredPaused.banner' => ({required Object num}) => 'มี ${num} งานที่ยังไม่เสร็จจากเซสชันก่อนหน้าถูกหยุดชั่วคราวไว้',
 			'download.restoredPaused.resume' => 'ดำเนินการต่อทั้งหมด',
 			'download.restoredPaused.dismiss' => 'ปัดทิ้ง',
+			_ => null,
+		} ?? switch (path) {
 			'download.actions.open' => 'Open',
 			'download.actions.play' => 'Play',
 			'download.actions.openWith' => 'Open with another app',
 			'download.actions.redownload' => 'Download again',
-			_ => null,
-		} ?? switch (path) {
 			'download.actions.relocate' => 'Move files to…',
 			'download.actions.categorize' => 'Categorize…',
 			'download.actions.viewOnline' => 'View online page',
@@ -7969,12 +7977,12 @@ extension on TranslationsTh {
 			'translation.streamingTranslationDataTimeout' => 'การรับข้อมูลการแปลแบบสตรีมมิงหมดเวลา',
 			'translation.dataReceptionTimeout' => 'การรับข้อมูลหมดเวลา',
 			'translation.streamDataParseError' => 'เกิดข้อผิดพลาดในการแยกวิเคราะห์ข้อมูลสตรีม',
+			_ => null,
+		} ?? switch (path) {
 			'translation.streamingTranslationFailed' => 'การแปลแบบสตรีมมิงล้มเหลว',
 			'translation.fallbackTranslationFailed' => 'การเปลี่ยนกลับไปใช้การแปลแบบปกติก็ล้มเหลวเช่นกัน',
 			'translation.translationSettings' => 'การตั้งค่าการแปลภาษา',
 			'translation.enableGoogleTranslation' => 'เปิดใช้งาน Google Translation',
-			_ => null,
-		} ?? switch (path) {
 			'translation.thinking' => 'กำลังคิด…',
 			'translation.thoughtProcess' => 'กระบวนการคิด',
 			'translation.modelCompatibility' => 'ความเข้ากันได้ของโมเดล',
@@ -8483,12 +8491,12 @@ extension on TranslationsTh {
 			'firstTimeSetup.completion.description' => 'โปรดอ่านและยอมรับข้อตกลงที่เกี่ยวข้อง',
 			'firstTimeSetup.completion.agreementTitle' => 'ข้อตกลงผู้ใช้และกฎของชุมชน',
 			'firstTimeSetup.completion.agreementDesc' => 'ก่อนใช้แอปนี้ โปรดอ่านและยอมรับข้อตกลงผู้ใช้และกฎของชุมชนอย่างละเอียด ข้อกำหนดเหล่านี้ช่วยรักษาสภาพแวดล้อมที่ดี',
+			_ => null,
+		} ?? switch (path) {
 			'firstTimeSetup.completion.checkboxTitle' => 'ข้าพเจ้าได้อ่านและยอมรับข้อตกลงผู้ใช้และกฎของชุมชนแล้ว',
 			'firstTimeSetup.completion.checkboxSubtitle' => 'หากไม่ยอมรับจะไม่สามารถใช้แอปได้',
 			'firstTimeSetup.common.settingsChangeableTip' => 'การตั้งค่าเหล่านี้เปลี่ยนได้ทุกเมื่อในการตั้งค่า',
 			'firstTimeSetup.common.previousStep' => 'ขั้นตอนก่อนหน้า',
-			_ => null,
-		} ?? switch (path) {
 			'firstTimeSetup.common.nextStep' => 'ขั้นตอนถัดไป',
 			'firstTimeSetup.common.finishSetup' => 'เสร็จสิ้นการตั้งค่า',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => 'โปรดยอมรับข้อตกลงผู้ใช้และกฎของชุมชนก่อน',
@@ -8997,12 +9005,12 @@ extension on TranslationsTh {
 			'localMedia.webdav.connectTitle' => 'Connect NAS',
 			'localMedia.webdav.editTitle' => 'Sign in to NAS again',
 			'localMedia.webdav.hint' => 'Turn on the WebDAV service in your NAS settings, then enter its address and account.',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.address' => 'Address',
 			'localMedia.webdav.addressHint' => 'e.g. 192.168.1.10:5005',
 			'localMedia.webdav.username' => 'Username',
 			'localMedia.webdav.password' => 'Password',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.displayName' => 'Name (optional)',
 			'localMedia.webdav.connect' => 'Connect',
 			'localMedia.webdav.invalidAddress' => 'Invalid address',

@@ -1,7 +1,11 @@
+import 'package:i_iwara/app/ui/widgets/markdown_translation_controller.dart';
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_title_pill.dart';
-import 'package:i_iwara/app/ui/widgets/translation_dialog_widget.dart';
+import 'package:get/get.dart';
+import 'package:i_iwara/app/services/translation_service.dart';
+import 'package:i_iwara/app/ui/widgets/app_toast.dart';
+import 'package:i_iwara/i18n/strings.g.dart' as slang;
 import 'package:i_iwara/utils/device_form_factor_utils.dart';
 
 /// 标题组件：在标题**最前端**内联一个「翻译」按钮，与文本融为一体；
@@ -55,6 +59,59 @@ class TranslatableTitle extends StatefulWidget {
 
 class _TranslatableTitleState extends State<TranslatableTitle> {
   bool _expanded = false;
+
+  /// 译文原地替换标题：点翻译钮出译文并替换，再点回到原文、再点又是译文
+  /// （不重复请求）。标题变了（换了一条内容）就全部作废。
+  String? _translated;
+  bool _translating = false;
+  bool _showTranslated = false;
+
+  @override
+  void didUpdateWidget(covariant TranslatableTitle oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.text != widget.text) {
+      _translated = null;
+      _translating = false;
+      _showTranslated = false;
+    }
+  }
+
+  Future<void> _onTranslatePressed() async {
+    if (_translating) return;
+    if (_translated != null) {
+      setState(() => _showTranslated = !_showTranslated);
+      return;
+    }
+    final source = widget.text;
+    setState(() => _translating = true);
+    final result = await Get.find<TranslationService>().translate(source);
+    if (!mounted || widget.text != source) return;
+    final text = result.data?.trim();
+    if (result.isSuccess &&
+        text != null &&
+        text.isNotEmpty &&
+        translationLooksUnchanged(source, text)) {
+      setState(() => _translating = false);
+      showAppToast(slang.t.common.alreadyInTargetLanguage);
+      return;
+    }
+    if (result.isSuccess && text != null && text.isNotEmpty) {
+      setState(() {
+        _translating = false;
+        _translated = text;
+        _showTranslated = true;
+      });
+    } else {
+      setState(() => _translating = false);
+      showAppToast(
+        result.message.isNotEmpty
+            ? result.message
+            : slang.t.common.translateFailedPleaseTryAgainLater,
+        type: AppToastType.error,
+      );
+    }
+  }
+
   late final TapGestureRecognizer _titleTapRecognizer;
 
   @override
@@ -72,7 +129,9 @@ class _TranslatableTitleState extends State<TranslatableTitle> {
 
   @override
   Widget build(BuildContext context) {
-    final String displayText = widget.text;
+    final String displayText = _showTranslated && _translated != null
+        ? _translated!
+        : widget.text;
     final TextStyle effectiveStyle =
         widget.style ?? DefaultTextStyle.of(context).style;
     final Color primary = Theme.of(context).colorScheme.primary;
@@ -127,13 +186,21 @@ class _TranslatableTitleState extends State<TranslatableTitle> {
           WidgetSpan(
             alignment: PlaceholderAlignment.middle,
             child: inlineIconButton(
-              iconChild: Icon(
-                Icons.translate,
-                size: widget.iconSize,
-                color: primary,
-              ),
-              onPressed: () =>
-                  showTranslationDialog(context, text: displayText),
+              iconChild: _translating
+                  ? SizedBox(
+                      width: widget.iconSize * 0.7,
+                      height: widget.iconSize * 0.7,
+                      child: const CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : Icon(
+                      _showTranslated ? Icons.undo_rounded : Icons.translate,
+                      size: widget.iconSize,
+                      color: primary,
+                    ),
+              tooltip: _showTranslated
+                  ? slang.t.common.originalText
+                  : slang.t.common.translate,
+              onPressed: _onTranslatePressed,
             ),
           ),
           if (isOverflowing)

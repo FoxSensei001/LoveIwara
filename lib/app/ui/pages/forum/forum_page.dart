@@ -1,3 +1,6 @@
+import 'package:i_iwara/app/ui/widgets/translation_pill.dart';
+import 'package:i_iwara/app/ui/widgets/markdown_translation_controller.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:i_iwara/app/ui/widgets/loading_content_transition.dart';
 import 'package:i_iwara/utils/glass_perf_knobs.dart';
@@ -87,8 +90,6 @@ class ForumPageState extends State<ForumPage> {
       : 1;
 
   // ---- 全站公告卡片「显示原始文本」外部受控开关 ----
-  bool _sitewideShowOriginal = false;
-  bool _sitewideHasProcessed = false;
 
   // 置顶公告相关
   List<ForumThreadModel> _stickyAnnouncements = [];
@@ -224,8 +225,6 @@ class ForumPageState extends State<ForumPage> {
     super.initState();
     _recentThreadsScrollController.addListener(_updateBackToTop);
     _categoryScrollController.addListener(_updateBackToTop);
-    _sitewideShowOriginal =
-        Get.find<ConfigService>()[ConfigKey.SHOW_UNPROCESSED_MARKDOWN_TEXT_KEY];
     _loadCategories();
     _recentThreadRepository = RecentThreadListRepository();
     if (_isPaginated.value) {
@@ -752,19 +751,10 @@ class ForumPageState extends State<ForumPage> {
       ),
       sliver: SliverToBoxAdapter(
         child: isWideScreen
-            ? Align(
-                alignment: Alignment.topLeft,
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(
-                    maxWidth: hasSitewideSection && hasStickySection
-                        ? 1100
-                        : 720,
-                  ),
-                  child: _buildTopAnnouncementsRowOrSingle(
-                    hasSitewideSection: hasSitewideSection,
-                    hasStickySection: hasStickySection,
-                  ),
-                ),
+            ? _buildTopAnnouncementsColumn(
+                hasSitewideSection: hasSitewideSection,
+                hasStickySection: hasStickySection,
+                stickyMaxWidth: 720,
               )
             : _buildTopAnnouncementsColumn(
                 hasSitewideSection: hasSitewideSection,
@@ -925,32 +915,10 @@ class ForumPageState extends State<ForumPage> {
     );
   }
 
-  Widget _buildTopAnnouncementsRowOrSingle({
-    required bool hasSitewideSection,
-    required bool hasStickySection,
-  }) {
-    final bool hasSticky = hasStickySection;
-
-    if (hasSitewideSection && hasSticky) {
-      return Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(child: _buildSitewideAnnouncementCard()),
-          const SizedBox(width: 12),
-          Expanded(child: _buildStickyAnnouncementsCard()),
-        ],
-      );
-    }
-
-    if (hasSitewideSection) {
-      return _buildSitewideAnnouncementCard();
-    }
-    return _buildStickyAnnouncementsCard();
-  }
-
   Widget _buildTopAnnouncementsColumn({
     required bool hasSitewideSection,
     required bool hasStickySection,
+    double? stickyMaxWidth,
   }) {
     final children = <Widget>[];
     if (hasSitewideSection) {
@@ -960,7 +928,18 @@ class ForumPageState extends State<ForumPage> {
       if (children.isNotEmpty) {
         children.add(const SizedBox(height: 8));
       }
-      children.add(_buildStickyAnnouncementsCard());
+      final sticky = _buildStickyAnnouncementsCard();
+      children.add(
+        stickyMaxWidth == null
+            ? sticky
+            : Align(
+                alignment: Alignment.topLeft,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: stickyMaxWidth),
+                  child: sticky,
+                ),
+              ),
+      );
     }
 
     return Column(
@@ -979,78 +958,8 @@ class ForumPageState extends State<ForumPage> {
     return _buildStickyAnnouncementsSection();
   }
 
-  /// 卡片内幽灵胶囊钮：小图标 + 小字 + 浅色胶囊底（与评论区动作行同款）。
-  Widget _buildGhostAction({
-    required IconData icon,
-    required String label,
-    VoidCallback? onTap,
-    Color? color,
-  }) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final fg = color ?? colorScheme.onSurfaceVariant;
-    final bg = color != null
-        ? color.withValues(alpha: 0.12)
-        : colorScheme.surfaceContainerHigh;
-    return Material(
-      color: bg,
-      borderRadius: BorderRadius.circular(999),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(999),
-        onTap: onTap,
-        child: Container(
-          height: 30,
-          padding: const EdgeInsets.symmetric(horizontal: 10),
-          alignment: Alignment.center,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Icon(icon, size: 16, color: fg),
-              const SizedBox(width: 4),
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 12.5,
-                  fontWeight: FontWeight.w600,
-                  color: fg,
-                  height: 1,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  /// 卡片内幽灵圆钮（仅图标）。
-  Widget _buildGhostIconAction({
-    required IconData icon,
-    required String tooltip,
-    VoidCallback? onTap,
-  }) {
-    final colorScheme = Theme.of(context).colorScheme;
-    return Tooltip(
-      message: tooltip,
-      child: Material(
-        color: colorScheme.surfaceContainerHigh,
-        shape: const CircleBorder(),
-        child: InkWell(
-          customBorder: const CircleBorder(),
-          onTap: onTap,
-          child: SizedBox(
-            width: 30,
-            height: 30,
-            child: Icon(icon, size: 18, color: colorScheme.onSurfaceVariant),
-          ),
-        ),
-      ),
-    );
-  }
-
-  /// 全站公告卡片：宽窄屏统一布局——头部行（图标 + 标题 + 刷新圆钮）、
-  /// chips（敏感 / 更新时间）、正文 Markdown、底部单行动作
-  /// [🖌 only-icon 原文切换] [查看全文]（原生行内 toggle 已关闭，由本卡片受控）。
+  /// 全站公告：收成一行——左边缩略图（正文第一张图），中间标题 + 一行摘要，
+  /// 点整行在弹窗里看全文。正文整段铺在论坛首页会把帖子挤到屏幕外。
   Widget _buildSitewideAnnouncementCard() {
     final t = slang.Translations.of(context);
     final colorScheme = Theme.of(context).colorScheme;
@@ -1072,175 +981,157 @@ class ForumPageState extends State<ForumPage> {
     }
 
     final languageCode = slang.LocaleSettings.currentLocale.languageCode;
-    final title = t.forum.sitewide.title;
     final body = page.localizedBody(languageCode);
+    final digest = _AnnouncementDigest.parse(body);
+    final title = digest.title ?? t.forum.sitewide.title;
+    final compact = MediaQuery.sizeOf(context).width < 600;
+    final thumbSize = compact ? const Size(80, 45) : const Size(112, 63);
 
     return Card(
       elevation: 0,
       margin: EdgeInsets.zero,
       shape: _forumCardShape(context),
       clipBehavior: Clip.antiAlias,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Icon(
-                  Icons.campaign_rounded,
-                  color: colorScheme.primary,
-                  size: 20,
+      child: InkWell(
+        onTap: () => _showSitewideAnnouncementDialog(body: body),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(10, 10, 14, 10),
+          child: Row(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(compact ? 6 : 8),
+                child: SizedBox.fromSize(
+                  size: thumbSize,
+                  child: ColoredBox(
+                    color: colorScheme.surfaceContainerHigh,
+                    child: digest.imageUrl == null
+                        ? Icon(
+                            Icons.campaign_rounded,
+                            color: colorScheme.primary,
+                            size: 22,
+                          )
+                        : CachedNetworkImage(
+                            imageUrl: digest.imageUrl!,
+                            fit: BoxFit.cover,
+                            memCacheWidth:
+                                (thumbSize.width *
+                                        MediaQuery.devicePixelRatioOf(context))
+                                    .round(),
+                            errorWidget: (_, _, _) => Icon(
+                              Icons.campaign_rounded,
+                              color: colorScheme.primary,
+                              size: 22,
+                            ),
+                          ),
+                  ),
                 ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
-                      color: colorScheme.onSurface,
+              ),
+              SizedBox(width: compact ? 12 : 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Row(
+                      children: [
+                        if (page.sensitive) ...[
+                          _buildForumLabelChip(
+                            text: t.common.sensitive,
+                            foregroundColor: colorScheme.error,
+                            backgroundColor: colorScheme.error.withValues(
+                              alpha: 0.12,
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                        ],
+                        Expanded(
+                          child: Text(
+                            title,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 14,
+                              height: 20 / 14,
+                              fontWeight: FontWeight.w600,
+                              letterSpacing: -0.1,
+                              color: colorScheme.onSurface,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                  ),
+                    if (digest.summary.isNotEmpty) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        digest.summary,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 13,
+                          height: 20 / 13,
+                          color: colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ],
                 ),
-                const SizedBox(width: 8),
-                _buildGhostIconAction(
-                  icon: Icons.refresh,
-                  tooltip: t.common.refresh,
-                  onTap: _loadSitewideAnnouncement,
-                ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 6,
-              runSpacing: 6,
-              children: [
-                if (page.sensitive)
-                  _buildForumLabelChip(
-                    text: t.common.sensitive,
-                    foregroundColor: colorScheme.error,
-                    backgroundColor: colorScheme.error.withValues(alpha: 0.12),
-                  ),
-                _buildForumMetaChip(
-                  icon: Icons.schedule_rounded,
-                  text: CommonUtils.formatFriendlyTimestamp(page.updatedAt),
-                ),
-              ],
-            ),
-            const Divider(height: 18),
-            CustomMarkdownBody(
-              data: body,
-              padding: EdgeInsets.zero,
-              maxImageHeight: 220,
-              initialShowUnprocessedText: _sitewideShowOriginal,
-              onProcessedContentChanged: (hasProcessed) {
-                if (_sitewideHasProcessed == hasProcessed) return;
-                setState(() => _sitewideHasProcessed = hasProcessed);
-              },
-            ),
-            const SizedBox(height: 8),
-            // 单行动作：显示原始文本（有处理差异时才出现） · 查看全文
-            Row(
-              children: [
-                const Spacer(),
-                MarkdownOriginalTextToggle(
-                  visible: _sitewideHasProcessed,
-                  showOriginal: _sitewideShowOriginal,
-                  padding: const EdgeInsets.only(right: 8),
-                  onChanged: (v) => setState(() => _sitewideShowOriginal = v),
-                ),
-                _buildGhostAction(
-                  icon: Icons.open_in_full,
-                  label: t.forum.sitewide.readMore,
-                  color: colorScheme.primary,
-                  onTap: () => _showSitewideAnnouncementDialog(body: body),
-                ),
-              ],
-            ),
-          ],
+              ),
+              const SizedBox(width: 12),
+              // 只是「点这一行能展开」的提示，点击由整行接
+              compact
+                  ? Container(
+                      width: 32,
+                      height: 32,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(color: colorScheme.primary),
+                      ),
+                      child: Icon(
+                        Icons.open_in_full_rounded,
+                        size: 16,
+                        color: colorScheme.primary,
+                      ),
+                    )
+                  : Container(
+                      height: 32,
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(999),
+                        border: Border.all(color: colorScheme.primary),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            t.forum.sitewide.readMore,
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w500,
+                              color: colorScheme.primary,
+                            ),
+                          ),
+                          const SizedBox(width: 4),
+                          Icon(
+                            Icons.open_in_full_rounded,
+                            size: 15,
+                            color: colorScheme.primary,
+                          ),
+                        ],
+                      ),
+                    ),
+            ],
+          ),
         ),
       ),
     );
   }
 
   void _showSitewideAnnouncementDialog({required String body}) {
-    final t = slang.Translations.of(context);
-    final title = t.forum.sitewide.title;
-    // 全文弹窗有自己的一份「显示原始文本」状态（不跟卡片联动）：
-    // 弹窗与卡片同时在屏上，跟着一起翻反而看不出是哪一处被切换了。
-    bool showOriginal =
-        Get.find<ConfigService>()[ConfigKey.SHOW_UNPROCESSED_MARKDOWN_TEXT_KEY];
-    bool hasProcessed = false;
     showDialog<void>(
       context: context,
       useRootNavigator: false,
-      builder: (dialogContext) => StatefulBuilder(
-        builder: (dialogContext, setDialogState) => Dialog(
-          insetPadding: const EdgeInsets.all(20),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 760, maxHeight: 720),
-            child: Column(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 12, 8, 8),
-                  child: Row(
-                    children: [
-                      Icon(
-                        Icons.campaign,
-                        color: Theme.of(context).colorScheme.primary,
-                        size: 20,
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          title,
-                          style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
-                      MarkdownOriginalTextToggle(
-                        style: MarkdownToggleStyle.glass,
-                        visible: hasProcessed,
-                        showOriginal: showOriginal,
-                        padding: const EdgeInsets.only(right: 4),
-                        onChanged: (v) =>
-                            setDialogState(() => showOriginal = v),
-                      ),
-                      GlassIconButton(
-                        standalone: true,
-                        icon: const Icon(Icons.close),
-                        tooltip: slang.t.common.close,
-                        onPressed: () => Navigator.of(dialogContext).pop(),
-                      ),
-                    ],
-                  ),
-                ),
-                const Divider(height: 1),
-                Expanded(
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                    child: CustomMarkdownBody(
-                      data: body,
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      maxImageHeight: 420,
-                      initialShowUnprocessedText: showOriginal,
-                      onProcessedContentChanged: (v) {
-                        if (hasProcessed == v) return;
-                        setDialogState(() => hasProcessed = v);
-                      },
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
+      builder: (_) => _SitewideAnnouncementDialog(body: body),
     );
   }
 
@@ -1299,9 +1190,17 @@ class ForumPageState extends State<ForumPage> {
   }
 
   Widget _buildSitewideAnnouncementSkeleton() {
-    final t = slang.Translations.of(context);
     final baseColor = Theme.of(context).colorScheme.surfaceContainerHighest;
     final highlightColor = Theme.of(context).colorScheme.surface;
+    final compact = MediaQuery.sizeOf(context).width < 600;
+    Widget bar(double? width, double height) => Container(
+      height: height,
+      width: width,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(6),
+      ),
+    );
 
     return Card(
       elevation: 0,
@@ -1309,60 +1208,22 @@ class ForumPageState extends State<ForumPage> {
       shape: _forumCardShape(context),
       clipBehavior: Clip.antiAlias,
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(10, 10, 14, 10),
         child: Shimmer.fromColors(
           baseColor: baseColor,
           highlightColor: highlightColor,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          child: Row(
             children: [
-              Container(
-                height: 18,
-                width: 160,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(6),
-                ),
-              ),
-              const SizedBox(height: 10),
-              Text(
-                t.forum.sitewide.title,
-                style: const TextStyle(color: Colors.transparent),
-              ),
-              const SizedBox(height: 4),
-              Container(
-                height: 12,
-                width: 120,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(6),
-                ),
-              ),
-              const SizedBox(height: 14),
-              Container(
-                height: 12,
-                width: double.infinity,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(6),
-                ),
-              ),
-              const SizedBox(height: 8),
-              Container(
-                height: 12,
-                width: double.infinity,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(6),
-                ),
-              ),
-              const SizedBox(height: 8),
-              Container(
-                height: 12,
-                width: 240,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(6),
+              bar(compact ? 80 : 112, compact ? 45 : 63),
+              SizedBox(width: compact ? 12 : 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    bar(180, 14),
+                    const SizedBox(height: 10),
+                    bar(double.infinity, 12),
+                  ],
                 ),
               ),
             ],
@@ -2111,6 +1972,164 @@ class ForumPageState extends State<ForumPage> {
             },
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// 从公告 markdown 里取出一行卡片要用的三样：第一张图、标题、摘要。
+class _AnnouncementDigest {
+  const _AnnouncementDigest({this.imageUrl, this.title, this.summary = ''});
+
+  final String? imageUrl;
+  final String? title;
+  final String summary;
+
+  static final RegExp _mdImage = RegExp(r'!\[[^\]]*\]\(\s*<?([^)\s>]+)');
+  static final RegExp _htmlImage = RegExp(
+    r"""<img[^>]*\ssrc=["']([^"']+)["']""",
+    caseSensitive: false,
+  );
+  static final RegExp _heading = RegExp(r'^\s{0,3}#{1,6}\s+(.*?)\s*#*\s*$');
+
+  static _AnnouncementDigest parse(String body) {
+    final imageUrl =
+        _mdImage.firstMatch(body)?.group(1) ??
+        _htmlImage.firstMatch(body)?.group(1);
+    final titles = <String>[];
+    final paras = <String>[];
+    for (final raw in body.split('\n')) {
+      final heading = _heading.firstMatch(raw);
+      final text = _plain(heading?.group(1) ?? raw);
+      if (text.isEmpty) continue;
+      (heading != null ? titles : paras).add(text);
+    }
+    final String? title = titles.isNotEmpty
+        ? titles.first
+        : (paras.isNotEmpty ? paras.first : null);
+    final rest = titles.isNotEmpty ? paras : paras.skip(1);
+    return _AnnouncementDigest(
+      imageUrl: imageUrl,
+      title: title,
+      summary: rest.join('  '),
+    );
+  }
+
+  /// 去掉 markdown / html 记号，只留读得出来的字。
+  static String _plain(String line) => line
+      .replaceAll(RegExp(r'!\[[^\]]*\]\([^)]*\)'), '')
+      .replaceAll(RegExp(r'\[([^\]]*)\]\([^)]*\)'), r'$1')
+      .replaceAll(RegExp(r'<[^>]+>'), '')
+      .replaceAll(RegExp(r'^\s*(?:>+|[-*+]\s|\d+\.\s|-{3,}|\*{3,}|_{3,})'), '')
+      .replaceAll(RegExp(r'[*_`~]{1,3}'), '')
+      .replaceAll(RegExp(r'\s+'), ' ')
+      .trim();
+}
+
+/// 全站公告全文弹窗：标题栏里有翻译（图标 + 语言选择）与「显示原始文本」开关。
+///
+/// 译文原地替换正文、可切回原文——这由 [CustomMarkdownBody] 统一处理，
+/// 这里只负责发起翻译。
+class _SitewideAnnouncementDialog extends StatefulWidget {
+  const _SitewideAnnouncementDialog({required this.body});
+
+  final String body;
+
+  @override
+  State<_SitewideAnnouncementDialog> createState() =>
+      _SitewideAnnouncementDialogState();
+}
+
+class _SitewideAnnouncementDialogState
+    extends State<_SitewideAnnouncementDialog> {
+  final ConfigService _configService = Get.find();
+  final MarkdownTranslationController _translation =
+      MarkdownTranslationController();
+  late bool _showOriginal =
+      _configService[ConfigKey.SHOW_UNPROCESSED_MARKDOWN_TEXT_KEY];
+  bool _hasProcessed = false;
+
+  @override
+  void dispose() {
+    _translation.dispose();
+    super.dispose();
+  }
+
+  void _translate() =>
+      _translation.translate(widget.body, originalText: widget.body);
+
+  Widget _buildTranslateControls(ColorScheme cs) {
+    return TranslationPill(
+      controller: _translation,
+      onTranslate: _translate,
+      height: 32,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return Dialog(
+      insetPadding: const EdgeInsets.all(20),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 760, maxHeight: 720),
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 8, 8),
+              child: Row(
+                children: [
+                  Icon(Icons.campaign, color: cs.primary, size: 20),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      slang.t.forum.sitewide.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                  MarkdownOriginalTextToggle(
+                    style: MarkdownToggleStyle.glass,
+                    visible: _hasProcessed,
+                    showOriginal: _showOriginal,
+                    padding: const EdgeInsets.only(right: 6),
+                    onChanged: (v) => setState(() => _showOriginal = v),
+                  ),
+                  _buildTranslateControls(cs),
+                  const SizedBox(width: 6),
+                  GlassIconButton(
+                    standalone: true,
+                    icon: const Icon(Icons.close),
+                    tooltip: slang.t.common.close,
+                    onPressed: () => Navigator.of(context).pop(),
+                  ),
+                ],
+              ),
+            ),
+            const Divider(height: 1),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                child: CustomMarkdownBody(
+                  data: widget.body,
+                  originalData: widget.body,
+                  translationController: _translation,
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  maxImageHeight: 420,
+                  initialShowUnprocessedText: _showOriginal,
+                  onProcessedContentChanged: (v) {
+                    if (_hasProcessed == v) return;
+                    setState(() => _hasProcessed = v);
+                  },
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

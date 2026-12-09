@@ -81,25 +81,24 @@ class MarkdownFormatter {
     String updatedData = data;
     final processedUrls = <String>{};
 
+    // 先收集去重，再**并发**取标题（原先逐个 await：一条评论里五个链接就是
+    // 五次串行请求，整段要等最慢那一串走完才从纯文本换成格式化后的样子）。
+    final jobs = <(String url, String id, String fallback)>[];
     for (final match in matches) {
       final originalUrl = match.group(0)!;
-      if (processedUrls.contains(originalUrl)) continue;
-      processedUrls.add(originalUrl);
-
-      String idToFetch;
-      String idForFallback;
-
+      if (!processedUrls.add(originalUrl)) continue;
       if (type == IwaraUrlType.forum && match.groupCount >= 2) {
-        idToFetch = match.group(2)!;
-        idForFallback = match.group(2)!;
+        jobs.add((originalUrl, match.group(2)!, match.group(2)!));
       } else {
-        idToFetch = match.group(1)!;
-        idForFallback = match.group(1)!;
+        jobs.add((originalUrl, match.group(1)!, match.group(1)!));
       }
+    }
+    final infos = await Future.wait(jobs.map((j) => fetchInfo(type, j.$2)));
+    final emoji = UrlUtils.getIwaraTypeEmoji(type);
 
-      final info = await fetchInfo(type, idToFetch);
-      final emoji = UrlUtils.getIwaraTypeEmoji(type);
-
+    for (var i = 0; i < jobs.length; i++) {
+      final (originalUrl, _, idForFallback) = jobs[i];
+      final info = infos[i];
       // 将 emoji 放在 Markdown 链接语法外面
       final linkText = info.isSuccess
           ? info.data?.replaceAll(RegExp(r'[\[\]\(\)]'), '') ?? ''
@@ -116,7 +115,45 @@ class MarkdownFormatter {
   }
 
   /// 获取信息
-  Future<ApiResult<String>> fetchInfo(IwaraUrlType type, String id) async {
+  /// 链接标题缓存：同一个视频 / 帖子链接在列表里反复出现（滚回来、同一楼被引用），
+  /// 以前每次渲染都重新请求。成功结果按「类型:id」留 [_infoCacheCap] 条；
+  /// 进行中的请求共用同一个 Future；失败不缓存（下次再试）。
+  static final Map<String, String> _infoCache = <String, String>{};
+  static final Map<String, Future<ApiResult<String>>> _infoInFlight = {};
+  static const int _infoCacheCap = 600;
+
+  Future<ApiResult<String>> fetchInfo(IwaraUrlType type, String id) {
+    final key = '${type.name}:$id';
+    final hit = _infoCache.remove(key);
+    if (hit != null) {
+      _infoCache[key] = hit; // 挪到最新
+      return Future.value(ApiResult.success(data: hit));
+    }
+    final pending = _infoInFlight[key];
+    if (pending != null) return pending;
+    final future = _fetchInfoUncached(type, id)
+        .then((r) {
+          if (r.isSuccess && r.data != null) {
+            _infoCache[key] = r.data!;
+            if (_infoCache.length > _infoCacheCap) {
+              _infoCache.remove(_infoCache.keys.first);
+            }
+          }
+          return r;
+        })
+        .whenComplete(() {
+          // ⛔ 必须是块体：箭头写法会把 remove 返回的这个 Future 自己交回给
+          // whenComplete 去等，永远完成不了
+          _infoInFlight.remove(key);
+        });
+    _infoInFlight[key] = future;
+    return future;
+  }
+
+  Future<ApiResult<String>> _fetchInfoUncached(
+    IwaraUrlType type,
+    String id,
+  ) async {
     LightService? lightService;
     try {
       lightService = Get.find<LightService>();

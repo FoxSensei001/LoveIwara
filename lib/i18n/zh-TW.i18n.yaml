@@ -225,6 +225,10 @@ common:
   imageQualityOriginal: 原畫
   externalVideo: 站外影片
   originalText: 原文
+  translatedTag: "已翻譯"
+  translationText: "譯文"
+  alreadyInTargetLanguage: "已經是目標語言，無需翻譯"
+  translatingShort: "翻譯中"
   showOriginalText: 顯示原始文字
   showProcessedText: 顯示處理後文字
   preview: 預覽

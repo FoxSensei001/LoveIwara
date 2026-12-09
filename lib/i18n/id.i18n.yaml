@@ -219,6 +219,10 @@ common:
   publishedAt: Diterbitkan Pada
   externalVideo: Video Eksternal
   originalText: Teks Asli
+  translatedTag: "Diterjemahkan"
+  translationText: "Terjemahan"
+  alreadyInTargetLanguage: "Sudah dalam bahasa tujuan"
+  translatingShort: "Menerjemahkan"
   showOriginalText: Tampilkan Teks Asli
   showProcessedText: Tampilkan Teks Hasil Olahan
   preview: Pratinjau

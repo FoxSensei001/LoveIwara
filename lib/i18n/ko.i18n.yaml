@@ -219,6 +219,10 @@ common:
   publishedAt: 게시일
   externalVideo: 외부 동영상
   originalText: 원문
+  translatedTag: "번역됨"
+  translationText: "번역문"
+  alreadyInTargetLanguage: "이미 번역할 언어로 되어 있습니다"
+  translatingShort: "번역 중"
   showOriginalText: 원문 표시
   showProcessedText: 처리된 텍스트 표시
   preview: 미리보기

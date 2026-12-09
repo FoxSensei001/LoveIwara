@@ -348,6 +348,10 @@ class _TranslationsCommonDe extends TranslationsCommonEn {
 	@override String get publishedAt => 'Veröffentlicht am';
 	@override String get externalVideo => 'Externes Video';
 	@override String get originalText => 'Originaltext';
+	@override String get translatedTag => 'Übersetzt';
+	@override String get translationText => 'Übersetzung';
+	@override String get alreadyInTargetLanguage => 'Bereits in der Zielsprache';
+	@override String get translatingShort => 'Wird übersetzt';
 	@override String get showOriginalText => 'Originaltext anzeigen';
 	@override String get showProcessedText => 'Verarbeiteten Text anzeigen';
 	@override String get preview => 'Vorschau';
@@ -5608,6 +5612,10 @@ extension on TranslationsDe {
 			'common.publishedAt' => 'Veröffentlicht am',
 			'common.externalVideo' => 'Externes Video',
 			'common.originalText' => 'Originaltext',
+			'common.translatedTag' => 'Übersetzt',
+			'common.translationText' => 'Übersetzung',
+			'common.alreadyInTargetLanguage' => 'Bereits in der Zielsprache',
+			'common.translatingShort' => 'Wird übersetzt',
 			'common.showOriginalText' => 'Originaltext anzeigen',
 			'common.showProcessedText' => 'Verarbeiteten Text anzeigen',
 			'common.preview' => 'Vorschau',
@@ -5913,12 +5921,12 @@ extension on TranslationsDe {
 			'settings.basicSettings' => 'Grundeinstellungen',
 			'settings.personalizedSettings' => 'Personalisierte Einstellungen',
 			'settings.otherSettings' => 'Weitere Einstellungen',
+			_ => null,
+		} ?? switch (path) {
 			'settings.searchConfig' => 'Suchkonfiguration',
 			'settings.thisConfigurationDeterminesWhetherThePreviousConfigurationWillBeUsedWhenPlayingVideosAgain' => 'Diese Konfiguration legt fest, ob beim erneuten Abspielen von Videos die vorherige Konfiguration verwendet wird.',
 			'settings.playControl' => 'Wiedergabesteuerung',
 			'settings.playbackSpeedSettings' => 'Wiedergabe & Geschwindigkeit',
-			_ => null,
-		} ?? switch (path) {
 			'settings.playbackBehaviorSettings' => 'Wiedergabeverhalten',
 			'settings.enhancementSettings' => 'Kino & Verbesserungen',
 			'settings.fastForwardTime' => 'Vorspulzeit',
@@ -6427,12 +6435,12 @@ extension on TranslationsDe {
 			'settings.keybinding.actionGalleryPrevious' => 'Vorheriges Foto',
 			'settings.keybinding.actionGalleryZoomIn' => 'Vergrößern',
 			'settings.keybinding.actionGalleryZoomOut' => 'Verkleinern',
+			_ => null,
+		} ?? switch (path) {
 			'settings.keybinding.actionGalleryResetZoom' => 'Zoom zurücksetzen',
 			'settings.keybinding.actionGalleryPlayPause' => 'Wiedergabe / Pause',
 			'settings.keybinding.actionGallerySeekBackward' => 'Zurückspulen',
 			'settings.keybinding.actionGallerySeekForward' => 'Vorspulen',
-			_ => null,
-		} ?? switch (path) {
 			'settings.keybinding.actionGalleryToggleMute' => 'Stummschaltung umschalten',
 			'settings.keybinding.actionPlayPause' => 'Wiedergabe / Pause',
 			'settings.keybinding.actionSpeedUp' => 'Geschwindigkeit erhöhen',
@@ -6941,12 +6949,12 @@ extension on TranslationsDe {
 			'videoDetail.gestureGuide.quest.replay' => 'Demo erneut abspielen',
 			'videoDetail.gestureGuide.quest.pauseDemo' => 'Demo pausieren',
 			'videoDetail.gestureGuide.quest.resumeDemo' => 'Demo fortsetzen',
+			_ => null,
+		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.looping' => 'Steuerungsdemo',
 			'videoDetail.gestureGuide.quest.still' => 'Stehende Illustration',
 			'videoDetail.gestureGuide.quest.done' => 'Verstanden, weiter',
 			'videoDetail.gestureGuide.quest.leftController' => 'Linke Hand',
-			_ => null,
-		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.rightController' => 'Rechte Hand',
 			'videoDetail.gestureGuide.quest.trigger' => 'Zeigefinger-Auslöser',
 			'videoDetail.gestureGuide.quest.grip' => 'Greiftaste',
@@ -7455,12 +7463,12 @@ extension on TranslationsDe {
 			'download.restoredPaused.banner' => ({required Object num}) => '${num} unvollendete Aufgaben aus der letzten Sitzung wurden pausiert',
 			'download.restoredPaused.resume' => 'Alle fortsetzen',
 			'download.restoredPaused.dismiss' => 'Verwerfen',
+			_ => null,
+		} ?? switch (path) {
 			'download.actions.open' => 'Open',
 			'download.actions.play' => 'Play',
 			'download.actions.openWith' => 'Open with another app',
 			'download.actions.redownload' => 'Download again',
-			_ => null,
-		} ?? switch (path) {
 			'download.actions.relocate' => 'Move files to…',
 			'download.actions.categorize' => 'Categorize…',
 			'download.actions.viewOnline' => 'View online page',
@@ -7969,12 +7977,12 @@ extension on TranslationsDe {
 			'translation.streamingTranslationDataTimeout' => 'Zeitüberschreitung beim Empfang der Streaming-Übersetzungsdaten',
 			'translation.dataReceptionTimeout' => 'Zeitüberschreitung beim Datenempfang',
 			'translation.streamDataParseError' => 'Fehler beim Analysieren der Stream-Daten',
+			_ => null,
+		} ?? switch (path) {
 			'translation.streamingTranslationFailed' => 'Streaming-Übersetzung fehlgeschlagen',
 			'translation.fallbackTranslationFailed' => 'Rückfall auf die normale Übersetzung ist ebenfalls fehlgeschlagen',
 			'translation.translationSettings' => 'Übersetzungseinstellungen',
 			'translation.enableGoogleTranslation' => 'Google-Übersetzung aktivieren',
-			_ => null,
-		} ?? switch (path) {
 			'translation.thinking' => 'Denkt nach...',
 			'translation.thoughtProcess' => 'Denkprozess',
 			'translation.modelCompatibility' => 'Modellkompatibilität',
@@ -8483,12 +8491,12 @@ extension on TranslationsDe {
 			'firstTimeSetup.completion.description' => 'Bitte lesen Sie die zugehörigen Vereinbarungen und stimmen Sie ihnen zu',
 			'firstTimeSetup.completion.agreementTitle' => 'Nutzungsvereinbarung und Community-Regeln',
 			'firstTimeSetup.completion.agreementDesc' => 'Bevor Sie diese App verwenden, lesen Sie bitte sorgfältig unsere Nutzungsvereinbarung und die Community-Regeln und stimmen Sie ihnen zu. Diese Bedingungen helfen, eine gute Umgebung zu erhalten.',
+			_ => null,
+		} ?? switch (path) {
 			'firstTimeSetup.completion.checkboxTitle' => 'Ich habe die Nutzungsvereinbarung und die Community-Regeln gelesen und stimme ihnen zu',
 			'firstTimeSetup.completion.checkboxSubtitle' => 'Wenn Sie nicht zustimmen, können Sie die App nicht verwenden',
 			'firstTimeSetup.common.settingsChangeableTip' => 'Diese Einstellungen können jederzeit in den Einstellungen geändert werden',
 			'firstTimeSetup.common.previousStep' => 'Vorheriger Schritt',
-			_ => null,
-		} ?? switch (path) {
 			'firstTimeSetup.common.nextStep' => 'Nächster Schritt',
 			'firstTimeSetup.common.finishSetup' => 'Einrichtung abschließen',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => 'Bitte stimmen Sie zuerst der Nutzungsvereinbarung und den Community-Regeln zu',
@@ -8997,12 +9005,12 @@ extension on TranslationsDe {
 			'localMedia.webdav.connectTitle' => 'Connect NAS',
 			'localMedia.webdav.editTitle' => 'Sign in to NAS again',
 			'localMedia.webdav.hint' => 'Turn on the WebDAV service in your NAS settings, then enter its address and account.',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.address' => 'Address',
 			'localMedia.webdav.addressHint' => 'e.g. 192.168.1.10:5005',
 			'localMedia.webdav.username' => 'Username',
 			'localMedia.webdav.password' => 'Password',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.displayName' => 'Name (optional)',
 			'localMedia.webdav.connect' => 'Connect',
 			'localMedia.webdav.invalidAddress' => 'Invalid address',

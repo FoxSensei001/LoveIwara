@@ -219,6 +219,10 @@ common:
   publishedAt: Đăng lúc
   externalVideo: Video ngoài
   originalText: Văn bản gốc
+  translatedTag: "Đã dịch"
+  translationText: "Bản dịch"
+  alreadyInTargetLanguage: "Đã ở ngôn ngữ đích"
+  translatingShort: "Đang dịch"
   showOriginalText: Hiện văn bản gốc
   showProcessedText: Hiện văn bản đã xử lý
   preview: Xem trước

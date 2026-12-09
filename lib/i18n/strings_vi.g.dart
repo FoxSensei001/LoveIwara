@@ -348,6 +348,10 @@ class _TranslationsCommonVi extends TranslationsCommonEn {
 	@override String get publishedAt => 'Đăng lúc';
 	@override String get externalVideo => 'Video ngoài';
 	@override String get originalText => 'Văn bản gốc';
+	@override String get translatedTag => 'Đã dịch';
+	@override String get translationText => 'Bản dịch';
+	@override String get alreadyInTargetLanguage => 'Đã ở ngôn ngữ đích';
+	@override String get translatingShort => 'Đang dịch';
 	@override String get showOriginalText => 'Hiện văn bản gốc';
 	@override String get showProcessedText => 'Hiện văn bản đã xử lý';
 	@override String get preview => 'Xem trước';
@@ -5608,6 +5612,10 @@ extension on TranslationsVi {
 			'common.publishedAt' => 'Đăng lúc',
 			'common.externalVideo' => 'Video ngoài',
 			'common.originalText' => 'Văn bản gốc',
+			'common.translatedTag' => 'Đã dịch',
+			'common.translationText' => 'Bản dịch',
+			'common.alreadyInTargetLanguage' => 'Đã ở ngôn ngữ đích',
+			'common.translatingShort' => 'Đang dịch',
 			'common.showOriginalText' => 'Hiện văn bản gốc',
 			'common.showProcessedText' => 'Hiện văn bản đã xử lý',
 			'common.preview' => 'Xem trước',
@@ -5913,12 +5921,12 @@ extension on TranslationsVi {
 			'settings.basicSettings' => 'Cài đặt cơ bản',
 			'settings.personalizedSettings' => 'Cài đặt cá nhân hóa',
 			'settings.otherSettings' => 'Cài đặt khác',
+			_ => null,
+		} ?? switch (path) {
 			'settings.searchConfig' => 'Cấu hình tìm kiếm',
 			'settings.thisConfigurationDeterminesWhetherThePreviousConfigurationWillBeUsedWhenPlayingVideosAgain' => 'Cấu hình này quyết định cấu hình trước đó có được dùng lại khi phát video lần nữa hay không.',
 			'settings.playControl' => 'Điều khiển phát',
 			'settings.playbackSpeedSettings' => 'Phát và tốc độ',
-			_ => null,
-		} ?? switch (path) {
 			'settings.playbackBehaviorSettings' => 'Hành vi phát',
 			'settings.enhancementSettings' => 'Rạp hát và nâng cao',
 			'settings.fastForwardTime' => 'Thời gian tua tới',
@@ -6427,12 +6435,12 @@ extension on TranslationsVi {
 			'settings.keybinding.actionGalleryPrevious' => 'Ảnh trước',
 			'settings.keybinding.actionGalleryZoomIn' => 'Phóng to',
 			'settings.keybinding.actionGalleryZoomOut' => 'Thu nhỏ',
+			_ => null,
+		} ?? switch (path) {
 			'settings.keybinding.actionGalleryResetZoom' => 'Đặt lại thu phóng',
 			'settings.keybinding.actionGalleryPlayPause' => 'Phát / Tạm dừng',
 			'settings.keybinding.actionGallerySeekBackward' => 'Tua lại',
 			'settings.keybinding.actionGallerySeekForward' => 'Tua tới',
-			_ => null,
-		} ?? switch (path) {
 			'settings.keybinding.actionGalleryToggleMute' => 'Bật/tắt tiếng',
 			'settings.keybinding.actionPlayPause' => 'Phát / Tạm dừng',
 			'settings.keybinding.actionSpeedUp' => 'Tăng tốc độ',
@@ -6941,12 +6949,12 @@ extension on TranslationsVi {
 			'videoDetail.gestureGuide.quest.replay' => 'Phát lại demo',
 			'videoDetail.gestureGuide.quest.pauseDemo' => 'Tạm dừng demo',
 			'videoDetail.gestureGuide.quest.resumeDemo' => 'Tiếp tục demo',
+			_ => null,
+		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.looping' => 'Bản demo điều khiển',
 			'videoDetail.gestureGuide.quest.still' => 'Ảnh minh họa tĩnh',
 			'videoDetail.gestureGuide.quest.done' => 'Đã hiểu, tiếp tục',
 			'videoDetail.gestureGuide.quest.leftController' => 'Tay trái',
-			_ => null,
-		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.rightController' => 'Tay phải',
 			'videoDetail.gestureGuide.quest.trigger' => 'Cò ngón trỏ',
 			'videoDetail.gestureGuide.quest.grip' => 'Nút cầm',
@@ -7455,12 +7463,12 @@ extension on TranslationsVi {
 			'download.restoredPaused.banner' => ({required Object num}) => '${num} tác vụ chưa hoàn thành từ phiên trước đã được tạm dừng',
 			'download.restoredPaused.resume' => 'Tiếp tục tất cả',
 			'download.restoredPaused.dismiss' => 'Bỏ qua',
+			_ => null,
+		} ?? switch (path) {
 			'download.actions.open' => 'Open',
 			'download.actions.play' => 'Play',
 			'download.actions.openWith' => 'Open with another app',
 			'download.actions.redownload' => 'Download again',
-			_ => null,
-		} ?? switch (path) {
 			'download.actions.relocate' => 'Move files to…',
 			'download.actions.categorize' => 'Categorize…',
 			'download.actions.viewOnline' => 'View online page',
@@ -7969,12 +7977,12 @@ extension on TranslationsVi {
 			'translation.streamingTranslationDataTimeout' => 'Hết thời gian nhận dữ liệu dịch theo luồng',
 			'translation.dataReceptionTimeout' => 'Hết thời gian nhận dữ liệu',
 			'translation.streamDataParseError' => 'Lỗi phân tích dữ liệu luồng',
+			_ => null,
+		} ?? switch (path) {
 			'translation.streamingTranslationFailed' => 'Dịch theo luồng thất bại',
 			'translation.fallbackTranslationFailed' => 'Dịch dự phòng thông thường cũng thất bại',
 			'translation.translationSettings' => 'Cài đặt dịch',
 			'translation.enableGoogleTranslation' => 'Bật dịch Google',
-			_ => null,
-		} ?? switch (path) {
 			'translation.thinking' => 'Đang suy nghĩ...',
 			'translation.thoughtProcess' => 'Quá trình suy nghĩ',
 			'translation.modelCompatibility' => 'Tương thích mô hình',
@@ -8483,12 +8491,12 @@ extension on TranslationsVi {
 			'firstTimeSetup.completion.description' => 'Vui lòng đọc và đồng ý với các thỏa thuận liên quan',
 			'firstTimeSetup.completion.agreementTitle' => 'Thỏa thuận người dùng và quy tắc cộng đồng',
 			'firstTimeSetup.completion.agreementDesc' => 'Trước khi dùng ứng dụng này, vui lòng đọc kỹ và đồng ý với thỏa thuận người dùng và quy tắc cộng đồng. Các điều khoản này giúp duy trì môi trường tốt.',
+			_ => null,
+		} ?? switch (path) {
 			'firstTimeSetup.completion.checkboxTitle' => 'Tôi đã đọc và đồng ý với thỏa thuận người dùng và quy tắc cộng đồng',
 			'firstTimeSetup.completion.checkboxSubtitle' => 'Không đồng ý thì không thể dùng ứng dụng',
 			'firstTimeSetup.common.settingsChangeableTip' => 'Các cài đặt này có thể thay đổi bất cứ lúc nào trong Cài đặt',
 			'firstTimeSetup.common.previousStep' => 'Bước trước',
-			_ => null,
-		} ?? switch (path) {
 			'firstTimeSetup.common.nextStep' => 'Bước tiếp theo',
 			'firstTimeSetup.common.finishSetup' => 'Hoàn tất thiết lập',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => 'Vui lòng đồng ý với thỏa thuận người dùng và quy tắc cộng đồng trước',
@@ -8997,12 +9005,12 @@ extension on TranslationsVi {
 			'localMedia.webdav.connectTitle' => 'Connect NAS',
 			'localMedia.webdav.editTitle' => 'Sign in to NAS again',
 			'localMedia.webdav.hint' => 'Turn on the WebDAV service in your NAS settings, then enter its address and account.',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.address' => 'Address',
 			'localMedia.webdav.addressHint' => 'e.g. 192.168.1.10:5005',
 			'localMedia.webdav.username' => 'Username',
 			'localMedia.webdav.password' => 'Password',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.displayName' => 'Name (optional)',
 			'localMedia.webdav.connect' => 'Connect',
 			'localMedia.webdav.invalidAddress' => 'Invalid address',

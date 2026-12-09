@@ -348,6 +348,10 @@ class _TranslationsCommonId extends TranslationsCommonEn {
 	@override String get publishedAt => 'Diterbitkan Pada';
 	@override String get externalVideo => 'Video Eksternal';
 	@override String get originalText => 'Teks Asli';
+	@override String get translatedTag => 'Diterjemahkan';
+	@override String get translationText => 'Terjemahan';
+	@override String get alreadyInTargetLanguage => 'Sudah dalam bahasa tujuan';
+	@override String get translatingShort => 'Menerjemahkan';
 	@override String get showOriginalText => 'Tampilkan Teks Asli';
 	@override String get showProcessedText => 'Tampilkan Teks Hasil Olahan';
 	@override String get preview => 'Pratinjau';
@@ -5608,6 +5612,10 @@ extension on TranslationsId {
 			'common.publishedAt' => 'Diterbitkan Pada',
 			'common.externalVideo' => 'Video Eksternal',
 			'common.originalText' => 'Teks Asli',
+			'common.translatedTag' => 'Diterjemahkan',
+			'common.translationText' => 'Terjemahan',
+			'common.alreadyInTargetLanguage' => 'Sudah dalam bahasa tujuan',
+			'common.translatingShort' => 'Menerjemahkan',
 			'common.showOriginalText' => 'Tampilkan Teks Asli',
 			'common.showProcessedText' => 'Tampilkan Teks Hasil Olahan',
 			'common.preview' => 'Pratinjau',
@@ -5913,12 +5921,12 @@ extension on TranslationsId {
 			'settings.basicSettings' => 'Pengaturan Dasar',
 			'settings.personalizedSettings' => 'Pengaturan yang Dipersonalisasi',
 			'settings.otherSettings' => 'Pengaturan Lain',
+			_ => null,
+		} ?? switch (path) {
 			'settings.searchConfig' => 'Konfigurasi Pencarian',
 			'settings.thisConfigurationDeterminesWhetherThePreviousConfigurationWillBeUsedWhenPlayingVideosAgain' => 'Konfigurasi ini menentukan apakah konfigurasi sebelumnya akan digunakan saat memutar video lagi.',
 			'settings.playControl' => 'Kontrol Pemutaran',
 			'settings.playbackSpeedSettings' => 'Pemutaran & Kecepatan',
-			_ => null,
-		} ?? switch (path) {
 			'settings.playbackBehaviorSettings' => 'Perilaku Pemutaran',
 			'settings.enhancementSettings' => 'Teater & Peningkatan',
 			'settings.fastForwardTime' => 'Waktu Maju Cepat',
@@ -6427,12 +6435,12 @@ extension on TranslationsId {
 			'settings.keybinding.actionGalleryPrevious' => 'Foto Sebelumnya',
 			'settings.keybinding.actionGalleryZoomIn' => 'Perbesar',
 			'settings.keybinding.actionGalleryZoomOut' => 'Perkecil',
+			_ => null,
+		} ?? switch (path) {
 			'settings.keybinding.actionGalleryResetZoom' => 'Atur Ulang Zoom',
 			'settings.keybinding.actionGalleryPlayPause' => 'Putar / Jeda',
 			'settings.keybinding.actionGallerySeekBackward' => 'Mundur',
 			'settings.keybinding.actionGallerySeekForward' => 'Maju Cepat',
-			_ => null,
-		} ?? switch (path) {
 			'settings.keybinding.actionGalleryToggleMute' => 'Alihkan Bisu',
 			'settings.keybinding.actionPlayPause' => 'Putar / Jeda',
 			'settings.keybinding.actionSpeedUp' => 'Tingkatkan Kecepatan',
@@ -6941,12 +6949,12 @@ extension on TranslationsId {
 			'videoDetail.gestureGuide.quest.replay' => 'Putar ulang demo',
 			'videoDetail.gestureGuide.quest.pauseDemo' => 'Jeda demo',
 			'videoDetail.gestureGuide.quest.resumeDemo' => 'Lanjutkan demo',
+			_ => null,
+		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.looping' => 'Demo kontrol',
 			'videoDetail.gestureGuide.quest.still' => 'Ilustrasi diam',
 			'videoDetail.gestureGuide.quest.done' => 'Mengerti, lanjutkan',
 			'videoDetail.gestureGuide.quest.leftController' => 'Tangan kiri',
-			_ => null,
-		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.rightController' => 'Tangan kanan',
 			'videoDetail.gestureGuide.quest.trigger' => 'Pemicu telunjuk',
 			'videoDetail.gestureGuide.quest.grip' => 'Tombol pegangan',
@@ -7455,12 +7463,12 @@ extension on TranslationsId {
 			'download.restoredPaused.banner' => ({required Object num}) => '${num} tugas yang belum selesai dari sesi terakhir telah dijeda',
 			'download.restoredPaused.resume' => 'Lanjutkan semua',
 			'download.restoredPaused.dismiss' => 'Tutup',
+			_ => null,
+		} ?? switch (path) {
 			'download.actions.open' => 'Open',
 			'download.actions.play' => 'Play',
 			'download.actions.openWith' => 'Open with another app',
 			'download.actions.redownload' => 'Download again',
-			_ => null,
-		} ?? switch (path) {
 			'download.actions.relocate' => 'Move files to…',
 			'download.actions.categorize' => 'Categorize…',
 			'download.actions.viewOnline' => 'View online page',
@@ -7969,12 +7977,12 @@ extension on TranslationsId {
 			'translation.streamingTranslationDataTimeout' => 'Waktu habis penerimaan data terjemahan streaming',
 			'translation.dataReceptionTimeout' => 'Waktu habis penerimaan data',
 			'translation.streamDataParseError' => 'Kesalahan saat mengurai data aliran',
+			_ => null,
+		} ?? switch (path) {
 			'translation.streamingTranslationFailed' => 'Terjemahan streaming gagal',
 			'translation.fallbackTranslationFailed' => 'Terjemahan cadangan ke terjemahan normal juga gagal',
 			'translation.translationSettings' => 'Pengaturan Terjemahan',
 			'translation.enableGoogleTranslation' => 'Aktifkan Terjemahan Google',
-			_ => null,
-		} ?? switch (path) {
 			'translation.thinking' => 'Berpikir...',
 			'translation.thoughtProcess' => 'Proses Pemikiran',
 			'translation.modelCompatibility' => 'Kompatibilitas Model',
@@ -8483,12 +8491,12 @@ extension on TranslationsId {
 			'firstTimeSetup.completion.description' => 'Silakan baca dan setujui perjanjian terkait',
 			'firstTimeSetup.completion.agreementTitle' => 'Perjanjian Pengguna dan Aturan Komunitas',
 			'firstTimeSetup.completion.agreementDesc' => 'Sebelum menggunakan aplikasi ini, harap baca dan setujui perjanjian pengguna serta aturan komunitas kami dengan saksama. Ketentuan ini membantu menjaga lingkungan yang baik.',
+			_ => null,
+		} ?? switch (path) {
 			'firstTimeSetup.completion.checkboxTitle' => 'Saya telah membaca dan menyetujui perjanjian pengguna dan aturan komunitas',
 			'firstTimeSetup.completion.checkboxSubtitle' => 'Anda tidak dapat menggunakan aplikasi jika tidak setuju',
 			'firstTimeSetup.common.settingsChangeableTip' => 'Pengaturan ini dapat diubah kapan saja di Pengaturan',
 			'firstTimeSetup.common.previousStep' => 'Langkah sebelumnya',
-			_ => null,
-		} ?? switch (path) {
 			'firstTimeSetup.common.nextStep' => 'Langkah berikutnya',
 			'firstTimeSetup.common.finishSetup' => 'Selesaikan penyiapan',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => 'Silakan setujui perjanjian pengguna dan aturan komunitas terlebih dahulu',
@@ -8997,12 +9005,12 @@ extension on TranslationsId {
 			'localMedia.webdav.connectTitle' => 'Connect NAS',
 			'localMedia.webdav.editTitle' => 'Sign in to NAS again',
 			'localMedia.webdav.hint' => 'Turn on the WebDAV service in your NAS settings, then enter its address and account.',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.address' => 'Address',
 			'localMedia.webdav.addressHint' => 'e.g. 192.168.1.10:5005',
 			'localMedia.webdav.username' => 'Username',
 			'localMedia.webdav.password' => 'Password',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.displayName' => 'Name (optional)',
 			'localMedia.webdav.connect' => 'Connect',
 			'localMedia.webdav.invalidAddress' => 'Invalid address',
