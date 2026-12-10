@@ -953,117 +953,132 @@ class MyVideoDetailPageState extends State<MyVideoDetailPage>
       controller.videoPlayerReady.value;
       // 预热后封面撤不撤还取决于用户按没按过播放（见 shouldShowInitialPlaybackCover）。
       controller.hasRequestedInitialPlayback.value;
-      return ExtendedNestedScrollView(
-        key: controller.nestedScrollViewKey,
-        controller: controller.scrollController,
-        physics: const NeverScrollableScrollPhysics(
-          parent: ClampingScrollPhysics(),
-        ),
-        onlyOneScrollInBody: true,
-        pinnedHeaderSliverHeightBuilder: () {
-          // 核心逻辑：
-          // - 暂停态：固定头部收缩到工具栏高度，上滑 tabs 可将播放器收起并浮现顶部工具栏。
-          // - 播放态（普通/宽比例视频）：返回完整视频高度，头部完全钉住、不可收缩，
-          //   保证开始播放即放到最大高度。
-          // - 播放态 + 竖屏比例视频：改为返回 minVideoHeight 作为“钉住下限”，从而允许
-          //   上滑 tabs 将播放器从最大高度收缩到最小高度，为 tabs 让出更多空间；由于
-          //   下限恰为 minVideoHeight，scrollRatio 全程为 0，收缩过程不会出现顶部工具栏
-          //   （仍算作播放态）。此收缩仅在“真正播放中”生效——排除初始播放封面态
-          //   （关闭自动播放时 videoPlaying 默认仍为 true，此处需显式排除封面），避免尚未
-          //   开始播放的封面被上滑收缩。
-          if (controller.videoPlaying.value ||
-              controller.shouldShowInitialPlaybackCover) {
-            if (controller.videoPlaying.value &&
-                !controller.shouldShowInitialPlaybackCover &&
-                controller.isVerticalVideo) {
-              return controller.getMinimumVideoHeight(
-                screenSize.width,
-                screenSize.height,
-              );
-            }
-            return controller.getCurrentVideoHeight(
-              screenSize.width,
-              screenSize.height,
-              paddingTop,
-            );
-          } else {
-            return kToolbarHeight + paddingTop;
-          }
-        },
-        headerSliverBuilder: (context, innerBoxIsScrolled) {
-          return [
-            Obx(
-              () => SliverAppBar(
-                elevation: 0,
-                scrolledUnderElevation: 0,
-                primary: false,
-                automaticallyImplyLeading: false,
-                pinned: true,
-                // AppBar 总会自带一份声明，这里给它对的那份：身后是黑色播放器。
-                // 原先手写的版本缺 iOS 认的 statusBarBrightness，iOS 上整条不生效。
-                // 状态栏那一条真正起作用的是更深的 [_buildTopToolbarOverlay]。
-                systemOverlayStyle: SystemBarStyles.forBackground(
-                  Brightness.dark,
-                ),
-                // 动态 pinned
-                expandedHeight: controller.getCurrentVideoHeight(
+      // ⛔ 外层这只滚动视图**不许画越界效果**（安卓 12+ 的拉伸）。
+      //
+      // 下方列表滚到顶/底后，剩下的拖动会交给外层位置（NestedScrollView 协调器
+      // 的 applyFullDragUpdate → didOverscrollBy）。外层是 Clamping 物理，照样会发出越界
+      // 通知，而外层的拉伸指示器包着**整个视口**——于是播放器跟着列表一起被拉伸变形
+      // （用户报了很久的老 bug）。所以外层关掉，body 里用原来的配置还原，
+      // 列表自己的拉伸照旧。
+      final scrollBehavior = ScrollConfiguration.of(context);
+      return ScrollConfiguration(
+        behavior: scrollBehavior.copyWith(overscroll: false),
+        child: ExtendedNestedScrollView(
+          key: controller.nestedScrollViewKey,
+          controller: controller.scrollController,
+          physics: const NeverScrollableScrollPhysics(
+            parent: ClampingScrollPhysics(),
+          ),
+          onlyOneScrollInBody: true,
+          pinnedHeaderSliverHeightBuilder: () {
+            // 核心逻辑：
+            // - 暂停态：固定头部收缩到工具栏高度，上滑 tabs 可将播放器收起并浮现顶部工具栏。
+            // - 播放态（普通/宽比例视频）：返回完整视频高度，头部完全钉住、不可收缩，
+            //   保证开始播放即放到最大高度。
+            // - 播放态 + 竖屏比例视频：改为返回 minVideoHeight 作为“钉住下限”，从而允许
+            //   上滑 tabs 将播放器从最大高度收缩到最小高度，为 tabs 让出更多空间；由于
+            //   下限恰为 minVideoHeight，scrollRatio 全程为 0，收缩过程不会出现顶部工具栏
+            //   （仍算作播放态）。此收缩仅在“真正播放中”生效——排除初始播放封面态
+            //   （关闭自动播放时 videoPlaying 默认仍为 true，此处需显式排除封面），避免尚未
+            //   开始播放的封面被上滑收缩。
+            if (controller.videoPlaying.value ||
+                controller.shouldShowInitialPlaybackCover) {
+              if (controller.videoPlaying.value &&
+                  !controller.shouldShowInitialPlaybackCover &&
+                  controller.isVerticalVideo) {
+                return controller.getMinimumVideoHeight(
                   screenSize.width,
                   screenSize.height,
-                  paddingTop,
-                ),
-                flexibleSpace: Stack(
-                  children: [
-                    // 视频播放器
-                    Obx(() {
-                      final videoHeight = controller.getCurrentVideoHeight(
-                        screenSize.width,
-                        screenSize.height,
-                        paddingTop,
-                      );
+                );
+              }
+              return controller.getCurrentVideoHeight(
+                screenSize.width,
+                screenSize.height,
+                paddingTop,
+              );
+            } else {
+              return kToolbarHeight + paddingTop;
+            }
+          },
+          headerSliverBuilder: (context, innerBoxIsScrolled) {
+            return [
+              Obx(
+                () => SliverAppBar(
+                  elevation: 0,
+                  scrolledUnderElevation: 0,
+                  primary: false,
+                  automaticallyImplyLeading: false,
+                  pinned: true,
+                  // AppBar 总会自带一份声明，这里给它对的那份：身后是黑色播放器。
+                  // 原先手写的版本缺 iOS 认的 statusBarBrightness，iOS 上整条不生效。
+                  // 状态栏那一条真正起作用的是更深的 [_buildTopToolbarOverlay]。
+                  systemOverlayStyle: SystemBarStyles.forBackground(
+                    Brightness.dark,
+                  ),
+                  // 动态 pinned
+                  expandedHeight: controller.getCurrentVideoHeight(
+                    screenSize.width,
+                    screenSize.height,
+                    paddingTop,
+                  ),
+                  flexibleSpace: Stack(
+                    children: [
+                      // 视频播放器
+                      Obx(() {
+                        final videoHeight = controller.getCurrentVideoHeight(
+                          screenSize.width,
+                          screenSize.height,
+                          paddingTop,
+                        );
 
-                      // 站外、站内视频都显示播放器
-                      if (controller.videoInfo.value?.isExternalVideo == true ||
-                          controller.videoPlayerReady.value ||
-                          controller.shouldShowInitialPlaybackCover) {
-                        return SizedBox(
-                          width: screenSize.width,
-                          height: videoHeight,
-                          child: _buildVideoArea(
-                            player: _buildVideoPlayerContent(
-                              innerPlaylistContext,
+                        // 站外、站内视频都显示播放器
+                        if (controller.videoInfo.value?.isExternalVideo ==
+                                true ||
+                            controller.videoPlayerReady.value ||
+                            controller.shouldShowInitialPlaybackCover) {
+                          return SizedBox(
+                            width: screenSize.width,
+                            height: videoHeight,
+                            child: _buildVideoArea(
+                              player: _buildVideoPlayerContent(
+                                innerPlaylistContext,
+                              ),
                             ),
-                          ),
-                        );
-                      }
-                      // 否则显示骨架屏（全屏时同样让位给全屏叠加层，
-                      // 理由见 _buildWideScreenLayout 里同款守卫的说明）
-                      else if (controller.isFullscreen.value) {
-                        return SizedBox(
-                          width: screenSize.width,
-                          height: videoHeight,
-                        );
-                      } else {
-                        return SizedBox(
-                          width: screenSize.width,
-                          height: videoHeight,
-                          child: _buildVideoArea(
-                            player: _buildPlayerScreen(
-                              isFullScreen: false,
-                              innerPlaylistContext: innerPlaylistContext,
+                          );
+                        }
+                        // 否则显示骨架屏（全屏时同样让位给全屏叠加层，
+                        // 理由见 _buildWideScreenLayout 里同款守卫的说明）
+                        else if (controller.isFullscreen.value) {
+                          return SizedBox(
+                            width: screenSize.width,
+                            height: videoHeight,
+                          );
+                        } else {
+                          return SizedBox(
+                            width: screenSize.width,
+                            height: videoHeight,
+                            child: _buildVideoArea(
+                              player: _buildPlayerScreen(
+                                isFullScreen: false,
+                                innerPlaylistContext: innerPlaylistContext,
+                              ),
                             ),
-                          ),
-                        );
-                      }
-                    }),
-                    // 顶部工具栏（根据滚动状态显示）
-                    Obx(() => _buildTopToolbarOverlay(context, t)),
-                  ],
+                          );
+                        }
+                      }),
+                      // 顶部工具栏（根据滚动状态显示）
+                      Obx(() => _buildTopToolbarOverlay(context, t)),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ];
-        },
-        body: _buildTabSection(context, 0, t),
+            ];
+          },
+          body: ScrollConfiguration(
+            behavior: scrollBehavior,
+            child: _buildTabSection(context, 0, t),
+          ),
+        ),
       );
     });
   }

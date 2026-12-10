@@ -79,6 +79,8 @@ class _TagsPluginPromo extends StatelessWidget {
       context: context,
       builder: (context) {
         final cs = Theme.of(context).colorScheme;
+        // 插件名片 → 一句话 → 2×2 功能格 → 按钮。以前是一整段说明文字，
+        // 要读完才知道插件能干什么；现在功能一眼扫完，标签那格排第一并高亮。
         return GlassBottomSheet(
           title: t.title,
           child: Column(
@@ -86,36 +88,56 @@ class _TagsPluginPromo extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(
-                    width: 40,
-                    height: 40,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: cs.primary.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Icon(
-                      Icons.extension_rounded,
-                      color: cs.primary,
-                      size: 22,
-                    ),
-                  ),
+                  // 插件自己的图标（与商店里那枚同一张），认得出来比通用拼图块强。
+                  const _PluginIcon(size: 48),
                   const SizedBox(width: 14),
                   Expanded(
-                    child: Text(
-                      t.body,
-                      style: TextStyle(
-                        fontSize: 14,
-                        height: 1.5,
-                        color: cs.onSurface,
-                      ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          'Iwara Enhanced',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                            color: cs.onSurface,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          t.tagline,
+                          style: TextStyle(
+                            fontSize: 12.5,
+                            height: 1.35,
+                            color: cs.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: 16),
+              Text(
+                t.intro,
+                style: TextStyle(
+                  fontSize: 14,
+                  height: 1.55,
+                  color: cs.onSurface,
+                ),
+              ),
+              const SizedBox(height: 14),
+              _PromoFeatureGrid(
+                items: [
+                  (Icons.translate_rounded, t.fTags, true),
+                  (Icons.format_list_numbered_rounded, t.fPublish, false),
+                  (Icons.edit_note_rounded, t.fDrafts, false),
+                  (Icons.grid_view_rounded, t.fWall, false),
+                ],
+              ),
+              const SizedBox(height: 20),
               FilledButton.icon(
                 style: FilledButton.styleFrom(
                   minimumSize: const Size.fromHeight(48),
@@ -150,12 +172,10 @@ class _TagsPluginPromo extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 6),
         child: Row(
           children: [
-            Icon(Icons.extension_outlined, size: 15, color: cs.primary),
-            const SizedBox(width: 6),
             Flexible(
               child: Text(
                 slang.t.tagsPromo.line,
-                maxLines: 1,
+                maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   fontSize: 12.5,
@@ -167,6 +187,97 @@ class _TagsPluginPromo extends StatelessWidget {
             Icon(Icons.chevron_right_rounded, size: 16, color: cs.primary),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// 插件功能 2×2 格。`(图标, 文案, 是否高亮)`；高亮那格用主色底，
+/// 指明和「打标签」直接相关的就是它。
+class _PromoFeatureGrid extends StatelessWidget {
+  final List<(IconData, String, bool)> items;
+
+  const _PromoFeatureGrid({required this.items});
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    Widget tile((IconData, String, bool) item) {
+      final (icon, label, highlight) = item;
+      final fg = highlight ? cs.primary : cs.onSurface;
+      return Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+        decoration: BoxDecoration(
+          color: highlight
+              ? cs.primary.withValues(alpha: 0.12)
+              : cs.onSurface.withValues(alpha: 0.05),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Row(
+          children: [
+            Icon(
+              icon,
+              size: 18,
+              color: highlight ? cs.primary : cs.onSurfaceVariant,
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                label,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 13,
+                  height: 1.3,
+                  fontWeight: highlight ? FontWeight.w600 : FontWeight.w500,
+                  color: fg,
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    final rows = <Widget>[];
+    for (var i = 0; i < items.length; i += 2) {
+      if (i > 0) rows.add(const SizedBox(height: 8));
+      rows.add(
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(child: tile(items[i])),
+              const SizedBox(width: 8),
+              Expanded(
+                child: i + 1 < items.length
+                    ? tile(items[i + 1])
+                    : const SizedBox.shrink(),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+    return Column(mainAxisSize: MainAxisSize.min, children: rows);
+  }
+}
+
+/// Iwara Enhanced 的图标。图片自带圆角底板，这里只按尺寸裁一下圆角。
+class _PluginIcon extends StatelessWidget {
+  const _PluginIcon({required this.size});
+
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(size * 0.22),
+      child: Image.asset(
+        'assets/images/iwara_enhanced_icon.png',
+        width: size,
+        height: size,
+        filterQuality: FilterQuality.medium,
       ),
     );
   }
