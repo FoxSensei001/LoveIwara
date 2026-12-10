@@ -16,10 +16,14 @@ const double kAmbientCanvasPadding = kAmbientBlurSigma * 3;
 /// 再小颜色会糊成一团，再大放大后会看出细节、显得脏。
 const double kAmbientFrameHeight = 45;
 
-/// 画面叠到底色上时的不透明度。光只做氛围，不能比画面本身更抢眼。
+/// 光的亮度：画面叠到底色上时的不透明度。光只做氛围，不能比画面本身更抢眼。
+///
+/// 画布里存的是满亮度的画面，显示时才乘这个数——先压暗再存，暗部能用的色阶
+/// 只剩四成，更容易分层。底色是黑的，整张乘和只乘画面是一回事。
 const double kAmbientGlowOpacity = 0.4;
 
 /// 底色。播放器背景就是黑的，底色同为黑色，光才能自然地融进黑边。
+/// （[kAmbientGlowOpacity] 在显示时整张相乘，这里换成别的颜色要一起改。）
 const int kAmbientFillColor = 0xFF000000;
 
 /// 小画布先拉伸到视频画面所在的矩形，再以中心放大的倍数：放大后光才能漫进

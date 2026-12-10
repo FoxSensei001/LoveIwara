@@ -257,6 +257,7 @@ class _AmbientGlowLayerState extends State<AmbientGlowLayer> {
         painter: AmbientGlowPainter(
           effect: _effect,
           videoAspectRatio: widget.videoAspectRatio,
+          devicePixelRatio: MediaQuery.devicePixelRatioOf(context),
         ),
         size: Size.infinite,
       ),
