@@ -30,13 +30,13 @@ void main() {
     test('ASCII 冒号 1:01 -> iwaraseek://61', () {
       final result = formatter.formatTimestamps('彩蛋在 1:01 哦');
       expect(result, contains('iwaraseek://61'));
-      expect(result, contains('⏱ [1:01]'));
+      expect(result, contains('[1:01]'));
     });
 
     test('中文冒号 1：01 -> iwaraseek://61', () {
       final result = formatter.formatTimestamps('彩蛋在 1：01 哦');
       expect(result, contains('iwaraseek://61'));
-      expect(result, contains('⏱ [1：01]'));
+      expect(result, contains('[1：01]'));
     });
 
     test('时:分:秒 1:23:45 -> iwaraseek://5025', () {

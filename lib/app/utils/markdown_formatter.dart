@@ -94,12 +94,10 @@ class MarkdownFormatter {
       }
     }
     final infos = await Future.wait(jobs.map((j) => fetchInfo(type, j.$2)));
-    final emoji = UrlUtils.getIwaraTypeEmoji(type);
 
     for (var i = 0; i < jobs.length; i++) {
       final (originalUrl, _, idForFallback) = jobs[i];
       final info = infos[i];
-      // 将 emoji 放在 Markdown 链接语法外面
       final linkText = info.isSuccess
           ? info.data?.replaceAll(RegExp(r'[\[\]\(\)]'), '') ?? ''
           : '${type.name.capitalize} $idForFallback'.replaceAll(
@@ -107,7 +105,8 @@ class MarkdownFormatter {
               '',
             );
 
-      final replacement = '$emoji [$linkText]($originalUrl)';
+      // 类型图标由渲染端按地址画（见 markdown_link_chip.dart），这里只换标题
+      final replacement = '[$linkText]($originalUrl)';
       updatedData = updatedData.replaceAll(originalUrl, replacement);
     }
 
@@ -355,28 +354,8 @@ class MarkdownFormatter {
         segments.add(processPlainLinks(text.substring(lastEnd, match.start)));
       }
 
-      String matchText = text.substring(match.start, match.end);
-      final label = match.group(1) ?? '';
-      final url = match.group(2) ?? '';
-
-      // 检查是否为图片
-      bool isImage = false;
-      // 1. 检查标签内部是否像图片 (针对误匹配的嵌套结构)
-      if (label.trimLeft().startsWith('![')) {
-        isImage = true;
-      }
-      // 2. 检查前一个字符是否为 ! (针对标准图片语法 ![alt](src))
-      if (match.start > 0 && text[match.start - 1] == '!') {
-        isImage = true;
-      }
-
-      // 如果不是图片，且前面没有 Emoji，则添加链接图标前缀
-      if (!isImage && !_hasEmojiPrefix(text, match.start)) {
-        final prefix = _getLinkPrefix(url);
-        matchText = '$prefix$matchText';
-      }
-
-      segments.add(matchText);
+      // 已经是 markdown 链接的原样留着：图标由渲染端按地址画成胶囊
+      segments.add(text.substring(match.start, match.end));
       lastEnd = match.end;
     }
 
@@ -388,79 +367,13 @@ class MarkdownFormatter {
     return segments.join('');
   }
 
-  /// 检查指定位置前面是否已经有了 Emoji 或图标
-  bool _hasEmojiPrefix(String text, int index) {
-    if (index <= 0) return false;
-
-    // 截取链接前面的文本
-    String preText = text.substring(0, index).trimRight();
-
-    // 检查是否以已知 Emoji 结尾
-    final emojis = ['🎬', '📌', '🖼️', '👤', '🎵', '💬', '📜', '📊', '❓', '🔗'];
-    for (final emoji in emojis) {
-      if (preText.endsWith(emoji)) {
-        return true;
-      }
-    }
-
-    // 检查是否以 Favicon 图片结尾 (![emo:text-i](...))
-    if (preText.endsWith(')')) {
-      final lastImgStart = preText.lastIndexOf('![');
-      if (lastImgStart != -1) {
-        final potentialImg = preText.substring(lastImgStart);
-        if (potentialImg.contains('emo:') || potentialImg.contains('icon:')) {
-          return true;
-        }
-      }
-    }
-
-    return false;
-  }
-
   /// 处理纯文本中的链接
   String processPlainLinks(String text) {
     return text.replaceAllMapped(_plainLinkPattern, (match) {
       final url = match.group(0)!;
-      // 既然是纯文本链接，前面肯定没有方括号包裹，直接替换即可
-      // 但为了保险起见，这里不需要检查 _hasEmojiPrefix，因为正则排除已经在链接里的情况
-      return '${_getLinkPrefix(url)}[$url]($url)';
+      // 裸网址包成 markdown 链接；图标由渲染端画
+      return '[$url]($url)';
     });
-  }
-
-  /// 判断链接目标是否为真正的网址（绝对 http/https 链接且含主机名）。
-  ///
-  /// 用于过滤掉相对地址、锚点(#xxx)、mailto: 以及夹带的特殊字符等，
-  /// 这些不是网页链接，不应在前面渲染链接图标。
-  bool _isWebUrl(String url) {
-    final trimmed = url.trim();
-    if (trimmed.isEmpty) return false;
-    final uri = Uri.tryParse(trimmed);
-    if (uri == null) return false;
-    final scheme = uri.scheme.toLowerCase();
-    return (scheme == 'http' || scheme == 'https') && uri.host.isNotEmpty;
-  }
-
-  /// 获取链接前缀图标
-  String _getLinkPrefix(String url) {
-    // 非网址（相对地址、锚点、特殊字符等）不加图标，避免误判为网页链接
-    if (!_isWebUrl(url)) {
-      return '';
-    }
-
-    // 1. 尝试识别 Iwara 特殊链接
-    final info = UrlUtils.parseUrl(url);
-    if (info.isIwaraUrl && info.type != IwaraUrlType.unknown) {
-      return '${UrlUtils.getIwaraTypeEmoji(info.type)} ';
-    }
-
-    // 2. 尝试获取 Favicon
-    final faviconUrl = UrlUtils.getFaviconUrl(url);
-    if (faviconUrl.isNotEmpty) {
-      return '![emo:icon-i]($faviconUrl) ';
-    }
-
-    // 3. 默认图标
-    return '🔗 ';
   }
 
   /// 将文本中的换行符替换为两个空格和换行符
@@ -536,7 +449,8 @@ class MarkdownFormatter {
       }
       // 非法时间（如 1:99）保持原样
       if (duration == null) return original;
-      return '⏱ [$original]($timestampScheme${duration.inSeconds})';
+      // 时钟图标由渲染端画（时间节点是一枚主题色胶囊）
+      return '[$original]($timestampScheme${duration.inSeconds})';
     });
   }
 
@@ -552,8 +466,8 @@ class MarkdownFormatter {
       final mention = match.group(0);
       final username = match.group(1);
       if (username == null) return mention ?? '';
-      // 给提及也加上默认的用户图标
-      return '👤 [$mention]($_currentBaseUrl/profile/$username)';
+      // 作者图标由渲染端画（站内作者链接是一枚胶囊）
+      return '[$mention]($_currentBaseUrl/profile/$username)';
     });
   }
 

@@ -10,6 +10,7 @@ import 'package:i_iwara/app/services/translation_service.dart';
 import 'package:i_iwara/app/ui/pages/gallery_detail/widgets/horizontial_image_list.dart';
 import 'package:i_iwara/app/ui/pages/gallery_detail/widgets/photo_view_wrapper_overlay.dart';
 import 'package:i_iwara/app/ui/widgets/app_toast.dart';
+import 'package:i_iwara/app/ui/widgets/markdown_link_chip.dart';
 import 'package:i_iwara/app/ui/widgets/markdown_translation_controller.dart';
 import 'package:i_iwara/app/ui/widgets/poll/poll_embed_card.dart';
 import 'package:i_iwara/app/ui/widgets/settled_opacity.dart';
@@ -45,6 +46,8 @@ class CustomMarkdownBody extends StatefulWidget {
   final String Function(String url)? urlPreprocessor; // 页面级 markdown url 预处理
   // 点击文本中的时间节点（如 1:01）时的跳转回调；为 null 时不解析时间节点
   final void Function(Duration position)? onTimestampSeek;
+  // 即将跳去站内别的页面（作者、视频、图库、帖子…）之前先等宿主收尾；弹窗里用它先退场
+  final Future<void> Function()? onBeforeInternalNavigation;
   // 点击正文纯文本 / 段落空白处的回调（如评论区「点按任意处回复」）。
   // SelectionArea 自带 tap 识别器且在手势竞技场里赢过外层 InkWell（更深者
   // 胜），外面包点击层接不到；必须由这里在 SelectionArea 内侧接住再透传。
@@ -98,6 +101,7 @@ class CustomMarkdownBody extends StatefulWidget {
     this.showHorizontalRules = true,
     this.urlPreprocessor,
     this.onTimestampSeek,
+    this.onBeforeInternalNavigation,
     this.onTap,
     this.onLongPress,
     this.onProcessedContentChanged,
@@ -138,6 +142,8 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
   late final ConfigService _configService;
   final _markdownGenerator = MarkdownGenerator(
     linesMargin: const EdgeInsets.symmetric(vertical: 4),
+    // 站内链接画成带类型色的胶囊（类型从地址认，文本里不拼前缀）
+    generators: [markdownLinkChipGenerator()],
   );
   final _markdownFormatter = MarkdownFormatter();
 
@@ -773,12 +779,16 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
 
       if (!widget.clickInternalLinkByUrlLaunch &&
           DeepLinkService.canHandleLink(resolvedUrl)) {
+        await widget.onBeforeInternalNavigation?.call();
         Get.find<DeepLinkService>().processLink(resolvedUri);
         return;
       }
 
       final urlInfo = UrlUtils.parseUrl(resolvedUrl);
 
+      if (!widget.clickInternalLinkByUrlLaunch && urlInfo.isIwaraUrl) {
+        await widget.onBeforeInternalNavigation?.call();
+      }
       if (!widget.clickInternalLinkByUrlLaunch &&
           urlInfo.isIwaraUrl &&
           _handleInternalIwaraLink(urlInfo)) {
@@ -1137,7 +1147,7 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
               color: cs.onSurface,
             ),
           ),
-          H1Config(
+          _H1NoRule(
             style: TextStyle(
               fontSize: 22,
               height: 1.35,
@@ -1145,7 +1155,7 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
               color: cs.onSurface,
             ),
           ),
-          H2Config(
+          _H2NoRule(
             style: TextStyle(
               fontSize: 19,
               height: 1.4,
@@ -1153,7 +1163,7 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
               color: cs.onSurface,
             ),
           ),
-          H3Config(
+          _H3NoRule(
             style: TextStyle(
               fontSize: 17,
               height: 1.4,
@@ -1209,9 +1219,9 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
           // **setext 语法会凭空造出一个**：`一句话↵---` 里那句话就是 H2。
           // 已经发出去的评论改不了，所以渲染端必须扛得住——不压的话那句话会
           // 以 24px 粗体杵在 11px 的脚注里（2026-09-21 用户截图那条就是）。
-          H1Config(style: base.copyWith(fontWeight: FontWeight.w700)),
-          H2Config(style: base.copyWith(fontWeight: FontWeight.w700)),
-          H3Config(style: base.copyWith(fontWeight: FontWeight.w700)),
+          _H1NoRule(style: base.copyWith(fontWeight: FontWeight.w700)),
+          _H2NoRule(style: base.copyWith(fontWeight: FontWeight.w700)),
+          _H3NoRule(style: base.copyWith(fontWeight: FontWeight.w700)),
           H4Config(style: base.copyWith(fontWeight: FontWeight.w600)),
           H5Config(style: base.copyWith(fontWeight: FontWeight.w600)),
           H6Config(style: base.copyWith(fontWeight: FontWeight.w600)),
@@ -1630,6 +1640,29 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
       ),
     );
   }
+}
+
+// 包里一到三级标题自带一条下划线（`HeadingConfig.divider`）。放在评论 / 简介这种
+// 短正文里，它看起来像一条分隔线，把标题和它下面的内容隔开了；这里一律不要。
+class _H1NoRule extends H1Config {
+  const _H1NoRule({required super.style});
+
+  @override
+  HeadingDivider? get divider => null;
+}
+
+class _H2NoRule extends H2Config {
+  const _H2NoRule({required super.style});
+
+  @override
+  HeadingDivider? get divider => null;
+}
+
+class _H3NoRule extends H3Config {
+  const _H3NoRule({required super.style});
+
+  @override
+  HeadingDivider? get divider => null;
 }
 
 class _MarkdownNormalImageRecord {

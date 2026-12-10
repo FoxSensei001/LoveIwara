@@ -134,9 +134,11 @@ import 'package:i_iwara/app/services/gallery_service.dart';
 import 'package:i_iwara/app/services/page_departure_guard.dart';
 import 'package:i_iwara/app/services/player_keybinding/shortcut_scope.dart';
 import 'package:i_iwara/app/services/player_keybinding/shortcut_target_registry.dart';
+import 'package:i_iwara/app/services/video_service.dart';
 import 'package:i_iwara/app/services/watch_later_service.dart';
 import 'package:i_iwara/app/ui/pages/video_detail/widgets/detail/tags_display_widget.dart';
 import 'package:i_iwara/app/ui/widgets/avatar_widget.dart';
+import 'package:i_iwara/app/ui/widgets/custom_markdown_body_widget.dart';
 import 'package:i_iwara/app/ui/widgets/base_card_list_item_widget.dart'
     show BaseTag;
 import 'package:i_iwara/app/ui/widgets/glass/edge_fade_scrim.dart';
@@ -500,6 +502,9 @@ class _MediaPreviewDialogState extends State<MediaPreviewDialog>
   User? get _user => _video?.user ?? _gallery?.user;
   List<Tag> get _tags => _video?.tags ?? _gallery?.tags ?? const <Tag>[];
 
+  /// 简介（markdown 原文）。列表接口不带，详情到手才有。
+  String get _description => (_video?.body ?? _gallery?.body ?? '').trim();
+
   /// 这本图库里翻得动的那些图。
   ///
   /// 图库里偶尔混着一条视频文件，那一条不进翻页器——预览这块位置放不了播放器，
@@ -574,7 +579,40 @@ class _MediaPreviewDialogState extends State<MediaPreviewDialog>
       unawaited(_loadDetail());
     } else {
       unawaited(_ensureGalleryImages());
+      unawaited(_ensureDescription());
     }
+  }
+
+  /// 正在补拉简介。
+  bool _descriptionLoading = false;
+
+  /// 列表接口给的视频不带简介（`body` 为 null）：单独补拉一趟，只取这一项。
+  ///
+  /// ⛔ 同样不走 [_loadDetail]：手上的数据别的都是全的，不该为了一段简介把
+  /// 统计和几枚动作钮按回骨架。拉不到就不显示简介。
+  Future<void> _ensureDescription() async {
+    final Video? video = _videoData;
+    if (video == null || video.body != null || _descriptionLoading) return;
+    if (!widget.remoteActionsAvailable) return;
+    setState(() => _descriptionLoading = true);
+    String? body;
+    try {
+      body = (await VideoService.to.fetchVideoInfoResult(video.id)).data?.body;
+    } catch (e, s) {
+      LogUtils.e(
+        '预览弹窗拉简介失败: ${video.id}',
+        tag: 'MediaPreviewDialog',
+        error: e,
+        stackTrace: s,
+      );
+    }
+    if (!mounted) return;
+    setState(() {
+      _descriptionLoading = false;
+      if (_videoData?.id == video.id) {
+        _videoData = _videoData?.copyWith(body: body ?? '');
+      }
+    });
   }
 
   /// 图库那本图还没在手上就去拉一趟。
@@ -598,6 +636,10 @@ class _MediaPreviewDialogState extends State<MediaPreviewDialog>
         gallery.id,
       );
       files = res.data?.files;
+      final String body = (res.data?.body ?? '').trim();
+      if (body.isNotEmpty && mounted && gallery.body.trim().isEmpty) {
+        _galleryData = _galleryData?.copyWith(body: body);
+      }
     } catch (e, s) {
       LogUtils.e(
         '预览弹窗拉图库图片失败: ${gallery.id}',
@@ -1516,6 +1558,17 @@ class _MediaPreviewDialogState extends State<MediaPreviewDialog>
         if (_detailFailed) ...[
           const SizedBox(height: 10),
           _buildDetailRetry(context),
+        ],
+        if (_descriptionLoading) ...[
+          const SizedBox(height: 14),
+          const _PreviewDescriptionSkeleton(),
+        ] else if (_detailReady && _description.isNotEmpty) ...[
+          const SizedBox(height: 14),
+          _PreviewDescription(
+            key: ValueKey('desc:${_video?.id ?? _gallery?.id}'),
+            text: _description,
+            onLeave: () => _leaveThenRun(() {}, toAnotherPage: true),
+          ),
         ],
         if (_tags.isNotEmpty) ...[
           const SizedBox(height: 16),
@@ -2609,5 +2662,151 @@ class _PullOutDragRecognizer extends VerticalDragGestureRecognizer {
       return false;
     }
     return _moved.dy.abs() >= _moved.dx.abs() * _dominance;
+  }
+}
+
+/// 预览里的简介：折叠时只露开头几行、末尾渐隐，下面一整行「展开」；内容本来
+/// 就不超过这几行时不出按钮。
+class _PreviewDescription extends StatefulWidget {
+  const _PreviewDescription({
+    super.key,
+    required this.text,
+    required this.onLeave,
+  });
+
+  final String text;
+
+  /// 点了简介里的站内链接：跳走之前先让弹窗退场、交还全屏。
+  final Future<void> Function() onLeave;
+
+  @override
+  State<_PreviewDescription> createState() => _PreviewDescriptionState();
+}
+
+class _PreviewDescriptionState extends State<_PreviewDescription> {
+  /// 折叠时的高度：约 4 行。
+  static const double _clampHeight = 88;
+
+  bool _open = false;
+  bool _clamped = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    final t = slang.Translations.of(context);
+    final body = GlassMeasuredBox(
+      onSize: (size) {
+        final clamped = size.height > _clampHeight + 2;
+        if (mounted && clamped != _clamped) {
+          setState(() => _clamped = clamped);
+        }
+      },
+      child: CustomMarkdownBody(
+        data: widget.text,
+        maxImageHeight: 220,
+        onBeforeInternalNavigation: widget.onLeave,
+        baseTextStyle: theme.textTheme.bodyMedium?.copyWith(
+          fontSize: 13.5,
+          height: 1.6,
+          color: cs.onSurfaceVariant,
+        ),
+      ),
+    );
+    final folded = _clamped && !_open;
+    Widget content = ConstrainedBox(
+      constraints: BoxConstraints(
+        maxHeight: _open ? double.infinity : _clampHeight,
+      ),
+      // 折叠时内容照自己的高度排（量得出有没有超），多出来的裁掉。
+      child: SingleChildScrollView(
+        physics: const NeverScrollableScrollPhysics(),
+        child: body,
+      ),
+    );
+    if (folded) {
+      content = ShaderMask(
+        blendMode: BlendMode.dstIn,
+        shaderCallback: (rect) => const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Colors.black, Colors.black, Colors.transparent],
+          stops: [0, 0.72, 1],
+        ).createShader(rect),
+        child: content,
+      );
+    }
+    return AnimatedSize(
+      duration: GlassTokens.motionDuration,
+      curve: GlassTokens.motionCurve,
+      alignment: Alignment.topCenter,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          content,
+          if (_clamped) ...[
+            const SizedBox(height: 4),
+            InkWell(
+              onTap: () => setState(() => _open = !_open),
+              borderRadius: BorderRadius.circular(8),
+              child: SizedBox(
+                height: 32,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      _open ? t.common.collapse : t.common.expand,
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                        color: cs.primary,
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    AnimatedRotation(
+                      turns: _open ? 0.5 : 0,
+                      duration: const Duration(milliseconds: 200),
+                      child: Icon(
+                        Icons.keyboard_arrow_down_rounded,
+                        size: 18,
+                        color: cs.primary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// 简介还在路上：两行骨架。
+class _PreviewDescriptionSkeleton extends StatelessWidget {
+  const _PreviewDescriptionSkeleton();
+
+  @override
+  Widget build(BuildContext context) {
+    final color = Theme.of(
+      context,
+    ).colorScheme.onSurface.withValues(alpha: 0.08);
+    Widget bar(double factor) => FractionallySizedBox(
+      alignment: Alignment.centerLeft,
+      widthFactor: factor,
+      child: Container(
+        height: 12,
+        decoration: BoxDecoration(
+          color: color,
+          borderRadius: BorderRadius.circular(6),
+        ),
+      ),
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [bar(0.92), const SizedBox(height: 9), bar(0.64)],
+    );
   }
 }

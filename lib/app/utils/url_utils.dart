@@ -254,29 +254,4 @@ class UrlUtils {
       return '';
     }
   }
-
-  /// 获取 Iwara 内容类型对应的图标
-  static String getIwaraTypeEmoji(IwaraUrlType type) {
-    switch (type) {
-      case IwaraUrlType.video:
-        return '🎬';
-      case IwaraUrlType.forum:
-      case IwaraUrlType.forumThread:
-        return '📌';
-      case IwaraUrlType.image:
-        return '🖼️';
-      case IwaraUrlType.profile:
-        return '👤';
-      case IwaraUrlType.playlist:
-        return '🎵';
-      case IwaraUrlType.post:
-        return '💬';
-      case IwaraUrlType.rule:
-        return '📜';
-      case IwaraUrlType.poll:
-        return '📊';
-      case IwaraUrlType.unknown:
-        return '❓';
-    }
-  }
 }

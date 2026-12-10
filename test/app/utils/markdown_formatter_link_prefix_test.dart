@@ -30,19 +30,21 @@ void main() {
       expect(formatter.formatMarkdownLinks(input), equals(input));
     });
 
-    test('绝对 http/https 网址添加 favicon 图标前缀', () {
+    test('绝对 http/https 网址不加前缀（网站图标由渲染端画进胶囊）', () {
       const input = '[站点](https://example.com)';
-      final result = formatter.formatMarkdownLinks(input);
-      expect(result, isNot(equals(input)));
-      expect(result.startsWith('![emo:icon-i]'), isTrue);
-      expect(result.endsWith(input), isTrue);
+      expect(formatter.formatMarkdownLinks(input), equals(input));
     });
 
-    test('Iwara 视频网址添加类型 Emoji 前缀', () {
+    test('裸网址包成 markdown 链接，不带前缀', () {
+      expect(
+        formatter.formatMarkdownLinks('看 https://example.com/a 这里'),
+        equals('看 [https://example.com/a](https://example.com/a) 这里'),
+      );
+    });
+
+    test('Iwara 视频网址不加前缀（图标由渲染端画成胶囊）', () {
       const input = '[视频](https://iwara.tv/video/abc123)';
-      final result = formatter.formatMarkdownLinks(input);
-      expect(result.startsWith('🎬 '), isTrue);
-      expect(result.endsWith(input), isTrue);
+      expect(formatter.formatMarkdownLinks(input), equals(input));
     });
   });
 }
