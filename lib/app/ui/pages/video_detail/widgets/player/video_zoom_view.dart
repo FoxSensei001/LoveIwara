@@ -9,6 +9,7 @@ import 'package:i_iwara/app/utils/video_zoom_geometry.dart';
 import '../../controllers/my_video_state_controller.dart';
 import '../../../../../../i18n/strings.g.dart' as slang;
 import 'package:i_iwara/utils/logger_utils.dart';
+import 'package:i_iwara/utils/rx_ever.dart';
 
 /// 视频画面缩放 / 平移手势层（包裹整个播放器栈）。
 ///
@@ -135,8 +136,8 @@ class _VideoZoomGestureLayerState extends State<VideoZoomGestureLayer>
       vsync: this,
       duration: const Duration(milliseconds: 250),
     )..addListener(_onResetTick);
-    _resetWorker = ever<int>(_c.videoZoomResetSignal, (_) => _animateReset());
-    _interruptWorker = ever<int>(
+    _resetWorker = rxEver<int>(_c.videoZoomResetSignal, (_) => _animateReset());
+    _interruptWorker = rxEver<int>(
       _c.videoZoomInterruptSignal,
       (_) => _resetController.stop(),
     );

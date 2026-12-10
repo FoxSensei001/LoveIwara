@@ -52,8 +52,9 @@ void main() {
 }
 
 /// 前面不能是标识符字符或点号，避免命中 `Duration.ever`、`xxxOnce(` 之类。
+/// 名字和括号之间允许带类型实参：`ever<bool>(…)`、`debounce<List<int>>(…)`。
 final RegExp _rxWorker = RegExp(
-  r'(^|[^A-Za-z0-9_.$])(ever|everAll|once|debounce|interval)\s*\(',
+  r'(^|[^A-Za-z0-9_.$])(ever|everAll|once|debounce|interval)\s*(?:<[^;(){}]*>)?\s*\(',
   multiLine: true,
 );
 

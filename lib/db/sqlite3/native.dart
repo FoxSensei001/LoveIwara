@@ -12,13 +12,16 @@ import '../../utils/logger_utils.dart';
 Future<CommonDatabase> openSqliteDb({String? customPath}) async {
   LogUtils.i('打开数据库', 'DatabaseService');
   String dbPath;
-  
+
   if (customPath != null) {
     dbPath = customPath;
     LogUtils.i('使用自定义数据库路径：$dbPath', 'DatabaseService');
   } else {
     Directory documentsDirectory = await getApplicationDocumentsDirectory();
-    String appDirPath = p.join(documentsDirectory.path, CommonConstants.applicationName);
+    String appDirPath = p.join(
+      documentsDirectory.path,
+      CommonConstants.applicationName,
+    );
     dbPath = p.join(appDirPath, "i_iwara.db");
     LogUtils.i('数据库路径：$dbPath', 'DatabaseService');
 
@@ -63,10 +66,33 @@ void _enableWal(CommonDatabase db) {
         : '${result.first.values.first}'.toLowerCase();
     if (mode == 'wal') {
       LogUtils.i('journal_mode=wal', 'DatabaseService');
+      _relaxSynchronous(db);
     } else {
       LogUtils.w('开启 WAL 未生效，当前 journal_mode=$mode', 'DatabaseService');
     }
   } catch (e) {
     LogUtils.w('开启 WAL 失败，沿用默认 journal_mode: $e', 'DatabaseService');
+  }
+}
+
+/// WAL 下把 `synchronous` 从默认的 FULL 降到 NORMAL。
+///
+/// FULL 每次提交都 fsync 一遍 `-wal`；NORMAL 只在 checkpoint 时 fsync。库在主
+/// isolate 上同步读写，扫描、派生这类一条一提交的写入，省下的 fsync 直接就是帧。
+///
+/// # 代价
+///
+/// 只有**断电或系统崩溃**可能丢掉最后几笔已提交的事务；应用自己崩溃、被杀都不会
+/// 丢，库也不会坏（WAL 帧带校验，半截的尾巴在下次打开时被丢弃）。
+///
+/// # ⛔ 只许在 WAL 生效后调用
+///
+/// 回滚日志模式下 NORMAL 有极小概率在断电时把库写坏，那边必须留在 FULL。
+/// 这个设置不落盘，每条连接都要设，所以跟在 [_enableWal] 后面。
+void _relaxSynchronous(CommonDatabase db) {
+  try {
+    db.execute('PRAGMA synchronous=NORMAL;');
+  } catch (e) {
+    LogUtils.w('设置 synchronous=NORMAL 失败，沿用默认: $e', 'DatabaseService');
   }
 }

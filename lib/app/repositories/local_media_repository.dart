@@ -557,6 +557,8 @@ class LocalMediaRepository {
       // 帧率与「探测过帧率」同样只对那一个文件版本成立，换了文件就得重探。
       'fps',
       'fps_probed_at',
+      // 「抓不出封面帧」同理，换了文件就值得再试一次。
+      'thumb_failed_at',
     ];
     // 扫描能看到的、且每次都该刷新的列。
     const rescanned = <String>[
@@ -1349,6 +1351,8 @@ class LocalMediaRepository {
       values.add(DateTime.now().millisecondsSinceEpoch);
     }
     add('thumb_path', thumbPath);
+    // 有封面落库了，「抓不出帧」那个结论就作废。
+    if (thumbPath != null) assignments.add('thumb_failed_at = NULL');
     add('vr_format_json', vrFormatJson);
     if (thumbIsCustom != null) add('thumb_is_custom', thumbIsCustom ? 1 : 0);
     if (assignments.isEmpty) return false;
@@ -1375,6 +1379,69 @@ class LocalMediaRepository {
     _db.execute(
       'UPDATE local_media_items SET meta_probed_at = ? WHERE id = ?',
       <Object?>[DateTime.now().millisecondsSinceEpoch, itemId],
+    );
+  }
+
+  /// 库里还指着的封面 / 缩略图**文件名**（不带目录）。
+  ///
+  /// 给缩略图目录的孤儿清理用。只取文件名：iOS 每次重装容器路径都会变，库里的
+  /// 绝对路径要等 [rebaseContainerPaths] 那类修正跑过才对得上，文件名不受影响。
+  /// 宁可多留：补帧任务表里的缩略图也一并算进来；`missing` 的行同样算引用
+  /// （来源只是暂时离线，回来后封面还要用）。
+  Set<String> referencedThumbnailNames() {
+    final names = <String>{};
+    void collect(String sql) {
+      for (final row in _db.select(sql)) {
+        final value = row['v'];
+        if (value is! String || value.isEmpty) continue;
+        final cut = value.lastIndexOf(RegExp(r'[/\\]'));
+        names.add(cut < 0 ? value : value.substring(cut + 1));
+      }
+    }
+
+    collect(
+      'SELECT thumb_path AS v FROM local_media_items '
+      "WHERE thumb_path IS NOT NULL AND thumb_path <> ''",
+    );
+    collect(
+      'SELECT cover_path AS v FROM local_media_folders '
+      "WHERE cover_path IS NOT NULL AND cover_path <> ''",
+    );
+    final hasFrameInterp = _db
+        .select(
+          "SELECT 1 FROM sqlite_master WHERE type = 'table' "
+          "AND name = 'frame_interp_tasks'",
+        )
+        .isNotEmpty;
+    if (hasFrameInterp) {
+      collect(
+        'SELECT thumbnail AS v FROM frame_interp_tasks '
+        "WHERE thumbnail IS NOT NULL AND thumbnail <> ''",
+      );
+    }
+    return names;
+  }
+
+  /// 记下「这个文件版本抓不出封面帧」。
+  ///
+  /// 带指纹谓词：抓帧期间文件被换掉的话这一笔安不上去，新文件照常再试。
+  /// 行内变化，不发信号（同 [updateDerivedFields]）。
+  void markThumbFailed({
+    required String itemId,
+    required int? expectedSizeBytes,
+    required int? expectedModifiedAt,
+  }) {
+    if (expectedSizeBytes == null || expectedModifiedAt == null) return;
+    _db.execute(
+      'UPDATE local_media_items SET thumb_failed_at = ? '
+      'WHERE id = ? AND missing = 0 '
+      'AND size_bytes IS ? AND modified_at IS ?',
+      <Object?>[
+        DateTime.now().millisecondsSinceEpoch,
+        itemId,
+        expectedSizeBytes,
+        expectedModifiedAt,
+      ],
     );
   }
 

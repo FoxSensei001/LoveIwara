@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:i_iwara/app/ui/pages/video_detail/controllers/player_notice.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
+import 'package:i_iwara/utils/rx_ever.dart';
 
 /// 播放器右上角的轻量提示条（issue #110 中 SnackBar 方案的替代品）。
 ///
@@ -109,7 +110,10 @@ class _PlayerNoticeChipState extends State<PlayerNoticeChip>
   }
 
   void _bindNotice() {
-    _noticeWorker = ever<PlayerNotice?>(widget.center.notice, _onNoticeChanged);
+    _noticeWorker = rxEver<PlayerNotice?>(
+      widget.center.notice,
+      _onNoticeChanged,
+    );
   }
 
   void _onNoticeChanged(PlayerNotice? notice) {

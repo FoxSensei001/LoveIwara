@@ -43,6 +43,7 @@ class LocalMediaItem {
     this.fps,
     this.fpsProbedAt,
     this.metaProbedAt,
+    this.thumbFailedAt,
     this.thumbIsCustom = false,
     required this.addedAt,
     this.missing = false,
@@ -117,6 +118,13 @@ class LocalMediaItem {
   /// Player。文件指纹变了（换了个文件）时 `upsertItems` 会把它清回 NULL。
   final int? metaProbedAt;
 
+  /// 什么时候确认过「这个文件版本抓不出封面帧」（毫秒时间戳），NULL 表示没有。
+  ///
+  /// ⛔ 理由同 [fpsProbedAt]：帧解不出来的文件只靠内存负缓存挡的话，每次冷启动
+  /// 滚进视野都要白开一次 Player 把候选位置挨个试一遍。只在文件确实打开了却
+  /// 一帧都没拿到时才写；文件指纹变了、或有封面落库时清回 NULL。
+  final int? thumbFailedAt;
+
   /// [thumbPath] 是不是用户**手动指定**的封面。
   ///
   /// ⛔ 挑封面的默认口径是「同名 sidecar 优先、其次我们抽的帧」——sidecar 是下载器
@@ -180,6 +188,7 @@ class LocalMediaItem {
     'fps': fps,
     'fps_probed_at': fpsProbedAt,
     'meta_probed_at': metaProbedAt,
+    'thumb_failed_at': thumbFailedAt,
     'thumb_is_custom': thumbIsCustom ? 1 : 0,
     'added_at': addedAt,
     'missing': missing ? 1 : 0,
@@ -214,6 +223,7 @@ class LocalMediaItem {
       fps: (row['fps'] as num?)?.toDouble(),
       fpsProbedAt: row['fps_probed_at'] as int?,
       metaProbedAt: row['meta_probed_at'] as int?,
+      thumbFailedAt: row['thumb_failed_at'] as int?,
       thumbIsCustom: (row['thumb_is_custom'] as int? ?? 0) != 0,
       addedAt: row['added_at'] as int? ?? 0,
       missing: (row['missing'] as int? ?? 0) != 0,

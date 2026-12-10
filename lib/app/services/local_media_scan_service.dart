@@ -1121,6 +1121,8 @@ class LocalMediaScanService extends GetxService {
             <String, Object?>{
               'send': port.sendPort,
               'root': root,
+              // 目录级扫描时 root 是那一层，判「链接指回来源内部」要用整个来源的根。
+              'sourceRoot': sourceRoot,
               'recursive': currentSource.recursive,
               'maxDepth': maxDepth,
               'maxFiles': kMaxScanFiles,
@@ -2102,7 +2104,11 @@ class _QueuedFolderScan {
 ///
 /// ⛔ 软链接：`listSync(followLinks: false)` 会把符号链接报成 [Link] 而不是
 /// [Directory]，我们只往 [Directory] 里递归，于是循环目录天然走不进去，
-/// 不需要另外记 realpath。
+/// 不需要另外记 realpath。**指向目录的链接不跟进**。
+///
+/// 指向**文件**的链接收录（把别处的片子链进来归类是常见用法），按真实路径去重：
+/// 真身就在这个来源里的不收（它自己会被扫到，再收一份就是同一个文件出现两次），
+/// 几个链接指向同一个文件的只收先遇到的那一个。见 worker 里的 `linkedFile`。
 ///
 /// ⛔ 背压是拉取式的：每 flush 一批就停下等主 isolate 回 `next`（见主 isolate 那边
 /// `requestNext` 的注释）。主 isolate 收掉这一轮时直接 kill 本 isolate，所以这边
@@ -2122,6 +2128,7 @@ Future<void> _scanWorkerEntry(Map<String, Object?> args) async {
   }
 
   final root = args['root'] as String;
+  final sourceRoot = args['sourceRoot'] as String? ?? root;
   final recursive = args['recursive'] as bool? ?? true;
   final maxDepth = args['maxDepth'] as int? ?? kMaxScanDepth;
   final maxFiles = args['maxFiles'] as int? ?? kMaxScanFiles;
@@ -2206,6 +2213,42 @@ Future<void> _scanWorkerEntry(Map<String, Object?> args) async {
   /// （见 `migration_v31_local_media_folders.dart` 的表注释），它必须跨平台、
   /// 跨"源根路径变了"稳定——iOS 沙盒容器 UUID 每次升级都可能漂移，绝对路径会
   /// 整批失效，而相对路径一行都不用动。
+  /// 来源根的真实路径（懒算，只在遇到第一个链接时解析一次）。
+  String? realSourceRoot;
+
+  /// 这一轮已经收过的链接真身。
+  final seenLinkTargets = <String>{};
+
+  /// 一个符号链接该不该当文件收：指向普通文件、真身不在本来源内、且这一轮还没
+  /// 收过同一个真身，才返回可用的 [File]（路径仍是链接自己的路径）。
+  ///
+  /// 断掉的链接、指向目录的链接、解析不了的一律返回 null。
+  File? linkedFile(Link link) {
+    final ext = _extensionOf(link.path);
+    if (!videoExts.contains(ext) && !imageExts.contains(ext)) return null;
+    try {
+      // typeSync 默认跟随链接：断链是 notFound，指向目录是 directory。
+      if (FileSystemEntity.typeSync(link.path) != FileSystemEntityType.file) {
+        return null;
+      }
+      final real = File(link.path).resolveSymbolicLinksSync();
+      var base = realSourceRoot;
+      if (base == null) {
+        try {
+          base = Directory(sourceRoot).resolveSymbolicLinksSync();
+        } catch (_) {
+          base = p.normalize(sourceRoot);
+        }
+        realSourceRoot = base;
+      }
+      if (p.isWithin(base, real)) return null;
+      if (!seenLinkTargets.add(real)) return null;
+      return File(link.path);
+    } catch (_) {
+      return null;
+    }
+  }
+
   String relPathOf(String absolute) {
     final rel = p.relative(p.normalize(absolute), from: p.normalize(root));
     if (rel == '.' || rel.isEmpty) return '';
@@ -2295,6 +2338,9 @@ Future<void> _scanWorkerEntry(Map<String, Object?> args) async {
           //
           // `.nomedia` 本身不是媒体扩展名，落进 `files` 后会被扩展名过滤自然丢掉。
           files.add(entry);
+        } else if (entry is Link) {
+          final linked = linkedFile(entry);
+          if (linked != null) files.add(linked);
         }
       }
 

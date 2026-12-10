@@ -560,31 +560,26 @@ class _LocalMediaWallState extends State<LocalMediaWall>
               SliverToBoxAdapter(
                 child: LocalRevealBox(
                   visible: _hasRemoteSource && widget.sourceId == null,
-                  // 一行图标 + 字，没有玻璃件：整块透明度即可。
+                  // ⛔ 不写解释性灰字：只留一枚图标，说明进 tooltip（悬停 / 点按）。
                   builder: (context, m) => SettledOpacity(
                     opacity: m,
                     child: Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.info_outline,
-                            size: 16,
-                            color: Theme.of(context).colorScheme.outline,
-                          ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Text(
-                              slang.t.localMedia.nasAggregateHint,
-                              style: Theme.of(context).textTheme.bodySmall
-                                  ?.copyWith(
-                                    color: Theme.of(
-                                      context,
-                                    ).colorScheme.onSurfaceVariant,
-                                  ),
+                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                      child: Align(
+                        alignment: AlignmentDirectional.centerEnd,
+                        child: Tooltip(
+                          message: slang.t.localMedia.nasAggregateHint,
+                          triggerMode: TooltipTriggerMode.tap,
+                          showDuration: const Duration(seconds: 6),
+                          child: Padding(
+                            padding: const EdgeInsets.all(4),
+                            child: Icon(
+                              Icons.cloud_sync_outlined,
+                              size: 18,
+                              color: Theme.of(context).colorScheme.outline,
                             ),
                           ),
-                        ],
+                        ),
                       ),
                     ),
                   ),

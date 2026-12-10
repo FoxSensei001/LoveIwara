@@ -44,6 +44,26 @@ class LocalMediaDerivationService extends GetxService {
 
   static LocalMediaDerivationService get to => Get.find();
 
+  /// 启动后多久做一次缩略图孤儿清理：避开冷启动和第一屏的派生高峰。
+  static const Duration _orphanSweepDelay = Duration(minutes: 2);
+  Timer? _orphanSweepTimer;
+
+  @override
+  void onInit() {
+    super.onInit();
+    _orphanSweepTimer = Timer(_orphanSweepDelay, () {
+      _orphanSweepTimer = null;
+      unawaited(sweepOrphanThumbnails());
+    });
+  }
+
+  @override
+  void onClose() {
+    _orphanSweepTimer?.cancel();
+    _orphanSweepTimer = null;
+    super.onClose();
+  }
+
   /// 没注册时为 null。给播放器页面挂暂停/恢复用，那边不该关心注册顺序。
   ///
   /// ⛔ `Get.find` 必须显式写类型参数。裸写 `Get.find()` 时类型从返回值推断成
@@ -195,6 +215,18 @@ class LocalMediaDerivationService extends GetxService {
     }
   }
 
+  void _markThumbFailedSafely(LocalMediaItem item) {
+    try {
+      _repository.markThumbFailed(
+        itemId: item.id,
+        expectedSizeBytes: item.sizeBytes,
+        expectedModifiedAt: item.modifiedAt,
+      );
+    } catch (e) {
+      LogUtils.w('落「抓帧失败」标记失败：${item.name}: $e', _tag);
+    }
+  }
+
   void _markJobFailed(String itemId, int? size, int? modifiedAt, String job) {
     _failedJobKeys.add(_jobKey(itemId, size, modifiedAt, job));
     while (_failedJobKeys.length > _maxFailedJobKeys) {
@@ -339,9 +371,11 @@ class LocalMediaDerivationService extends GetxService {
     final metaFailed = _failedJobKeys.contains(
       _jobKey(item.id, item.sizeBytes, item.modifiedAt, 'meta'),
     );
-    final thumbFailed = _failedJobKeys.contains(
-      _jobKey(item.id, item.sizeBytes, item.modifiedAt, 'thumb'),
-    );
+    final thumbFailed =
+        item.thumbFailedAt != null ||
+        _failedJobKeys.contains(
+          _jobKey(item.id, item.sizeBytes, item.modifiedAt, 'thumb'),
+        );
     // 这里只是一道**省事的预筛**：调用方手上的 [item] 可能是过期的行，判不准
     // "还剩哪些活"。真正的判据在 [_derive] 里（那儿重读了库），且这一道永远比
     // 那一道更保守——不会漏掉 [_derive] 还愿意干的活。
@@ -945,7 +979,10 @@ class LocalMediaDerivationService extends GetxService {
     final needWidth = current.width == null && !metaProbed;
     final needHeight = current.height == null && !metaProbed;
     final needThumbnail =
-        request.generateThumbnail && !sidecarAvailable && !thumbAvailable;
+        request.generateThumbnail &&
+        !sidecarAvailable &&
+        !thumbAvailable &&
+        current.thumbFailedAt == null;
     if (request.generateThumbnail) request.thumbnailHandled = true;
     final metaBlocked =
         (!needDuration && !needWidth && !needHeight) ||
@@ -1174,7 +1211,10 @@ class LocalMediaDerivationService extends GetxService {
           _jobKey(current.id, current.sizeBytes, current.modifiedAt, 'fps'),
         );
     final needThumbnail =
-        request.generateThumbnail && !sidecarAvailable && !thumbAvailable;
+        request.generateThumbnail &&
+        !sidecarAvailable &&
+        !thumbAvailable &&
+        current.thumbFailedAt == null;
     // 这一轮已经对"抓不抓帧"做过决定了。之后再有人把 [_DerivationRequest
     // .generateThumbnail] 升上来，这一轮回不了头——由 [_drain] 补排一轮。
     if (request.generateThumbnail) request.thumbnailHandled = true;
@@ -1351,7 +1391,10 @@ class LocalMediaDerivationService extends GetxService {
       Uint8List? thumbnailBytes;
       // A second request may upgrade a metadata-only request's generateThumbnail flag
       // while the player is open, so read request.generateThumbnail immediately before capturing.
-      if (request.generateThumbnail && !sidecarAvailable && !thumbAvailable) {
+      if (request.generateThumbnail &&
+          !sidecarAvailable &&
+          !thumbAvailable &&
+          current.thumbFailedAt == null) {
         request.thumbnailHandled = true;
         thumbnailBytes = await _captureThumbnail(
           player,
@@ -1459,6 +1502,9 @@ class LocalMediaDerivationService extends GetxService {
           current.modifiedAt,
           'thumb',
         );
+        // 内存负缓存冷启动就清零；文件确实打开了却一帧都没拿到，才是「这个文件
+        // 抓不出」，落库跨重启不再试。没打开的不落，见 [fileOpened]。
+        if (fileOpened) _markThumbFailedSafely(current);
       }
     } finally {
       try {
@@ -1520,6 +1566,7 @@ class LocalMediaDerivationService extends GetxService {
     final wantThumbnail =
         request.generateThumbnail &&
         !coverAlreadyThere &&
+        current.thumbFailedAt == null &&
         !_failedJobKeys.contains(
           _jobKey(current.id, current.sizeBytes, current.modifiedAt, 'thumb'),
         );
@@ -2311,11 +2358,14 @@ class LocalMediaDerivationService extends GetxService {
             ),
           )
           .toString();
+      // 手挑的封面单独放一个子目录：孤儿清理只看缩略图目录的顶层，这里面的
+      // 文件它根本不会列到（见 [sweepOrphanThumbnails]）。
       final file = await _writeThumbnailFile(
         '$key.${scaled.extension}',
         scaled.bytes,
+        subdirectory: _customCoverSubdirectory,
       );
-      final directory = file.parent.path;
+      final directory = await _thumbnailPath();
 
       // 上一张封面的路径要在写库**之前**记下来：写完 thumb_path 就再也问不出它了。
       final previousThumbPath = current.thumbPath;
@@ -2354,6 +2404,83 @@ class LocalMediaDerivationService extends GetxService {
       LogUtils.w('保存自定义封面失败：$error', _tag);
       return null;
     }
+  }
+
+  /// 手挑封面在缩略图目录下的子目录名。
+  static const String _customCoverSubdirectory = 'custom';
+
+  /// 自动生成的缩略图文件名：40 位 sha1 + 图片扩展名（见 [_writeThumbnail]）。
+  static final RegExp _generatedThumbnailName = RegExp(
+    r'^[0-9a-f]{40}\.(jpg|jpeg|png|webp)$',
+  );
+
+  /// [_writeThumbnailFile] 写到一半留下的临时文件。
+  static final RegExp _staleThumbnailTemp = RegExp(
+    r'^[0-9a-f]{40}\.(jpg|jpeg|png|webp)\.\d+\.tmp$',
+  );
+
+  /// 多久没动过的文件才算孤儿。刚写完、库里那一笔还没落的文件必须放过；一天
+  /// 远大于任何一次派生的耗时。
+  static const Duration _orphanMinAge = Duration(days: 1);
+
+  /// 清掉缩略图目录里没人引用的文件，返回删掉了多少个。
+  ///
+  /// 移除来源、文件被换掉、封面重抓都会留下没人指着的缩略图，这个目录只进不出。
+  ///
+  /// # ⛔ 只删同时满足这四条的
+  ///
+  /// 1. 直接躺在缩略图目录**顶层**——手挑封面的子目录不递归进去；
+  /// 2. 文件名是自动生成的那种（40 位 sha1 + 图片扩展名），或者是写到一半留下的
+  ///    临时文件——别的东西（`.nomedia`、将来放进来的任何文件）一概不认；
+  /// 3. 库里没有任何一行指着这个文件名（早先版本的手挑封面也在顶层、名字也是
+  ///    sha1，它们靠这一条保住）；
+  /// 4. 至少一天没动过。
+  ///
+  /// 查库失败就整轮放弃——宁可不清，不能在不知道谁被引用的情况下删。
+  Future<int> sweepOrphanThumbnails() async {
+    final Set<String> referenced;
+    final String directory;
+    try {
+      directory = await _thumbnailPath();
+      referenced = _repository.referencedThumbnailNames();
+    } catch (e) {
+      LogUtils.w('缩略图孤儿清理：取引用名单失败，本轮跳过: $e', _tag);
+      return 0;
+    }
+
+    final cutoff = DateTime.now().subtract(_orphanMinAge);
+    var deleted = 0;
+    var visited = 0;
+    try {
+      await for (final entity in Directory(
+        directory,
+      ).list(followLinks: false)) {
+        if (entity is! File) continue;
+        final name = p.basename(entity.path);
+        final generated = _generatedThumbnailName.hasMatch(name);
+        if (!generated && !_staleThumbnailTemp.hasMatch(name)) continue;
+        if (generated && referenced.contains(name)) continue;
+        try {
+          final stat = await entity.stat();
+          // ⛔ stat 失败不抛，返回 notFound 和 1970 年的时间——不判类型的话，
+          // 读不到的文件会被当成「很久没动过」。
+          if (stat.type != FileSystemEntityType.file) continue;
+          if (stat.modified.isAfter(cutoff)) continue;
+          await entity.delete();
+          deleted++;
+        } catch (_) {
+          // 删不掉就留着，下次启动再说。
+        }
+        // 目录里可能有上万个文件：每处理一批让出一次，别连着占住事件循环。
+        if (++visited % 200 == 0) {
+          await Future<void>.delayed(Duration.zero);
+        }
+      }
+    } catch (e) {
+      LogUtils.w('缩略图孤儿清理中断: $e', _tag);
+    }
+    if (deleted > 0) LogUtils.i('缩略图孤儿清理：删掉 $deleted 个没人引用的文件', _tag);
+    return deleted;
   }
 
   /// 缩略图目录的解析结果，整个进程只问一次平台通道（以前每写一张图都要走一趟
@@ -2407,10 +2534,15 @@ class LocalMediaDerivationService extends GetxService {
   /// 重建目录再写一次。
   static Future<File> _writeThumbnailFile(
     String fileName,
-    Uint8List bytes,
-  ) async {
+    Uint8List bytes, {
+    String? subdirectory,
+  }) async {
     Future<File> write() async {
-      final directory = await _thumbnailPath();
+      var directory = await _thumbnailPath();
+      if (subdirectory != null) {
+        directory = p.join(directory, subdirectory);
+        await Directory(directory).create(recursive: true);
+      }
       final target = File(p.join(directory, fileName));
       final temp = File(
         '${target.path}.${DateTime.now().microsecondsSinceEpoch}.tmp',

@@ -38,6 +38,7 @@ import 'package:i_iwara/app/ui/pages/video_detail/widgets/player/playback_queue_
 import 'package:i_iwara/app/repositories/local_media_repository.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 import 'package:i_iwara/app/services/xr_immersive_service.dart';
+import 'package:i_iwara/utils/rx_ever.dart';
 
 class MyVideoDetailPage extends StatefulWidget {
   final String videoId;
@@ -232,7 +233,7 @@ class MyVideoDetailPageState extends State<MyVideoDetailPage>
       });
     }
 
-    _forceEnterFullscreenWorker = ever<bool>(
+    _forceEnterFullscreenWorker = rxEver<bool>(
       controller.videoPlayerReady,
       (_) => tryEnterFullscreen(),
     );

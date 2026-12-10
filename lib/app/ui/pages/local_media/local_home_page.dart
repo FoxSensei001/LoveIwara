@@ -1948,8 +1948,6 @@ class _LocalHomePageState extends State<LocalHomePage>
             ),
           ),
         ),
-        if (GetPlatform.isIOS)
-          SliverToBoxAdapter(child: _iosManualScanNoticeWidget(context)),
         SliverToBoxAdapter(
           child: LocalRevealBox(
             visible: candidates.isNotEmpty,
@@ -2276,54 +2274,6 @@ class _LocalHomePageState extends State<LocalHomePage>
     );
   }
 
-  Widget _iosManualScanNoticeWidget(BuildContext context) {
-    final t = slang.t.localMedia;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-      child: Card(
-        margin: EdgeInsets.zero,
-        color: Theme.of(
-          context,
-        ).colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
-        elevation: 0,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Icon(
-                Icons.info_outline,
-                size: 18,
-                color: Theme.of(context).colorScheme.primary,
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  t.iosManualRescanNotice,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
-                  ),
-                ),
-              ),
-              if (_rescannableSources.isNotEmpty) ...[
-                const SizedBox(width: 8),
-                GlassButtonGroup(
-                  children: [
-                    GlassTextActionButton(
-                      label: t.rescanAll,
-                      emphasized: true,
-                      onPressed: _rescanAll,
-                    ),
-                  ],
-                ),
-              ],
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
   Widget _permissionBanner(BuildContext context) {
     final t = slang.t.localMedia;
     return MaterialBanner(
@@ -2383,16 +2333,6 @@ class _LocalHomePageState extends State<LocalHomePage>
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.bodyMedium,
         ),
-        if (GetPlatform.isIOS) ...[
-          const SizedBox(height: 8),
-          Text(
-            t.iosManualRescanNotice,
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: Theme.of(context).colorScheme.outline,
-            ),
-          ),
-        ],
         if (_permissionDenied) ...[
           const SizedBox(height: 18),
           _permissionBanner(context),

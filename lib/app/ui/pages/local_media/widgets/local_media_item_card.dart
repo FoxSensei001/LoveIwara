@@ -289,7 +289,11 @@ class _LocalMediaItemCardState extends State<LocalMediaItemCard> {
     //
     // ⛔ 判据必须走 [LocalMediaItem.needsDerivedMetadata]，不许在这里另写一份：
     // 两边定义一分家，新加的可派生字段就会静默失效（见那个 getter 上的注释）。
-    if (hasCover && !item.needsDerivedMetadata) return;
+    // 「抓过、确实抓不出帧」的（[LocalMediaItem.thumbFailedAt]）同样没有要补的。
+    if ((hasCover || item.thumbFailedAt != null) &&
+        !item.needsDerivedMetadata) {
+      return;
+    }
 
     final updated = await LocalMediaDerivationService.to.ensureDerived(
       item,
@@ -305,7 +309,8 @@ class _LocalMediaItemCardState extends State<LocalMediaItemCard> {
       // 当场复位就是露着的每一帧都去排一次队。
       final latest = LocalMediaRepository().getItem(item.id);
       if (latest != null &&
-          (latest.needsDerivedMetadata || !await _hasCover(latest))) {
+          (latest.needsDerivedMetadata ||
+              (latest.thumbFailedAt == null && !await _hasCover(latest)))) {
         // 回来时已经不在视野里了：等不到下一次「滑出」，当场放回去。
         if (_visible) {
           _retryWhenHidden = true;
