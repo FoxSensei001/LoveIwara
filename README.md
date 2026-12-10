@@ -22,10 +22,6 @@ One codebase → Android · Meta Quest · Windows · macOS · Linux · iOS
 
 **English** · [日本語](docs/readme/README_JA.md) · [简体中文](docs/readme/README_ZH.md) · [繁體中文](docs/readme/README_ZH_TW.md) · [한국어](docs/readme/README_KO.md) · [ภาษาไทย](docs/readme/README_TH.md) · [Bahasa Indonesia](docs/readme/README_ID.md) · [Tiếng Việt](docs/readme/README_VI.md) · [Español](docs/readme/README_ES.md) · [Русский](docs/readme/README_RU.md) · [Français](docs/readme/README_FR.md) · [Deutsch](docs/readme/README_DE.md)
 
-<br>
-
-<img src="docs/imgs/home_screen.png" alt="Love Iwara" width="860">
-
 </div>
 
 <br>
@@ -213,6 +209,8 @@ Browse, watch, discuss and collect — everything you do on Iwara, in an app.
 </details>
 
 ## 📸 More screenshots
+
+<p align="center"><img src="docs/imgs/home_screen.png" alt="Love Iwara" width="860"></p>
 
 | | |
 |:---:|:---:|

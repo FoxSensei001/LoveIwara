@@ -22,10 +22,6 @@
 
 [English](../../README.md) · [日本語](README_JA.md) · [简体中文](README_ZH.md) · [繁體中文](README_ZH_TW.md) · **한국어** · [ภาษาไทย](README_TH.md) · [Bahasa Indonesia](README_ID.md) · [Tiếng Việt](README_VI.md) · [Español](README_ES.md) · [Русский](README_RU.md) · [Français](README_FR.md) · [Deutsch](README_DE.md)
 
-<br>
-
-<img src="../imgs/home_screen.png" alt="Love Iwara" width="860">
-
 </div>
 
 <br>
@@ -213,6 +209,8 @@
 </details>
 
 ## 📸 스크린샷 더 보기
+
+<p align="center"><img src="../imgs/home_screen.png" alt="Love Iwara" width="860"></p>
 
 | | |
 |:---:|:---:|

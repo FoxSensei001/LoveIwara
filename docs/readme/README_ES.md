@@ -22,10 +22,6 @@ Una sola base de código → Android · Meta Quest · Windows · macOS · Linux 
 
 [English](../../README.md) · [日本語](README_JA.md) · [简体中文](README_ZH.md) · [繁體中文](README_ZH_TW.md) · [한국어](README_KO.md) · [ภาษาไทย](README_TH.md) · [Bahasa Indonesia](README_ID.md) · [Tiếng Việt](README_VI.md) · **Español** · [Русский](README_RU.md) · [Français](README_FR.md) · [Deutsch](README_DE.md)
 
-<br>
-
-<img src="../imgs/home_screen.png" alt="Love Iwara" width="860">
-
 </div>
 
 <br>
@@ -213,6 +209,8 @@ Explora, mira, comenta y colecciona: todo lo que haces en Iwara, en una app.
 </details>
 
 ## 📸 Más capturas de pantalla
+
+<p align="center"><img src="../imgs/home_screen.png" alt="Love Iwara" width="860"></p>
 
 | | |
 |:---:|:---:|
