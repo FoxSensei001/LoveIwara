@@ -35,6 +35,11 @@
       "url": "https://github.com/FoxSensei001/LoveIwara/releases/download/0.9.0/i_iwara-0.9.0-universal.apk"
     },
     {
+      "name": "i_iwara-0.9.0-windows-setup.exe",
+      "size": 50431739,
+      "url": "https://github.com/FoxSensei001/LoveIwara/releases/download/0.9.0/i_iwara-0.9.0-windows-setup.exe"
+    },
+    {
       "name": "i_iwara-0.9.0-x86_64.apk",
       "size": 35093587,
       "url": "https://github.com/FoxSensei001/LoveIwara/releases/download/0.9.0/i_iwara-0.9.0-x86_64.apk"
