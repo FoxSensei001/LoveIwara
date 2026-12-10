@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:get/get.dart';
+import 'package:i_iwara/app/utils/fuzzy_match.dart';
 import 'package:i_iwara/app/services/tag_dictionary_refresh.dart';
 import 'package:i_iwara/app/utils/ai_model_id.dart';
 import 'package:i_iwara/common/constants.dart';
@@ -232,15 +233,69 @@ class AiCatalogService extends GetxService {
   static List<AiCatalogProvider> get allProviders =>
       Get.isRegistered<AiCatalogService>() ? to.providers : const [];
 
+  static List<AiCatalogModel> searchCatalogModels(
+    String query, {
+    int limit = 8,
+  }) => Get.isRegistered<AiCatalogService>()
+      ? to.searchModels(query, limit: limit)
+      : const [];
+
   // ---------------------------------------------------------------- 查询
 
   AiCatalogProvider? provider(String catalogId) => _providers[catalogId];
 
-  /// 按「给人看的名字」排好序的全表。向导第一屏用它。
+  /// 向导第一屏要置顶的几家，按这个顺序排在最前（「自定义」入口由向导自己排在
+  /// 它们之前）。其余按名字排。目录里没有的 id 直接跳过，不占位。
+  static const List<String> pinnedProviderIds = [
+    'openai',
+    'anthropic',
+    'gemini',
+  ];
+
+  /// 置顶几家在前，其余按「给人看的名字」排好序的全表。向导第一屏用它。
   List<AiCatalogProvider> get providers {
+    int rank(AiCatalogProvider p) {
+      final i = pinnedProviderIds.indexOf(p.id);
+      return i < 0 ? pinnedProviderIds.length : i;
+    }
+
     final list = _providers.values.toList();
-    list.sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+    list.sort((a, b) {
+      final byRank = rank(a).compareTo(rank(b));
+      if (byRank != 0) return byRank;
+      return a.name.toLowerCase().compareTo(b.name.toLowerCase());
+    });
     return list;
+  }
+
+  /// 手填模型名时的联想：按 id 或显示名模糊匹配目录（[fuzzyMatch]，允许跳字，
+  /// 敲 `deev` 能找到 `deepseek-v4.1-flash`）。
+  ///
+  /// 排序：匹配分高的在前（连续包含 > 以它开头 > 词首跳字 > 乱跳），同分里
+  /// 短的在前（基础款先于各种后缀变体），再按 id。
+  List<AiCatalogModel> searchModels(String query, {int limit = 8}) {
+    if (query.trim().isEmpty) return const [];
+    final scored = <(AiCatalogModel, double)>[];
+    for (final m in _models.values) {
+      final byId = fuzzyMatch(query, m.id)?.score;
+      final byName = fuzzyMatch(query, m.name)?.score;
+      // 显示名命中打个折：用户敲的多半是 id。
+      final best = switch ((byId, byName)) {
+        (final a?, final b?) => a >= b - 1 ? a : b - 1,
+        (final a?, null) => a,
+        (null, final b?) => b - 1,
+        _ => null,
+      };
+      if (best != null) scored.add((m, best));
+    }
+    scored.sort((a, b) {
+      final byScore = b.$2.compareTo(a.$2);
+      if (byScore != 0) return byScore;
+      final byLen = a.$1.id.length.compareTo(b.$1.id.length);
+      if (byLen != 0) return byLen;
+      return a.$1.id.compareTo(b.$1.id);
+    });
+    return [for (final (m, _) in scored.take(limit)) m];
   }
 
   /// 查过的结果。⛔ 这不是洁癖：[modelFor] 被 `resolveAiModel` 调用，而那个出现在

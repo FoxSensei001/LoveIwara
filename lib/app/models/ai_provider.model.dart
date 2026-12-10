@@ -255,6 +255,8 @@ class AiModel {
     this.sendTemperature,
     this.maxTokens,
     this.reasoning,
+    this.contextWindow,
+    this.vision,
   });
 
   final String providerId;
@@ -284,6 +286,18 @@ class AiModel {
   /// 用户想不想开 thinking。null ＝ 按模型能力自动（目录说它会推理就开）。
   final bool? reasoning;
 
+  /// 上下文长度。null ＝ 继承目录。
+  ///
+  /// ⭐ 中转上的模型目录多半没收录（或者收录的是改了名的那条），这时只有用户
+  /// 知道它的窗口有多大——所以这一项必须能手填，而不是只能看目录的脸色。
+  final int? contextWindow;
+
+  /// 能不能看图。null ＝ 继承目录的能力表。
+  ///
+  /// ⛔ 和 [reasoning] 一样是三态：「没表态」与「明确说不能」不是一回事，
+  /// 前者要跟着目录更新，后者要一直压着目录。
+  final bool? vision;
+
   /// 这条模型在存储里的键，也是用途绑定表里存的值。
   String get key => '$providerId/$modelId';
 
@@ -295,11 +309,15 @@ class AiModel {
     bool? sendTemperature,
     int? maxTokens,
     bool? reasoning,
+    int? contextWindow,
+    bool? vision,
     bool clearName = false,
     bool clearTemperature = false,
     bool clearSendTemperature = false,
     bool clearMaxTokens = false,
     bool clearReasoning = false,
+    bool clearContextWindow = false,
+    bool clearVision = false,
   }) => AiModel(
     providerId: providerId ?? this.providerId,
     modelId: modelId ?? this.modelId,
@@ -310,6 +328,10 @@ class AiModel {
         : (sendTemperature ?? this.sendTemperature),
     maxTokens: clearMaxTokens ? null : (maxTokens ?? this.maxTokens),
     reasoning: clearReasoning ? null : (reasoning ?? this.reasoning),
+    contextWindow: clearContextWindow
+        ? null
+        : (contextWindow ?? this.contextWindow),
+    vision: clearVision ? null : (vision ?? this.vision),
   );
 
   Map<String, dynamic> toJson() => {
@@ -320,6 +342,8 @@ class AiModel {
     if (sendTemperature != null) 'sendTemperature': sendTemperature,
     if (maxTokens != null) 'maxTokens': maxTokens,
     if (reasoning != null) 'reasoning': reasoning,
+    if (contextWindow != null) 'contextWindow': contextWindow,
+    if (vision != null) 'vision': vision,
   };
 
   factory AiModel.fromJson(Map<String, dynamic> json) => AiModel(
@@ -330,7 +354,24 @@ class AiModel {
     sendTemperature: json['sendTemperature'] as bool?,
     maxTokens: (json['maxTokens'] as num?)?.toInt(),
     reasoning: json['reasoning'] as bool?,
+    contextWindow: (json['contextWindow'] as num?)?.toInt(),
+    vision: json['vision'] as bool?,
   );
+
+  /// 合并过用户覆盖之后的能力表：目录说的，再按用户对「识图」的表态加减。
+  ///
+  /// 设置页的能力小标和 [resolveAiModel] 都走这一个函数——一个事实一个家，
+  /// 免得列表上写着「看图」、真发请求时却按目录当它不会。
+  Set<AiModelCapability> effectiveCapabilities(AiCatalogModel? catalog) {
+    final caps = {...?catalog?.capabilities};
+    if (vision == true) caps.add(AiModelCapability.vision);
+    if (vision == false) caps.remove(AiModelCapability.vision);
+    return caps;
+  }
+
+  /// 合并过用户覆盖之后的上下文长度。null ＝ 谁都不知道。
+  int? effectiveContextWindow(AiCatalogModel? catalog) =>
+      contextWindow ?? catalog?.contextWindow;
 }
 
 /// 合并过目录之后的**一份可以直接拿去发请求的配置**。
@@ -483,7 +524,7 @@ AiResolvedModel resolveAiModel({
   final kind = AiProviderKind.normalize(
     provider.kind ?? providerCatalog?.kind ?? AiProviderKind.openai,
   );
-  final caps = modelCatalog?.capabilities ?? const <AiModelCapability>{};
+  final caps = model.effectiveCapabilities(modelCatalog);
 
   // ── thinking ─────────────────────────────────────────────────────────────
   // 三道闸叠加：这条 SDK 路子开得了吗、这个模型会吗、用户想不想。
@@ -548,7 +589,7 @@ AiResolvedModel resolveAiModel({
     temperature: temperature,
     maxTokens: maxTokens,
     reasoning: reasoning,
-    contextWindow: modelCatalog?.contextWindow,
+    contextWindow: model.effectiveContextWindow(modelCatalog),
     local: providerCatalog?.local ?? false,
   );
 }

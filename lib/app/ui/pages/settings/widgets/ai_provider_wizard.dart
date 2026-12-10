@@ -5,6 +5,7 @@ import 'package:i_iwara/app/models/ai_task.model.dart';
 import 'package:i_iwara/app/services/ai_catalog_service.dart';
 import 'package:i_iwara/app/services/ai_service.dart';
 import 'package:i_iwara/app/ui/pages/settings/widgets/ai_endpoint_preview.dart';
+import 'package:i_iwara/app/ui/pages/settings/widgets/ai_model_id_field.dart';
 import 'package:i_iwara/app/ui/pages/settings/widgets/glass_setting_tiles.dart';
 import 'package:i_iwara/app/ui/widgets/ai/ai_ui_parts.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_bottom_sheet.dart';
@@ -69,6 +70,11 @@ class _AiProviderWizardSheetState extends State<_AiProviderWizardSheet> {
   String _id = '';
 
   List<String> _fetchedModels = const [];
+
+  /// 用户手填的模型名。⛔ 与 [_fetchedModels] 分开存：重新拉取会整份换掉
+  /// 拉到的列表，手填的不能跟着丢。
+  final List<String> _manualModels = [];
+  final TextEditingController _manualModelController = TextEditingController();
   final Set<String> _selectedModels = {};
   bool _busy = false;
   String? _error;
@@ -85,6 +91,7 @@ class _AiProviderWizardSheetState extends State<_AiProviderWizardSheet> {
     _apiKeyController.dispose();
     _baseUrlController.dispose();
     _nameController.dispose();
+    _manualModelController.dispose();
     super.dispose();
   }
 
@@ -165,10 +172,14 @@ class _AiProviderWizardSheetState extends State<_AiProviderWizardSheet> {
         // 而一张几百条的中转列表里用户多半不知道该选哪个。
         final known = _fetchedModels
             .where((m) => AiCatalogService.modelOf(m) != null)
-            .take(3);
+            .take(3)
+            .toList();
         _selectedModels
           ..clear()
-          ..addAll(known);
+          // 目录一条都不认识时（中转常把模型改名）勾上第一条：一条都不勾，
+          // 第四步就只能拿空模型名去试，多半失败，用户会以为这家接不上。
+          ..addAll(known.isNotEmpty ? known : _fetchedModels.take(1))
+          ..addAll(_manualModels);
       } else {
         _fetchedModels = const [];
         // ⛔ 拉不到不是死路：本地端点、部分中转就是不给列表，手填模型名照样能用。
@@ -176,6 +187,18 @@ class _AiProviderWizardSheetState extends State<_AiProviderWizardSheet> {
             ? t.ai.modelEmpty
             : (res.message.isNotEmpty ? res.message : t.ai.modelEmpty);
       }
+    });
+  }
+
+  /// 把输入框里的模型名加进列表并勾上。拉不到列表时这是唯一的设置办法，
+  /// 所以它必须一直在场，不能只在「拉取失败」时才出现。
+  void _addManualModel() {
+    final id = _manualModelController.text.trim();
+    if (id.isEmpty) return;
+    setState(() {
+      if (!_manualModels.contains(id)) _manualModels.add(id);
+      _selectedModels.add(id);
+      _manualModelController.clear();
     });
   }
 
@@ -377,6 +400,8 @@ class _AiProviderWizardSheetState extends State<_AiProviderWizardSheet> {
                           setState(() => _step = _Step.models);
                           unawaitedFetch();
                         case _Step.models:
+                          // 输入框里敲了名字还没点加号就点「下一步」，也算数。
+                          _addManualModel();
                           _verify();
                         case _Step.verify:
                           _finish();
@@ -406,6 +431,17 @@ class _AiProviderWizardSheetState extends State<_AiProviderWizardSheet> {
                     p.id.toLowerCase().contains(query),
               )
               .toList();
+
+    final customTile = GlassSettingTile(
+      icon: Icons.add_link,
+      title: Text(
+        t.ai.customProvider,
+        style: const TextStyle(fontWeight: FontWeight.w600),
+      ),
+      subtitle: Text(t.ai.customProviderHint),
+      trailing: const Icon(Icons.chevron_right, size: 20),
+      onTap: () => _pick(null),
+    );
 
     return Column(
       key: const ValueKey('pick'),
@@ -445,6 +481,11 @@ class _AiProviderWizardSheetState extends State<_AiProviderWizardSheet> {
           ),
         GlassSettingSection(
           children: [
+            // 「自定义」与 OpenAI / Anthropic / Gemini 一起排在最前（后三家的
+            // 置顶顺序在 [AiCatalogService.pinnedProviderIds]）。⛔ 它只是一个
+            // 入口，不是预填好的表单：点进去才是空白配置。搜索时收到末尾，
+            // 让命中的供应商先出现。
+            if (query.isEmpty) customTile,
             for (final provider in matched)
               GlassSettingTile(
                 title: Text(
@@ -461,18 +502,7 @@ class _AiProviderWizardSheetState extends State<_AiProviderWizardSheet> {
                 trailing: const Icon(Icons.chevron_right, size: 20),
                 onTap: () => _pick(provider),
               ),
-            // ⛔ 永远排最后：第一屏不该是空白表单。用户想要的是「一个能用的
-            // AI」，让他从 baseUrl 开始填是把我们的实现细节当成了他的任务。
-            GlassSettingTile(
-              icon: Icons.add_link,
-              title: Text(
-                t.ai.customProvider,
-                style: const TextStyle(fontWeight: FontWeight.w600),
-              ),
-              subtitle: Text(t.ai.customProviderHint),
-              trailing: const Icon(Icons.chevron_right, size: 20),
-              onTap: () => _pick(null),
-            ),
+            if (query.isNotEmpty) customTile,
           ],
         ),
       ],
@@ -523,8 +553,13 @@ class _AiProviderWizardSheetState extends State<_AiProviderWizardSheet> {
           child: GlassInputSurface(
             child: TextField(
               controller: _apiKeyController,
-              obscureText: true,
+              // ⛔ 不用密码模式：安卓上会弹系统安全键盘，粘贴不了剪贴板历史。
+              // 用户 2026-12-10 要求去掉。
               autofocus: true,
+              autocorrect: false,
+              // ⛔ 别加 enableSuggestions: false：Flutter 安卓引擎会把它映射成
+              // TYPE_TEXT_VARIATION_VISIBLE_PASSWORD，国内 ROM 照样弹安全键盘。
+              style: const TextStyle(fontFamily: 'monospace'),
               onChanged: (_) => setState(() {}),
               decoration: glassFieldDecoration(context, hint: t.ai.apiKey),
             ),
@@ -557,7 +592,8 @@ class _AiProviderWizardSheetState extends State<_AiProviderWizardSheet> {
   Widget _modelsBody(slang.Translations t) {
     final cs = Theme.of(context).colorScheme;
     final suggested = _catalog?.suggestedModels ?? const <String>[];
-    final options = _fetchedModels.isNotEmpty ? _fetchedModels : suggested;
+    final base = _fetchedModels.isNotEmpty ? _fetchedModels : suggested;
+    final options = [...base, ..._manualModels.where((m) => !base.contains(m))];
 
     return Column(
       key: const ValueKey('models'),
@@ -588,18 +624,6 @@ class _AiProviderWizardSheetState extends State<_AiProviderWizardSheet> {
           ],
         ),
         const SizedBox(height: 8),
-        if (options.isEmpty && !_busy)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 12),
-            child: Text(
-              t.ai.wizardNoModels,
-              style: TextStyle(
-                fontSize: 12,
-                height: 1.35,
-                color: cs.onSurfaceVariant,
-              ),
-            ),
-          ),
         for (final model in options)
           AiModelCheckRow(
             title: AiCatalogService.modelOf(model)?.name ?? model,
@@ -613,6 +637,31 @@ class _AiProviderWizardSheetState extends State<_AiProviderWizardSheet> {
               }
             }),
           ),
+        const SizedBox(height: 8),
+        // 手填模型名：拉不到列表（本地端点、部分中转不给 /models）时，这是
+        // 唯一的设置办法，所以与拉取结果无关、始终在场。
+        Row(
+          children: [
+            Expanded(
+              // 敲字时联想内置目录（敲 deep 出 deepseek 一族）；点一条直接加进来。
+              child: AiModelIdField(
+                controller: _manualModelController,
+                hint: t.ai.addModel,
+                icon: Icons.edit_outlined,
+                extraIds: _fetchedModels,
+                onSubmitted: (_) => _addManualModel(),
+                onSuggestionSelected: (_) => _addManualModel(),
+              ),
+            ),
+            const SizedBox(width: 8),
+            GlassIconButton(
+              standalone: true,
+              icon: const Icon(Icons.add),
+              tooltip: t.ai.addModel,
+              onPressed: _addManualModel,
+            ),
+          ],
+        ),
       ],
     );
   }

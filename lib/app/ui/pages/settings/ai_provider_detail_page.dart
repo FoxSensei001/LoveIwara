@@ -10,6 +10,7 @@ import 'package:i_iwara/app/services/app_service.dart';
 import 'package:i_iwara/app/utils/ai_token_format.dart';
 import 'package:i_iwara/app/ui/pages/settings/widgets/ai_endpoint_preview.dart';
 import 'package:i_iwara/app/ui/pages/settings/widgets/ai_model_editor.dart';
+import 'package:i_iwara/app/ui/pages/settings/widgets/ai_model_id_field.dart';
 import 'package:i_iwara/app/ui/pages/settings/widgets/ai_model_picker_dialog.dart';
 import 'package:i_iwara/app/ui/pages/settings/widgets/glass_setting_tiles.dart';
 import 'package:i_iwara/app/ui/pages/settings/widgets/settings_app_bar.dart';
@@ -69,7 +70,6 @@ class _AiProviderDetailPageState extends State<AiProviderDetailPage> {
   late final TextEditingController _apiKeyController;
   late final TextEditingController _baseUrlController;
 
-  bool _obscureKey = true;
   bool _loadingModels = false;
   bool _saving = false;
 
@@ -373,12 +373,11 @@ class _AiProviderDetailPageState extends State<AiProviderDetailPage> {
     final result = await showAppDialog<String>(
       GlassAlertDialog(
         title: t.ai.addModel,
-        content: GlassInputSurface(
-          child: TextField(
-            controller: controller,
-            autofocus: true,
-            decoration: glassFieldDecoration(context, hint: t.ai.model),
-          ),
+        // 敲字时联想内置目录里的模型；选中只是填进框里，确认才加。
+        content: AiModelIdField(
+          controller: controller,
+          autofocus: true,
+          hint: t.ai.model,
         ),
         actions: [
           GlassDialogAction.pop(label: t.common.cancel, emphasized: false),
@@ -642,19 +641,11 @@ class _AiProviderDetailPageState extends State<AiProviderDetailPage> {
                       label: t.ai.apiKey,
                       controller: _apiKeyController,
                       hint: t.ai.apiKey,
-                      obscure: _obscureKey,
+                      // ⛔ 不用密码模式：安卓上 obscureText 会把输入法切成系统
+                      // 安全键盘（不能粘贴剪贴板历史、换不了输入法），而密钥
+                      // 基本都是粘贴进来的。用户 2026-12-10 要求去掉。
+                      monospace: true,
                       trailing: [
-                        GlassIconButton(
-                          standalone: true,
-                          icon: Icon(
-                            _obscureKey
-                                ? Icons.visibility_off_outlined
-                                : Icons.visibility_outlined,
-                          ),
-                          tooltip: _obscureKey ? t.ai.revealKey : t.ai.hideKey,
-                          onPressed: () =>
-                              setState(() => _obscureKey = !_obscureKey),
-                        ),
                         if (_apiKeyController.text.trim().isNotEmpty)
                           GlassIconButton(
                             standalone: true,
@@ -853,7 +844,6 @@ class _AiProviderDetailPageState extends State<AiProviderDetailPage> {
     required String hint,
     VoidCallback? onReset,
     List<Widget> trailing = const [],
-    bool obscure = false,
     bool monospace = false,
     TextInputType? keyboardType,
     Widget? footer,
@@ -877,8 +867,12 @@ class _AiProviderDetailPageState extends State<AiProviderDetailPage> {
               child: GlassInputSurface(
                 child: TextField(
                   controller: controller,
-                  obscureText: obscure,
                   keyboardType: keyboardType,
+                  // 等宽的这几栏（密钥、地址）是机器读的串：别自动纠错，
+                  // 输入法把 sk- 开头的一串「纠正」掉就是一把废 key。
+                  autocorrect: !monospace,
+                  // ⛔ 别加 enableSuggestions: false：Flutter 安卓引擎会把它映射成
+                  // TYPE_TEXT_VARIATION_VISIBLE_PASSWORD，国内 ROM 照样弹安全键盘。
                   onChanged: (_) => setState(() {}),
                   style: monospace
                       ? const TextStyle(fontFamily: 'monospace')
@@ -1039,6 +1033,12 @@ class _ModelRow extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     final catalog = AiCatalogService.modelOf(model.modelId);
     final title = model.name ?? catalog?.name ?? model.modelId;
+    // 小标画的是**合并了用户覆盖之后**的能力：用户在编辑器里说了「能看图」或
+    // 填了上下文长度，这一行就该照着写，而不是还照目录（或者目录里压根没有）。
+    final caps = model.effectiveCapabilities(catalog);
+    final contextWindow = model.effectiveContextWindow(catalog);
+    final known =
+        catalog != null || model.vision != null || contextWindow != null;
 
     return GlassSettingTile(
       title: Text(
@@ -1064,7 +1064,7 @@ class _ModelRow extends StatelessWidget {
           const SizedBox(height: 4),
           // ⛔ 目录查不到这个模型时**一个标都不画**，而不是画一排「不支持」：
           // 中转上几百个模型目录多半没有，画成「不支持」是在撒谎。
-          if (catalog == null)
+          if (!known)
             Text(
               t.ai.modelUnknown,
               style: TextStyle(fontSize: 11, color: cs.onSurfaceVariant),
@@ -1074,18 +1074,16 @@ class _ModelRow extends StatelessWidget {
               spacing: 4,
               runSpacing: 4,
               children: [
-                for (final cap in catalog.capabilities)
+                for (final cap in caps)
                   AiTag(
                     _capLabel(t, cap),
                     tone: cap == AiModelCapability.reasoning
                         ? AiTone.accent
                         : AiTone.neutral,
                   ),
-                if (catalog.contextWindow != null)
+                if (contextWindow != null)
                   AiTag(
-                    t.ai.contextWindow(
-                      tokens: formatTokenCount(catalog.contextWindow!),
-                    ),
+                    t.ai.contextWindow(tokens: formatTokenCount(contextWindow)),
                   ),
               ],
             ),

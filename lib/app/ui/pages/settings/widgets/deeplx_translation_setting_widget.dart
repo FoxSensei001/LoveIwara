@@ -58,8 +58,6 @@ class _DeepLXTranslationSettingsWidgetState
   bool _hasTested = false;
   AITestResult? _testResult;
   String _selectedEndpointType = 'Free';
-  bool _obscureApiKey = true;
-  bool _obscureDlSession = true;
 
   // Constants
   final List<String> _endpointTypes = ['Free', 'Pro', 'Official'];
@@ -652,7 +650,11 @@ class _DeepLXTranslationSettingsWidgetState
           borderRadius: 12,
           child: TextFormField(
             controller: _apiKeyController,
-            obscureText: _obscureApiKey,
+            // 不用密码模式：安卓上会弹系统安全键盘、粘贴不了剪贴板历史（用户 2026-12-10 要求）。
+            autocorrect: false,
+            // ⛔ 别加 enableSuggestions: false：Flutter 安卓引擎会把它映射成
+            // TYPE_TEXT_VARIATION_VISIBLE_PASSWORD，国内 ROM 照样弹安全键盘。
+            style: const TextStyle(fontFamily: 'monospace'),
             decoration:
                 glassFieldDecoration(
                   context,
@@ -661,14 +663,6 @@ class _DeepLXTranslationSettingsWidgetState
                   contentPadding: const EdgeInsets.symmetric(
                     horizontal: 12,
                     vertical: 8,
-                  ),
-                  suffixIcon: IconButton(
-                    icon: Icon(
-                      _obscureApiKey ? Icons.visibility : Icons.visibility_off,
-                      size: 20,
-                    ),
-                    onPressed: () =>
-                        setState(() => _obscureApiKey = !_obscureApiKey),
                   ),
                   helperText: slang.t.translation.apiKeyOptionalHelperText,
                   helperMaxLines: 2,
@@ -708,7 +702,11 @@ class _DeepLXTranslationSettingsWidgetState
           borderRadius: 12,
           child: TextFormField(
             controller: _dlSessionController,
-            obscureText: _obscureDlSession,
+            // 不用密码模式：安卓上会弹系统安全键盘、粘贴不了剪贴板历史（用户 2026-12-10 要求）。
+            autocorrect: false,
+            // ⛔ 别加 enableSuggestions: false：Flutter 安卓引擎会把它映射成
+            // TYPE_TEXT_VARIATION_VISIBLE_PASSWORD，国内 ROM 照样弹安全键盘。
+            style: const TextStyle(fontFamily: 'monospace'),
             decoration:
                 glassFieldDecoration(
                   context,
@@ -717,16 +715,6 @@ class _DeepLXTranslationSettingsWidgetState
                   contentPadding: const EdgeInsets.symmetric(
                     horizontal: 12,
                     vertical: 8,
-                  ),
-                  suffixIcon: IconButton(
-                    icon: Icon(
-                      _obscureDlSession
-                          ? Icons.visibility
-                          : Icons.visibility_off,
-                      size: 20,
-                    ),
-                    onPressed: () =>
-                        setState(() => _obscureDlSession = !_obscureDlSession),
                   ),
                   helperText: slang.t.translation.dlSessionHelperText,
                   helperMaxLines: 2,

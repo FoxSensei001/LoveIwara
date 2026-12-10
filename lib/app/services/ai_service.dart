@@ -1293,9 +1293,7 @@ class AiService extends GetxService {
     try {
       final models = <String>[];
       await for (final m in buildProvider(profile).listModels()) {
-        if (m.kinds.contains(ModelKind.chat)) {
-          models.add(m.name);
-        }
+        if (_looksLikeChatModel(m.kinds)) models.add(m.name);
       }
       models.sort();
       if (models.isEmpty) {
@@ -1306,6 +1304,25 @@ class AiService extends GetxService {
       LogUtils.e('拉取模型列表失败', tag: 'AiService', error: e);
       return ApiResult.fail(describeRequestError(e), exception: e);
     }
+  }
+
+  /// 列表里哪些留给用户挑。
+  ///
+  /// ⛔ 不能只认 [ModelKind.chat]：dartantic 的 OpenAI 兼容那一支是**按模型名里
+  /// 的关键词**（gpt / claude / llama…）加 `object: "model"` 字段去猜的，两样都
+  /// 没有就只给 [ModelKind.other]。2026-12-10 实测某中转的 `/models` 回的是
+  /// Anthropic 式条目（`type` / `display_name`，没有 `object`），唯一那条
+  /// `deepseek-v4.1-flash` 不含任何关键词 → 整张表被滤空，向导报「没拉到模型」。
+  /// 所以反过来判：只剔掉**明确**是嵌入 / 语音 / 纯出图的，猜不出来的留着。
+  static bool _looksLikeChatModel(Set<ModelKind> kinds) {
+    if (kinds.contains(ModelKind.chat)) return true;
+    const notChat = {
+      ModelKind.embeddings,
+      ModelKind.tts,
+      ModelKind.audio,
+      ModelKind.image,
+    };
+    return !kinds.any(notChat.contains);
   }
 
   String _noProfileMessage() => 'No AI provider configured';

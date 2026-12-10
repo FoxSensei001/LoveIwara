@@ -39,10 +39,14 @@ class _AiModelEditorSheetState extends State<_AiModelEditorSheet> {
   late final TextEditingController _nameController;
   late final TextEditingController _temperatureController;
   late final TextEditingController _maxTokensController;
+  late final TextEditingController _contextWindowController;
 
   /// 用户对「要不要开推理」的表态。null ＝ 跟随模型能力。
   late bool? _reasoning;
   late bool? _sendTemperature;
+
+  /// 用户对「能不能看图」的表态。null ＝ 跟随目录。
+  late bool? _vision;
 
   AiCatalogModel? get _catalog =>
       AiCatalogService.modelOf(widget.model.modelId);
@@ -61,8 +65,12 @@ class _AiModelEditorSheetState extends State<_AiModelEditorSheet> {
     _maxTokensController = TextEditingController(
       text: (m.maxTokens ?? 0) > 0 ? m.maxTokens.toString() : '',
     );
+    _contextWindowController = TextEditingController(
+      text: m.contextWindow?.toString() ?? '',
+    );
     _reasoning = m.reasoning;
     _sendTemperature = m.sendTemperature;
+    _vision = m.vision;
   }
 
   @override
@@ -70,6 +78,7 @@ class _AiModelEditorSheetState extends State<_AiModelEditorSheet> {
     _nameController.dispose();
     _temperatureController.dispose();
     _maxTokensController.dispose();
+    _contextWindowController.dispose();
     super.dispose();
   }
 
@@ -89,6 +98,15 @@ class _AiModelEditorSheetState extends State<_AiModelEditorSheet> {
           ? null
           : ((parsedTokens ?? 0) > 0 ? parsedTokens : 0),
       reasoning: _reasoning,
+      // 空框 / 填了非正数 ＝ 跟随目录。上下文长度没有「不发」这一说，它只是
+      // 一个事实，不是请求参数。
+      contextWindow: switch (int.tryParse(
+        _contextWindowController.text.trim(),
+      )) {
+        final v? when v > 0 => v,
+        _ => null,
+      },
+      vision: _vision,
     );
   }
 
@@ -100,6 +118,7 @@ class _AiModelEditorSheetState extends State<_AiModelEditorSheet> {
     final canThink = AiProviderKind.supportsThinking(widget.providerKind);
     final canTemp = AiProviderKind.supportsTemperature(widget.providerKind);
     final catalogReasoning = catalog?.has(AiModelCapability.reasoning) ?? false;
+    final catalogVision = catalog?.has(AiModelCapability.vision) ?? false;
 
     final title = widget.model.modelId.isEmpty
         ? t.ai.serverDefaultModel
@@ -159,6 +178,28 @@ class _AiModelEditorSheetState extends State<_AiModelEditorSheet> {
               const SizedBox(height: 14),
               GlassSettingSection(
                 children: [
+                  GlassSwitchItem(
+                    title: Text(t.ai.capVision),
+                    subtitle: Text(
+                      _vision == null
+                          ? t.ai.followCatalog(
+                              value: catalogVision ? t.ai.triOn : t.ai.triOff,
+                            )
+                          : t.ai.userOverride,
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: cs.onSurfaceVariant,
+                      ),
+                    ),
+                    value: _vision ?? catalogVision,
+                    onChanged: (v) => setState(() => _vision = v),
+                  ),
+                  if (_vision != null)
+                    GlassSettingTile(
+                      icon: Icons.settings_backup_restore,
+                      title: Text(t.ai.resetToDefault),
+                      onTap: () => setState(() => _vision = null),
+                    ),
                   if (canThink)
                     GlassSwitchItem(
                       title: Text(t.ai.reasoning),
@@ -218,6 +259,24 @@ class _AiModelEditorSheetState extends State<_AiModelEditorSheet> {
                   ),
                 ),
               ],
+              const SizedBox(height: 14),
+              AiLabeledField(
+                label: t.ai.contextWindowLabel,
+                child: GlassInputSurface(
+                  child: TextField(
+                    controller: _contextWindowController,
+                    keyboardType: TextInputType.number,
+                    decoration: glassFieldDecoration(
+                      context,
+                      hint: catalog?.contextWindow != null
+                          ? t.ai.maxTokensFromCatalog(
+                              tokens: catalog!.contextWindow!,
+                            )
+                          : t.ai.contextWindowUnknown,
+                    ),
+                  ),
+                ),
+              ),
               const SizedBox(height: 14),
               AiLabeledField(
                 label: t.ai.maxTokens,
