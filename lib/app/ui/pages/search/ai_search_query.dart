@@ -470,7 +470,11 @@ String _systemPrompt(SearchSegment current, String currentSort) {
     ..writeln('Value formats (the "value" field is always a string):')
     ..writeln('- RANGE: "from..to". One side may be empty: "100.." or "..100".')
     ..writeln('- IN / NOT_IN: comma-separated, e.g. "a,b,c".')
-    ..writeln('- DATE: ISO date, "2026-01-31".')
+    ..writeln(
+      '- DATE: ISO date, "2026-01-31". A date means that whole day: EQUALS '
+      'is "on that day", LESS_EQUAL includes it, RANGE includes both ends.',
+    )
+    ..writeln('- NUMBER: whole numbers only (duration is in seconds).')
     ..writeln('- BOOLEAN: "true" or "false".')
     ..writeln()
     // 思考过程要给用户看，用他的界面语言写；原生推理管不了，正文那几句管得了。
@@ -1011,7 +1015,7 @@ Filter? _toFilter(
     return null;
   }
 
-  final operator = FilterOperator.values.firstWhereOrNull(
+  var operator = FilterOperator.values.firstWhereOrNull(
     (o) => o.name == (raw['operator'] as String?)?.trim(),
   );
   if (operator == null) {
@@ -1047,7 +1051,21 @@ Filter? _toFilter(
     if ((value as List).isEmpty) return null;
   }
 
-  return Filter(
+  // ⛔ 半开区间（"100.." / "..100"）不能照区间发：服务端对 `[100..]` 不报错、
+  // 直接回 0 条，而拼查询那一步要求两头都填、会把整条悄悄丢掉——用户在弹窗里
+  // 看得见这条筛选，搜出来却像没设过（2026-12-10）。换成等价的 ≥ / ≤。
+  if (operator == FilterOperator.RANGE && value is Map) {
+    final from = '${value['from'] ?? ''}';
+    final to = '${value['to'] ?? ''}';
+    if (from.isEmpty || to.isEmpty) {
+      operator = from.isEmpty
+          ? FilterOperator.LESS_EQUAL
+          : FilterOperator.GREATER_EQUAL;
+      value = from.isEmpty ? to : from;
+    }
+  }
+
+  final filter = Filter(
     // 与手工添加的筛选同一套 id 规则：时间戳 + 字段名，抽屉里靠它认行。
     id: '${DateTime.now().microsecondsSinceEpoch}_${field.name}',
     field: field.name,
@@ -1061,6 +1079,21 @@ Filter? _toFilter(
     operator: operator,
     value: value,
   );
+
+  // 最后过一遍与筛选抽屉同一道校验（数值必须是整数、日期认得出、区间起 < 止）。
+  // 过不了的发出去是 500 或被悄悄丢掉，不如现在就告诉模型。
+  if (FilterConfig.validateFilterForField(filter, field) != null) {
+    notes?.add('value "${raw['value']}" for "$fieldName" is invalid — dropped');
+    return null;
+  }
+  return filter;
+}
+
+/// 服务端的数值字段只收整数（`{likes>1.5}` 是 500），小数四舍五入。
+String? _wholeNumber(String raw) {
+  final value = num.tryParse(raw);
+  if (value == null || !value.isFinite) return null;
+  return value.round().toString();
 }
 
 const List<String> _locales = ['en', 'ja', 'zh'];
@@ -1086,9 +1119,12 @@ String _inferLocale(String text) =>
     _japaneseish.hasMatch(text) ? 'ja' : 'en';
 
 /// 假名（含半角）+ 汉字（含扩展 A 与兼容区）。见 [_inferLocale]。
+///
+/// ⛔ 区间写 `\uXXXX`，不许直接敲字：兼容区起点的字面量被规范化成 U+8C48 之后，
+/// 这条曾经把韩文也判成了 ja（见 iwara_search_syntax.dart 里同一处说明）。
 final RegExp _japaneseish = RegExp(
-  r'[぀-ヿㇰ-ㇿｦ-ﾟ'
-  r'㐀-䶿一-鿿豈-﫿]',
+  r'[\u3040-\u30FF\u31F0-\u31FF\uFF66-\uFF9F'
+  r'\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]',
 );
 
 String _flatten(Object? value) {
@@ -1173,9 +1209,14 @@ Object? _parseValue(String raw, FilterField field, FilterOperator operator) {
   if (operator == FilterOperator.RANGE) {
     final parts = raw.split('..');
     if (parts.length != 2) return null;
-    final from = parts[0].trim();
-    final to = parts[1].trim();
-    // 两头都空等于没筛。generateFilterString 也会把这种整条丢掉。
+    // 数值两头各自取整；认不出的原样留着，交给 _toFilter 末尾那道校验去丢。
+    String normalize(String part) =>
+        part.isEmpty || field.type != FilterFieldType.NUMBER
+        ? part
+        : (_wholeNumber(part) ?? part);
+    final from = normalize(parts[0].trim());
+    final to = normalize(parts[1].trim());
+    // 两头都空等于没筛。只填一头的由 _toFilter 换成 ≥ / ≤。
     if (from.isEmpty && to.isEmpty) return null;
     return {'from': from, 'to': to};
   }
@@ -1197,7 +1238,7 @@ Object? _parseValue(String raw, FilterField field, FilterOperator operator) {
       if (lower != 'true' && lower != 'false') return null;
       return lower;
     case FilterFieldType.NUMBER:
-      return num.tryParse(raw)?.toString();
+      return _wholeNumber(raw);
     case FilterFieldType.DATE:
       return DateTime.tryParse(raw) == null ? null : raw;
     case FilterFieldType.SELECT:

@@ -75,7 +75,8 @@ class _SearchFilterDrawerState extends State<SearchFilterDrawer> {
 
   // ------------------------------------------------------------ 即时生效
 
-  /// 有筛选项填得不合法（例如区间只填了一头）时不往外发。
+  /// 有筛选项填得不合法（区间只填了一头、数值不是整数）时不往外发——这些
+  /// 写法发出去服务端是 500。
   bool get _isValid => _filters.every((f) => _validateRangeValue(f) == null);
 
   void _emit({required bool immediate}) {
@@ -199,22 +200,8 @@ class _SearchFilterDrawerState extends State<SearchFilterDrawer> {
   String? _validateRangeValue(Filter filter) =>
       FilterConfig.validateFilter(filter, widget.segment);
 
-  String _generateQuery() {
-    final contentType = FilterConfig.getContentType(widget.segment);
-    if (contentType == null) return '';
-
-    return _filters
-        .map((filter) {
-          final field = contentType.fields.firstWhere(
-            (f) => f.name == filter.field,
-            orElse: () => contentType.fields.first,
-          );
-          return FilterConfig.generateFilterString(filter, field);
-        })
-        .where((str) => str.isNotEmpty)
-        .join(' ')
-        .trim();
-  }
+  String _generateQuery() =>
+      FilterConfig.composeFilterString(_filters, widget.segment);
 
   void _copyToClipboard() {
     Clipboard.setData(ClipboardData(text: _generateQuery()));

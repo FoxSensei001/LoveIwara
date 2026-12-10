@@ -123,6 +123,19 @@ class _SearchPageState extends State<SearchPage> {
     userPreferenceService.clearVideoSearchHistory();
   }
 
+  /// 换板块：排序退回新板块的默认值，筛选清空（与结果页的
+  /// `SearchResultController.updateSegment` 同一条规矩）。
+  ///
+  /// ⛔ 筛选必须跟着清。各板块的字段表不一样，而服务端对不存在的字段静默忽略：
+  /// 早先这里只换板块和排序，视频板块设的 `duration` / `tags` 带到用户板块后
+  /// 角标还显示着数量，实际一条都没筛（2026-12-10）。
+  void _selectSegment(SearchSegment next) {
+    if (next == _selectedSegment.value) return;
+    _selectedSegment.value = next;
+    _selectedSort.value = FilterConfig.getDefaultSortForSegment(next);
+    _filters.clear();
+  }
+
   void _handleSubmit(String value) {
     _searchErrorText.value = '';
 
@@ -551,11 +564,7 @@ class _SearchPageState extends State<SearchPage> {
                 selectedIndex: validIndex,
                 dropdownOnly: true,
                 onChanged: (index) {
-                  final nextSeg = kSearchSegmentsByPriority[index];
-                  _selectedSegment.value = nextSeg;
-                  _selectedSort.value = FilterConfig.getDefaultSortForSegment(
-                    nextSeg,
-                  );
+                  _selectSegment(kSearchSegmentsByPriority[index]);
                 },
               ),
             ),
@@ -836,11 +845,7 @@ class _SearchPageState extends State<SearchPage> {
               items: items,
               selectedIndex: validIndex,
               onChanged: (index) {
-                final nextSeg = kSearchSegmentsByPriority[index];
-                _selectedSegment.value = nextSeg;
-                _selectedSort.value = FilterConfig.getDefaultSortForSegment(
-                  nextSeg,
-                );
+                _selectSegment(kSearchSegmentsByPriority[index]);
               },
             );
           }),

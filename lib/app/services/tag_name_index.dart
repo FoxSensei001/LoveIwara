@@ -85,7 +85,15 @@ Iterable<String> _variants(String name) sync* {
   }
 }
 
-final RegExp _variantSeparator = RegExp(r'\s*[/／]\s*');
+/// 别名之间的斜杠。
+///
+/// ⛔ 紧贴在两个拉丁字母/数字中间的斜杠是**名字的一部分**，不是分隔符：
+/// `Fate/Grand Order` 早先被拆成 `Fate` 与 `Grand Order`，搜它时名字路成了
+/// `"Fate"`，核对名单里也有 `Fate`，所有标题带 fate 的作品都能过（2026-12-10）。
+/// 译名里的别名列表两边至少有一边是汉字/假名（`雅儿贝德/阿贝多`、`小夜/SAYO`）。
+final RegExp _variantSeparator = RegExp(
+  r'\s*(?:(?<![A-Za-z0-9])[/／]|[/／](?![A-Za-z0-9]))\s*',
+);
 
 /// 音译人名的「名」：`蒂法·洛克哈特` → `蒂法`，`ティファ・ロックハート` → `ティファ`。
 ///

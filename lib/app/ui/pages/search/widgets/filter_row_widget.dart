@@ -119,7 +119,12 @@ class _FilterRowWidgetState extends State<FilterRowWidget> {
         // 筛选抽屉里，桌面端屏幕再宽也得按窄列排，否则「运算符 200 + 语言 120」
         // 那一行会被挤到换行、看着像排版事故。
         _narrow = constraints.maxWidth < 520;
-        return _buildCard(context, colorScheme, selectedField, availableOperators);
+        return _buildCard(
+          context,
+          colorScheme,
+          selectedField,
+          availableOperators,
+        );
       },
     );
   }
@@ -504,9 +509,8 @@ class _FilterRowWidgetState extends State<FilterRowWidget> {
       keyboardType: TextInputType.number,
       validator: (value) {
         if (value == null || value.trim().isEmpty) return null;
-        try {
-          double.parse(value.trim());
-        } catch (e) {
+        // 服务端的数值字段只收整数（小数直接 500）。
+        if (int.tryParse(value.trim()) == null) {
           return t.searchFilter.pleaseEnterValidNumber;
         }
         return null;
@@ -710,11 +714,12 @@ class _FilterRowWidgetState extends State<FilterRowWidget> {
             ),
           ),
           keyboardType: TextInputType.number,
+          // 敲错当场提示：这一条在改对之前不会被发出去（FilterConfig.validateFilter）。
+          autovalidateMode: AutovalidateMode.onUserInteraction,
           validator: (value) {
             if (value == null || value.trim().isEmpty) return null;
-            try {
-              double.parse(value.trim());
-            } catch (e) {
+            // 服务端的数值字段只收整数（小数直接 500）。
+            if (int.tryParse(value.trim()) == null) {
               return t.searchFilter.pleaseEnterValidNumber;
             }
             return null;
