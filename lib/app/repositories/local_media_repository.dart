@@ -569,6 +569,8 @@ class LocalMediaRepository {
       'folder_path',
       'sidecar_image_path',
       'download_task_id',
+      // 链接可以被改指别处（或者换成了真文件），每次扫到都刷新。
+      'link_target',
     ];
     // ⛔ 指纹两列**只在量得到的时候才写**。
     //
@@ -1420,6 +1422,29 @@ class LocalMediaRepository {
       );
     }
     return names;
+  }
+
+  /// 这个来源里、[scopePath] 这棵子树**之外**，指着同一个真实文件的链接条目的路径。
+  ///
+  /// 目录级扫描收链接前问这一句：整源扫描时 worker 自己记得这一轮收过哪些真身，
+  /// 目录级扫描只走一棵子树，子树外面的得靠库。`missing` 的不算——那个链接已经
+  /// 不在了。
+  ///
+  /// ⛔ 子树**里面**的不能算：那些是这一轮自己要重新决定去留的，worker 已经在
+  /// 它们之间去过重。算进来的话，worker 留下的那个会被库里另一个挡掉，而另一个
+  /// 这一轮没被收、随后被收敛成 missing——两个一起消失。
+  List<String> linkPathsTo({
+    required String sourceId,
+    required String linkTarget,
+  }) {
+    return _db
+        .select(
+          'SELECT path FROM local_media_items '
+          'WHERE source_id = ? AND link_target = ? AND missing = 0',
+          <Object?>[sourceId, linkTarget],
+        )
+        .map((row) => row['path'] as String)
+        .toList();
   }
 
   /// 记下「这个文件版本抓不出封面帧」。

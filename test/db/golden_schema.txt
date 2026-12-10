@@ -182,6 +182,7 @@ TABLE local_media_items
   COLUMN id TEXT PK1
   COLUMN kind TEXT NOT NULL
   COLUMN last_played_at INTEGER
+  COLUMN link_target TEXT
   COLUMN media_store_uri TEXT
   COLUMN meta_probed_at INTEGER
   COLUMN missing INTEGER NOT NULL DEFAULT 0
@@ -210,6 +211,7 @@ TABLE local_media_items
   INDEX idx_local_items_download_task :: CREATE INDEX idx_local_items_download_task ON local_media_items(download_task_id) WHERE download_task_id IS NOT NULL
   INDEX idx_local_items_folder_kind_sort :: CREATE INDEX idx_local_items_folder_kind_sort ON local_media_items(source_id, folder_path, kind, missing, sort_name, name, id)
   INDEX idx_local_items_folder_sort :: CREATE INDEX idx_local_items_folder_sort ON local_media_items(source_id, folder_path, missing, sort_name, name, id)
+  INDEX idx_local_items_link_target :: CREATE INDEX idx_local_items_link_target ON local_media_items(source_id, link_target) WHERE link_target IS NOT NULL
   INDEX idx_local_items_page_added :: CREATE INDEX idx_local_items_page_added ON local_media_items(kind, source_id, missing, added_at, id)
   INDEX idx_local_items_page_category :: CREATE INDEX idx_local_items_page_category ON local_media_items(kind, source_id, category_id, missing, sort_name, name, id)
   INDEX idx_local_items_page_category_added :: CREATE INDEX idx_local_items_page_category_added ON local_media_items(kind, source_id, category_id, missing, added_at, id)

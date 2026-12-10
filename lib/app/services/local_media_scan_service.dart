@@ -838,6 +838,21 @@ class LocalMediaScanService extends GetxService {
                 for (final record in records) {
                   final path = record['path'] as String;
                   if (ownedByDownloads.contains(path)) continue;
+                  // 符号链接按真实路径去重。这一轮走到的范围内 worker 自己去过重了；
+                  // 目录级扫描只走一棵子树，要问库里**子树之外**是不是已经有一个
+                  // 链接指着同一个文件（子树里面的不能算，见 [linkPathsTo]）。
+                  // 被挡下的不进 seen：它若以前在库里，这一轮收敛时会被标成 missing。
+                  final linkTarget = record['linkTarget'] as String?;
+                  if (scoped &&
+                      linkTarget != null &&
+                      _repository
+                          .linkPathsTo(
+                            sourceId: currentSource.id,
+                            linkTarget: linkTarget,
+                          )
+                          .any((other) => !p.isWithin(root, other))) {
+                    continue;
+                  }
                   final hash = _hashPath(path);
                   seen.add(hash);
                   final size = record['size'] as int?;
@@ -859,6 +874,7 @@ class LocalMediaScanService extends GetxService {
                     sizeBytes: size,
                     modifiedAt: modified,
                     sidecarImagePath: record['sidecar'] as String?,
+                    linkTarget: linkTarget,
                     folderPath: p.dirname(path),
                     addedAt: now,
                   );
@@ -2219,10 +2235,15 @@ Future<void> _scanWorkerEntry(Map<String, Object?> args) async {
   /// 这一轮已经收过的链接真身。
   final seenLinkTargets = <String>{};
 
+  /// 收下的链接 → 它的真身（键是链接自己的路径）。
+  final linkTargets = <String, String>{};
+
   /// 一个符号链接该不该当文件收：指向普通文件、真身不在本来源内、且这一轮还没
   /// 收过同一个真身，才返回可用的 [File]（路径仍是链接自己的路径）。
   ///
   /// 断掉的链接、指向目录的链接、解析不了的一律返回 null。
+  ///
+  /// 收下的链接把真身记进 [linkTargets]，随批次发给主 isolate 落库。
   File? linkedFile(Link link) {
     final ext = _extensionOf(link.path);
     if (!videoExts.contains(ext) && !imageExts.contains(ext)) return null;
@@ -2243,6 +2264,7 @@ Future<void> _scanWorkerEntry(Map<String, Object?> args) async {
       }
       if (p.isWithin(base, real)) return null;
       if (!seenLinkTargets.add(real)) return null;
+      linkTargets[link.path] = real;
       return File(link.path);
     } catch (_) {
       return null;
@@ -2402,6 +2424,7 @@ Future<void> _scanWorkerEntry(Map<String, Object?> args) async {
           'size': size,
           'modified': modified,
           'sidecar': sidecar,
+          'linkTarget': linkTargets[file.path],
         });
         total++;
         if (batch.length >= batchSize) await flush();
@@ -2445,6 +2468,7 @@ Future<void> _scanWorkerEntry(Map<String, Object?> args) async {
             'size': size,
             'modified': modified,
             'sidecar': null,
+            'linkTarget': linkTargets[file.path],
           });
           total++;
           if (batch.length >= batchSize) await flush();

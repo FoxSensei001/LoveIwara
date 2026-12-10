@@ -44,6 +44,7 @@ class LocalMediaItem {
     this.fpsProbedAt,
     this.metaProbedAt,
     this.thumbFailedAt,
+    this.linkTarget,
     this.thumbIsCustom = false,
     required this.addedAt,
     this.missing = false,
@@ -125,6 +126,11 @@ class LocalMediaItem {
   /// 一帧都没拿到时才写；文件指纹变了、或有封面落库时清回 NULL。
   final int? thumbFailedAt;
 
+  /// 这一条是符号链接时，它指向的真实路径；普通文件为 null。
+  ///
+  /// 给「几个链接指向同一个文件只留一个」用，见扫描服务里收链接的那段。
+  final String? linkTarget;
+
   /// [thumbPath] 是不是用户**手动指定**的封面。
   ///
   /// ⛔ 挑封面的默认口径是「同名 sidecar 优先、其次我们抽的帧」——sidecar 是下载器
@@ -189,6 +195,7 @@ class LocalMediaItem {
     'fps_probed_at': fpsProbedAt,
     'meta_probed_at': metaProbedAt,
     'thumb_failed_at': thumbFailedAt,
+    'link_target': linkTarget,
     'thumb_is_custom': thumbIsCustom ? 1 : 0,
     'added_at': addedAt,
     'missing': missing ? 1 : 0,
@@ -224,6 +231,7 @@ class LocalMediaItem {
       fpsProbedAt: row['fps_probed_at'] as int?,
       metaProbedAt: row['meta_probed_at'] as int?,
       thumbFailedAt: row['thumb_failed_at'] as int?,
+      linkTarget: row['link_target'] as String?,
       thumbIsCustom: (row['thumb_is_custom'] as int? ?? 0) != 0,
       addedAt: row['added_at'] as int? ?? 0,
       missing: (row['missing'] as int? ?? 0) != 0,
