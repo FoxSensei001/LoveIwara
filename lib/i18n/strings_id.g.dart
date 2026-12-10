@@ -863,7 +863,7 @@ class _TranslationsSettingsId extends TranslationsSettingsEn {
 	@override String get disableForumReplyQuote => 'Nonaktifkan Kutipan Balasan Forum';
 	@override String get disableForumReplyQuoteDesc => 'Nonaktifkan membawa informasi lantai yang dibalas saat membalas di forum';
 	@override String get theaterMode => 'Mode Teater';
-	@override String get theaterModeDesc => 'Setelah dibuka, latar belakang pemutar akan diatur ke versi buram dari sampul video';
+	@override String get theaterModeDesc => 'Bilah hitam di sekitar video memancarkan cahaya lembut dari bingkai saat ini, mengikuti video';
 	@override String get appLinks => 'Tautan Aplikasi';
 	@override String get defaultBrowser => 'Peramban Bawaan';
 	@override String get defaultBrowserDesc => 'Silakan buka item konfigurasi tautan bawaan di pengaturan sistem dan tambahkan tautan situs iwara.tv';
@@ -2043,8 +2043,7 @@ class _TranslationsDisplaySettingsId extends TranslationsDisplaySettingsEn {
 	@override String get customNavigationOrderDesc => 'Sesuaikan urutan tampilan halaman pada bilah navigasi bawah dan bilah samping';
 	@override String get mediaCardSettings => 'Kartu media';
 	@override String get followingMarkTitle => 'Tandai kreator yang diikuti';
-	@override String get followingMarkDesc => 'Di daftar media, nama kreator yang Anda ikuti disorot dengan label "Mengikuti" (tidak ditampilkan di halaman langganan atau halaman kreator)';
-	@override String get followingMarkTag => 'Mengikuti';
+	@override String get followingMarkDesc => 'Orang yang Anda ikuti mendapat tanda centang di avatar, ikuti khusus mendapat bintang. Halaman langganan hanya menampilkan bintang, dan halaman kreator tidak menandai kreator itu sendiri';
 }
 
 // Path: layoutSettings
@@ -3174,6 +3173,8 @@ class _TranslationsAiId extends TranslationsAiEn {
 	@override String get sendTemperature => 'Send temperature';
 	@override String get sendTemperatureHint => 'Some endpoints reject a request that carries this parameter.';
 	@override String maxTokensFromCatalog({required Object tokens}) => 'Catalog says ${tokens}';
+	@override String get contextWindowLabel => 'Panjang konteks';
+	@override String get contextWindowUnknown => 'Tidak ada di katalog; lihat dokumentasi model';
 	@override String get maxTokensHint => 'Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model\'s own limit.';
 	@override String catalogVersion({required Object version}) => 'Provider catalog ${version}';
 	@override String get catalogMissing => 'Provider catalog unavailable.';
@@ -3325,9 +3326,14 @@ class _TranslationsTagsPromoId extends TranslationsTagsPromoEn {
 	final TranslationsId _root; // ignore: unused_field
 
 	// Translations
-	@override String get line => 'Tag kurang pas? Sarankan plugin web kami ke kreatornya';
+	@override String get line => 'Tag terlalu sedikit? Repot mengelola tag? Sarankan plugin web kami ke kreatornya';
 	@override String get title => 'Memberi tag jadi lebih mudah bagi kreator';
-	@override String get body => 'Kalau tag dari kreator kurang pas, kamu bisa menyarankan ekstensi browser kami, Iwara Enhanced, kepada mereka. Ekstensi ini dibuat untuk kreator yang mengunggah lewat situs Iwara: unggah bertahap, draf dan templat, pilihan tag multibahasa, dan dinding pengelolaan karya membuat memilih dan merapikan tag jauh lebih mudah. Dipakai di browser komputer saat mengunggah lewat situs Iwara.';
+	@override String get tagline => 'Peningkatan web Iwara untuk kreator · browser desktop';
+	@override String get intro => 'Sarankan ke kreator — memilih dan merapikan tag jadi jauh lebih mudah.';
+	@override String get fTags => 'Pilihan tag multibahasa';
+	@override String get fPublish => 'Publikasi bertahap';
+	@override String get fDrafts => 'Draf & templat';
+	@override String get fWall => 'Dinding karya';
 	@override String get open => 'Lihat plugin';
 }
 
@@ -6152,7 +6158,7 @@ extension on TranslationsId {
 			'settings.disableForumReplyQuote' => 'Nonaktifkan Kutipan Balasan Forum',
 			'settings.disableForumReplyQuoteDesc' => 'Nonaktifkan membawa informasi lantai yang dibalas saat membalas di forum',
 			'settings.theaterMode' => 'Mode Teater',
-			'settings.theaterModeDesc' => 'Setelah dibuka, latar belakang pemutar akan diatur ke versi buram dari sampul video',
+			'settings.theaterModeDesc' => 'Bilah hitam di sekitar video memancarkan cahaya lembut dari bingkai saat ini, mengikuti video',
 			'settings.appLinks' => 'Tautan Aplikasi',
 			'settings.defaultBrowser' => 'Peramban Bawaan',
 			'settings.defaultBrowserDesc' => 'Silakan buka item konfigurasi tautan bawaan di pengaturan sistem dan tambahkan tautan situs iwara.tv',
@@ -8138,8 +8144,7 @@ extension on TranslationsId {
 			'displaySettings.customNavigationOrderDesc' => 'Sesuaikan urutan tampilan halaman pada bilah navigasi bawah dan bilah samping',
 			'displaySettings.mediaCardSettings' => 'Kartu media',
 			'displaySettings.followingMarkTitle' => 'Tandai kreator yang diikuti',
-			'displaySettings.followingMarkDesc' => 'Di daftar media, nama kreator yang Anda ikuti disorot dengan label "Mengikuti" (tidak ditampilkan di halaman langganan atau halaman kreator)',
-			'displaySettings.followingMarkTag' => 'Mengikuti',
+			'displaySettings.followingMarkDesc' => 'Orang yang Anda ikuti mendapat tanda centang di avatar, ikuti khusus mendapat bintang. Halaman langganan hanya menampilkan bintang, dan halaman kreator tidak menandai kreator itu sendiri',
 			'layoutSettings.title' => 'Pengaturan Tata Letak',
 			'layoutSettings.descriptionTitle' => 'Penjelasan Konfigurasi Tata Letak',
 			'layoutSettings.descriptionContent' => 'Konfigurasi di sini akan menentukan jumlah kolom yang ditampilkan pada halaman daftar video dan galeri. Anda dapat memilih mode otomatis agar sistem menyesuaikan secara otomatis berdasarkan lebar layar, atau memilih mode manual untuk menetapkan jumlah kolom.',
@@ -8564,9 +8569,9 @@ extension on TranslationsId {
 			'firstTimeSetup.completion.description' => 'Silakan baca dan setujui perjanjian terkait',
 			'firstTimeSetup.completion.agreementTitle' => 'Perjanjian Pengguna dan Aturan Komunitas',
 			'firstTimeSetup.completion.agreementDesc' => 'Sebelum menggunakan aplikasi ini, harap baca dan setujui perjanjian pengguna serta aturan komunitas kami dengan saksama. Ketentuan ini membantu menjaga lingkungan yang baik.',
+			'firstTimeSetup.completion.checkboxTitle' => 'Saya telah membaca dan menyetujui perjanjian pengguna dan aturan komunitas',
 			_ => null,
 		} ?? switch (path) {
-			'firstTimeSetup.completion.checkboxTitle' => 'Saya telah membaca dan menyetujui perjanjian pengguna dan aturan komunitas',
 			'firstTimeSetup.completion.checkboxSubtitle' => 'Anda tidak dapat menggunakan aplikasi jika tidak setuju',
 			'firstTimeSetup.common.settingsChangeableTip' => 'Pengaturan ini dapat diubah kapan saja di Pengaturan',
 			'firstTimeSetup.common.previousStep' => 'Langkah sebelumnya',
@@ -9078,9 +9083,9 @@ extension on TranslationsId {
 			'localMedia.webdav.connectTitle' => 'Connect NAS',
 			'localMedia.webdav.editTitle' => 'Sign in to NAS again',
 			'localMedia.webdav.hint' => 'Turn on the WebDAV service in your NAS settings, then enter its address and account.',
+			'localMedia.webdav.address' => 'Address',
 			_ => null,
 		} ?? switch (path) {
-			'localMedia.webdav.address' => 'Address',
 			'localMedia.webdav.addressHint' => 'e.g. 192.168.1.10:5005',
 			'localMedia.webdav.username' => 'Username',
 			'localMedia.webdav.password' => 'Password',
@@ -9265,6 +9270,8 @@ extension on TranslationsId {
 			'ai.sendTemperature' => 'Send temperature',
 			'ai.sendTemperatureHint' => 'Some endpoints reject a request that carries this parameter.',
 			'ai.maxTokensFromCatalog' => ({required Object tokens}) => 'Catalog says ${tokens}',
+			'ai.contextWindowLabel' => 'Panjang konteks',
+			'ai.contextWindowUnknown' => 'Tidak ada di katalog; lihat dokumentasi model',
 			'ai.maxTokensHint' => 'Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model\'s own limit.',
 			'ai.catalogVersion' => ({required Object version}) => 'Provider catalog ${version}',
 			'ai.catalogMissing' => 'Provider catalog unavailable.',
@@ -9474,9 +9481,14 @@ extension on TranslationsId {
 			'frameInterp.remote.remotePreparing' => 'Komputer sedang bersiap…',
 			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => 'Diproses di komputer · ${percent}% · ${speed} fps',
 			'frameInterp.remote.downloading' => ({required Object percent}) => 'Mengambil hasil · ${percent}%',
-			'tagsPromo.line' => 'Tag kurang pas? Sarankan plugin web kami ke kreatornya',
+			'tagsPromo.line' => 'Tag terlalu sedikit? Repot mengelola tag? Sarankan plugin web kami ke kreatornya',
 			'tagsPromo.title' => 'Memberi tag jadi lebih mudah bagi kreator',
-			'tagsPromo.body' => 'Kalau tag dari kreator kurang pas, kamu bisa menyarankan ekstensi browser kami, Iwara Enhanced, kepada mereka. Ekstensi ini dibuat untuk kreator yang mengunggah lewat situs Iwara: unggah bertahap, draf dan templat, pilihan tag multibahasa, dan dinding pengelolaan karya membuat memilih dan merapikan tag jauh lebih mudah. Dipakai di browser komputer saat mengunggah lewat situs Iwara.',
+			'tagsPromo.tagline' => 'Peningkatan web Iwara untuk kreator · browser desktop',
+			'tagsPromo.intro' => 'Sarankan ke kreator — memilih dan merapikan tag jadi jauh lebih mudah.',
+			'tagsPromo.fTags' => 'Pilihan tag multibahasa',
+			'tagsPromo.fPublish' => 'Publikasi bertahap',
+			'tagsPromo.fDrafts' => 'Draf & templat',
+			'tagsPromo.fWall' => 'Dinding karya',
 			'tagsPromo.open' => 'Lihat plugin',
 			'userRole.user' => 'Pengguna',
 			'userRole.current' => 'Saat ini',

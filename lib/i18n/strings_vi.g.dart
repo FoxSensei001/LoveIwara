@@ -863,7 +863,7 @@ class _TranslationsSettingsVi extends TranslationsSettingsEn {
 	@override String get disableForumReplyQuote => 'Tắt trích dẫn trả lời diễn đàn';
 	@override String get disableForumReplyQuoteDesc => 'Tắt việc mang theo thông tin tầng đã trả lời khi trả lời trên diễn đàn';
 	@override String get theaterMode => 'Chế độ rạp hát';
-	@override String get theaterModeDesc => 'Sau khi bật, nền trình phát sẽ được đặt thành phiên bản làm mờ của ảnh bìa video';
+	@override String get theaterModeDesc => 'Các viền đen quanh video phát ánh sáng dịu từ khung hình hiện tại và thay đổi theo video';
 	@override String get appLinks => 'Liên kết ứng dụng';
 	@override String get defaultBrowser => 'Trình duyệt mặc định';
 	@override String get defaultBrowserDesc => 'Vui lòng mở mục cấu hình liên kết mặc định trong cài đặt hệ thống và thêm liên kết trang web iwara.tv';
@@ -2043,8 +2043,7 @@ class _TranslationsDisplaySettingsVi extends TranslationsDisplaySettingsEn {
 	@override String get customNavigationOrderDesc => 'Điều chỉnh thứ tự hiển thị của các trang trong thanh điều hướng dưới và thanh bên';
 	@override String get mediaCardSettings => 'Thẻ nội dung';
 	@override String get followingMarkTitle => 'Đánh dấu tác giả đang theo dõi';
-	@override String get followingMarkDesc => 'Trong danh sách, tên tác giả bạn đang theo dõi được tô màu kèm nhãn "Đang theo dõi" (không hiển thị ở trang đăng ký và trang tác giả)';
-	@override String get followingMarkTag => 'Đang theo dõi';
+	@override String get followingMarkDesc => 'Người bạn theo dõi có dấu tích trên ảnh đại diện, theo dõi đặc biệt là ngôi sao. Trang đăng ký chỉ hiện ngôi sao, trang tác giả không đánh dấu chính tác giả';
 }
 
 // Path: layoutSettings
@@ -3174,6 +3173,8 @@ class _TranslationsAiVi extends TranslationsAiEn {
 	@override String get sendTemperature => 'Send temperature';
 	@override String get sendTemperatureHint => 'Some endpoints reject a request that carries this parameter.';
 	@override String maxTokensFromCatalog({required Object tokens}) => 'Catalog says ${tokens}';
+	@override String get contextWindowLabel => 'Độ dài ngữ cảnh';
+	@override String get contextWindowUnknown => 'Không có trong danh mục; xem tài liệu của mô hình';
 	@override String get maxTokensHint => 'Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model\'s own limit.';
 	@override String catalogVersion({required Object version}) => 'Provider catalog ${version}';
 	@override String get catalogMissing => 'Provider catalog unavailable.';
@@ -3325,9 +3326,14 @@ class _TranslationsTagsPromoVi extends TranslationsTagsPromoEn {
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
-	@override String get line => 'Thẻ chưa chuẩn? Giới thiệu tiện ích web của chúng tôi cho tác giả';
+	@override String get line => 'Ít thẻ quá? Quản lý thẻ phiền phức? Giới thiệu tiện ích web của chúng tôi cho tác giả';
 	@override String get title => 'Gắn thẻ dễ hơn cho tác giả';
-	@override String get body => 'Nếu thẻ của tác giả chưa chuẩn, bạn có thể giới thiệu tiện ích trình duyệt Iwara Enhanced của chúng tôi cho họ. Nó dành cho tác giả đăng bài trên web Iwara: đăng theo từng bước, bản nháp và mẫu, chọn thẻ đa ngôn ngữ và bảng quản lý tác phẩm giúp chọn và sắp xếp thẻ dễ hơn nhiều. Dùng trên trình duyệt máy tính khi đăng bài trên web Iwara.';
+	@override String get tagline => 'Tiện ích web Iwara cho nhà sáng tạo · dùng trên trình duyệt máy tính';
+	@override String get intro => 'Giới thiệu cho tác giả — chọn và sắp xếp thẻ sẽ dễ hơn nhiều.';
+	@override String get fTags => 'Chọn thẻ đa ngôn ngữ';
+	@override String get fPublish => 'Đăng theo từng bước';
+	@override String get fDrafts => 'Bản nháp & mẫu';
+	@override String get fWall => 'Tường quản lý tác phẩm';
 	@override String get open => 'Xem tiện ích';
 }
 
@@ -6152,7 +6158,7 @@ extension on TranslationsVi {
 			'settings.disableForumReplyQuote' => 'Tắt trích dẫn trả lời diễn đàn',
 			'settings.disableForumReplyQuoteDesc' => 'Tắt việc mang theo thông tin tầng đã trả lời khi trả lời trên diễn đàn',
 			'settings.theaterMode' => 'Chế độ rạp hát',
-			'settings.theaterModeDesc' => 'Sau khi bật, nền trình phát sẽ được đặt thành phiên bản làm mờ của ảnh bìa video',
+			'settings.theaterModeDesc' => 'Các viền đen quanh video phát ánh sáng dịu từ khung hình hiện tại và thay đổi theo video',
 			'settings.appLinks' => 'Liên kết ứng dụng',
 			'settings.defaultBrowser' => 'Trình duyệt mặc định',
 			'settings.defaultBrowserDesc' => 'Vui lòng mở mục cấu hình liên kết mặc định trong cài đặt hệ thống và thêm liên kết trang web iwara.tv',
@@ -8138,8 +8144,7 @@ extension on TranslationsVi {
 			'displaySettings.customNavigationOrderDesc' => 'Điều chỉnh thứ tự hiển thị của các trang trong thanh điều hướng dưới và thanh bên',
 			'displaySettings.mediaCardSettings' => 'Thẻ nội dung',
 			'displaySettings.followingMarkTitle' => 'Đánh dấu tác giả đang theo dõi',
-			'displaySettings.followingMarkDesc' => 'Trong danh sách, tên tác giả bạn đang theo dõi được tô màu kèm nhãn "Đang theo dõi" (không hiển thị ở trang đăng ký và trang tác giả)',
-			'displaySettings.followingMarkTag' => 'Đang theo dõi',
+			'displaySettings.followingMarkDesc' => 'Người bạn theo dõi có dấu tích trên ảnh đại diện, theo dõi đặc biệt là ngôi sao. Trang đăng ký chỉ hiện ngôi sao, trang tác giả không đánh dấu chính tác giả',
 			'layoutSettings.title' => 'Cài đặt bố cục',
 			'layoutSettings.descriptionTitle' => 'Mô tả cấu hình bố cục',
 			'layoutSettings.descriptionContent' => 'Cấu hình tại đây quyết định số cột hiển thị trong trang danh sách video và thư viện. Có thể chọn chế độ tự động để hệ thống tự điều chỉnh theo chiều rộng màn hình, hoặc chọn chế độ thủ công để cố định số cột.',
@@ -8564,9 +8569,9 @@ extension on TranslationsVi {
 			'firstTimeSetup.completion.description' => 'Vui lòng đọc và đồng ý với các thỏa thuận liên quan',
 			'firstTimeSetup.completion.agreementTitle' => 'Thỏa thuận người dùng và quy tắc cộng đồng',
 			'firstTimeSetup.completion.agreementDesc' => 'Trước khi dùng ứng dụng này, vui lòng đọc kỹ và đồng ý với thỏa thuận người dùng và quy tắc cộng đồng. Các điều khoản này giúp duy trì môi trường tốt.',
+			'firstTimeSetup.completion.checkboxTitle' => 'Tôi đã đọc và đồng ý với thỏa thuận người dùng và quy tắc cộng đồng',
 			_ => null,
 		} ?? switch (path) {
-			'firstTimeSetup.completion.checkboxTitle' => 'Tôi đã đọc và đồng ý với thỏa thuận người dùng và quy tắc cộng đồng',
 			'firstTimeSetup.completion.checkboxSubtitle' => 'Không đồng ý thì không thể dùng ứng dụng',
 			'firstTimeSetup.common.settingsChangeableTip' => 'Các cài đặt này có thể thay đổi bất cứ lúc nào trong Cài đặt',
 			'firstTimeSetup.common.previousStep' => 'Bước trước',
@@ -9078,9 +9083,9 @@ extension on TranslationsVi {
 			'localMedia.webdav.connectTitle' => 'Connect NAS',
 			'localMedia.webdav.editTitle' => 'Sign in to NAS again',
 			'localMedia.webdav.hint' => 'Turn on the WebDAV service in your NAS settings, then enter its address and account.',
+			'localMedia.webdav.address' => 'Address',
 			_ => null,
 		} ?? switch (path) {
-			'localMedia.webdav.address' => 'Address',
 			'localMedia.webdav.addressHint' => 'e.g. 192.168.1.10:5005',
 			'localMedia.webdav.username' => 'Username',
 			'localMedia.webdav.password' => 'Password',
@@ -9265,6 +9270,8 @@ extension on TranslationsVi {
 			'ai.sendTemperature' => 'Send temperature',
 			'ai.sendTemperatureHint' => 'Some endpoints reject a request that carries this parameter.',
 			'ai.maxTokensFromCatalog' => ({required Object tokens}) => 'Catalog says ${tokens}',
+			'ai.contextWindowLabel' => 'Độ dài ngữ cảnh',
+			'ai.contextWindowUnknown' => 'Không có trong danh mục; xem tài liệu của mô hình',
 			'ai.maxTokensHint' => 'Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model\'s own limit.',
 			'ai.catalogVersion' => ({required Object version}) => 'Provider catalog ${version}',
 			'ai.catalogMissing' => 'Provider catalog unavailable.',
@@ -9474,9 +9481,14 @@ extension on TranslationsVi {
 			'frameInterp.remote.remotePreparing' => 'Máy tính đang chuẩn bị…',
 			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => 'Đang xử lý trên máy tính · ${percent}% · ${speed} fps',
 			'frameInterp.remote.downloading' => ({required Object percent}) => 'Đang nhận kết quả · ${percent}%',
-			'tagsPromo.line' => 'Thẻ chưa chuẩn? Giới thiệu tiện ích web của chúng tôi cho tác giả',
+			'tagsPromo.line' => 'Ít thẻ quá? Quản lý thẻ phiền phức? Giới thiệu tiện ích web của chúng tôi cho tác giả',
 			'tagsPromo.title' => 'Gắn thẻ dễ hơn cho tác giả',
-			'tagsPromo.body' => 'Nếu thẻ của tác giả chưa chuẩn, bạn có thể giới thiệu tiện ích trình duyệt Iwara Enhanced của chúng tôi cho họ. Nó dành cho tác giả đăng bài trên web Iwara: đăng theo từng bước, bản nháp và mẫu, chọn thẻ đa ngôn ngữ và bảng quản lý tác phẩm giúp chọn và sắp xếp thẻ dễ hơn nhiều. Dùng trên trình duyệt máy tính khi đăng bài trên web Iwara.',
+			'tagsPromo.tagline' => 'Tiện ích web Iwara cho nhà sáng tạo · dùng trên trình duyệt máy tính',
+			'tagsPromo.intro' => 'Giới thiệu cho tác giả — chọn và sắp xếp thẻ sẽ dễ hơn nhiều.',
+			'tagsPromo.fTags' => 'Chọn thẻ đa ngôn ngữ',
+			'tagsPromo.fPublish' => 'Đăng theo từng bước',
+			'tagsPromo.fDrafts' => 'Bản nháp & mẫu',
+			'tagsPromo.fWall' => 'Tường quản lý tác phẩm',
 			'tagsPromo.open' => 'Xem tiện ích',
 			'userRole.user' => 'Người dùng',
 			'userRole.current' => 'Hiện tại',

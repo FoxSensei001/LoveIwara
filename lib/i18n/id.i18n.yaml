@@ -706,7 +706,7 @@ settings:
   disableForumReplyQuote: Nonaktifkan Kutipan Balasan Forum
   disableForumReplyQuoteDesc: Nonaktifkan membawa informasi lantai yang dibalas saat membalas di forum
   theaterMode: Mode Teater
-  theaterModeDesc: Setelah dibuka, latar belakang pemutar akan diatur ke versi buram dari sampul video
+  theaterModeDesc: "Bilah hitam di sekitar video memancarkan cahaya lembut dari bingkai saat ini, mengikuti video"
   appLinks: Tautan Aplikasi
   defaultBrowser: Peramban Bawaan
   defaultBrowserDesc: Silakan buka item konfigurasi tautan bawaan di pengaturan sistem dan tambahkan tautan situs iwara.tv
@@ -2794,8 +2794,7 @@ displaySettings:
   customNavigationOrderDesc: Sesuaikan urutan tampilan halaman pada bilah navigasi bawah dan bilah samping
   mediaCardSettings: 'Kartu media'
   followingMarkTitle: 'Tandai kreator yang diikuti'
-  followingMarkDesc: 'Di daftar media, nama kreator yang Anda ikuti disorot dengan label "Mengikuti" (tidak ditampilkan di halaman langganan atau halaman kreator)'
-  followingMarkTag: 'Mengikuti'
+  followingMarkDesc: 'Orang yang Anda ikuti mendapat tanda centang di avatar, ikuti khusus mendapat bintang. Halaman langganan hanya menampilkan bintang, dan halaman kreator tidak menandai kreator itu sendiri'
 
 # Layout Settings
 layoutSettings:
@@ -4021,6 +4020,8 @@ ai:
   sendTemperature: "Send temperature"
   sendTemperatureHint: "Some endpoints reject a request that carries this parameter."
   maxTokensFromCatalog: "Catalog says ${tokens}"
+  contextWindowLabel: "Panjang konteks"
+  contextWindowUnknown: "Tidak ada di katalog; lihat dokumentasi model"
   maxTokensHint: "Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model's own limit."
   catalogVersion: "Provider catalog ${version}"
   catalogMissing: "Provider catalog unavailable."
@@ -4245,9 +4246,14 @@ frameInterp:
     processing: "Diproses di komputer · ${percent}% · ${speed} fps"
     downloading: "Mengambil hasil · ${percent}%"
 tagsPromo:
-  line: "Tag kurang pas? Sarankan plugin web kami ke kreatornya"
+  line: "Tag terlalu sedikit? Repot mengelola tag? Sarankan plugin web kami ke kreatornya"
   title: "Memberi tag jadi lebih mudah bagi kreator"
-  body: "Kalau tag dari kreator kurang pas, kamu bisa menyarankan ekstensi browser kami, Iwara Enhanced, kepada mereka. Ekstensi ini dibuat untuk kreator yang mengunggah lewat situs Iwara: unggah bertahap, draf dan templat, pilihan tag multibahasa, dan dinding pengelolaan karya membuat memilih dan merapikan tag jauh lebih mudah. Dipakai di browser komputer saat mengunggah lewat situs Iwara."
+  tagline: "Peningkatan web Iwara untuk kreator · browser desktop"
+  intro: "Sarankan ke kreator — memilih dan merapikan tag jadi jauh lebih mudah."
+  fTags: "Pilihan tag multibahasa"
+  fPublish: "Publikasi bertahap"
+  fDrafts: "Draf & templat"
+  fWall: "Dinding karya"
   open: "Lihat plugin"
 userRole:
   user: "Pengguna"

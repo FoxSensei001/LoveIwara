@@ -707,7 +707,7 @@ settings:
   disableForumReplyQuote: フォーラム返信引用を無効にする
   disableForumReplyQuoteDesc: フォーラム返信時の返信階層情報の携帯を無効にする
   theaterMode: 劇院モード
-  theaterModeDesc: 開啟後、プレーヤー背景がビデオカバーのぼかしバージョンに設定されます
+  theaterModeDesc: "映像の周りの黒帯に、再生中の画面から柔らかな光がにじみ出し、映像に合わせて変化します"
   appLinks: アプリリンク
   defaultBrowser: デフォルトブラウザ
   defaultBrowserDesc: システム設定でデフォルトリンク設定項目を開き、iwara.tvサイトリンクを追加してください
@@ -3055,8 +3055,7 @@ displaySettings:
   customNavigationOrderDesc: ボトムナビゲーションバーとサイドバーのページ表示順序を調整
   mediaCardSettings: 'メディアカード'
   followingMarkTitle: 'フォロー中の作者を表示'
-  followingMarkDesc: '作品一覧で、フォロー中の作者名を色付けし「フォロー中」タグを付けます（購読ページと作者ページでは表示しません）'
-  followingMarkTag: 'フォロー中'
+  followingMarkDesc: 'フォロー中の人のアバター右下にチェック、特別フォローには星を付けます。購読ページでは星だけ、作者ページでは作者本人には付けません'
 
 # レイアウト設定
 layoutSettings:
@@ -4022,6 +4021,8 @@ ai:
   sendTemperature: "Send temperature"
   sendTemperatureHint: "Some endpoints reject a request that carries this parameter."
   maxTokensFromCatalog: "Catalog says ${tokens}"
+  contextWindowLabel: "コンテキスト長"
+  contextWindowUnknown: "カタログに記載なし。モデルの資料を参照"
   maxTokensHint: "Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model's own limit."
   catalogVersion: "Provider catalog ${version}"
   catalogMissing: "Provider catalog unavailable."
@@ -4246,9 +4247,14 @@ frameInterp:
     processing: "PC で処理中 · ${percent}% · ${speed} fps"
     downloading: "受信中 · ${percent}%"
 tagsPromo:
-  line: "タグが合わない？作者に Web 拡張機能をおすすめ"
+  line: "タグが少ない？タグ管理が面倒？作者に Web 拡張機能をおすすめ"
   title: "作者がもっと楽にタグ付けできるように"
-  body: "作者のタグが合っていないと感じたら、私たちのブラウザ拡張機能 Iwara Enhanced を作者に紹介してみてください。Iwara の Web 版で投稿するクリエイター向けの機能で、段階的な投稿、下書きとテンプレート、多言語タグの選択、作品管理ウォールなどにより、タグ選びや整理がずっと楽になります。パソコンのブラウザに入れ、Iwara の Web 版で投稿するときに使います。"
+  tagline: "クリエイター向け Iwara Web 版の拡張 · パソコンのブラウザで使用"
+  intro: "作者に紹介すれば、タグ選びや整理がずっと楽になります。"
+  fTags: "多言語タグ選択"
+  fPublish: "段階的な投稿"
+  fDrafts: "下書きとテンプレート"
+  fWall: "作品管理ウォール"
   open: "拡張機能を見る"
 userRole:
   user: "一般ユーザー"

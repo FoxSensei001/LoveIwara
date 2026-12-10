@@ -707,7 +707,7 @@ settings:
   disableForumReplyQuote: 停用論壇回覆引用
   disableForumReplyQuoteDesc: 停用論壇回覆時攜帶被回覆樓層資訊
   theaterMode: 劇院模式
-  theaterModeDesc: 開啟後，播放器背景會被設定為影片封面的模糊版本
+  theaterModeDesc: "畫面四周的黑邊會透出目前畫面的柔光，隨影片變化"
   appLinks: 應用連結
   defaultBrowser: 預設瀏覽
   defaultBrowserDesc: 請在系統設定中打開預設連結配置項，並添加iwara.tv網站連結
@@ -3103,8 +3103,7 @@ displaySettings:
   customNavigationOrderDesc: 調整底部導航欄和側邊欄中頁面的顯示順序
   mediaCardSettings: '媒體卡片'
   followingMarkTitle: '標記已關注的作者'
-  followingMarkDesc: '作品列表中，已關注作者的名稱變色並附上「已關注」小標籤（訂閱頁與作者頁內不顯示）'
-  followingMarkTag: '已關注'
+  followingMarkDesc: '關注的人頭像右下角帶一枚勾勾，特別關注是星星；訂閱頁只顯示星星，作者頁不標作者本人'
 
 # 版面配置設定
 layoutSettings:
@@ -3931,7 +3930,7 @@ ai:
   structuredOutput: "結構化輸出"
   structuredOutputHint: "AI 搜尋要用它。不少中轉端點並不支援，搜尋老是失敗就關掉。"
   temperature: "溫度"
-  maxTokens: "最大 token"
+  maxTokens: "輸出上限（token）"
   maxTokensAuto: "自動（模型上限）"
   test: "測試"
   testOk: "連線正常"
@@ -4025,6 +4024,8 @@ ai:
   sendTemperature: "下發 temperature"
   sendTemperatureHint: "有的端點收到這個參數會直接拒絕請求。"
   maxTokensFromCatalog: "目錄裡寫的是 ${tokens}"
+  contextWindowLabel: "上下文長度"
+  contextWindowUnknown: "目錄裡沒記，照模型文件填"
   maxTokensHint: "留空＝跟隨目錄。填 0 ＝ 根本不發這個參數，由伺服器用該模型自己的上限。"
   catalogVersion: "供應商目錄 ${version}"
   catalogMissing: "供應商目錄還沒就緒。"
@@ -4249,9 +4250,14 @@ frameInterp:
     processing: "電腦處理中 · ${percent}% · ${speed} 幀/秒"
     downloading: "正在取回 · ${percent}%"
 tagsPromo:
-  line: "標籤不準？推薦作者試試我們的網頁擴充功能"
+  line: "標籤太少？管理標籤麻煩？推薦作者試試我們的網頁擴充功能"
   title: "讓作者更方便地打標籤"
-  body: "如果你覺得作者給的標籤不夠準，可以把我們的瀏覽器擴充功能 Iwara Enhanced 推薦給作者。它是給內容創作者用的網頁端增強：分步發布、草稿與範本、多語言標籤選擇、作品管理牆，為作品挑選和整理標籤都更省事。擴充功能安裝在電腦瀏覽器上，在 Iwara 網頁端發布內容時使用。"
+  tagline: "給創作者的 Iwara 網頁端增強 · 電腦瀏覽器使用"
+  intro: "把它推薦給作者，作者為作品挑標籤、整理標籤都會省事很多。"
+  fTags: "多語言標籤選擇"
+  fPublish: "分步發布"
+  fDrafts: "草稿與範本"
+  fWall: "作品管理牆"
   open: "查看擴充功能"
 userRole:
   user: "一般使用者"

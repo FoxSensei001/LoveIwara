@@ -706,7 +706,7 @@ settings:
   disableForumReplyQuote: 포럼 답글 인용 비활성화
   disableForumReplyQuoteDesc: 포럼에서 답글을 작성할 때 답글 대상 층 정보를 함께 전송하지 않습니다
   theaterMode: 극장 모드
-  theaterModeDesc: 켜면 플레이어 배경이 동영상 커버의 블러 처리된 버전으로 설정됩니다
+  theaterModeDesc: "영상 주변의 검은 여백에 현재 화면의 은은한 빛이 번지며 영상에 따라 바뀝니다"
   appLinks: 앱 링크
   defaultBrowser: 기본 브라우저
   defaultBrowserDesc: 시스템 설정에서 기본 링크 설정 항목을 열고 iwara.tv 웹사이트 링크를 추가해 주세요
@@ -2794,8 +2794,7 @@ displaySettings:
   customNavigationOrderDesc: 하단 내비게이션 바와 사이드바에서 페이지 표시 순서를 조정합니다
   mediaCardSettings: '미디어 카드'
   followingMarkTitle: '팔로우한 작성자 표시'
-  followingMarkDesc: '작품 목록에서 팔로우한 작성자의 이름을 강조하고 「팔로잉」 태그를 붙입니다 (구독 페이지와 작성자 페이지에서는 표시하지 않음)'
-  followingMarkTag: '팔로잉'
+  followingMarkDesc: '팔로우한 사람의 아바타 오른쪽 아래에 체크, 특별 팔로우에는 별을 표시합니다. 구독 페이지에서는 별만, 작성자 페이지에서는 작성자 본인에게 표시하지 않습니다'
 
 # Layout Settings
 layoutSettings:
@@ -4021,6 +4020,8 @@ ai:
   sendTemperature: "Send temperature"
   sendTemperatureHint: "Some endpoints reject a request that carries this parameter."
   maxTokensFromCatalog: "Catalog says ${tokens}"
+  contextWindowLabel: "컨텍스트 길이"
+  contextWindowUnknown: "카탈로그에 없음. 모델 문서를 참고하세요"
   maxTokensHint: "Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model's own limit."
   catalogVersion: "Provider catalog ${version}"
   catalogMissing: "Provider catalog unavailable."
@@ -4245,9 +4246,14 @@ frameInterp:
     processing: "PC에서 처리 중 · ${percent}% · ${speed} fps"
     downloading: "결과 받는 중 · ${percent}%"
 tagsPromo:
-  line: "태그가 안 맞나요? 작가에게 웹 확장 프로그램을 추천해 보세요"
+  line: "태그가 너무 적나요? 태그 관리가 번거롭나요? 작가에게 웹 확장 프로그램을 추천해 보세요"
   title: "작가가 더 쉽게 태그를 달 수 있도록"
-  body: "작가가 단 태그가 맞지 않는다면, 저희 브라우저 확장 프로그램 Iwara Enhanced를 작가에게 추천해 보세요. Iwara 웹에서 게시하는 크리에이터를 위한 기능으로, 단계별 게시, 초안과 템플릿, 다국어 태그 선택, 작품 관리 보드 덕분에 태그를 고르고 정리하기가 훨씬 쉬워집니다. PC 브라우저에 설치해 Iwara 웹에서 게시할 때 사용합니다."
+  tagline: "크리에이터용 Iwara 웹 확장 · 데스크톱 브라우저에서 사용"
+  intro: "작가에게 추천하면 태그를 고르고 정리하기가 훨씬 쉬워집니다."
+  fTags: "다국어 태그 선택"
+  fPublish: "단계별 게시"
+  fDrafts: "초안과 템플릿"
+  fWall: "작품 관리 월"
   open: "확장 프로그램 보기"
 userRole:
   user: "일반 사용자"

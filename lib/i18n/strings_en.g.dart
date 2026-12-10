@@ -2112,8 +2112,8 @@ class TranslationsSettingsEn {
 	/// en: 'Theater Mode'
 	String get theaterMode => 'Theater Mode';
 
-	/// en: 'After opening, the player background will be set to the blurred version of the video cover'
-	String get theaterModeDesc => 'After opening, the player background will be set to the blurred version of the video cover';
+	/// en: 'The black bars around the video glow with soft light from the current frame, following the video'
+	String get theaterModeDesc => 'The black bars around the video glow with soft light from the current frame, following the video';
 
 	/// en: 'App Links'
 	String get appLinks => 'App Links';
@@ -5244,11 +5244,8 @@ class TranslationsDisplaySettingsEn {
 	/// en: 'Mark followed creators'
 	String get followingMarkTitle => 'Mark followed creators';
 
-	/// en: 'In media lists, followed creators' names are highlighted with a "Following" tag (not shown on the subscriptions page or creator pages)'
-	String get followingMarkDesc => 'In media lists, followed creators\' names are highlighted with a "Following" tag (not shown on the subscriptions page or creator pages)';
-
-	/// en: 'Following'
-	String get followingMarkTag => 'Following';
+	/// en: 'People you follow get a check on their avatar, special follows a star. The subscriptions page shows only stars, and a creator's own page leaves the creator unmarked'
+	String get followingMarkDesc => 'People you follow get a check on their avatar, special follows a star. The subscriptions page shows only stars, and a creator\'s own page leaves the creator unmarked';
 }
 
 // Path: layoutSettings
@@ -8101,6 +8098,12 @@ class TranslationsAiEn {
 	/// en: 'Catalog says ${tokens}'
 	String maxTokensFromCatalog({required Object tokens}) => 'Catalog says ${tokens}';
 
+	/// en: 'Context length'
+	String get contextWindowLabel => 'Context length';
+
+	/// en: 'Not in the catalog; check the model's docs'
+	String get contextWindowUnknown => 'Not in the catalog; check the model\'s docs';
+
 	/// en: 'Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model's own limit.'
 	String get maxTokensHint => 'Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model\'s own limit.';
 
@@ -8447,14 +8450,29 @@ class TranslationsTagsPromoEn {
 
 	// Translations
 
-	/// en: 'Tags off? Suggest our web plugin to the creator'
-	String get line => 'Tags off? Suggest our web plugin to the creator';
+	/// en: 'Too few tags? Tag management a hassle? Suggest our web plugin to the creator'
+	String get line => 'Too few tags? Tag management a hassle? Suggest our web plugin to the creator';
 
 	/// en: 'Easier tagging for creators'
 	String get title => 'Easier tagging for creators';
 
-	/// en: 'If the creator's tags don't fit, you can recommend our browser extension, Iwara Enhanced, to them. It's built for creators publishing on the Iwara website: step-by-step publishing, drafts and templates, multilingual tag picking and a works management wall, which make choosing and tidying tags much easier. It runs in a desktop browser while publishing on the Iwara website.'
-	String get body => 'If the creator\'s tags don\'t fit, you can recommend our browser extension, Iwara Enhanced, to them. It\'s built for creators publishing on the Iwara website: step-by-step publishing, drafts and templates, multilingual tag picking and a works management wall, which make choosing and tidying tags much easier. It runs in a desktop browser while publishing on the Iwara website.';
+	/// en: 'Iwara website enhancements for creators · desktop browser'
+	String get tagline => 'Iwara website enhancements for creators · desktop browser';
+
+	/// en: 'Recommend it to the creator — picking and tidying tags gets much easier.'
+	String get intro => 'Recommend it to the creator — picking and tidying tags gets much easier.';
+
+	/// en: 'Multilingual tag picker'
+	String get fTags => 'Multilingual tag picker';
+
+	/// en: 'Step-by-step publishing'
+	String get fPublish => 'Step-by-step publishing';
+
+	/// en: 'Drafts & templates'
+	String get fDrafts => 'Drafts & templates';
+
+	/// en: 'Works management wall'
+	String get fWall => 'Works management wall';
 
 	/// en: 'View the plugin'
 	String get open => 'View the plugin';
@@ -14212,7 +14230,7 @@ extension on Translations {
 			'settings.disableForumReplyQuote' => 'Disable Forum Reply Quote',
 			'settings.disableForumReplyQuoteDesc' => 'Disable carrying replied floor information when replying in forum',
 			'settings.theaterMode' => 'Theater Mode',
-			'settings.theaterModeDesc' => 'After opening, the player background will be set to the blurred version of the video cover',
+			'settings.theaterModeDesc' => 'The black bars around the video glow with soft light from the current frame, following the video',
 			'settings.appLinks' => 'App Links',
 			'settings.defaultBrowser' => 'Default Browse',
 			'settings.defaultBrowserDesc' => 'Please open the default link configuration item in the system settings and add the iwara.tv website link',
@@ -16198,8 +16216,7 @@ extension on Translations {
 			'displaySettings.customNavigationOrderDesc' => 'Adjust the display order of pages in the bottom navigation bar and sidebar',
 			'displaySettings.mediaCardSettings' => 'Media cards',
 			'displaySettings.followingMarkTitle' => 'Mark followed creators',
-			'displaySettings.followingMarkDesc' => 'In media lists, followed creators\' names are highlighted with a "Following" tag (not shown on the subscriptions page or creator pages)',
-			'displaySettings.followingMarkTag' => 'Following',
+			'displaySettings.followingMarkDesc' => 'People you follow get a check on their avatar, special follows a star. The subscriptions page shows only stars, and a creator\'s own page leaves the creator unmarked',
 			'layoutSettings.title' => 'Layout Settings',
 			'layoutSettings.descriptionTitle' => 'Layout Configuration Description',
 			'layoutSettings.descriptionContent' => 'The configuration here will determine the number of columns displayed in video and gallery list pages. You can choose auto mode to let the system automatically adjust based on screen width, or choose manual mode to fix the column count.',
@@ -16624,9 +16641,9 @@ extension on Translations {
 			'firstTimeSetup.completion.description' => 'Please read and agree to the related agreements',
 			'firstTimeSetup.completion.agreementTitle' => 'User Agreement and Community Rules',
 			'firstTimeSetup.completion.agreementDesc' => 'Before using this app, please carefully read and agree to our user agreement and community rules. These terms help maintain a good environment.',
+			'firstTimeSetup.completion.checkboxTitle' => 'I have read and agree to the user agreement and community rules',
 			_ => null,
 		} ?? switch (path) {
-			'firstTimeSetup.completion.checkboxTitle' => 'I have read and agree to the user agreement and community rules',
 			'firstTimeSetup.completion.checkboxSubtitle' => 'You cannot use the app if you disagree',
 			'firstTimeSetup.common.settingsChangeableTip' => 'These settings can be changed anytime in Settings',
 			'firstTimeSetup.common.previousStep' => 'Previous step',
@@ -17138,9 +17155,9 @@ extension on Translations {
 			'localMedia.webdav.connectTitle' => 'Connect NAS',
 			'localMedia.webdav.editTitle' => 'Sign in to NAS again',
 			'localMedia.webdav.hint' => 'Turn on the WebDAV service in your NAS settings, then enter its address and account.',
+			'localMedia.webdav.address' => 'Address',
 			_ => null,
 		} ?? switch (path) {
-			'localMedia.webdav.address' => 'Address',
 			'localMedia.webdav.addressHint' => 'e.g. 192.168.1.10:5005',
 			'localMedia.webdav.username' => 'Username',
 			'localMedia.webdav.password' => 'Password',
@@ -17325,6 +17342,8 @@ extension on Translations {
 			'ai.sendTemperature' => 'Send temperature',
 			'ai.sendTemperatureHint' => 'Some endpoints reject a request that carries this parameter.',
 			'ai.maxTokensFromCatalog' => ({required Object tokens}) => 'Catalog says ${tokens}',
+			'ai.contextWindowLabel' => 'Context length',
+			'ai.contextWindowUnknown' => 'Not in the catalog; check the model\'s docs',
 			'ai.maxTokensHint' => 'Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model\'s own limit.',
 			'ai.catalogVersion' => ({required Object version}) => 'Provider catalog ${version}',
 			'ai.catalogMissing' => 'Provider catalog unavailable.',
@@ -17534,9 +17553,14 @@ extension on Translations {
 			'frameInterp.remote.remotePreparing' => 'Computer is getting ready…',
 			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => 'Processing on computer · ${percent}% · ${speed} fps',
 			'frameInterp.remote.downloading' => ({required Object percent}) => 'Fetching result · ${percent}%',
-			'tagsPromo.line' => 'Tags off? Suggest our web plugin to the creator',
+			'tagsPromo.line' => 'Too few tags? Tag management a hassle? Suggest our web plugin to the creator',
 			'tagsPromo.title' => 'Easier tagging for creators',
-			'tagsPromo.body' => 'If the creator\'s tags don\'t fit, you can recommend our browser extension, Iwara Enhanced, to them. It\'s built for creators publishing on the Iwara website: step-by-step publishing, drafts and templates, multilingual tag picking and a works management wall, which make choosing and tidying tags much easier. It runs in a desktop browser while publishing on the Iwara website.',
+			'tagsPromo.tagline' => 'Iwara website enhancements for creators · desktop browser',
+			'tagsPromo.intro' => 'Recommend it to the creator — picking and tidying tags gets much easier.',
+			'tagsPromo.fTags' => 'Multilingual tag picker',
+			'tagsPromo.fPublish' => 'Step-by-step publishing',
+			'tagsPromo.fDrafts' => 'Drafts & templates',
+			'tagsPromo.fWall' => 'Works management wall',
 			'tagsPromo.open' => 'View the plugin',
 			'userRole.user' => 'User',
 			'userRole.current' => 'Current',

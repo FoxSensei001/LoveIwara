@@ -863,7 +863,7 @@ class _TranslationsSettingsRu extends TranslationsSettingsEn {
 	@override String get disableForumReplyQuote => 'Отключить цитирование в ответах форума';
 	@override String get disableForumReplyQuoteDesc => 'Не добавлять информацию о цитируемом сообщении при ответе на форуме';
 	@override String get theaterMode => 'Режим кинотеатра';
-	@override String get theaterModeDesc => 'Размывать обложку видео в качестве фона плеера';
+	@override String get theaterModeDesc => 'Чёрные поля вокруг видео мягко подсвечиваются цветами текущего кадра и меняются вместе с видео';
 	@override String get appLinks => 'Ссылки приложения';
 	@override String get defaultBrowser => 'Открытие ссылок';
 	@override String get defaultBrowserDesc => 'Откройте параметры ссылок по умолчанию в системных настройках и добавьте сайт iwara.tv';
@@ -2043,8 +2043,7 @@ class _TranslationsDisplaySettingsRu extends TranslationsDisplaySettingsEn {
 	@override String get customNavigationOrderDesc => 'Настройте порядок отображения страниц на нижней панели навигации и в боковом меню';
 	@override String get mediaCardSettings => 'Карточки медиа';
 	@override String get followingMarkTitle => 'Отмечать авторов, на которых вы подписаны';
-	@override String get followingMarkDesc => 'В списках имена авторов, на которых вы подписаны, выделяются меткой «Подписка» (кроме страницы подписок и страниц авторов)';
-	@override String get followingMarkTag => 'Подписка';
+	@override String get followingMarkDesc => 'У тех, на кого вы подписаны, на аватаре галочка, у особых подписок — звезда. На странице подписок только звёзды, на странице автора сам автор не отмечается';
 }
 
 // Path: layoutSettings
@@ -3174,6 +3173,8 @@ class _TranslationsAiRu extends TranslationsAiEn {
 	@override String get sendTemperature => 'Send temperature';
 	@override String get sendTemperatureHint => 'Some endpoints reject a request that carries this parameter.';
 	@override String maxTokensFromCatalog({required Object tokens}) => 'Catalog says ${tokens}';
+	@override String get contextWindowLabel => 'Длина контекста';
+	@override String get contextWindowUnknown => 'Нет в каталоге — см. документацию модели';
 	@override String get maxTokensHint => 'Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model\'s own limit.';
 	@override String catalogVersion({required Object version}) => 'Provider catalog ${version}';
 	@override String get catalogMissing => 'Provider catalog unavailable.';
@@ -3325,9 +3326,14 @@ class _TranslationsTagsPromoRu extends TranslationsTagsPromoEn {
 	final TranslationsRu _root; // ignore: unused_field
 
 	// Translations
-	@override String get line => 'Теги неточные? Посоветуйте автору наше веб-расширение';
+	@override String get line => 'Мало тегов? Неудобно управлять тегами? Посоветуйте автору наше веб-расширение';
 	@override String get title => 'Ставить теги проще для авторов';
-	@override String get body => 'Если теги автора не подходят, посоветуйте ему наше расширение для браузера Iwara Enhanced. Оно сделано для авторов, публикующих на сайте Iwara: пошаговая публикация, черновики и шаблоны, выбор тегов на нескольких языках и стена управления работами заметно упрощают подбор и порядок тегов. Работает в браузере на компьютере при публикации на сайте Iwara.';
+	@override String get tagline => 'Улучшения сайта Iwara для авторов · браузер на компьютере';
+	@override String get intro => 'Посоветуйте его автору — подбирать и упорядочивать теги станет намного проще.';
+	@override String get fTags => 'Многоязычный выбор тегов';
+	@override String get fPublish => 'Пошаговая публикация';
+	@override String get fDrafts => 'Черновики и шаблоны';
+	@override String get fWall => 'Стена работ';
 	@override String get open => 'Открыть расширение';
 }
 
@@ -6152,7 +6158,7 @@ extension on TranslationsRu {
 			'settings.disableForumReplyQuote' => 'Отключить цитирование в ответах форума',
 			'settings.disableForumReplyQuoteDesc' => 'Не добавлять информацию о цитируемом сообщении при ответе на форуме',
 			'settings.theaterMode' => 'Режим кинотеатра',
-			'settings.theaterModeDesc' => 'Размывать обложку видео в качестве фона плеера',
+			'settings.theaterModeDesc' => 'Чёрные поля вокруг видео мягко подсвечиваются цветами текущего кадра и меняются вместе с видео',
 			'settings.appLinks' => 'Ссылки приложения',
 			'settings.defaultBrowser' => 'Открытие ссылок',
 			'settings.defaultBrowserDesc' => 'Откройте параметры ссылок по умолчанию в системных настройках и добавьте сайт iwara.tv',
@@ -8138,8 +8144,7 @@ extension on TranslationsRu {
 			'displaySettings.customNavigationOrderDesc' => 'Настройте порядок отображения страниц на нижней панели навигации и в боковом меню',
 			'displaySettings.mediaCardSettings' => 'Карточки медиа',
 			'displaySettings.followingMarkTitle' => 'Отмечать авторов, на которых вы подписаны',
-			'displaySettings.followingMarkDesc' => 'В списках имена авторов, на которых вы подписаны, выделяются меткой «Подписка» (кроме страницы подписок и страниц авторов)',
-			'displaySettings.followingMarkTag' => 'Подписка',
+			'displaySettings.followingMarkDesc' => 'У тех, на кого вы подписаны, на аватаре галочка, у особых подписок — звезда. На странице подписок только звёзды, на странице автора сам автор не отмечается',
 			'layoutSettings.title' => 'Настройки макета',
 			'layoutSettings.descriptionTitle' => 'Описание настройки макета',
 			'layoutSettings.descriptionContent' => 'Настроенная здесь конфигурация определяет число столбцов на страницах списков видео и галерей. Выберите автоматический режим, чтобы система подстраивалась под ширину экрана, или ручной режим, чтобы зафиксировать число столбцов.',
@@ -8564,9 +8569,9 @@ extension on TranslationsRu {
 			'firstTimeSetup.completion.description' => 'Прочитайте и примите соответствующие соглашения',
 			'firstTimeSetup.completion.agreementTitle' => 'Пользовательское соглашение и правила сообщества',
 			'firstTimeSetup.completion.agreementDesc' => 'Перед использованием приложения внимательно прочитайте и примите наше пользовательское соглашение и правила сообщества. Эти условия помогают поддерживать здоровую атмосферу.',
+			'firstTimeSetup.completion.checkboxTitle' => 'Я прочитал(а) и принимаю пользовательское соглашение и правила сообщества',
 			_ => null,
 		} ?? switch (path) {
-			'firstTimeSetup.completion.checkboxTitle' => 'Я прочитал(а) и принимаю пользовательское соглашение и правила сообщества',
 			'firstTimeSetup.completion.checkboxSubtitle' => 'При несогласии использовать приложение нельзя',
 			'firstTimeSetup.common.settingsChangeableTip' => 'Эти настройки можно изменить в любое время в разделе «Настройки»',
 			'firstTimeSetup.common.previousStep' => 'Назад',
@@ -9078,9 +9083,9 @@ extension on TranslationsRu {
 			'localMedia.webdav.connectTitle' => 'Connect NAS',
 			'localMedia.webdav.editTitle' => 'Sign in to NAS again',
 			'localMedia.webdav.hint' => 'Turn on the WebDAV service in your NAS settings, then enter its address and account.',
+			'localMedia.webdav.address' => 'Address',
 			_ => null,
 		} ?? switch (path) {
-			'localMedia.webdav.address' => 'Address',
 			'localMedia.webdav.addressHint' => 'e.g. 192.168.1.10:5005',
 			'localMedia.webdav.username' => 'Username',
 			'localMedia.webdav.password' => 'Password',
@@ -9265,6 +9270,8 @@ extension on TranslationsRu {
 			'ai.sendTemperature' => 'Send temperature',
 			'ai.sendTemperatureHint' => 'Some endpoints reject a request that carries this parameter.',
 			'ai.maxTokensFromCatalog' => ({required Object tokens}) => 'Catalog says ${tokens}',
+			'ai.contextWindowLabel' => 'Длина контекста',
+			'ai.contextWindowUnknown' => 'Нет в каталоге — см. документацию модели',
 			'ai.maxTokensHint' => 'Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model\'s own limit.',
 			'ai.catalogVersion' => ({required Object version}) => 'Provider catalog ${version}',
 			'ai.catalogMissing' => 'Provider catalog unavailable.',
@@ -9474,9 +9481,14 @@ extension on TranslationsRu {
 			'frameInterp.remote.remotePreparing' => 'Компьютер готовится…',
 			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => 'Обработка на компьютере · ${percent}% · ${speed} к/с',
 			'frameInterp.remote.downloading' => ({required Object percent}) => 'Получение результата · ${percent}%',
-			'tagsPromo.line' => 'Теги неточные? Посоветуйте автору наше веб-расширение',
+			'tagsPromo.line' => 'Мало тегов? Неудобно управлять тегами? Посоветуйте автору наше веб-расширение',
 			'tagsPromo.title' => 'Ставить теги проще для авторов',
-			'tagsPromo.body' => 'Если теги автора не подходят, посоветуйте ему наше расширение для браузера Iwara Enhanced. Оно сделано для авторов, публикующих на сайте Iwara: пошаговая публикация, черновики и шаблоны, выбор тегов на нескольких языках и стена управления работами заметно упрощают подбор и порядок тегов. Работает в браузере на компьютере при публикации на сайте Iwara.',
+			'tagsPromo.tagline' => 'Улучшения сайта Iwara для авторов · браузер на компьютере',
+			'tagsPromo.intro' => 'Посоветуйте его автору — подбирать и упорядочивать теги станет намного проще.',
+			'tagsPromo.fTags' => 'Многоязычный выбор тегов',
+			'tagsPromo.fPublish' => 'Пошаговая публикация',
+			'tagsPromo.fDrafts' => 'Черновики и шаблоны',
+			'tagsPromo.fWall' => 'Стена работ',
 			'tagsPromo.open' => 'Открыть расширение',
 			'userRole.user' => 'Пользователь',
 			'userRole.current' => 'Сейчас',

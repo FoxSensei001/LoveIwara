@@ -176,6 +176,8 @@ class _LikeAvatarsWidgetState extends State<LikeAvatarsWidget> {
     return AvatarWidget(
       user: user,
       size: 40,
+      // 叠在一起的一排小头像，右下角会被下一只盖住，徽章只添乱
+      showFollowBadge: false,
       onTap: () => NaviService.navigateToAuthorProfilePage(
         user.username,
         initialUser: user,

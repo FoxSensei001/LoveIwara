@@ -863,7 +863,7 @@ class _TranslationsSettingsDe extends TranslationsSettingsEn {
 	@override String get disableForumReplyQuote => 'Zitat von Forumantworten deaktivieren';
 	@override String get disableForumReplyQuoteDesc => 'Das Mitführen von Informationen zum beantworteten Beitrag beim Antworten im Forum deaktivieren';
 	@override String get theaterMode => 'Kinomodus';
-	@override String get theaterModeDesc => 'Nach dem Öffnen wird der Player-Hintergrund auf die unscharfe Version des Videocovers gesetzt';
+	@override String get theaterModeDesc => 'Die schwarzen Ränder um das Video leuchten sanft in den Farben des aktuellen Bildes und folgen dem Video';
 	@override String get appLinks => 'App-Links';
 	@override String get defaultBrowser => 'Standardbrowser';
 	@override String get defaultBrowserDesc => 'Bitte öffnen Sie in den Systemeinstellungen den Eintrag für die Standard-Linkkonfiguration und fügen Sie den Link zur Website iwara.tv hinzu';
@@ -2043,8 +2043,7 @@ class _TranslationsDisplaySettingsDe extends TranslationsDisplaySettingsEn {
 	@override String get customNavigationOrderDesc => 'Passen Sie die Anzeigereihenfolge der Seiten in der unteren Navigationsleiste und der Seitenleiste an';
 	@override String get mediaCardSettings => 'Medienkarten';
 	@override String get followingMarkTitle => 'Gefolgte Ersteller markieren';
-	@override String get followingMarkDesc => 'In Medienlisten werden Namen gefolgter Ersteller hervorgehoben und mit „Folge ich" markiert (nicht auf der Abo-Seite oder Erstellerseiten)';
-	@override String get followingMarkTag => 'Folge ich';
+	@override String get followingMarkDesc => 'Personen, denen du folgst, bekommen ein Häkchen am Avatar, Spezial-Follows einen Stern. Auf der Abo-Seite nur Sterne, auf Erstellerseiten nicht beim Ersteller selbst';
 }
 
 // Path: layoutSettings
@@ -3174,6 +3173,8 @@ class _TranslationsAiDe extends TranslationsAiEn {
 	@override String get sendTemperature => 'Send temperature';
 	@override String get sendTemperatureHint => 'Some endpoints reject a request that carries this parameter.';
 	@override String maxTokensFromCatalog({required Object tokens}) => 'Catalog says ${tokens}';
+	@override String get contextWindowLabel => 'Kontextlänge';
+	@override String get contextWindowUnknown => 'Nicht im Katalog – siehe Modelldoku';
 	@override String get maxTokensHint => 'Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model\'s own limit.';
 	@override String catalogVersion({required Object version}) => 'Provider catalog ${version}';
 	@override String get catalogMissing => 'Provider catalog unavailable.';
@@ -3325,9 +3326,14 @@ class _TranslationsTagsPromoDe extends TranslationsTagsPromoEn {
 	final TranslationsDe _root; // ignore: unused_field
 
 	// Translations
-	@override String get line => 'Tags passen nicht? Empfiehl dem Creator unser Web-Plugin';
+	@override String get line => 'Zu wenige Tags? Tag-Verwaltung lästig? Empfiehl dem Creator unser Web-Plugin';
 	@override String get title => 'Einfacher taggen für Creator';
-	@override String get body => 'Wenn dir die Tags des Creators nicht passen, kannst du ihm unsere Browser-Erweiterung Iwara Enhanced empfehlen. Sie ist für Creator gedacht, die auf der Iwara-Website veröffentlichen: schrittweises Veröffentlichen, Entwürfe und Vorlagen, mehrsprachige Tag-Auswahl und eine Werkübersicht machen das Auswählen und Ordnen von Tags viel leichter. Sie läuft im Desktop-Browser beim Veröffentlichen auf der Iwara-Website.';
+	@override String get tagline => 'Iwara-Web-Erweiterung für Creator · im Desktop-Browser';
+	@override String get intro => 'Empfiehl es dem Creator – Tags auswählen und ordnen wird viel einfacher.';
+	@override String get fTags => 'Mehrsprachige Tag-Auswahl';
+	@override String get fPublish => 'Schrittweises Veröffentlichen';
+	@override String get fDrafts => 'Entwürfe & Vorlagen';
+	@override String get fWall => 'Werkübersicht';
 	@override String get open => 'Plugin ansehen';
 }
 
@@ -6152,7 +6158,7 @@ extension on TranslationsDe {
 			'settings.disableForumReplyQuote' => 'Zitat von Forumantworten deaktivieren',
 			'settings.disableForumReplyQuoteDesc' => 'Das Mitführen von Informationen zum beantworteten Beitrag beim Antworten im Forum deaktivieren',
 			'settings.theaterMode' => 'Kinomodus',
-			'settings.theaterModeDesc' => 'Nach dem Öffnen wird der Player-Hintergrund auf die unscharfe Version des Videocovers gesetzt',
+			'settings.theaterModeDesc' => 'Die schwarzen Ränder um das Video leuchten sanft in den Farben des aktuellen Bildes und folgen dem Video',
 			'settings.appLinks' => 'App-Links',
 			'settings.defaultBrowser' => 'Standardbrowser',
 			'settings.defaultBrowserDesc' => 'Bitte öffnen Sie in den Systemeinstellungen den Eintrag für die Standard-Linkkonfiguration und fügen Sie den Link zur Website iwara.tv hinzu',
@@ -8138,8 +8144,7 @@ extension on TranslationsDe {
 			'displaySettings.customNavigationOrderDesc' => 'Passen Sie die Anzeigereihenfolge der Seiten in der unteren Navigationsleiste und der Seitenleiste an',
 			'displaySettings.mediaCardSettings' => 'Medienkarten',
 			'displaySettings.followingMarkTitle' => 'Gefolgte Ersteller markieren',
-			'displaySettings.followingMarkDesc' => 'In Medienlisten werden Namen gefolgter Ersteller hervorgehoben und mit „Folge ich" markiert (nicht auf der Abo-Seite oder Erstellerseiten)',
-			'displaySettings.followingMarkTag' => 'Folge ich',
+			'displaySettings.followingMarkDesc' => 'Personen, denen du folgst, bekommen ein Häkchen am Avatar, Spezial-Follows einen Stern. Auf der Abo-Seite nur Sterne, auf Erstellerseiten nicht beim Ersteller selbst',
 			'layoutSettings.title' => 'Layout-Einstellungen',
 			'layoutSettings.descriptionTitle' => 'Beschreibung der Layout-Konfiguration',
 			'layoutSettings.descriptionContent' => 'Die Konfiguration hier bestimmt die Anzahl der Spalten, die in den Video- und Galerielisten angezeigt werden. Sie können den automatischen Modus wählen, damit das System anhand der Bildschirmbreite automatisch anpasst, oder den manuellen Modus, um die Spaltenzahl festzulegen.',
@@ -8564,9 +8569,9 @@ extension on TranslationsDe {
 			'firstTimeSetup.completion.description' => 'Bitte lesen Sie die zugehörigen Vereinbarungen und stimmen Sie ihnen zu',
 			'firstTimeSetup.completion.agreementTitle' => 'Nutzungsvereinbarung und Community-Regeln',
 			'firstTimeSetup.completion.agreementDesc' => 'Bevor Sie diese App verwenden, lesen Sie bitte sorgfältig unsere Nutzungsvereinbarung und die Community-Regeln und stimmen Sie ihnen zu. Diese Bedingungen helfen, eine gute Umgebung zu erhalten.',
+			'firstTimeSetup.completion.checkboxTitle' => 'Ich habe die Nutzungsvereinbarung und die Community-Regeln gelesen und stimme ihnen zu',
 			_ => null,
 		} ?? switch (path) {
-			'firstTimeSetup.completion.checkboxTitle' => 'Ich habe die Nutzungsvereinbarung und die Community-Regeln gelesen und stimme ihnen zu',
 			'firstTimeSetup.completion.checkboxSubtitle' => 'Wenn Sie nicht zustimmen, können Sie die App nicht verwenden',
 			'firstTimeSetup.common.settingsChangeableTip' => 'Diese Einstellungen können jederzeit in den Einstellungen geändert werden',
 			'firstTimeSetup.common.previousStep' => 'Vorheriger Schritt',
@@ -9078,9 +9083,9 @@ extension on TranslationsDe {
 			'localMedia.webdav.connectTitle' => 'Connect NAS',
 			'localMedia.webdav.editTitle' => 'Sign in to NAS again',
 			'localMedia.webdav.hint' => 'Turn on the WebDAV service in your NAS settings, then enter its address and account.',
+			'localMedia.webdav.address' => 'Address',
 			_ => null,
 		} ?? switch (path) {
-			'localMedia.webdav.address' => 'Address',
 			'localMedia.webdav.addressHint' => 'e.g. 192.168.1.10:5005',
 			'localMedia.webdav.username' => 'Username',
 			'localMedia.webdav.password' => 'Password',
@@ -9265,6 +9270,8 @@ extension on TranslationsDe {
 			'ai.sendTemperature' => 'Send temperature',
 			'ai.sendTemperatureHint' => 'Some endpoints reject a request that carries this parameter.',
 			'ai.maxTokensFromCatalog' => ({required Object tokens}) => 'Catalog says ${tokens}',
+			'ai.contextWindowLabel' => 'Kontextlänge',
+			'ai.contextWindowUnknown' => 'Nicht im Katalog – siehe Modelldoku',
 			'ai.maxTokensHint' => 'Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model\'s own limit.',
 			'ai.catalogVersion' => ({required Object version}) => 'Provider catalog ${version}',
 			'ai.catalogMissing' => 'Provider catalog unavailable.',
@@ -9474,9 +9481,14 @@ extension on TranslationsDe {
 			'frameInterp.remote.remotePreparing' => 'Computer bereitet vor…',
 			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => 'Wird auf Computer verarbeitet · ${percent}% · ${speed} fps',
 			'frameInterp.remote.downloading' => ({required Object percent}) => 'Ergebnis wird abgerufen · ${percent}%',
-			'tagsPromo.line' => 'Tags passen nicht? Empfiehl dem Creator unser Web-Plugin',
+			'tagsPromo.line' => 'Zu wenige Tags? Tag-Verwaltung lästig? Empfiehl dem Creator unser Web-Plugin',
 			'tagsPromo.title' => 'Einfacher taggen für Creator',
-			'tagsPromo.body' => 'Wenn dir die Tags des Creators nicht passen, kannst du ihm unsere Browser-Erweiterung Iwara Enhanced empfehlen. Sie ist für Creator gedacht, die auf der Iwara-Website veröffentlichen: schrittweises Veröffentlichen, Entwürfe und Vorlagen, mehrsprachige Tag-Auswahl und eine Werkübersicht machen das Auswählen und Ordnen von Tags viel leichter. Sie läuft im Desktop-Browser beim Veröffentlichen auf der Iwara-Website.',
+			'tagsPromo.tagline' => 'Iwara-Web-Erweiterung für Creator · im Desktop-Browser',
+			'tagsPromo.intro' => 'Empfiehl es dem Creator – Tags auswählen und ordnen wird viel einfacher.',
+			'tagsPromo.fTags' => 'Mehrsprachige Tag-Auswahl',
+			'tagsPromo.fPublish' => 'Schrittweises Veröffentlichen',
+			'tagsPromo.fDrafts' => 'Entwürfe & Vorlagen',
+			'tagsPromo.fWall' => 'Werkübersicht',
 			'tagsPromo.open' => 'Plugin ansehen',
 			'userRole.user' => 'Nutzer',
 			'userRole.current' => 'Aktuell',

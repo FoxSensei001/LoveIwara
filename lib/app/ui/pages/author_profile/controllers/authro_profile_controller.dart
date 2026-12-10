@@ -11,6 +11,7 @@ import '../../../../models/api_request_access.model.dart';
 import '../../../../models/api_result.model.dart';
 import '../../../../models/user.model.dart';
 import '../../../../services/api_service.dart';
+import '../../../../services/following_index.dart';
 import '../../../../services/user_service.dart';
 import '../../comment/controllers/comment_controller.dart';
 
@@ -105,6 +106,15 @@ class AuthorProfileController extends GetxController {
         requestAccess: ApiRequestAccess.optionalAuthShortWait,
       );
       author.value = User.fromJson(authorData.data['user']);
+      // 个人页接口给的 following 是准的（列表接口的一律是 false）：记下来给头像的关注徽章用。
+      // 只记 true：匿名兜底读到的 following 也是 false，不能拿来抹掉已知的关注
+      if (author.value!.following) {
+        FollowingIndex.instance.record(
+          _userService.currentUser.value?.id,
+          author.value!.id,
+          true,
+        );
+      }
       _bindCommentController(author.value!.id);
       authorDescription.value = authorData.data['body'];
       var header = authorData.data['header'];

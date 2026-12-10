@@ -706,7 +706,7 @@ settings:
   disableForumReplyQuote: Tắt trích dẫn trả lời diễn đàn
   disableForumReplyQuoteDesc: Tắt việc mang theo thông tin tầng đã trả lời khi trả lời trên diễn đàn
   theaterMode: Chế độ rạp hát
-  theaterModeDesc: Sau khi bật, nền trình phát sẽ được đặt thành phiên bản làm mờ của ảnh bìa video
+  theaterModeDesc: "Các viền đen quanh video phát ánh sáng dịu từ khung hình hiện tại và thay đổi theo video"
   appLinks: Liên kết ứng dụng
   defaultBrowser: Trình duyệt mặc định
   defaultBrowserDesc: Vui lòng mở mục cấu hình liên kết mặc định trong cài đặt hệ thống và thêm liên kết trang web iwara.tv
@@ -2794,8 +2794,7 @@ displaySettings:
   customNavigationOrderDesc: Điều chỉnh thứ tự hiển thị của các trang trong thanh điều hướng dưới và thanh bên
   mediaCardSettings: 'Thẻ nội dung'
   followingMarkTitle: 'Đánh dấu tác giả đang theo dõi'
-  followingMarkDesc: 'Trong danh sách, tên tác giả bạn đang theo dõi được tô màu kèm nhãn "Đang theo dõi" (không hiển thị ở trang đăng ký và trang tác giả)'
-  followingMarkTag: 'Đang theo dõi'
+  followingMarkDesc: 'Người bạn theo dõi có dấu tích trên ảnh đại diện, theo dõi đặc biệt là ngôi sao. Trang đăng ký chỉ hiện ngôi sao, trang tác giả không đánh dấu chính tác giả'
 
 # Layout Settings
 layoutSettings:
@@ -4021,6 +4020,8 @@ ai:
   sendTemperature: "Send temperature"
   sendTemperatureHint: "Some endpoints reject a request that carries this parameter."
   maxTokensFromCatalog: "Catalog says ${tokens}"
+  contextWindowLabel: "Độ dài ngữ cảnh"
+  contextWindowUnknown: "Không có trong danh mục; xem tài liệu của mô hình"
   maxTokensHint: "Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model's own limit."
   catalogVersion: "Provider catalog ${version}"
   catalogMissing: "Provider catalog unavailable."
@@ -4245,9 +4246,14 @@ frameInterp:
     processing: "Đang xử lý trên máy tính · ${percent}% · ${speed} fps"
     downloading: "Đang nhận kết quả · ${percent}%"
 tagsPromo:
-  line: "Thẻ chưa chuẩn? Giới thiệu tiện ích web của chúng tôi cho tác giả"
+  line: "Ít thẻ quá? Quản lý thẻ phiền phức? Giới thiệu tiện ích web của chúng tôi cho tác giả"
   title: "Gắn thẻ dễ hơn cho tác giả"
-  body: "Nếu thẻ của tác giả chưa chuẩn, bạn có thể giới thiệu tiện ích trình duyệt Iwara Enhanced của chúng tôi cho họ. Nó dành cho tác giả đăng bài trên web Iwara: đăng theo từng bước, bản nháp và mẫu, chọn thẻ đa ngôn ngữ và bảng quản lý tác phẩm giúp chọn và sắp xếp thẻ dễ hơn nhiều. Dùng trên trình duyệt máy tính khi đăng bài trên web Iwara."
+  tagline: "Tiện ích web Iwara cho nhà sáng tạo · dùng trên trình duyệt máy tính"
+  intro: "Giới thiệu cho tác giả — chọn và sắp xếp thẻ sẽ dễ hơn nhiều."
+  fTags: "Chọn thẻ đa ngôn ngữ"
+  fPublish: "Đăng theo từng bước"
+  fDrafts: "Bản nháp & mẫu"
+  fWall: "Tường quản lý tác phẩm"
   open: "Xem tiện ích"
 userRole:
   user: "Người dùng"

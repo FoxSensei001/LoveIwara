@@ -863,7 +863,7 @@ class _TranslationsSettingsFr extends TranslationsSettingsEn {
 	@override String get disableForumReplyQuote => 'Désactiver la citation des réponses du forum';
 	@override String get disableForumReplyQuoteDesc => 'Ne pas reprendre les informations du message cité lors d\'une réponse sur le forum';
 	@override String get theaterMode => 'Mode théâtre';
-	@override String get theaterModeDesc => 'Une fois activé, l\'arrière-plan du lecteur devient la version floutée de la couverture de la vidéo';
+	@override String get theaterModeDesc => 'Les bandes noires autour de la vidéo s\'illuminent d\'une lueur douce issue de l\'image en cours, qui suit la vidéo';
 	@override String get appLinks => 'Liens de l\'app';
 	@override String get defaultBrowser => 'Navigation par défaut';
 	@override String get defaultBrowserDesc => 'Ouvrez l\'élément « liens par défaut » dans les réglages système et ajoutez le lien du site iwara.tv';
@@ -2043,8 +2043,7 @@ class _TranslationsDisplaySettingsFr extends TranslationsDisplaySettingsEn {
 	@override String get customNavigationOrderDesc => 'Ajustez l\'ordre d\'affichage des pages dans la barre de navigation inférieure et la barre latérale';
 	@override String get mediaCardSettings => 'Cartes médias';
 	@override String get followingMarkTitle => 'Signaler les créateurs suivis';
-	@override String get followingMarkDesc => 'Dans les listes, le nom des créateurs que vous suivez est mis en évidence avec un badge « Suivi » (pas sur la page des abonnements ni sur les pages de créateurs)';
-	@override String get followingMarkTag => 'Suivi';
+	@override String get followingMarkDesc => 'Les personnes que vous suivez ont une coche sur leur avatar, les suivis spéciaux une étoile. La page des abonnements n\'affiche que les étoiles, et la page d\'un créateur ne le marque pas lui-même';
 }
 
 // Path: layoutSettings
@@ -3174,6 +3173,8 @@ class _TranslationsAiFr extends TranslationsAiEn {
 	@override String get sendTemperature => 'Send temperature';
 	@override String get sendTemperatureHint => 'Some endpoints reject a request that carries this parameter.';
 	@override String maxTokensFromCatalog({required Object tokens}) => 'Catalog says ${tokens}';
+	@override String get contextWindowLabel => 'Longueur du contexte';
+	@override String get contextWindowUnknown => 'Absent du catalogue ; voir la doc du modèle';
 	@override String get maxTokensHint => 'Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model\'s own limit.';
 	@override String catalogVersion({required Object version}) => 'Provider catalog ${version}';
 	@override String get catalogMissing => 'Provider catalog unavailable.';
@@ -3325,9 +3326,14 @@ class _TranslationsTagsPromoFr extends TranslationsTagsPromoEn {
 	final TranslationsFr _root; // ignore: unused_field
 
 	// Translations
-	@override String get line => 'Tags imprécis ? Conseillez notre extension web au créateur';
+	@override String get line => 'Trop peu de tags ? Gérer les tags est pénible ? Conseillez notre extension web au créateur';
 	@override String get title => 'Des tags plus simples pour les créateurs';
-	@override String get body => 'Si les tags du créateur ne conviennent pas, vous pouvez lui recommander notre extension de navigateur Iwara Enhanced. Elle s\'adresse aux créateurs qui publient sur le site Iwara : publication par étapes, brouillons et modèles, choix de tags multilingues et mur de gestion des œuvres rendent le choix et le tri des tags bien plus simples. Elle s\'utilise dans un navigateur d\'ordinateur en publiant sur le site Iwara.';
+	@override String get tagline => 'Améliorations du site Iwara pour créateurs · navigateur desktop';
+	@override String get intro => 'Conseillez-la au créateur : choisir et ranger les tags devient bien plus simple.';
+	@override String get fTags => 'Tags multilingues';
+	@override String get fPublish => 'Publication par étapes';
+	@override String get fDrafts => 'Brouillons et modèles';
+	@override String get fWall => 'Mur des œuvres';
 	@override String get open => 'Voir l\'extension';
 }
 
@@ -6152,7 +6158,7 @@ extension on TranslationsFr {
 			'settings.disableForumReplyQuote' => 'Désactiver la citation des réponses du forum',
 			'settings.disableForumReplyQuoteDesc' => 'Ne pas reprendre les informations du message cité lors d\'une réponse sur le forum',
 			'settings.theaterMode' => 'Mode théâtre',
-			'settings.theaterModeDesc' => 'Une fois activé, l\'arrière-plan du lecteur devient la version floutée de la couverture de la vidéo',
+			'settings.theaterModeDesc' => 'Les bandes noires autour de la vidéo s\'illuminent d\'une lueur douce issue de l\'image en cours, qui suit la vidéo',
 			'settings.appLinks' => 'Liens de l\'app',
 			'settings.defaultBrowser' => 'Navigation par défaut',
 			'settings.defaultBrowserDesc' => 'Ouvrez l\'élément « liens par défaut » dans les réglages système et ajoutez le lien du site iwara.tv',
@@ -8138,8 +8144,7 @@ extension on TranslationsFr {
 			'displaySettings.customNavigationOrderDesc' => 'Ajustez l\'ordre d\'affichage des pages dans la barre de navigation inférieure et la barre latérale',
 			'displaySettings.mediaCardSettings' => 'Cartes médias',
 			'displaySettings.followingMarkTitle' => 'Signaler les créateurs suivis',
-			'displaySettings.followingMarkDesc' => 'Dans les listes, le nom des créateurs que vous suivez est mis en évidence avec un badge « Suivi » (pas sur la page des abonnements ni sur les pages de créateurs)',
-			'displaySettings.followingMarkTag' => 'Suivi',
+			'displaySettings.followingMarkDesc' => 'Les personnes que vous suivez ont une coche sur leur avatar, les suivis spéciaux une étoile. La page des abonnements n\'affiche que les étoiles, et la page d\'un créateur ne le marque pas lui-même',
 			'layoutSettings.title' => 'Réglages de disposition',
 			'layoutSettings.descriptionTitle' => 'Description de la configuration de disposition',
 			'layoutSettings.descriptionContent' => 'La configuration ici détermine le nombre de colonnes affichées dans les pages de liste de vidéos et de galeries. Vous pouvez choisir le mode automatique pour laisser le système s\'ajuster selon la largeur de l\'écran, ou le mode manuel pour fixer le nombre de colonnes.',
@@ -8564,9 +8569,9 @@ extension on TranslationsFr {
 			'firstTimeSetup.completion.description' => 'Veuillez lire et accepter les contrats associés',
 			'firstTimeSetup.completion.agreementTitle' => 'Contrat d\'utilisation et règles de la communauté',
 			'firstTimeSetup.completion.agreementDesc' => 'Avant d\'utiliser cette application, veuillez lire attentivement et accepter notre contrat d\'utilisation et les règles de la communauté. Ces conditions aident à maintenir un bon environnement.',
+			'firstTimeSetup.completion.checkboxTitle' => 'J\'ai lu et j\'accepte le contrat d\'utilisation et les règles de la communauté',
 			_ => null,
 		} ?? switch (path) {
-			'firstTimeSetup.completion.checkboxTitle' => 'J\'ai lu et j\'accepte le contrat d\'utilisation et les règles de la communauté',
 			'firstTimeSetup.completion.checkboxSubtitle' => 'Vous ne pouvez pas utiliser l\'application si vous refusez',
 			'firstTimeSetup.common.settingsChangeableTip' => 'Ces réglages peuvent être modifiés à tout moment dans Réglages',
 			'firstTimeSetup.common.previousStep' => 'Étape précédente',
@@ -9078,9 +9083,9 @@ extension on TranslationsFr {
 			'localMedia.webdav.connectTitle' => 'Connect NAS',
 			'localMedia.webdav.editTitle' => 'Sign in to NAS again',
 			'localMedia.webdav.hint' => 'Turn on the WebDAV service in your NAS settings, then enter its address and account.',
+			'localMedia.webdav.address' => 'Address',
 			_ => null,
 		} ?? switch (path) {
-			'localMedia.webdav.address' => 'Address',
 			'localMedia.webdav.addressHint' => 'e.g. 192.168.1.10:5005',
 			'localMedia.webdav.username' => 'Username',
 			'localMedia.webdav.password' => 'Password',
@@ -9265,6 +9270,8 @@ extension on TranslationsFr {
 			'ai.sendTemperature' => 'Send temperature',
 			'ai.sendTemperatureHint' => 'Some endpoints reject a request that carries this parameter.',
 			'ai.maxTokensFromCatalog' => ({required Object tokens}) => 'Catalog says ${tokens}',
+			'ai.contextWindowLabel' => 'Longueur du contexte',
+			'ai.contextWindowUnknown' => 'Absent du catalogue ; voir la doc du modèle',
 			'ai.maxTokensHint' => 'Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model\'s own limit.',
 			'ai.catalogVersion' => ({required Object version}) => 'Provider catalog ${version}',
 			'ai.catalogMissing' => 'Provider catalog unavailable.',
@@ -9474,9 +9481,14 @@ extension on TranslationsFr {
 			'frameInterp.remote.remotePreparing' => 'L\'ordinateur se prépare…',
 			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => 'Traitement sur l\'ordinateur · ${percent}% · ${speed} i/s',
 			'frameInterp.remote.downloading' => ({required Object percent}) => 'Récupération · ${percent}%',
-			'tagsPromo.line' => 'Tags imprécis ? Conseillez notre extension web au créateur',
+			'tagsPromo.line' => 'Trop peu de tags ? Gérer les tags est pénible ? Conseillez notre extension web au créateur',
 			'tagsPromo.title' => 'Des tags plus simples pour les créateurs',
-			'tagsPromo.body' => 'Si les tags du créateur ne conviennent pas, vous pouvez lui recommander notre extension de navigateur Iwara Enhanced. Elle s\'adresse aux créateurs qui publient sur le site Iwara : publication par étapes, brouillons et modèles, choix de tags multilingues et mur de gestion des œuvres rendent le choix et le tri des tags bien plus simples. Elle s\'utilise dans un navigateur d\'ordinateur en publiant sur le site Iwara.',
+			'tagsPromo.tagline' => 'Améliorations du site Iwara pour créateurs · navigateur desktop',
+			'tagsPromo.intro' => 'Conseillez-la au créateur : choisir et ranger les tags devient bien plus simple.',
+			'tagsPromo.fTags' => 'Tags multilingues',
+			'tagsPromo.fPublish' => 'Publication par étapes',
+			'tagsPromo.fDrafts' => 'Brouillons et modèles',
+			'tagsPromo.fWall' => 'Mur des œuvres',
 			'tagsPromo.open' => 'Voir l\'extension',
 			'userRole.user' => 'Utilisateur',
 			'userRole.current' => 'Actuel',

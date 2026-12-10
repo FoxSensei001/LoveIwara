@@ -706,7 +706,7 @@ settings:
   disableForumReplyQuote: Disable Forum Reply Quote
   disableForumReplyQuoteDesc: Disable carrying replied floor information when replying in forum
   theaterMode: Theater Mode
-  theaterModeDesc: After opening, the player background will be set to the blurred version of the video cover
+  theaterModeDesc: "The black bars around the video glow with soft light from the current frame, following the video"
   appLinks: App Links
   defaultBrowser: Default Browse
   defaultBrowserDesc: Please open the default link configuration item in the system settings and add the iwara.tv website link
@@ -2796,8 +2796,7 @@ displaySettings:
   customNavigationOrderDesc: Adjust the display order of pages in the bottom navigation bar and sidebar
   mediaCardSettings: 'Media cards'
   followingMarkTitle: 'Mark followed creators'
-  followingMarkDesc: 'In media lists, followed creators'' names are highlighted with a "Following" tag (not shown on the subscriptions page or creator pages)'
-  followingMarkTag: 'Following'
+  followingMarkDesc: 'People you follow get a check on their avatar, special follows a star. The subscriptions page shows only stars, and a creator''s own page leaves the creator unmarked'
 
 # Layout Settings
 layoutSettings:
@@ -4023,6 +4022,8 @@ ai:
   sendTemperature: "Send temperature"
   sendTemperatureHint: "Some endpoints reject a request that carries this parameter."
   maxTokensFromCatalog: "Catalog says ${tokens}"
+  contextWindowLabel: "Context length"
+  contextWindowUnknown: "Not in the catalog; check the model's docs"
   maxTokensHint: "Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model's own limit."
   catalogVersion: "Provider catalog ${version}"
   catalogMissing: "Provider catalog unavailable."
@@ -4247,9 +4248,14 @@ frameInterp:
     processing: "Processing on computer · ${percent}% · ${speed} fps"
     downloading: "Fetching result · ${percent}%"
 tagsPromo:
-  line: "Tags off? Suggest our web plugin to the creator"
+  line: "Too few tags? Tag management a hassle? Suggest our web plugin to the creator"
   title: "Easier tagging for creators"
-  body: "If the creator's tags don't fit, you can recommend our browser extension, Iwara Enhanced, to them. It's built for creators publishing on the Iwara website: step-by-step publishing, drafts and templates, multilingual tag picking and a works management wall, which make choosing and tidying tags much easier. It runs in a desktop browser while publishing on the Iwara website."
+  tagline: "Iwara website enhancements for creators · desktop browser"
+  intro: "Recommend it to the creator — picking and tidying tags gets much easier."
+  fTags: "Multilingual tag picker"
+  fPublish: "Step-by-step publishing"
+  fDrafts: "Drafts & templates"
+  fWall: "Works management wall"
   open: "View the plugin"
 userRole:
   user: "User"

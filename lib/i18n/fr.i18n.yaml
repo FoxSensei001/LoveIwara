@@ -706,7 +706,7 @@ settings:
   disableForumReplyQuote: Désactiver la citation des réponses du forum
   disableForumReplyQuoteDesc: Ne pas reprendre les informations du message cité lors d'une réponse sur le forum
   theaterMode: Mode théâtre
-  theaterModeDesc: Une fois activé, l'arrière-plan du lecteur devient la version floutée de la couverture de la vidéo
+  theaterModeDesc: "Les bandes noires autour de la vidéo s'illuminent d'une lueur douce issue de l'image en cours, qui suit la vidéo"
   appLinks: Liens de l'app
   defaultBrowser: Navigation par défaut
   defaultBrowserDesc: Ouvrez l'élément « liens par défaut » dans les réglages système et ajoutez le lien du site iwara.tv
@@ -2794,8 +2794,7 @@ displaySettings:
   customNavigationOrderDesc: Ajustez l'ordre d'affichage des pages dans la barre de navigation inférieure et la barre latérale
   mediaCardSettings: 'Cartes médias'
   followingMarkTitle: 'Signaler les créateurs suivis'
-  followingMarkDesc: 'Dans les listes, le nom des créateurs que vous suivez est mis en évidence avec un badge « Suivi » (pas sur la page des abonnements ni sur les pages de créateurs)'
-  followingMarkTag: 'Suivi'
+  followingMarkDesc: 'Les personnes que vous suivez ont une coche sur leur avatar, les suivis spéciaux une étoile. La page des abonnements n''affiche que les étoiles, et la page d''un créateur ne le marque pas lui-même'
 
 # Layout Settings
 layoutSettings:
@@ -4021,6 +4020,8 @@ ai:
   sendTemperature: "Send temperature"
   sendTemperatureHint: "Some endpoints reject a request that carries this parameter."
   maxTokensFromCatalog: "Catalog says ${tokens}"
+  contextWindowLabel: "Longueur du contexte"
+  contextWindowUnknown: "Absent du catalogue ; voir la doc du modèle"
   maxTokensHint: "Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model's own limit."
   catalogVersion: "Provider catalog ${version}"
   catalogMissing: "Provider catalog unavailable."
@@ -4245,9 +4246,14 @@ frameInterp:
     processing: "Traitement sur l'ordinateur · ${percent}% · ${speed} i/s"
     downloading: "Récupération · ${percent}%"
 tagsPromo:
-  line: "Tags imprécis ? Conseillez notre extension web au créateur"
+  line: "Trop peu de tags ? Gérer les tags est pénible ? Conseillez notre extension web au créateur"
   title: "Des tags plus simples pour les créateurs"
-  body: "Si les tags du créateur ne conviennent pas, vous pouvez lui recommander notre extension de navigateur Iwara Enhanced. Elle s'adresse aux créateurs qui publient sur le site Iwara : publication par étapes, brouillons et modèles, choix de tags multilingues et mur de gestion des œuvres rendent le choix et le tri des tags bien plus simples. Elle s'utilise dans un navigateur d'ordinateur en publiant sur le site Iwara."
+  tagline: "Améliorations du site Iwara pour créateurs · navigateur desktop"
+  intro: "Conseillez-la au créateur : choisir et ranger les tags devient bien plus simple."
+  fTags: "Tags multilingues"
+  fPublish: "Publication par étapes"
+  fDrafts: "Brouillons et modèles"
+  fWall: "Mur des œuvres"
   open: "Voir l'extension"
 userRole:
   user: "Utilisateur"

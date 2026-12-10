@@ -706,7 +706,7 @@ settings:
   disableForumReplyQuote: Отключить цитирование в ответах форума
   disableForumReplyQuoteDesc: Не добавлять информацию о цитируемом сообщении при ответе на форуме
   theaterMode: Режим кинотеатра
-  theaterModeDesc: Размывать обложку видео в качестве фона плеера
+  theaterModeDesc: "Чёрные поля вокруг видео мягко подсвечиваются цветами текущего кадра и меняются вместе с видео"
   appLinks: Ссылки приложения
   defaultBrowser: Открытие ссылок
   defaultBrowserDesc: Откройте параметры ссылок по умолчанию в системных настройках и добавьте сайт iwara.tv
@@ -2794,8 +2794,7 @@ displaySettings:
   customNavigationOrderDesc: Настройте порядок отображения страниц на нижней панели навигации и в боковом меню
   mediaCardSettings: 'Карточки медиа'
   followingMarkTitle: 'Отмечать авторов, на которых вы подписаны'
-  followingMarkDesc: 'В списках имена авторов, на которых вы подписаны, выделяются меткой «Подписка» (кроме страницы подписок и страниц авторов)'
-  followingMarkTag: 'Подписка'
+  followingMarkDesc: 'У тех, на кого вы подписаны, на аватаре галочка, у особых подписок — звезда. На странице подписок только звёзды, на странице автора сам автор не отмечается'
 
 # Layout Settings
 layoutSettings:
@@ -4021,6 +4020,8 @@ ai:
   sendTemperature: "Send temperature"
   sendTemperatureHint: "Some endpoints reject a request that carries this parameter."
   maxTokensFromCatalog: "Catalog says ${tokens}"
+  contextWindowLabel: "Длина контекста"
+  contextWindowUnknown: "Нет в каталоге — см. документацию модели"
   maxTokensHint: "Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model's own limit."
   catalogVersion: "Provider catalog ${version}"
   catalogMissing: "Provider catalog unavailable."
@@ -4245,9 +4246,14 @@ frameInterp:
     processing: "Обработка на компьютере · ${percent}% · ${speed} к/с"
     downloading: "Получение результата · ${percent}%"
 tagsPromo:
-  line: "Теги неточные? Посоветуйте автору наше веб-расширение"
+  line: "Мало тегов? Неудобно управлять тегами? Посоветуйте автору наше веб-расширение"
   title: "Ставить теги проще для авторов"
-  body: "Если теги автора не подходят, посоветуйте ему наше расширение для браузера Iwara Enhanced. Оно сделано для авторов, публикующих на сайте Iwara: пошаговая публикация, черновики и шаблоны, выбор тегов на нескольких языках и стена управления работами заметно упрощают подбор и порядок тегов. Работает в браузере на компьютере при публикации на сайте Iwara."
+  tagline: "Улучшения сайта Iwara для авторов · браузер на компьютере"
+  intro: "Посоветуйте его автору — подбирать и упорядочивать теги станет намного проще."
+  fTags: "Многоязычный выбор тегов"
+  fPublish: "Пошаговая публикация"
+  fDrafts: "Черновики и шаблоны"
+  fWall: "Стена работ"
   open: "Открыть расширение"
 userRole:
   user: "Пользователь"

@@ -706,7 +706,7 @@ settings:
   disableForumReplyQuote: ปิดใช้การอ้างอิงการตอบกลับฟอรัม
   disableForumReplyQuoteDesc: ปิดการแนบข้อมูลชั้นที่ตอบกลับเมื่อตอบกลับในฟอรัม
   theaterMode: โหมดโรงภาพยนตร์
-  theaterModeDesc: หลังจากเปิดใช้งาน พื้นหลังของเครื่องเล่นจะถูกตั้งเป็นเวอร์ชันเบลอของภาพปกวิดีโอ
+  theaterModeDesc: "แถบดำรอบวิดีโอจะเรืองแสงนุ่มนวลจากภาพปัจจุบัน และเปลี่ยนตามวิดีโอ"
   appLinks: ลิงก์แอป
   defaultBrowser: เรียกดูเริ่มต้น
   defaultBrowserDesc: โปรดเปิดรายการกำหนดค่าลิงก์เริ่มต้นในการตั้งค่าระบบและเพิ่มลิงก์เว็บไซต์ iwara.tv
@@ -2794,8 +2794,7 @@ displaySettings:
   customNavigationOrderDesc: ปรับลำดับการแสดงผลของหน้าต่างๆ ในแถบนำทางด้านล่างและแถบด้านข้าง
   mediaCardSettings: 'การ์ดสื่อ'
   followingMarkTitle: 'ทำเครื่องหมายผู้สร้างที่ติดตาม'
-  followingMarkDesc: 'ในรายการผลงาน ชื่อผู้สร้างที่คุณติดตามจะถูกเน้นพร้อมป้าย "กำลังติดตาม" (ไม่แสดงในหน้าการติดตามและหน้าผู้สร้าง)'
-  followingMarkTag: 'กำลังติดตาม'
+  followingMarkDesc: 'คนที่คุณติดตามจะมีเครื่องหมายถูกที่รูปโปรไฟล์ ส่วนติดตามพิเศษจะเป็นดาว หน้าการติดตามแสดงเฉพาะดาว และหน้าผู้สร้างจะไม่ทำเครื่องหมายที่ตัวผู้สร้างเอง'
 
 # Layout Settings
 layoutSettings:
@@ -4021,6 +4020,8 @@ ai:
   sendTemperature: "Send temperature"
   sendTemperatureHint: "Some endpoints reject a request that carries this parameter."
   maxTokensFromCatalog: "Catalog says ${tokens}"
+  contextWindowLabel: "ความยาวบริบท"
+  contextWindowUnknown: "ไม่มีในแคตตาล็อก ดูเอกสารของโมเดล"
   maxTokensHint: "Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model's own limit."
   catalogVersion: "Provider catalog ${version}"
   catalogMissing: "Provider catalog unavailable."
@@ -4245,9 +4246,14 @@ frameInterp:
     processing: "กำลังประมวลผลบนคอมพิวเตอร์ · ${percent}% · ${speed} fps"
     downloading: "กำลังรับผลลัพธ์ · ${percent}%"
 tagsPromo:
-  line: "แท็กไม่ตรง? แนะนำปลั๊กอินเว็บของเราให้ครีเอเตอร์"
+  line: "แท็กน้อยไป? จัดการแท็กยุ่งยาก? แนะนำปลั๊กอินเว็บของเราให้ครีเอเตอร์"
   title: "ให้ครีเอเตอร์ติดแท็กได้ง่ายขึ้น"
-  body: "ถ้าแท็กที่ครีเอเตอร์ใส่ไม่ตรง คุณแนะนำส่วนขยายเบราว์เซอร์ Iwara Enhanced ของเราให้พวกเขาได้ ส่วนขยายนี้ทำมาสำหรับครีเอเตอร์ที่เผยแพร่ผ่านเว็บ Iwara: เผยแพร่ทีละขั้น ร่างและเทมเพลต เลือกแท็กหลายภาษา และหน้าจัดการผลงาน ทำให้เลือกและจัดแท็กง่ายขึ้นมาก ใช้ในเบราว์เซอร์บนคอมพิวเตอร์ตอนเผยแพร่ผ่านเว็บ Iwara"
+  tagline: "ส่วนเสริมเว็บ Iwara สำหรับครีเอเตอร์ · ใช้บนเบราว์เซอร์คอมพิวเตอร์"
+  intro: "แนะนำให้ครีเอเตอร์ การเลือกและจัดระเบียบแท็กจะง่ายขึ้นมาก"
+  fTags: "เลือกแท็กหลายภาษา"
+  fPublish: "เผยแพร่ทีละขั้น"
+  fDrafts: "ฉบับร่างและเทมเพลต"
+  fWall: "ผนังจัดการผลงาน"
   open: "ดูปลั๊กอิน"
 userRole:
   user: "ผู้ใช้ทั่วไป"

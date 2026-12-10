@@ -4,7 +4,7 @@ import 'dart:async';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:extended_nested_scroll_view/extended_nested_scroll_view.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:i_iwara/app/ui/widgets/media_card_meta.dart';
+import 'package:i_iwara/app/ui/widgets/follow_badge.dart';
 import 'package:i_iwara/app/ui/widgets/system_bars.dart';
 import 'package:i_iwara/app/ui/widgets/loading_content_transition.dart';
 import 'package:flutter/services.dart';
@@ -509,9 +509,9 @@ class _AuthorProfilePageState extends State<AuthorProfilePage>
         return _buildMainContent();
       }
 
-      // 作者页的作品都出自同一个人，关注与否头部已经写着，卡片上不再逐张标。
+      // 作者页里到处是这位作者本人，关注与否头部已经写着，他的头像不再逐个标；留言板里别人的照标。
       return FollowingMarkScope(
-        enabled: false,
+        exceptUserId: profileController.author.value?.id,
         child: LoadingContentTransition(
           isLoading:
               profileController.errorWidget.value == null &&

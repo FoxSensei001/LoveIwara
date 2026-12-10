@@ -863,7 +863,7 @@ class _TranslationsSettingsZhTw extends TranslationsSettingsEn {
 	@override String get disableForumReplyQuote => '停用論壇回覆引用';
 	@override String get disableForumReplyQuoteDesc => '停用論壇回覆時攜帶被回覆樓層資訊';
 	@override String get theaterMode => '劇院模式';
-	@override String get theaterModeDesc => '開啟後，播放器背景會被設定為影片封面的模糊版本';
+	@override String get theaterModeDesc => '畫面四周的黑邊會透出目前畫面的柔光，隨影片變化';
 	@override String get appLinks => '應用連結';
 	@override String get defaultBrowser => '預設瀏覽';
 	@override String get defaultBrowserDesc => '請在系統設定中打開預設連結配置項，並添加iwara.tv網站連結';
@@ -2327,8 +2327,7 @@ class _TranslationsDisplaySettingsZhTw extends TranslationsDisplaySettingsEn {
 	@override String get customNavigationOrderDesc => '調整底部導航欄和側邊欄中頁面的顯示順序';
 	@override String get mediaCardSettings => '媒體卡片';
 	@override String get followingMarkTitle => '標記已關注的作者';
-	@override String get followingMarkDesc => '作品列表中，已關注作者的名稱變色並附上「已關注」小標籤（訂閱頁與作者頁內不顯示）';
-	@override String get followingMarkTag => '已關注';
+	@override String get followingMarkDesc => '關注的人頭像右下角帶一枚勾勾，特別關注是星星；訂閱頁只顯示星星，作者頁不標作者本人';
 }
 
 // Path: layoutSettings
@@ -3080,7 +3079,7 @@ class _TranslationsAiZhTw extends TranslationsAiEn {
 	@override String get structuredOutput => '結構化輸出';
 	@override String get structuredOutputHint => 'AI 搜尋要用它。不少中轉端點並不支援，搜尋老是失敗就關掉。';
 	@override String get temperature => '溫度';
-	@override String get maxTokens => '最大 token';
+	@override String get maxTokens => '輸出上限（token）';
 	@override String get maxTokensAuto => '自動（模型上限）';
 	@override String get test => '測試';
 	@override String get testOk => '連線正常';
@@ -3174,6 +3173,8 @@ class _TranslationsAiZhTw extends TranslationsAiEn {
 	@override String get sendTemperature => '下發 temperature';
 	@override String get sendTemperatureHint => '有的端點收到這個參數會直接拒絕請求。';
 	@override String maxTokensFromCatalog({required Object tokens}) => '目錄裡寫的是 ${tokens}';
+	@override String get contextWindowLabel => '上下文長度';
+	@override String get contextWindowUnknown => '目錄裡沒記，照模型文件填';
 	@override String get maxTokensHint => '留空＝跟隨目錄。填 0 ＝ 根本不發這個參數，由伺服器用該模型自己的上限。';
 	@override String catalogVersion({required Object version}) => '供應商目錄 ${version}';
 	@override String get catalogMissing => '供應商目錄還沒就緒。';
@@ -3325,9 +3326,14 @@ class _TranslationsTagsPromoZhTw extends TranslationsTagsPromoEn {
 	final TranslationsZhTw _root; // ignore: unused_field
 
 	// Translations
-	@override String get line => '標籤不準？推薦作者試試我們的網頁擴充功能';
+	@override String get line => '標籤太少？管理標籤麻煩？推薦作者試試我們的網頁擴充功能';
 	@override String get title => '讓作者更方便地打標籤';
-	@override String get body => '如果你覺得作者給的標籤不夠準，可以把我們的瀏覽器擴充功能 Iwara Enhanced 推薦給作者。它是給內容創作者用的網頁端增強：分步發布、草稿與範本、多語言標籤選擇、作品管理牆，為作品挑選和整理標籤都更省事。擴充功能安裝在電腦瀏覽器上，在 Iwara 網頁端發布內容時使用。';
+	@override String get tagline => '給創作者的 Iwara 網頁端增強 · 電腦瀏覽器使用';
+	@override String get intro => '把它推薦給作者，作者為作品挑標籤、整理標籤都會省事很多。';
+	@override String get fTags => '多語言標籤選擇';
+	@override String get fPublish => '分步發布';
+	@override String get fDrafts => '草稿與範本';
+	@override String get fWall => '作品管理牆';
 	@override String get open => '查看擴充功能';
 }
 
@@ -6152,7 +6158,7 @@ extension on TranslationsZhTw {
 			'settings.disableForumReplyQuote' => '停用論壇回覆引用',
 			'settings.disableForumReplyQuoteDesc' => '停用論壇回覆時攜帶被回覆樓層資訊',
 			'settings.theaterMode' => '劇院模式',
-			'settings.theaterModeDesc' => '開啟後，播放器背景會被設定為影片封面的模糊版本',
+			'settings.theaterModeDesc' => '畫面四周的黑邊會透出目前畫面的柔光，隨影片變化',
 			'settings.appLinks' => '應用連結',
 			'settings.defaultBrowser' => '預設瀏覽',
 			'settings.defaultBrowserDesc' => '請在系統設定中打開預設連結配置項，並添加iwara.tv網站連結',
@@ -8415,8 +8421,7 @@ extension on TranslationsZhTw {
 			'displaySettings.customNavigationOrderDesc' => '調整底部導航欄和側邊欄中頁面的顯示順序',
 			'displaySettings.mediaCardSettings' => '媒體卡片',
 			'displaySettings.followingMarkTitle' => '標記已關注的作者',
-			'displaySettings.followingMarkDesc' => '作品列表中，已關注作者的名稱變色並附上「已關注」小標籤（訂閱頁與作者頁內不顯示）',
-			'displaySettings.followingMarkTag' => '已關注',
+			'displaySettings.followingMarkDesc' => '關注的人頭像右下角帶一枚勾勾，特別關注是星星；訂閱頁只顯示星星，作者頁不標作者本人',
 			'layoutSettings.title' => '版面配置設定',
 			'layoutSettings.descriptionTitle' => '版面配置說明',
 			'layoutSettings.descriptionContent' => '這裡的配置將決定影片、圖庫列表頁面中顯示的欄數。您可以選擇自動模式讓系統根據螢幕寬度自動調整，或選擇手動模式固定欄數。',
@@ -8564,9 +8569,9 @@ extension on TranslationsZhTw {
 			'searchFilter.no' => '否',
 			'searchFilter.users' => '使用者',
 			'searchFilter.videos' => '影片',
+			'searchFilter.images' => '圖片',
 			_ => null,
 		} ?? switch (path) {
-			'searchFilter.images' => '圖片',
 			'searchFilter.posts' => '貼文',
 			'searchFilter.forumThreads' => '論壇主題',
 			'searchFilter.forumPosts' => '論壇貼文',
@@ -9078,9 +9083,9 @@ extension on TranslationsZhTw {
 			'localMedia.webdav.connectTitle' => '連接 NAS',
 			'localMedia.webdav.editTitle' => '重新登入 NAS',
 			'localMedia.webdav.hint' => '在 NAS 管理頁開啟 WebDAV 服務後，填入它的位址和帳號。',
+			'localMedia.webdav.address' => '位址',
 			_ => null,
 		} ?? switch (path) {
-			'localMedia.webdav.address' => '位址',
 			'localMedia.webdav.addressHint' => '例如 192.168.1.10:5005',
 			'localMedia.webdav.username' => '使用者名稱',
 			'localMedia.webdav.password' => '密碼',
@@ -9171,7 +9176,7 @@ extension on TranslationsZhTw {
 			'ai.structuredOutput' => '結構化輸出',
 			'ai.structuredOutputHint' => 'AI 搜尋要用它。不少中轉端點並不支援，搜尋老是失敗就關掉。',
 			'ai.temperature' => '溫度',
-			'ai.maxTokens' => '最大 token',
+			'ai.maxTokens' => '輸出上限（token）',
 			'ai.maxTokensAuto' => '自動（模型上限）',
 			'ai.test' => '測試',
 			'ai.testOk' => '連線正常',
@@ -9265,6 +9270,8 @@ extension on TranslationsZhTw {
 			'ai.sendTemperature' => '下發 temperature',
 			'ai.sendTemperatureHint' => '有的端點收到這個參數會直接拒絕請求。',
 			'ai.maxTokensFromCatalog' => ({required Object tokens}) => '目錄裡寫的是 ${tokens}',
+			'ai.contextWindowLabel' => '上下文長度',
+			'ai.contextWindowUnknown' => '目錄裡沒記，照模型文件填',
 			'ai.maxTokensHint' => '留空＝跟隨目錄。填 0 ＝ 根本不發這個參數，由伺服器用該模型自己的上限。',
 			'ai.catalogVersion' => ({required Object version}) => '供應商目錄 ${version}',
 			'ai.catalogMissing' => '供應商目錄還沒就緒。',
@@ -9474,9 +9481,14 @@ extension on TranslationsZhTw {
 			'frameInterp.remote.remotePreparing' => '電腦準備中…',
 			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => '電腦處理中 · ${percent}% · ${speed} 幀/秒',
 			'frameInterp.remote.downloading' => ({required Object percent}) => '正在取回 · ${percent}%',
-			'tagsPromo.line' => '標籤不準？推薦作者試試我們的網頁擴充功能',
+			'tagsPromo.line' => '標籤太少？管理標籤麻煩？推薦作者試試我們的網頁擴充功能',
 			'tagsPromo.title' => '讓作者更方便地打標籤',
-			'tagsPromo.body' => '如果你覺得作者給的標籤不夠準，可以把我們的瀏覽器擴充功能 Iwara Enhanced 推薦給作者。它是給內容創作者用的網頁端增強：分步發布、草稿與範本、多語言標籤選擇、作品管理牆，為作品挑選和整理標籤都更省事。擴充功能安裝在電腦瀏覽器上，在 Iwara 網頁端發布內容時使用。',
+			'tagsPromo.tagline' => '給創作者的 Iwara 網頁端增強 · 電腦瀏覽器使用',
+			'tagsPromo.intro' => '把它推薦給作者，作者為作品挑標籤、整理標籤都會省事很多。',
+			'tagsPromo.fTags' => '多語言標籤選擇',
+			'tagsPromo.fPublish' => '分步發布',
+			'tagsPromo.fDrafts' => '草稿與範本',
+			'tagsPromo.fWall' => '作品管理牆',
 			'tagsPromo.open' => '查看擴充功能',
 			'userRole.user' => '一般使用者',
 			'userRole.current' => '目前身分',

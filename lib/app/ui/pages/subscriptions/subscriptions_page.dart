@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
-import 'package:i_iwara/app/ui/widgets/media_card_meta.dart';
+import 'package:i_iwara/app/ui/widgets/follow_badge.dart';
 import 'package:i_iwara/app/models/iwara_site.dart';
 
 import 'package:i_iwara/app/services/user_preference_service.dart';
@@ -593,9 +593,9 @@ class SubscriptionsPageState extends State<SubscriptionsPage>
 
   @override
   Widget build(BuildContext context) {
-    // 这里的作品全是关注的人发的，卡片上不再标「已关注」。
+    // 这里的作品全是关注的人发的：头像上不再标关注的对勾，只标特别关注的星星。
     return FollowingMarkScope(
-      enabled: false,
+      specialOnly: true,
       child: Obx(() {
         if (userService.isAuthenticated) {
           return _buildLoggedInView(context);

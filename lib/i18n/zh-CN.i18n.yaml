@@ -708,7 +708,7 @@ settings:
   disableForumReplyQuote: 禁用论坛回复引用
   disableForumReplyQuoteDesc: 禁用论坛回复时携带被回复楼层信息
   theaterMode: 剧院模式
-  theaterModeDesc: 开启后，播放器背景会被设置为视频封面的模糊版本
+  theaterModeDesc: "画面四周的黑边会透出当前画面的柔光，随视频变化"
   appLinks: 应用链接
   defaultBrowser: 默认浏览
   defaultBrowserDesc: 请在系统设置中打开默认链接配置项，并添加网站链接
@@ -3055,8 +3055,7 @@ displaySettings:
   customNavigationOrderDesc: 调整底部导航栏和侧边栏中页面的显示顺序
   mediaCardSettings: '媒体卡片'
   followingMarkTitle: '标记已关注的作者'
-  followingMarkDesc: '作品列表里，已关注作者的名字变色并带上「已关注」小标签（订阅页和作者页里不显示）'
-  followingMarkTag: '已关注'
+  followingMarkDesc: '关注的人头像右下角带一枚对勾，特别关注是星星；订阅页只显示星星，作者页不标作者本人'
 
 # 布局设置
 layoutSettings:
@@ -3929,7 +3928,7 @@ ai:
   structuredOutput: "结构化输出"
   structuredOutputHint: "AI 搜索要用它。不少中转端点并不支持，搜索老是失败就关掉。"
   temperature: "温度"
-  maxTokens: "最大 token"
+  maxTokens: "输出上限（token）"
   maxTokensAuto: "自动（模型上限）"
   test: "测试"
   testOk: "连接正常"
@@ -4023,6 +4022,8 @@ ai:
   sendTemperature: "下发 temperature"
   sendTemperatureHint: "有的端点收到这个参数会直接拒绝请求。"
   maxTokensFromCatalog: "目录里写的是 ${tokens}"
+  contextWindowLabel: "上下文长度"
+  contextWindowUnknown: "目录里没记，按模型文档填"
   maxTokensHint: "留空＝跟随目录。填 0 ＝ 根本不发这个参数，由服务端用该模型自己的上限。"
   catalogVersion: "供应商目录 ${version}"
   catalogMissing: "供应商目录还没就绪。"
@@ -4247,9 +4248,14 @@ frameInterp:
     processing: "电脑处理中 · ${percent}% · ${speed} 帧/秒"
     downloading: "正在取回 · ${percent}%"
 tagsPromo:
-  line: "标签不准？推荐作者试试我们的网页插件"
+  line: "标签太少？管理标签麻烦？推荐作者试试我们的网页插件"
   title: "让作者更方便地打标签"
-  body: "如果你觉得作者给的标签不够准，可以把我们的浏览器插件 Iwara Enhanced 推荐给作者。它是给内容创作者用的网页端增强：分步发布、草稿与模板、多语言标签选择、作品管理墙，给作品挑选和整理标签都更省事。插件装在电脑浏览器上，在 Iwara 网页端发布内容时使用。"
+  tagline: "给创作者的 Iwara 网页端增强 · 电脑浏览器使用"
+  intro: "把它推荐给作者，作者给作品挑标签、整理标签都会省事很多。"
+  fTags: "多语言标签选择"
+  fPublish: "分步发布"
+  fDrafts: "草稿与模板"
+  fWall: "作品管理墙"
   open: "查看插件"
 userRole:
   user: "普通用户"

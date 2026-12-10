@@ -863,7 +863,7 @@ class _TranslationsSettingsTh extends TranslationsSettingsEn {
 	@override String get disableForumReplyQuote => 'ปิดใช้การอ้างอิงการตอบกลับฟอรัม';
 	@override String get disableForumReplyQuoteDesc => 'ปิดการแนบข้อมูลชั้นที่ตอบกลับเมื่อตอบกลับในฟอรัม';
 	@override String get theaterMode => 'โหมดโรงภาพยนตร์';
-	@override String get theaterModeDesc => 'หลังจากเปิดใช้งาน พื้นหลังของเครื่องเล่นจะถูกตั้งเป็นเวอร์ชันเบลอของภาพปกวิดีโอ';
+	@override String get theaterModeDesc => 'แถบดำรอบวิดีโอจะเรืองแสงนุ่มนวลจากภาพปัจจุบัน และเปลี่ยนตามวิดีโอ';
 	@override String get appLinks => 'ลิงก์แอป';
 	@override String get defaultBrowser => 'เรียกดูเริ่มต้น';
 	@override String get defaultBrowserDesc => 'โปรดเปิดรายการกำหนดค่าลิงก์เริ่มต้นในการตั้งค่าระบบและเพิ่มลิงก์เว็บไซต์ iwara.tv';
@@ -2043,8 +2043,7 @@ class _TranslationsDisplaySettingsTh extends TranslationsDisplaySettingsEn {
 	@override String get customNavigationOrderDesc => 'ปรับลำดับการแสดงผลของหน้าต่างๆ ในแถบนำทางด้านล่างและแถบด้านข้าง';
 	@override String get mediaCardSettings => 'การ์ดสื่อ';
 	@override String get followingMarkTitle => 'ทำเครื่องหมายผู้สร้างที่ติดตาม';
-	@override String get followingMarkDesc => 'ในรายการผลงาน ชื่อผู้สร้างที่คุณติดตามจะถูกเน้นพร้อมป้าย "กำลังติดตาม" (ไม่แสดงในหน้าการติดตามและหน้าผู้สร้าง)';
-	@override String get followingMarkTag => 'กำลังติดตาม';
+	@override String get followingMarkDesc => 'คนที่คุณติดตามจะมีเครื่องหมายถูกที่รูปโปรไฟล์ ส่วนติดตามพิเศษจะเป็นดาว หน้าการติดตามแสดงเฉพาะดาว และหน้าผู้สร้างจะไม่ทำเครื่องหมายที่ตัวผู้สร้างเอง';
 }
 
 // Path: layoutSettings
@@ -3174,6 +3173,8 @@ class _TranslationsAiTh extends TranslationsAiEn {
 	@override String get sendTemperature => 'Send temperature';
 	@override String get sendTemperatureHint => 'Some endpoints reject a request that carries this parameter.';
 	@override String maxTokensFromCatalog({required Object tokens}) => 'Catalog says ${tokens}';
+	@override String get contextWindowLabel => 'ความยาวบริบท';
+	@override String get contextWindowUnknown => 'ไม่มีในแคตตาล็อก ดูเอกสารของโมเดล';
 	@override String get maxTokensHint => 'Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model\'s own limit.';
 	@override String catalogVersion({required Object version}) => 'Provider catalog ${version}';
 	@override String get catalogMissing => 'Provider catalog unavailable.';
@@ -3325,9 +3326,14 @@ class _TranslationsTagsPromoTh extends TranslationsTagsPromoEn {
 	final TranslationsTh _root; // ignore: unused_field
 
 	// Translations
-	@override String get line => 'แท็กไม่ตรง? แนะนำปลั๊กอินเว็บของเราให้ครีเอเตอร์';
+	@override String get line => 'แท็กน้อยไป? จัดการแท็กยุ่งยาก? แนะนำปลั๊กอินเว็บของเราให้ครีเอเตอร์';
 	@override String get title => 'ให้ครีเอเตอร์ติดแท็กได้ง่ายขึ้น';
-	@override String get body => 'ถ้าแท็กที่ครีเอเตอร์ใส่ไม่ตรง คุณแนะนำส่วนขยายเบราว์เซอร์ Iwara Enhanced ของเราให้พวกเขาได้ ส่วนขยายนี้ทำมาสำหรับครีเอเตอร์ที่เผยแพร่ผ่านเว็บ Iwara: เผยแพร่ทีละขั้น ร่างและเทมเพลต เลือกแท็กหลายภาษา และหน้าจัดการผลงาน ทำให้เลือกและจัดแท็กง่ายขึ้นมาก ใช้ในเบราว์เซอร์บนคอมพิวเตอร์ตอนเผยแพร่ผ่านเว็บ Iwara';
+	@override String get tagline => 'ส่วนเสริมเว็บ Iwara สำหรับครีเอเตอร์ · ใช้บนเบราว์เซอร์คอมพิวเตอร์';
+	@override String get intro => 'แนะนำให้ครีเอเตอร์ การเลือกและจัดระเบียบแท็กจะง่ายขึ้นมาก';
+	@override String get fTags => 'เลือกแท็กหลายภาษา';
+	@override String get fPublish => 'เผยแพร่ทีละขั้น';
+	@override String get fDrafts => 'ฉบับร่างและเทมเพลต';
+	@override String get fWall => 'ผนังจัดการผลงาน';
 	@override String get open => 'ดูปลั๊กอิน';
 }
 
@@ -6152,7 +6158,7 @@ extension on TranslationsTh {
 			'settings.disableForumReplyQuote' => 'ปิดใช้การอ้างอิงการตอบกลับฟอรัม',
 			'settings.disableForumReplyQuoteDesc' => 'ปิดการแนบข้อมูลชั้นที่ตอบกลับเมื่อตอบกลับในฟอรัม',
 			'settings.theaterMode' => 'โหมดโรงภาพยนตร์',
-			'settings.theaterModeDesc' => 'หลังจากเปิดใช้งาน พื้นหลังของเครื่องเล่นจะถูกตั้งเป็นเวอร์ชันเบลอของภาพปกวิดีโอ',
+			'settings.theaterModeDesc' => 'แถบดำรอบวิดีโอจะเรืองแสงนุ่มนวลจากภาพปัจจุบัน และเปลี่ยนตามวิดีโอ',
 			'settings.appLinks' => 'ลิงก์แอป',
 			'settings.defaultBrowser' => 'เรียกดูเริ่มต้น',
 			'settings.defaultBrowserDesc' => 'โปรดเปิดรายการกำหนดค่าลิงก์เริ่มต้นในการตั้งค่าระบบและเพิ่มลิงก์เว็บไซต์ iwara.tv',
@@ -8138,8 +8144,7 @@ extension on TranslationsTh {
 			'displaySettings.customNavigationOrderDesc' => 'ปรับลำดับการแสดงผลของหน้าต่างๆ ในแถบนำทางด้านล่างและแถบด้านข้าง',
 			'displaySettings.mediaCardSettings' => 'การ์ดสื่อ',
 			'displaySettings.followingMarkTitle' => 'ทำเครื่องหมายผู้สร้างที่ติดตาม',
-			'displaySettings.followingMarkDesc' => 'ในรายการผลงาน ชื่อผู้สร้างที่คุณติดตามจะถูกเน้นพร้อมป้าย "กำลังติดตาม" (ไม่แสดงในหน้าการติดตามและหน้าผู้สร้าง)',
-			'displaySettings.followingMarkTag' => 'กำลังติดตาม',
+			'displaySettings.followingMarkDesc' => 'คนที่คุณติดตามจะมีเครื่องหมายถูกที่รูปโปรไฟล์ ส่วนติดตามพิเศษจะเป็นดาว หน้าการติดตามแสดงเฉพาะดาว และหน้าผู้สร้างจะไม่ทำเครื่องหมายที่ตัวผู้สร้างเอง',
 			'layoutSettings.title' => 'การตั้งค่าเลย์เอาต์',
 			'layoutSettings.descriptionTitle' => 'คำอธิบายการกำหนดค่าเลย์เอาต์',
 			'layoutSettings.descriptionContent' => 'การกำหนดค่าที่นี่จะเป็นตัวกำหนดจำนวนคอลัมน์ที่แสดงในหน้ารายการวิดีโอและแกลเลอรี คุณสามารถเลือกโหมดอัตโนมัติเพื่อให้ระบบปรับตามความกว้างหน้าจอโดยอัตโนมัติ หรือเลือกโหมดกำหนดเองเพื่อกำหนดจำนวนคอลัมน์แบบคงที่',
@@ -8564,9 +8569,9 @@ extension on TranslationsTh {
 			'firstTimeSetup.completion.description' => 'โปรดอ่านและยอมรับข้อตกลงที่เกี่ยวข้อง',
 			'firstTimeSetup.completion.agreementTitle' => 'ข้อตกลงผู้ใช้และกฎของชุมชน',
 			'firstTimeSetup.completion.agreementDesc' => 'ก่อนใช้แอปนี้ โปรดอ่านและยอมรับข้อตกลงผู้ใช้และกฎของชุมชนอย่างละเอียด ข้อกำหนดเหล่านี้ช่วยรักษาสภาพแวดล้อมที่ดี',
+			'firstTimeSetup.completion.checkboxTitle' => 'ข้าพเจ้าได้อ่านและยอมรับข้อตกลงผู้ใช้และกฎของชุมชนแล้ว',
 			_ => null,
 		} ?? switch (path) {
-			'firstTimeSetup.completion.checkboxTitle' => 'ข้าพเจ้าได้อ่านและยอมรับข้อตกลงผู้ใช้และกฎของชุมชนแล้ว',
 			'firstTimeSetup.completion.checkboxSubtitle' => 'หากไม่ยอมรับจะไม่สามารถใช้แอปได้',
 			'firstTimeSetup.common.settingsChangeableTip' => 'การตั้งค่าเหล่านี้เปลี่ยนได้ทุกเมื่อในการตั้งค่า',
 			'firstTimeSetup.common.previousStep' => 'ขั้นตอนก่อนหน้า',
@@ -9078,9 +9083,9 @@ extension on TranslationsTh {
 			'localMedia.webdav.connectTitle' => 'Connect NAS',
 			'localMedia.webdav.editTitle' => 'Sign in to NAS again',
 			'localMedia.webdav.hint' => 'Turn on the WebDAV service in your NAS settings, then enter its address and account.',
+			'localMedia.webdav.address' => 'Address',
 			_ => null,
 		} ?? switch (path) {
-			'localMedia.webdav.address' => 'Address',
 			'localMedia.webdav.addressHint' => 'e.g. 192.168.1.10:5005',
 			'localMedia.webdav.username' => 'Username',
 			'localMedia.webdav.password' => 'Password',
@@ -9265,6 +9270,8 @@ extension on TranslationsTh {
 			'ai.sendTemperature' => 'Send temperature',
 			'ai.sendTemperatureHint' => 'Some endpoints reject a request that carries this parameter.',
 			'ai.maxTokensFromCatalog' => ({required Object tokens}) => 'Catalog says ${tokens}',
+			'ai.contextWindowLabel' => 'ความยาวบริบท',
+			'ai.contextWindowUnknown' => 'ไม่มีในแคตตาล็อก ดูเอกสารของโมเดล',
 			'ai.maxTokensHint' => 'Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model\'s own limit.',
 			'ai.catalogVersion' => ({required Object version}) => 'Provider catalog ${version}',
 			'ai.catalogMissing' => 'Provider catalog unavailable.',
@@ -9474,9 +9481,14 @@ extension on TranslationsTh {
 			'frameInterp.remote.remotePreparing' => 'คอมพิวเตอร์กำลังเตรียม…',
 			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => 'กำลังประมวลผลบนคอมพิวเตอร์ · ${percent}% · ${speed} fps',
 			'frameInterp.remote.downloading' => ({required Object percent}) => 'กำลังรับผลลัพธ์ · ${percent}%',
-			'tagsPromo.line' => 'แท็กไม่ตรง? แนะนำปลั๊กอินเว็บของเราให้ครีเอเตอร์',
+			'tagsPromo.line' => 'แท็กน้อยไป? จัดการแท็กยุ่งยาก? แนะนำปลั๊กอินเว็บของเราให้ครีเอเตอร์',
 			'tagsPromo.title' => 'ให้ครีเอเตอร์ติดแท็กได้ง่ายขึ้น',
-			'tagsPromo.body' => 'ถ้าแท็กที่ครีเอเตอร์ใส่ไม่ตรง คุณแนะนำส่วนขยายเบราว์เซอร์ Iwara Enhanced ของเราให้พวกเขาได้ ส่วนขยายนี้ทำมาสำหรับครีเอเตอร์ที่เผยแพร่ผ่านเว็บ Iwara: เผยแพร่ทีละขั้น ร่างและเทมเพลต เลือกแท็กหลายภาษา และหน้าจัดการผลงาน ทำให้เลือกและจัดแท็กง่ายขึ้นมาก ใช้ในเบราว์เซอร์บนคอมพิวเตอร์ตอนเผยแพร่ผ่านเว็บ Iwara',
+			'tagsPromo.tagline' => 'ส่วนเสริมเว็บ Iwara สำหรับครีเอเตอร์ · ใช้บนเบราว์เซอร์คอมพิวเตอร์',
+			'tagsPromo.intro' => 'แนะนำให้ครีเอเตอร์ การเลือกและจัดระเบียบแท็กจะง่ายขึ้นมาก',
+			'tagsPromo.fTags' => 'เลือกแท็กหลายภาษา',
+			'tagsPromo.fPublish' => 'เผยแพร่ทีละขั้น',
+			'tagsPromo.fDrafts' => 'ฉบับร่างและเทมเพลต',
+			'tagsPromo.fWall' => 'ผนังจัดการผลงาน',
 			'tagsPromo.open' => 'ดูปลั๊กอิน',
 			'userRole.user' => 'ผู้ใช้ทั่วไป',
 			'userRole.current' => 'ตอนนี้',

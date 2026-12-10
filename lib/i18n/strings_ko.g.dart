@@ -863,7 +863,7 @@ class _TranslationsSettingsKo extends TranslationsSettingsEn {
 	@override String get disableForumReplyQuote => '포럼 답글 인용 비활성화';
 	@override String get disableForumReplyQuoteDesc => '포럼에서 답글을 작성할 때 답글 대상 층 정보를 함께 전송하지 않습니다';
 	@override String get theaterMode => '극장 모드';
-	@override String get theaterModeDesc => '켜면 플레이어 배경이 동영상 커버의 블러 처리된 버전으로 설정됩니다';
+	@override String get theaterModeDesc => '영상 주변의 검은 여백에 현재 화면의 은은한 빛이 번지며 영상에 따라 바뀝니다';
 	@override String get appLinks => '앱 링크';
 	@override String get defaultBrowser => '기본 브라우저';
 	@override String get defaultBrowserDesc => '시스템 설정에서 기본 링크 설정 항목을 열고 iwara.tv 웹사이트 링크를 추가해 주세요';
@@ -2043,8 +2043,7 @@ class _TranslationsDisplaySettingsKo extends TranslationsDisplaySettingsEn {
 	@override String get customNavigationOrderDesc => '하단 내비게이션 바와 사이드바에서 페이지 표시 순서를 조정합니다';
 	@override String get mediaCardSettings => '미디어 카드';
 	@override String get followingMarkTitle => '팔로우한 작성자 표시';
-	@override String get followingMarkDesc => '작품 목록에서 팔로우한 작성자의 이름을 강조하고 「팔로잉」 태그를 붙입니다 (구독 페이지와 작성자 페이지에서는 표시하지 않음)';
-	@override String get followingMarkTag => '팔로잉';
+	@override String get followingMarkDesc => '팔로우한 사람의 아바타 오른쪽 아래에 체크, 특별 팔로우에는 별을 표시합니다. 구독 페이지에서는 별만, 작성자 페이지에서는 작성자 본인에게 표시하지 않습니다';
 }
 
 // Path: layoutSettings
@@ -3174,6 +3173,8 @@ class _TranslationsAiKo extends TranslationsAiEn {
 	@override String get sendTemperature => 'Send temperature';
 	@override String get sendTemperatureHint => 'Some endpoints reject a request that carries this parameter.';
 	@override String maxTokensFromCatalog({required Object tokens}) => 'Catalog says ${tokens}';
+	@override String get contextWindowLabel => '컨텍스트 길이';
+	@override String get contextWindowUnknown => '카탈로그에 없음. 모델 문서를 참고하세요';
 	@override String get maxTokensHint => 'Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model\'s own limit.';
 	@override String catalogVersion({required Object version}) => 'Provider catalog ${version}';
 	@override String get catalogMissing => 'Provider catalog unavailable.';
@@ -3325,9 +3326,14 @@ class _TranslationsTagsPromoKo extends TranslationsTagsPromoEn {
 	final TranslationsKo _root; // ignore: unused_field
 
 	// Translations
-	@override String get line => '태그가 안 맞나요? 작가에게 웹 확장 프로그램을 추천해 보세요';
+	@override String get line => '태그가 너무 적나요? 태그 관리가 번거롭나요? 작가에게 웹 확장 프로그램을 추천해 보세요';
 	@override String get title => '작가가 더 쉽게 태그를 달 수 있도록';
-	@override String get body => '작가가 단 태그가 맞지 않는다면, 저희 브라우저 확장 프로그램 Iwara Enhanced를 작가에게 추천해 보세요. Iwara 웹에서 게시하는 크리에이터를 위한 기능으로, 단계별 게시, 초안과 템플릿, 다국어 태그 선택, 작품 관리 보드 덕분에 태그를 고르고 정리하기가 훨씬 쉬워집니다. PC 브라우저에 설치해 Iwara 웹에서 게시할 때 사용합니다.';
+	@override String get tagline => '크리에이터용 Iwara 웹 확장 · 데스크톱 브라우저에서 사용';
+	@override String get intro => '작가에게 추천하면 태그를 고르고 정리하기가 훨씬 쉬워집니다.';
+	@override String get fTags => '다국어 태그 선택';
+	@override String get fPublish => '단계별 게시';
+	@override String get fDrafts => '초안과 템플릿';
+	@override String get fWall => '작품 관리 월';
 	@override String get open => '확장 프로그램 보기';
 }
 
@@ -6152,7 +6158,7 @@ extension on TranslationsKo {
 			'settings.disableForumReplyQuote' => '포럼 답글 인용 비활성화',
 			'settings.disableForumReplyQuoteDesc' => '포럼에서 답글을 작성할 때 답글 대상 층 정보를 함께 전송하지 않습니다',
 			'settings.theaterMode' => '극장 모드',
-			'settings.theaterModeDesc' => '켜면 플레이어 배경이 동영상 커버의 블러 처리된 버전으로 설정됩니다',
+			'settings.theaterModeDesc' => '영상 주변의 검은 여백에 현재 화면의 은은한 빛이 번지며 영상에 따라 바뀝니다',
 			'settings.appLinks' => '앱 링크',
 			'settings.defaultBrowser' => '기본 브라우저',
 			'settings.defaultBrowserDesc' => '시스템 설정에서 기본 링크 설정 항목을 열고 iwara.tv 웹사이트 링크를 추가해 주세요',
@@ -8138,8 +8144,7 @@ extension on TranslationsKo {
 			'displaySettings.customNavigationOrderDesc' => '하단 내비게이션 바와 사이드바에서 페이지 표시 순서를 조정합니다',
 			'displaySettings.mediaCardSettings' => '미디어 카드',
 			'displaySettings.followingMarkTitle' => '팔로우한 작성자 표시',
-			'displaySettings.followingMarkDesc' => '작품 목록에서 팔로우한 작성자의 이름을 강조하고 「팔로잉」 태그를 붙입니다 (구독 페이지와 작성자 페이지에서는 표시하지 않음)',
-			'displaySettings.followingMarkTag' => '팔로잉',
+			'displaySettings.followingMarkDesc' => '팔로우한 사람의 아바타 오른쪽 아래에 체크, 특별 팔로우에는 별을 표시합니다. 구독 페이지에서는 별만, 작성자 페이지에서는 작성자 본인에게 표시하지 않습니다',
 			'layoutSettings.title' => '레이아웃 설정',
 			'layoutSettings.descriptionTitle' => '레이아웃 구성 설명',
 			'layoutSettings.descriptionContent' => '여기서의 구성은 동영상 및 갤러리 목록 페이지에 표시되는 열 수를 결정합니다. 자동 모드를 선택하면 시스템이 화면 너비에 따라 자동으로 조정하고, 수동 모드를 선택하면 열 수를 고정할 수 있습니다.',
@@ -8564,9 +8569,9 @@ extension on TranslationsKo {
 			'firstTimeSetup.completion.description' => '관련 약관을 읽고 동의해 주세요',
 			'firstTimeSetup.completion.agreementTitle' => '사용자 약관 및 커뮤니티 규칙',
 			'firstTimeSetup.completion.agreementDesc' => '이 앱을 사용하기 전에 사용자 약관과 커뮤니티 규칙을 주의 깊게 읽고 동의해 주세요. 이러한 약관은 좋은 환경을 유지하는 데 도움이 됩니다.',
+			'firstTimeSetup.completion.checkboxTitle' => '사용자 약관과 커뮤니티 규칙을 읽었으며 이에 동의합니다',
 			_ => null,
 		} ?? switch (path) {
-			'firstTimeSetup.completion.checkboxTitle' => '사용자 약관과 커뮤니티 규칙을 읽었으며 이에 동의합니다',
 			'firstTimeSetup.completion.checkboxSubtitle' => '동의하지 않으면 앱을 사용할 수 없습니다',
 			'firstTimeSetup.common.settingsChangeableTip' => '이 설정은 언제든지 설정에서 변경할 수 있습니다',
 			'firstTimeSetup.common.previousStep' => '이전 단계',
@@ -9078,9 +9083,9 @@ extension on TranslationsKo {
 			'localMedia.webdav.connectTitle' => 'Connect NAS',
 			'localMedia.webdav.editTitle' => 'Sign in to NAS again',
 			'localMedia.webdav.hint' => 'Turn on the WebDAV service in your NAS settings, then enter its address and account.',
+			'localMedia.webdav.address' => 'Address',
 			_ => null,
 		} ?? switch (path) {
-			'localMedia.webdav.address' => 'Address',
 			'localMedia.webdav.addressHint' => 'e.g. 192.168.1.10:5005',
 			'localMedia.webdav.username' => 'Username',
 			'localMedia.webdav.password' => 'Password',
@@ -9265,6 +9270,8 @@ extension on TranslationsKo {
 			'ai.sendTemperature' => 'Send temperature',
 			'ai.sendTemperatureHint' => 'Some endpoints reject a request that carries this parameter.',
 			'ai.maxTokensFromCatalog' => ({required Object tokens}) => 'Catalog says ${tokens}',
+			'ai.contextWindowLabel' => '컨텍스트 길이',
+			'ai.contextWindowUnknown' => '카탈로그에 없음. 모델 문서를 참고하세요',
 			'ai.maxTokensHint' => 'Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model\'s own limit.',
 			'ai.catalogVersion' => ({required Object version}) => 'Provider catalog ${version}',
 			'ai.catalogMissing' => 'Provider catalog unavailable.',
@@ -9474,9 +9481,14 @@ extension on TranslationsKo {
 			'frameInterp.remote.remotePreparing' => 'PC에서 준비 중…',
 			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => 'PC에서 처리 중 · ${percent}% · ${speed} fps',
 			'frameInterp.remote.downloading' => ({required Object percent}) => '결과 받는 중 · ${percent}%',
-			'tagsPromo.line' => '태그가 안 맞나요? 작가에게 웹 확장 프로그램을 추천해 보세요',
+			'tagsPromo.line' => '태그가 너무 적나요? 태그 관리가 번거롭나요? 작가에게 웹 확장 프로그램을 추천해 보세요',
 			'tagsPromo.title' => '작가가 더 쉽게 태그를 달 수 있도록',
-			'tagsPromo.body' => '작가가 단 태그가 맞지 않는다면, 저희 브라우저 확장 프로그램 Iwara Enhanced를 작가에게 추천해 보세요. Iwara 웹에서 게시하는 크리에이터를 위한 기능으로, 단계별 게시, 초안과 템플릿, 다국어 태그 선택, 작품 관리 보드 덕분에 태그를 고르고 정리하기가 훨씬 쉬워집니다. PC 브라우저에 설치해 Iwara 웹에서 게시할 때 사용합니다.',
+			'tagsPromo.tagline' => '크리에이터용 Iwara 웹 확장 · 데스크톱 브라우저에서 사용',
+			'tagsPromo.intro' => '작가에게 추천하면 태그를 고르고 정리하기가 훨씬 쉬워집니다.',
+			'tagsPromo.fTags' => '다국어 태그 선택',
+			'tagsPromo.fPublish' => '단계별 게시',
+			'tagsPromo.fDrafts' => '초안과 템플릿',
+			'tagsPromo.fWall' => '작품 관리 월',
 			'tagsPromo.open' => '확장 프로그램 보기',
 			'userRole.user' => '일반 사용자',
 			'userRole.current' => '현재',

@@ -863,7 +863,7 @@ class _TranslationsSettingsZhCn extends TranslationsSettingsEn {
 	@override String get disableForumReplyQuote => '禁用论坛回复引用';
 	@override String get disableForumReplyQuoteDesc => '禁用论坛回复时携带被回复楼层信息';
 	@override String get theaterMode => '剧院模式';
-	@override String get theaterModeDesc => '开启后，播放器背景会被设置为视频封面的模糊版本';
+	@override String get theaterModeDesc => '画面四周的黑边会透出当前画面的柔光，随视频变化';
 	@override String get appLinks => '应用链接';
 	@override String get defaultBrowser => '默认浏览';
 	@override String get defaultBrowserDesc => '请在系统设置中打开默认链接配置项，并添加网站链接';
@@ -2298,8 +2298,7 @@ class _TranslationsDisplaySettingsZhCn extends TranslationsDisplaySettingsEn {
 	@override String get customNavigationOrderDesc => '调整底部导航栏和侧边栏中页面的显示顺序';
 	@override String get mediaCardSettings => '媒体卡片';
 	@override String get followingMarkTitle => '标记已关注的作者';
-	@override String get followingMarkDesc => '作品列表里，已关注作者的名字变色并带上「已关注」小标签（订阅页和作者页里不显示）';
-	@override String get followingMarkTag => '已关注';
+	@override String get followingMarkDesc => '关注的人头像右下角带一枚对勾，特别关注是星星；订阅页只显示星星，作者页不标作者本人';
 }
 
 // Path: layoutSettings
@@ -3080,7 +3079,7 @@ class _TranslationsAiZhCn extends TranslationsAiEn {
 	@override String get structuredOutput => '结构化输出';
 	@override String get structuredOutputHint => 'AI 搜索要用它。不少中转端点并不支持，搜索老是失败就关掉。';
 	@override String get temperature => '温度';
-	@override String get maxTokens => '最大 token';
+	@override String get maxTokens => '输出上限（token）';
 	@override String get maxTokensAuto => '自动（模型上限）';
 	@override String get test => '测试';
 	@override String get testOk => '连接正常';
@@ -3174,6 +3173,8 @@ class _TranslationsAiZhCn extends TranslationsAiEn {
 	@override String get sendTemperature => '下发 temperature';
 	@override String get sendTemperatureHint => '有的端点收到这个参数会直接拒绝请求。';
 	@override String maxTokensFromCatalog({required Object tokens}) => '目录里写的是 ${tokens}';
+	@override String get contextWindowLabel => '上下文长度';
+	@override String get contextWindowUnknown => '目录里没记，按模型文档填';
 	@override String get maxTokensHint => '留空＝跟随目录。填 0 ＝ 根本不发这个参数，由服务端用该模型自己的上限。';
 	@override String catalogVersion({required Object version}) => '供应商目录 ${version}';
 	@override String get catalogMissing => '供应商目录还没就绪。';
@@ -3325,9 +3326,14 @@ class _TranslationsTagsPromoZhCn extends TranslationsTagsPromoEn {
 	final TranslationsZhCn _root; // ignore: unused_field
 
 	// Translations
-	@override String get line => '标签不准？推荐作者试试我们的网页插件';
+	@override String get line => '标签太少？管理标签麻烦？推荐作者试试我们的网页插件';
 	@override String get title => '让作者更方便地打标签';
-	@override String get body => '如果你觉得作者给的标签不够准，可以把我们的浏览器插件 Iwara Enhanced 推荐给作者。它是给内容创作者用的网页端增强：分步发布、草稿与模板、多语言标签选择、作品管理墙，给作品挑选和整理标签都更省事。插件装在电脑浏览器上，在 Iwara 网页端发布内容时使用。';
+	@override String get tagline => '给创作者的 Iwara 网页端增强 · 电脑浏览器使用';
+	@override String get intro => '把它推荐给作者，作者给作品挑标签、整理标签都会省事很多。';
+	@override String get fTags => '多语言标签选择';
+	@override String get fPublish => '分步发布';
+	@override String get fDrafts => '草稿与模板';
+	@override String get fWall => '作品管理墙';
 	@override String get open => '查看插件';
 }
 
@@ -6152,7 +6158,7 @@ extension on TranslationsZhCn {
 			'settings.disableForumReplyQuote' => '禁用论坛回复引用',
 			'settings.disableForumReplyQuoteDesc' => '禁用论坛回复时携带被回复楼层信息',
 			'settings.theaterMode' => '剧院模式',
-			'settings.theaterModeDesc' => '开启后，播放器背景会被设置为视频封面的模糊版本',
+			'settings.theaterModeDesc' => '画面四周的黑边会透出当前画面的柔光，随视频变化',
 			'settings.appLinks' => '应用链接',
 			'settings.defaultBrowser' => '默认浏览',
 			'settings.defaultBrowserDesc' => '请在系统设置中打开默认链接配置项，并添加网站链接',
@@ -8381,8 +8387,7 @@ extension on TranslationsZhCn {
 			'displaySettings.customNavigationOrderDesc' => '调整底部导航栏和侧边栏中页面的显示顺序',
 			'displaySettings.mediaCardSettings' => '媒体卡片',
 			'displaySettings.followingMarkTitle' => '标记已关注的作者',
-			'displaySettings.followingMarkDesc' => '作品列表里，已关注作者的名字变色并带上「已关注」小标签（订阅页和作者页里不显示）',
-			'displaySettings.followingMarkTag' => '已关注',
+			'displaySettings.followingMarkDesc' => '关注的人头像右下角带一枚对勾，特别关注是星星；订阅页只显示星星，作者页不标作者本人',
 			'layoutSettings.title' => '布局设置',
 			'layoutSettings.descriptionTitle' => '布局配置说明',
 			'layoutSettings.descriptionContent' => '这里的配置将决定视频、图库列表页面中显示的列数。您可以选择自动模式让系统根据屏幕宽度自动调整，或选择手动模式固定列数。',
@@ -8564,9 +8569,9 @@ extension on TranslationsZhCn {
 			'firstTimeSetup.completion.description' => '请阅读并同意相关协议',
 			'firstTimeSetup.completion.agreementTitle' => '用户协议和社区规则',
 			'firstTimeSetup.completion.agreementDesc' => '在使用本应用前，请您仔细阅读并同意我们的用户协议和社区规则。这些条款有助于维护良好的使用环境。',
+			'firstTimeSetup.completion.checkboxTitle' => '我已阅读并同意用户协议和社区规则',
 			_ => null,
 		} ?? switch (path) {
-			'firstTimeSetup.completion.checkboxTitle' => '我已阅读并同意用户协议和社区规则',
 			'firstTimeSetup.completion.checkboxSubtitle' => '不同意将无法使用本应用',
 			'firstTimeSetup.common.settingsChangeableTip' => '这些设置都可以在应用设置中随时修改',
 			'firstTimeSetup.common.previousStep' => '上一步',
@@ -9078,9 +9083,9 @@ extension on TranslationsZhCn {
 			'localMedia.webdav.connectTitle' => '连接 NAS',
 			'localMedia.webdav.editTitle' => '重新登录 NAS',
 			'localMedia.webdav.hint' => '在 NAS 管理页开启 WebDAV 服务后，填入它的地址和账号。',
+			'localMedia.webdav.address' => '地址',
 			_ => null,
 		} ?? switch (path) {
-			'localMedia.webdav.address' => '地址',
 			'localMedia.webdav.addressHint' => '例如 192.168.1.10:5005',
 			'localMedia.webdav.username' => '用户名',
 			'localMedia.webdav.password' => '密码',
@@ -9171,7 +9176,7 @@ extension on TranslationsZhCn {
 			'ai.structuredOutput' => '结构化输出',
 			'ai.structuredOutputHint' => 'AI 搜索要用它。不少中转端点并不支持，搜索老是失败就关掉。',
 			'ai.temperature' => '温度',
-			'ai.maxTokens' => '最大 token',
+			'ai.maxTokens' => '输出上限（token）',
 			'ai.maxTokensAuto' => '自动（模型上限）',
 			'ai.test' => '测试',
 			'ai.testOk' => '连接正常',
@@ -9265,6 +9270,8 @@ extension on TranslationsZhCn {
 			'ai.sendTemperature' => '下发 temperature',
 			'ai.sendTemperatureHint' => '有的端点收到这个参数会直接拒绝请求。',
 			'ai.maxTokensFromCatalog' => ({required Object tokens}) => '目录里写的是 ${tokens}',
+			'ai.contextWindowLabel' => '上下文长度',
+			'ai.contextWindowUnknown' => '目录里没记，按模型文档填',
 			'ai.maxTokensHint' => '留空＝跟随目录。填 0 ＝ 根本不发这个参数，由服务端用该模型自己的上限。',
 			'ai.catalogVersion' => ({required Object version}) => '供应商目录 ${version}',
 			'ai.catalogMissing' => '供应商目录还没就绪。',
@@ -9474,9 +9481,14 @@ extension on TranslationsZhCn {
 			'frameInterp.remote.remotePreparing' => '电脑准备中…',
 			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => '电脑处理中 · ${percent}% · ${speed} 帧/秒',
 			'frameInterp.remote.downloading' => ({required Object percent}) => '正在取回 · ${percent}%',
-			'tagsPromo.line' => '标签不准？推荐作者试试我们的网页插件',
+			'tagsPromo.line' => '标签太少？管理标签麻烦？推荐作者试试我们的网页插件',
 			'tagsPromo.title' => '让作者更方便地打标签',
-			'tagsPromo.body' => '如果你觉得作者给的标签不够准，可以把我们的浏览器插件 Iwara Enhanced 推荐给作者。它是给内容创作者用的网页端增强：分步发布、草稿与模板、多语言标签选择、作品管理墙，给作品挑选和整理标签都更省事。插件装在电脑浏览器上，在 Iwara 网页端发布内容时使用。',
+			'tagsPromo.tagline' => '给创作者的 Iwara 网页端增强 · 电脑浏览器使用',
+			'tagsPromo.intro' => '把它推荐给作者，作者给作品挑标签、整理标签都会省事很多。',
+			'tagsPromo.fTags' => '多语言标签选择',
+			'tagsPromo.fPublish' => '分步发布',
+			'tagsPromo.fDrafts' => '草稿与模板',
+			'tagsPromo.fWall' => '作品管理墙',
 			'tagsPromo.open' => '查看插件',
 			'userRole.user' => '普通用户',
 			'userRole.current' => '当前身份',

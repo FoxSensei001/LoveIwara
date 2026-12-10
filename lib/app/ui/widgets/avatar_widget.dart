@@ -3,6 +3,7 @@ import 'package:i_iwara/app/ui/widgets/cached_list_image.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:i_iwara/common/constants.dart';
 import 'package:i_iwara/app/models/user.model.dart';
+import 'package:i_iwara/app/ui/widgets/follow_badge.dart';
 
 class AvatarWidget extends StatelessWidget {
   final String? avatarUrl;
@@ -23,6 +24,10 @@ class AvatarWidget extends StatelessWidget {
   /// 在线绿点直径（含描边）。定位算内缩时要用同一个值。
   static const double onlineIndicatorSize = 12;
 
+  /// 右下角的关注 / 特别关注徽章（见 [FollowBadge]，作用域 [FollowingMarkScope]）。
+  /// 自己的头像、头部身份钮这类地方传 false。
+  final bool showFollowBadge;
+
   const AvatarWidget({
     super.key,
     this.avatarUrl,
@@ -31,6 +36,7 @@ class AvatarWidget extends StatelessWidget {
     this.user,
     this.size = 40,
     this.indicatorInset = 0,
+    this.showFollowBadge = true,
   });
 
   bool get _isOnline {
@@ -47,6 +53,12 @@ class AvatarWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final u = user;
+    if (!showFollowBadge || u == null) return _build(context, null);
+    return FollowBadge(user: u, builder: _build);
+  }
+
+  Widget _build(BuildContext context, FollowBadgeKind? badge) {
     // 确定边框颜色
     Color borderColor = Colors.transparent;
     if (user != null) {
@@ -67,6 +79,8 @@ class AvatarWidget extends StatelessWidget {
         onTap: onTap,
         behavior: HitTestBehavior.opaque,
         child: Stack(
+          // 关注徽章比头像外沿多探出 2px，不能裁
+          clipBehavior: Clip.none,
           children: [
             if (user?.premium == true)
               Container(
@@ -114,10 +128,12 @@ class AvatarWidget extends StatelessWidget {
                 ),
               ),
             ),
+            // 右下角让给关注徽章时，在线绿点挪到右上角
             if (_isOnline)
               Positioned(
                 right: indicatorInset,
-                bottom: indicatorInset,
+                top: badge != null ? indicatorInset : null,
+                bottom: badge != null ? null : indicatorInset,
                 child: Container(
                   width: onlineIndicatorSize,
                   height: onlineIndicatorSize,
@@ -129,6 +145,15 @@ class AvatarWidget extends StatelessWidget {
                       width: 2,
                     ),
                   ),
+                ),
+              ),
+            if (badge != null)
+              Positioned(
+                right: indicatorInset - 2,
+                bottom: indicatorInset - 2,
+                child: FollowBadgeDot(
+                  kind: badge,
+                  size: FollowBadge.sizeFor(size!),
                 ),
               ),
           ],

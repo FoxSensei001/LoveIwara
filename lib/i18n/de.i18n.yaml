@@ -706,7 +706,7 @@ settings:
   disableForumReplyQuote: Zitat von Forumantworten deaktivieren
   disableForumReplyQuoteDesc: Das Mitführen von Informationen zum beantworteten Beitrag beim Antworten im Forum deaktivieren
   theaterMode: Kinomodus
-  theaterModeDesc: Nach dem Öffnen wird der Player-Hintergrund auf die unscharfe Version des Videocovers gesetzt
+  theaterModeDesc: "Die schwarzen Ränder um das Video leuchten sanft in den Farben des aktuellen Bildes und folgen dem Video"
   appLinks: App-Links
   defaultBrowser: Standardbrowser
   defaultBrowserDesc: Bitte öffnen Sie in den Systemeinstellungen den Eintrag für die Standard-Linkkonfiguration und fügen Sie den Link zur Website iwara.tv hinzu
@@ -2794,8 +2794,7 @@ displaySettings:
   customNavigationOrderDesc: Passen Sie die Anzeigereihenfolge der Seiten in der unteren Navigationsleiste und der Seitenleiste an
   mediaCardSettings: 'Medienkarten'
   followingMarkTitle: 'Gefolgte Ersteller markieren'
-  followingMarkDesc: 'In Medienlisten werden Namen gefolgter Ersteller hervorgehoben und mit „Folge ich" markiert (nicht auf der Abo-Seite oder Erstellerseiten)'
-  followingMarkTag: 'Folge ich'
+  followingMarkDesc: 'Personen, denen du folgst, bekommen ein Häkchen am Avatar, Spezial-Follows einen Stern. Auf der Abo-Seite nur Sterne, auf Erstellerseiten nicht beim Ersteller selbst'
 
 # Layout Settings
 layoutSettings:
@@ -4021,6 +4020,8 @@ ai:
   sendTemperature: "Send temperature"
   sendTemperatureHint: "Some endpoints reject a request that carries this parameter."
   maxTokensFromCatalog: "Catalog says ${tokens}"
+  contextWindowLabel: "Kontextlänge"
+  contextWindowUnknown: "Nicht im Katalog – siehe Modelldoku"
   maxTokensHint: "Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model's own limit."
   catalogVersion: "Provider catalog ${version}"
   catalogMissing: "Provider catalog unavailable."
@@ -4245,9 +4246,14 @@ frameInterp:
     processing: "Wird auf Computer verarbeitet · ${percent}% · ${speed} fps"
     downloading: "Ergebnis wird abgerufen · ${percent}%"
 tagsPromo:
-  line: "Tags passen nicht? Empfiehl dem Creator unser Web-Plugin"
+  line: "Zu wenige Tags? Tag-Verwaltung lästig? Empfiehl dem Creator unser Web-Plugin"
   title: "Einfacher taggen für Creator"
-  body: "Wenn dir die Tags des Creators nicht passen, kannst du ihm unsere Browser-Erweiterung Iwara Enhanced empfehlen. Sie ist für Creator gedacht, die auf der Iwara-Website veröffentlichen: schrittweises Veröffentlichen, Entwürfe und Vorlagen, mehrsprachige Tag-Auswahl und eine Werkübersicht machen das Auswählen und Ordnen von Tags viel leichter. Sie läuft im Desktop-Browser beim Veröffentlichen auf der Iwara-Website."
+  tagline: "Iwara-Web-Erweiterung für Creator · im Desktop-Browser"
+  intro: "Empfiehl es dem Creator – Tags auswählen und ordnen wird viel einfacher."
+  fTags: "Mehrsprachige Tag-Auswahl"
+  fPublish: "Schrittweises Veröffentlichen"
+  fDrafts: "Entwürfe & Vorlagen"
+  fWall: "Werkübersicht"
   open: "Plugin ansehen"
 userRole:
   user: "Nutzer"

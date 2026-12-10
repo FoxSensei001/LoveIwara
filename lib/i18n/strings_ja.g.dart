@@ -863,7 +863,7 @@ class _TranslationsSettingsJa extends TranslationsSettingsEn {
 	@override String get disableForumReplyQuote => 'フォーラム返信引用を無効にする';
 	@override String get disableForumReplyQuoteDesc => 'フォーラム返信時の返信階層情報の携帯を無効にする';
 	@override String get theaterMode => '劇院モード';
-	@override String get theaterModeDesc => '開啟後、プレーヤー背景がビデオカバーのぼかしバージョンに設定されます';
+	@override String get theaterModeDesc => '映像の周りの黒帯に、再生中の画面から柔らかな光がにじみ出し、映像に合わせて変化します';
 	@override String get appLinks => 'アプリリンク';
 	@override String get defaultBrowser => 'デフォルトブラウザ';
 	@override String get defaultBrowserDesc => 'システム設定でデフォルトリンク設定項目を開き、iwara.tvサイトリンクを追加してください';
@@ -2298,8 +2298,7 @@ class _TranslationsDisplaySettingsJa extends TranslationsDisplaySettingsEn {
 	@override String get customNavigationOrderDesc => 'ボトムナビゲーションバーとサイドバーのページ表示順序を調整';
 	@override String get mediaCardSettings => 'メディアカード';
 	@override String get followingMarkTitle => 'フォロー中の作者を表示';
-	@override String get followingMarkDesc => '作品一覧で、フォロー中の作者名を色付けし「フォロー中」タグを付けます（購読ページと作者ページでは表示しません）';
-	@override String get followingMarkTag => 'フォロー中';
+	@override String get followingMarkDesc => 'フォロー中の人のアバター右下にチェック、特別フォローには星を付けます。購読ページでは星だけ、作者ページでは作者本人には付けません';
 }
 
 // Path: layoutSettings
@@ -3174,6 +3173,8 @@ class _TranslationsAiJa extends TranslationsAiEn {
 	@override String get sendTemperature => 'Send temperature';
 	@override String get sendTemperatureHint => 'Some endpoints reject a request that carries this parameter.';
 	@override String maxTokensFromCatalog({required Object tokens}) => 'Catalog says ${tokens}';
+	@override String get contextWindowLabel => 'コンテキスト長';
+	@override String get contextWindowUnknown => 'カタログに記載なし。モデルの資料を参照';
 	@override String get maxTokensHint => 'Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model\'s own limit.';
 	@override String catalogVersion({required Object version}) => 'Provider catalog ${version}';
 	@override String get catalogMissing => 'Provider catalog unavailable.';
@@ -3325,9 +3326,14 @@ class _TranslationsTagsPromoJa extends TranslationsTagsPromoEn {
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
-	@override String get line => 'タグが合わない？作者に Web 拡張機能をおすすめ';
+	@override String get line => 'タグが少ない？タグ管理が面倒？作者に Web 拡張機能をおすすめ';
 	@override String get title => '作者がもっと楽にタグ付けできるように';
-	@override String get body => '作者のタグが合っていないと感じたら、私たちのブラウザ拡張機能 Iwara Enhanced を作者に紹介してみてください。Iwara の Web 版で投稿するクリエイター向けの機能で、段階的な投稿、下書きとテンプレート、多言語タグの選択、作品管理ウォールなどにより、タグ選びや整理がずっと楽になります。パソコンのブラウザに入れ、Iwara の Web 版で投稿するときに使います。';
+	@override String get tagline => 'クリエイター向け Iwara Web 版の拡張 · パソコンのブラウザで使用';
+	@override String get intro => '作者に紹介すれば、タグ選びや整理がずっと楽になります。';
+	@override String get fTags => '多言語タグ選択';
+	@override String get fPublish => '段階的な投稿';
+	@override String get fDrafts => '下書きとテンプレート';
+	@override String get fWall => '作品管理ウォール';
 	@override String get open => '拡張機能を見る';
 }
 
@@ -6152,7 +6158,7 @@ extension on TranslationsJa {
 			'settings.disableForumReplyQuote' => 'フォーラム返信引用を無効にする',
 			'settings.disableForumReplyQuoteDesc' => 'フォーラム返信時の返信階層情報の携帯を無効にする',
 			'settings.theaterMode' => '劇院モード',
-			'settings.theaterModeDesc' => '開啟後、プレーヤー背景がビデオカバーのぼかしバージョンに設定されます',
+			'settings.theaterModeDesc' => '映像の周りの黒帯に、再生中の画面から柔らかな光がにじみ出し、映像に合わせて変化します',
 			'settings.appLinks' => 'アプリリンク',
 			'settings.defaultBrowser' => 'デフォルトブラウザ',
 			'settings.defaultBrowserDesc' => 'システム設定でデフォルトリンク設定項目を開き、iwara.tvサイトリンクを追加してください',
@@ -8381,8 +8387,7 @@ extension on TranslationsJa {
 			'displaySettings.customNavigationOrderDesc' => 'ボトムナビゲーションバーとサイドバーのページ表示順序を調整',
 			'displaySettings.mediaCardSettings' => 'メディアカード',
 			'displaySettings.followingMarkTitle' => 'フォロー中の作者を表示',
-			'displaySettings.followingMarkDesc' => '作品一覧で、フォロー中の作者名を色付けし「フォロー中」タグを付けます（購読ページと作者ページでは表示しません）',
-			'displaySettings.followingMarkTag' => 'フォロー中',
+			'displaySettings.followingMarkDesc' => 'フォロー中の人のアバター右下にチェック、特別フォローには星を付けます。購読ページでは星だけ、作者ページでは作者本人には付けません',
 			'layoutSettings.title' => 'レイアウト設定',
 			'layoutSettings.descriptionTitle' => 'レイアウト設定の説明',
 			'layoutSettings.descriptionContent' => 'ここでの設定は、動画とギャラリーリストページで表示されるカラム数を決定します。自動モードを選択して画面幅に基づいて自動調整するか、手動モードを選択してカラム数を固定できます。',
@@ -8564,9 +8569,9 @@ extension on TranslationsJa {
 			'firstTimeSetup.completion.description' => '関連規約をお読みの上ご同意ください',
 			'firstTimeSetup.completion.agreementTitle' => '利用規約とコミュニティルール',
 			'firstTimeSetup.completion.agreementDesc' => '本アプリをご利用になる前に、利用規約とコミュニティルールをよくお読みいただき、同意してください。良好な利用環境の維持に役立ちます。',
+			'firstTimeSetup.completion.checkboxTitle' => '利用規約とコミュニティルールに同意しました',
 			_ => null,
 		} ?? switch (path) {
-			'firstTimeSetup.completion.checkboxTitle' => '利用規約とコミュニティルールに同意しました',
 			'firstTimeSetup.completion.checkboxSubtitle' => '不同意の場合、アプリを利用できません',
 			'firstTimeSetup.common.settingsChangeableTip' => 'これらの設定はいつでも設定画面で変更できます',
 			'firstTimeSetup.common.previousStep' => '前のステップ',
@@ -9078,9 +9083,9 @@ extension on TranslationsJa {
 			'localMedia.webdav.connectTitle' => 'NAS に接続',
 			'localMedia.webdav.editTitle' => 'NAS に再ログイン',
 			'localMedia.webdav.hint' => 'NAS の管理画面で WebDAV サービスを有効にしてから、アドレスとアカウントを入力してください。',
+			'localMedia.webdav.address' => 'アドレス',
 			_ => null,
 		} ?? switch (path) {
-			'localMedia.webdav.address' => 'アドレス',
 			'localMedia.webdav.addressHint' => '例：192.168.1.10:5005',
 			'localMedia.webdav.username' => 'ユーザー名',
 			'localMedia.webdav.password' => 'パスワード',
@@ -9265,6 +9270,8 @@ extension on TranslationsJa {
 			'ai.sendTemperature' => 'Send temperature',
 			'ai.sendTemperatureHint' => 'Some endpoints reject a request that carries this parameter.',
 			'ai.maxTokensFromCatalog' => ({required Object tokens}) => 'Catalog says ${tokens}',
+			'ai.contextWindowLabel' => 'コンテキスト長',
+			'ai.contextWindowUnknown' => 'カタログに記載なし。モデルの資料を参照',
 			'ai.maxTokensHint' => 'Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model\'s own limit.',
 			'ai.catalogVersion' => ({required Object version}) => 'Provider catalog ${version}',
 			'ai.catalogMissing' => 'Provider catalog unavailable.',
@@ -9474,9 +9481,14 @@ extension on TranslationsJa {
 			'frameInterp.remote.remotePreparing' => 'PC で準備中…',
 			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => 'PC で処理中 · ${percent}% · ${speed} fps',
 			'frameInterp.remote.downloading' => ({required Object percent}) => '受信中 · ${percent}%',
-			'tagsPromo.line' => 'タグが合わない？作者に Web 拡張機能をおすすめ',
+			'tagsPromo.line' => 'タグが少ない？タグ管理が面倒？作者に Web 拡張機能をおすすめ',
 			'tagsPromo.title' => '作者がもっと楽にタグ付けできるように',
-			'tagsPromo.body' => '作者のタグが合っていないと感じたら、私たちのブラウザ拡張機能 Iwara Enhanced を作者に紹介してみてください。Iwara の Web 版で投稿するクリエイター向けの機能で、段階的な投稿、下書きとテンプレート、多言語タグの選択、作品管理ウォールなどにより、タグ選びや整理がずっと楽になります。パソコンのブラウザに入れ、Iwara の Web 版で投稿するときに使います。',
+			'tagsPromo.tagline' => 'クリエイター向け Iwara Web 版の拡張 · パソコンのブラウザで使用',
+			'tagsPromo.intro' => '作者に紹介すれば、タグ選びや整理がずっと楽になります。',
+			'tagsPromo.fTags' => '多言語タグ選択',
+			'tagsPromo.fPublish' => '段階的な投稿',
+			'tagsPromo.fDrafts' => '下書きとテンプレート',
+			'tagsPromo.fWall' => '作品管理ウォール',
 			'tagsPromo.open' => '拡張機能を見る',
 			'userRole.user' => '一般ユーザー',
 			'userRole.current' => '現在',

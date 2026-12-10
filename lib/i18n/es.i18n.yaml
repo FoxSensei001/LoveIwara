@@ -706,7 +706,7 @@ settings:
   disableForumReplyQuote: Desactivar la cita en las respuestas del foro
   disableForumReplyQuoteDesc: Desactivar la inclusión de la información del piso citado al responder en el foro
   theaterMode: Modo cine
-  theaterModeDesc: Al activarlo, el fondo del reproductor se establecerá como la versión desenfocada de la portada del video
+  theaterModeDesc: "Las franjas negras alrededor del vídeo brillan con una luz suave del fotograma actual y cambian con el vídeo"
   appLinks: Enlaces de la aplicación
   defaultBrowser: Navegador predeterminado
   defaultBrowserDesc: Abra el elemento de configuración de enlace predeterminado en los ajustes del sistema y añada el enlace del sitio web iwara.tv
@@ -2794,8 +2794,7 @@ displaySettings:
   customNavigationOrderDesc: Ajuste el orden de visualización de las páginas en la barra de navegación inferior y la barra lateral
   mediaCardSettings: 'Tarjetas multimedia'
   followingMarkTitle: 'Marcar creadores seguidos'
-  followingMarkDesc: 'En las listas, los nombres de los creadores que sigues se resaltan con la etiqueta «Siguiendo» (no en la página de suscripciones ni en las de creadores)'
-  followingMarkTag: 'Siguiendo'
+  followingMarkDesc: 'Las personas que sigues llevan una marca en su avatar y los seguimientos especiales una estrella. En suscripciones solo estrellas, y en la página de un creador no se marca al propio creador'
 
 # Layout Settings
 layoutSettings:
@@ -4021,6 +4020,8 @@ ai:
   sendTemperature: "Send temperature"
   sendTemperatureHint: "Some endpoints reject a request that carries this parameter."
   maxTokensFromCatalog: "Catalog says ${tokens}"
+  contextWindowLabel: "Longitud de contexto"
+  contextWindowUnknown: "No está en el catálogo; consulta la documentación del modelo"
   maxTokensHint: "Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model's own limit."
   catalogVersion: "Provider catalog ${version}"
   catalogMissing: "Provider catalog unavailable."
@@ -4245,9 +4246,14 @@ frameInterp:
     processing: "Procesando en el ordenador · ${percent}% · ${speed} fps"
     downloading: "Recibiendo el resultado · ${percent}%"
 tagsPromo:
-  line: "¿Etiquetas imprecisas? Recomienda nuestra extensión web al creador"
+  line: "¿Pocas etiquetas? ¿Gestionarlas es un lío? Recomienda nuestra extensión web al creador"
   title: "Etiquetar más fácil para los creadores"
-  body: "Si las etiquetas del creador no encajan, puedes recomendarle nuestra extensión de navegador Iwara Enhanced. Está pensada para creadores que publican en la web de Iwara: publicación por pasos, borradores y plantillas, elección de etiquetas en varios idiomas y un panel de obras, para elegir y ordenar etiquetas con mucha más facilidad. Se usa en el navegador de un ordenador al publicar en la web de Iwara."
+  tagline: "Mejoras web de Iwara para creadores · navegador de escritorio"
+  intro: "Recomiéndala al creador: elegir y ordenar etiquetas será mucho más fácil."
+  fTags: "Etiquetas multilingües"
+  fPublish: "Publicación por pasos"
+  fDrafts: "Borradores y plantillas"
+  fWall: "Muro de obras"
   open: "Ver la extensión"
 userRole:
   user: "Usuario"
