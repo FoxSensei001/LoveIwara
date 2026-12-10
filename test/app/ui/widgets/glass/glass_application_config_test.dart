@@ -27,15 +27,21 @@ void main() {
       'panelBlur': 100,
     });
     expect(settings.quality, GlassQualityPreference.premium);
-    expect(settings.opacity, 0.8);
-    expect(settings.blur, GlassAppearanceSettings.defaults.blur);
-    expect(settings.thickness, 0);
-    expect(settings.refractiveIndex, 1.2);
-    expect(settings.shadows, isTrue);
+    expect(settings.nav.opacity, 0.8);
+    expect(settings.nav.blur, GlassMaterialParams.defaults.blur);
+    expect(settings.nav.thickness, 0);
+    expect(settings.nav.refractiveIndex, 1.2);
+    expect(settings.nav.shadows, isTrue);
+    // 没有 menu 子表的旧配置：菜单沿用导航参数，模糊取菜单出厂值。
+    expect(settings.menu.opacity, settings.nav.opacity);
+    expect(settings.menu.blur, GlassMaterialParams.menuDefaults.blur);
     expect(settings.toMap().containsKey('panelBlur'), isFalse);
     final changed = settings
-        .withValue('quality', 'premium')
-        .withValue('blur', 3.5);
+        .withQuality(GlassQualityPreference.premium)
+        .withValue(GlassTarget.nav, 'blur', 3.5)
+        .withValue(GlassTarget.menu, 'blur', 8);
+    expect(changed.nav.blur, 3.5);
+    expect(changed.menu.blur, 8);
     expect(
       GlassAppearanceSettings.fromMap(changed.toMap()).toMap(),
       changed.toMap(),
@@ -46,14 +52,16 @@ void main() {
     final cs = ColorScheme.fromSeed(seedColor: Colors.blue);
     expect(GlassTokens.widgetsTint(cs).a, closeTo(0.34, 0.001));
     glassAppearance.value = const GlassAppearanceSettings(
-      blur: 3,
-      opacity: 0.4,
-      thickness: 30,
-      refractiveIndex: 1.6,
-      lightIntensity: 0.8,
-      saturation: 1.1,
-      chromaticAberration: 0.02,
-      shadows: false,
+      nav: GlassMaterialParams(
+        blur: 3,
+        opacity: 0.4,
+        thickness: 30,
+        refractiveIndex: 1.6,
+        lightIntensity: 0.8,
+        saturation: 1.1,
+        chromaticAberration: 0.02,
+        shadows: false,
+      ),
     );
     final actual = GlassTokens.widgetsGlass(
       cs,
@@ -105,7 +113,7 @@ void main() {
     ]) {
       glassAppearance.value = GlassAppearanceSettings(
         quality: preference,
-        opacity: 0.4,
+        nav: const GlassMaterialParams(opacity: 0.4),
       );
       await tester.pump();
       expect(

@@ -66,8 +66,15 @@ class ThemeService extends GetxService {
   bool get enableLiquidGlass => _enableLiquidGlass.value;
   GlassAppearanceSettings get glassSettings => _glassSettings.value;
 
-  void previewGlassSetting(String key, dynamic value) {
-    final next = glassSettings.withValue(key, value);
+  void previewGlassSetting(GlassTarget target, String key, dynamic value) =>
+      _applyGlassSettings(glassSettings.withValue(target, key, value));
+
+  void setGlassQuality(GlassQualityPreference quality) {
+    _applyGlassSettings(glassSettings.withQuality(quality));
+    saveGlassSettings();
+  }
+
+  void _applyGlassSettings(GlassAppearanceSettings next) {
     _glassSettings.value = next;
     glassAppearance.value = next;
   }
@@ -77,9 +84,9 @@ class ThemeService extends GetxService {
         glassSettings.toMap();
   }
 
-  void resetGlassSettings() {
-    _glassSettings.value = GlassAppearanceSettings.defaults;
-    glassAppearance.value = glassSettings;
+  /// 只恢复 [target] 那一套参数，另一套与画质档不动。
+  void resetGlassSettings(GlassTarget target) {
+    _applyGlassSettings(glassSettings.reset(target));
     saveGlassSettings();
   }
 

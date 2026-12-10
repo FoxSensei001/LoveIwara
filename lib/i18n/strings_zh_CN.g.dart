@@ -873,18 +873,12 @@ class _TranslationsSettingsZhCn extends TranslationsSettingsEn {
 	@override String get glassQualityAuto => '自动';
 	@override String get glassQualityAutoDesc => '根据帧耗时调整画质，折射效果可能随之变化';
 	@override String get glassQualityStandard => '流畅';
-	@override String get glassQualityStandardDesc => '轻量玻璃，保留高光并优先保证流畅';
 	@override String get glassQualityPremium => '完整折射';
-	@override String get glassQualityPremiumDesc => '固定使用完整透镜，GPU 开销更高；桌面平台使用轻量效果';
-	@override String get glassQualityCurrent => '当前生效';
-	@override String get glassChromeParametersDesc => '导航玻璃参数实时应用至顶部胶囊、按钮和底栏';
 	@override String get glassPreview => '预览';
-	@override String get glassPremiumOnly => '仅在「完整折射」画质下生效';
-	@override String get glassSaturationNeedsBlur => '「流畅」画质下需背景模糊大于 0 才生效';
 	@override String get glassOpacity => '不透明度';
 	@override String get glassBlur => '背景模糊（sigma）';
-	@override String get glassBlurDesc => '0 保持背景清晰；模糊会增加一次渲染，可能降低流畅度';
-	@override String get glassAdvancedParameters => '导航玻璃高级参数';
+	@override String get glassTargetNav => '导航';
+	@override String get glassTargetMenu => '菜单';
 	@override String get glassThickness => '透镜厚度';
 	@override String get glassRefractiveIndex => '折射率';
 	@override String get glassLightIntensity => '高光强度';
@@ -6168,18 +6162,12 @@ extension on TranslationsZhCn {
 			'settings.glassQualityAuto' => '自动',
 			'settings.glassQualityAutoDesc' => '根据帧耗时调整画质，折射效果可能随之变化',
 			'settings.glassQualityStandard' => '流畅',
-			'settings.glassQualityStandardDesc' => '轻量玻璃，保留高光并优先保证流畅',
 			'settings.glassQualityPremium' => '完整折射',
-			'settings.glassQualityPremiumDesc' => '固定使用完整透镜，GPU 开销更高；桌面平台使用轻量效果',
-			'settings.glassQualityCurrent' => '当前生效',
-			'settings.glassChromeParametersDesc' => '导航玻璃参数实时应用至顶部胶囊、按钮和底栏',
 			'settings.glassPreview' => '预览',
-			'settings.glassPremiumOnly' => '仅在「完整折射」画质下生效',
-			'settings.glassSaturationNeedsBlur' => '「流畅」画质下需背景模糊大于 0 才生效',
 			'settings.glassOpacity' => '不透明度',
 			'settings.glassBlur' => '背景模糊（sigma）',
-			'settings.glassBlurDesc' => '0 保持背景清晰；模糊会增加一次渲染，可能降低流畅度',
-			'settings.glassAdvancedParameters' => '导航玻璃高级参数',
+			'settings.glassTargetNav' => '导航',
+			'settings.glassTargetMenu' => '菜单',
 			'settings.glassThickness' => '透镜厚度',
 			'settings.glassRefractiveIndex' => '折射率',
 			'settings.glassLightIntensity' => '高光强度',
@@ -6514,14 +6502,14 @@ extension on TranslationsZhCn {
 			'settings.keybinding.actionGalleryPrevious' => '上一张',
 			'settings.keybinding.actionGalleryZoomIn' => '放大',
 			'settings.keybinding.actionGalleryZoomOut' => '缩小',
-			_ => null,
-		} ?? switch (path) {
 			'settings.keybinding.actionGalleryResetZoom' => '重置缩放',
 			'settings.keybinding.actionGalleryPlayPause' => '播放 / 暂停',
 			'settings.keybinding.actionGallerySeekBackward' => '快退',
 			'settings.keybinding.actionGallerySeekForward' => '快进',
 			'settings.keybinding.actionGalleryToggleMute' => '静音切换',
 			'settings.keybinding.actionPlayPause' => '播放 / 暂停',
+			_ => null,
+		} ?? switch (path) {
 			'settings.keybinding.actionSpeedUp' => '加快倍速',
 			'settings.keybinding.actionSpeedDown' => '减慢倍速',
 			'settings.keybinding.actionSeekForward' => '快进',
@@ -7028,14 +7016,14 @@ extension on TranslationsZhCn {
 			'videoDetail.gestureGuide.quest.replay' => '重播示范',
 			'videoDetail.gestureGuide.quest.pauseDemo' => '暂停示范',
 			'videoDetail.gestureGuide.quest.resumeDemo' => '继续示范',
-			_ => null,
-		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.looping' => '操作示范',
 			'videoDetail.gestureGuide.quest.still' => '静态示意',
 			'videoDetail.gestureGuide.quest.done' => '知道了，继续',
 			'videoDetail.gestureGuide.quest.leftController' => '左手',
 			'videoDetail.gestureGuide.quest.rightController' => '右手',
 			'videoDetail.gestureGuide.quest.trigger' => '食指扳机',
+			_ => null,
+		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.grip' => '侧握键',
 			'videoDetail.gestureGuide.quest.bothGrips' => '双手侧握键',
 			'videoDetail.gestureGuide.quest.stick' => '摇杆',
@@ -7542,14 +7530,14 @@ extension on TranslationsZhCn {
 			'download.restoredPaused.resume' => '全部继续',
 			'download.restoredPaused.dismiss' => '忽略',
 			'download.actions.open' => '打开',
-			_ => null,
-		} ?? switch (path) {
 			'download.actions.play' => '播放',
 			'download.actions.openWith' => '用其他应用打开',
 			'download.actions.redownload' => '重新下载',
 			'download.actions.relocate' => '移动文件到…',
 			'download.actions.categorize' => '归类到…',
 			'download.actions.viewOnline' => '查看在线页面',
+			_ => null,
+		} ?? switch (path) {
 			'download.actions.delete' => '删除…',
 			'download.actions.redownloadStarted' => ({required Object count}) => '已开始重新下载 ${count} 项',
 			'download.actions.redownloadNone' => '没有可重新下载的项目',
@@ -8056,14 +8044,14 @@ extension on TranslationsZhCn {
 			'translation.streamingTranslationDataTimeout' => '流式翻译接收数据超时',
 			'translation.dataReceptionTimeout' => '接收数据超时',
 			'translation.streamDataParseError' => '解析流数据时出错',
-			_ => null,
-		} ?? switch (path) {
 			'translation.streamingTranslationFailed' => '流式翻译失败',
 			'translation.fallbackTranslationFailed' => '降级到普通翻译也失败',
 			'translation.translationSettings' => '翻译设置',
 			'translation.enableGoogleTranslation' => '启用 Google 翻译',
 			'translation.thinking' => '思考中…',
 			'translation.thoughtProcess' => '思考过程',
+			_ => null,
+		} ?? switch (path) {
 			'translation.modelCompatibility' => '模型兼容性',
 			'translation.modelCompatibilityDescription' => '为推理模型(o1/o3、DeepSeek-R1、QwQ 等)等当代模型适配请求参数',
 			'translation.reasoningModel' => '推理模型',
@@ -8570,14 +8558,14 @@ extension on TranslationsZhCn {
 			'firstTimeSetup.completion.agreementTitle' => '用户协议和社区规则',
 			'firstTimeSetup.completion.agreementDesc' => '在使用本应用前，请您仔细阅读并同意我们的用户协议和社区规则。这些条款有助于维护良好的使用环境。',
 			'firstTimeSetup.completion.checkboxTitle' => '我已阅读并同意用户协议和社区规则',
-			_ => null,
-		} ?? switch (path) {
 			'firstTimeSetup.completion.checkboxSubtitle' => '不同意将无法使用本应用',
 			'firstTimeSetup.common.settingsChangeableTip' => '这些设置都可以在应用设置中随时修改',
 			'firstTimeSetup.common.previousStep' => '上一步',
 			'firstTimeSetup.common.nextStep' => '下一步',
 			'firstTimeSetup.common.finishSetup' => '完成设置',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => '请先同意用户协议和社区规则',
+			_ => null,
+		} ?? switch (path) {
 			'proxyHelper.systemProxyDetected' => '检测到系统代理',
 			'proxyHelper.copied' => '已复制',
 			'proxyHelper.copy' => '复制',
@@ -9084,14 +9072,14 @@ extension on TranslationsZhCn {
 			'localMedia.webdav.editTitle' => '重新登录 NAS',
 			'localMedia.webdav.hint' => '在 NAS 管理页开启 WebDAV 服务后，填入它的地址和账号。',
 			'localMedia.webdav.address' => '地址',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.addressHint' => '例如 192.168.1.10:5005',
 			'localMedia.webdav.username' => '用户名',
 			'localMedia.webdav.password' => '密码',
 			'localMedia.webdav.displayName' => '名称（可选）',
 			'localMedia.webdav.connect' => '连接',
 			'localMedia.webdav.invalidAddress' => '地址格式不对',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.errorAuth' => '用户名或密码不对',
 			'localMedia.webdav.errorUnreachable' => '连不上服务器：检查地址和端口，以及设备和 NAS 是否在同一网络',
 			'localMedia.webdav.errorNotWebdav' => '这个地址不是 WebDAV 服务',

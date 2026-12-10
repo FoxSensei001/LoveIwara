@@ -17,162 +17,162 @@ class GlassAppearanceControls extends StatelessWidget {
   const GlassAppearanceControls({super.key, required this.service});
   final ThemeService service;
 
+  /// 版式：画质档（两边共用）→「导航」「菜单」两个折叠区，各自一块预览 +
+  /// 一整套参数 + 恢复默认（2026-12-10 用户定：两个折叠区，而不是切换）。
   @override
   Widget build(BuildContext context) => Obx(() {
     final settings = service.glassSettings;
-    final quality = chromeGlassQuality(context);
-    // 流畅档（lightweight shader）没有背景纹理可采：折射率与色散在那条路上
-    // 根本不参与计算，饱和度只叠在背景模糊上。滑块不置灰，用户只会觉得「怎么
-    // 调都没反应」（2026-11-21 用户报障）。
-    final premium = quality == lgw.GlassQuality.premium;
-    final labels = {
-      GlassQualityPreference.standard: t.settings.glassQualityStandard,
-      GlassQualityPreference.premium: t.settings.glassQualityPremium,
-    };
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const Divider(height: 1),
         Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                t.settings.glassQuality,
-                style: Theme.of(context).textTheme.titleSmall,
-              ),
-              const SizedBox(height: 4),
-              Text(
-                '${t.settings.glassQualityCurrent}: ${quality == lgw.GlassQuality.premium ? labels[GlassQualityPreference.premium] : labels[GlassQualityPreference.standard]}',
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-            ],
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+          child: Text(
+            t.settings.glassQuality,
+            style: Theme.of(context).textTheme.titleSmall,
           ),
         ),
         for (final preference in GlassQualityPreference.values)
           GlassChoiceItem<GlassQualityPreference>(
-            title: Text(labels[preference]!),
-            subtitle: Text(switch (preference) {
+            title: Text(switch (preference) {
               GlassQualityPreference.standard =>
-                t.settings.glassQualityStandardDesc,
-              GlassQualityPreference.premium =>
-                t.settings.glassQualityPremiumDesc,
+                t.settings.glassQualityStandard,
+              GlassQualityPreference.premium => t.settings.glassQualityPremium,
             }),
             value: preference,
             groupValue: settings.quality,
-            onChanged: (value) {
-              service.previewGlassSetting('quality', value.name);
-              service.saveGlassSettings();
-            },
+            onChanged: service.setGlassQuality,
           ),
         const Divider(height: 1),
-        Padding(
-          padding: const EdgeInsets.all(16),
-          child: Text(
-            t.settings.glassChromeParametersDesc,
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
+        _GlassParamsSection(
+          service: service,
+          target: GlassTarget.nav,
+          icon: Icons.view_day_outlined,
+          title: t.settings.glassTargetNav,
+          params: settings.nav,
         ),
-        const _GlassPreview(),
+        _GlassParamsSection(
+          service: service,
+          target: GlassTarget.menu,
+          icon: Icons.menu_open,
+          title: t.settings.glassTargetMenu,
+          params: settings.menu,
+        ),
+      ],
+    );
+  });
+}
+
+/// 一个折叠区：一块预览 + 这一类玻璃的整套参数 + 恢复默认。
+class _GlassParamsSection extends StatelessWidget {
+  const _GlassParamsSection({
+    required this.service,
+    required this.target,
+    required this.icon,
+    required this.title,
+    required this.params,
+  });
+
+  final ThemeService service;
+  final GlassTarget target;
+  final IconData icon;
+  final String title;
+  final GlassMaterialParams params;
+
+  @override
+  Widget build(BuildContext context) {
+    // 流畅档（lightweight shader）没有背景纹理可采：折射率与色散在那条路上
+    // 根本不参与计算。滑块不置灰，用户只会觉得「怎么调都没反应」
+    // （2026-11-21 用户报障）。
+    final premium = chromeGlassQuality(context) == lgw.GlassQuality.premium;
+    return ExpansionTile(
+      leading: Icon(icon),
+      title: Text(title),
+      childrenPadding: const EdgeInsets.only(bottom: 8),
+      children: [
+        _GlassPreview(menu: target == GlassTarget.menu),
         _slider(
-          context,
           t.settings.glassOpacity,
           'opacity',
-          settings.opacity,
+          params.opacity,
           0,
           0.8,
           divisions: 80,
           percentage: true,
         ),
         _slider(
-          context,
           t.settings.glassBlur,
           'blur',
-          settings.blur,
+          params.blur,
           0,
           12,
           divisions: 24,
-          subtitle: t.settings.glassBlurDesc,
         ),
-        ExpansionTile(
-          title: Text(t.settings.glassAdvancedParameters),
-          children: [
-            _slider(
-              context,
-              t.settings.glassThickness,
-              'thickness',
-              settings.thickness,
-              0,
-              40,
-              divisions: 40,
-            ),
-            _slider(
-              context,
-              t.settings.glassRefractiveIndex,
-              'refractiveIndex',
-              settings.refractiveIndex,
-              1,
-              2,
-              divisions: 100,
-              decimals: 2,
-              enabled: premium,
-              subtitle: premium ? null : t.settings.glassPremiumOnly,
-            ),
-            _slider(
-              context,
-              t.settings.glassLightIntensity,
-              'lightIntensity',
-              settings.lightIntensity,
-              0,
-              2,
-              divisions: 40,
-              decimals: 2,
-            ),
-            _slider(
-              context,
-              t.settings.glassSaturation,
-              'saturation',
-              settings.saturation,
-              0,
-              2,
-              divisions: 40,
-              decimals: 2,
-              subtitle: premium ? null : t.settings.glassSaturationNeedsBlur,
-            ),
-            _slider(
-              context,
-              t.settings.glassChromaticAberration,
-              'chromaticAberration',
-              settings.chromaticAberration,
-              0,
-              0.03,
-              divisions: 30,
-              decimals: 3,
-              enabled: premium,
-              subtitle: premium ? null : t.settings.glassPremiumOnly,
-            ),
-            GlassSwitchItem(
-              title: Text(t.settings.glassShadows),
-              value: settings.shadows,
-              onChanged: (value) {
-                service.previewGlassSetting('shadows', value);
-                service.saveGlassSettings();
-              },
-            ),
-          ],
+        _slider(
+          t.settings.glassThickness,
+          'thickness',
+          params.thickness,
+          0,
+          40,
+          divisions: 40,
+        ),
+        _slider(
+          t.settings.glassRefractiveIndex,
+          'refractiveIndex',
+          params.refractiveIndex,
+          1,
+          2,
+          divisions: 100,
+          decimals: 2,
+          enabled: premium,
+        ),
+        _slider(
+          t.settings.glassLightIntensity,
+          'lightIntensity',
+          params.lightIntensity,
+          0,
+          2,
+          divisions: 40,
+          decimals: 2,
+        ),
+        _slider(
+          t.settings.glassSaturation,
+          'saturation',
+          params.saturation,
+          0,
+          2,
+          divisions: 40,
+          decimals: 2,
+        ),
+        _slider(
+          t.settings.glassChromaticAberration,
+          'chromaticAberration',
+          params.chromaticAberration,
+          0,
+          0.03,
+          divisions: 30,
+          decimals: 3,
+          enabled: premium,
+        ),
+        GlassSwitchItem(
+          title: Text(t.settings.glassShadows),
+          value: params.shadows,
+          onChanged: (value) {
+            service.previewGlassSetting(target, 'shadows', value);
+            service.saveGlassSettings();
+          },
         ),
         GlassSettingTile(
           icon: Icons.restore,
           title: Text(t.settings.glassResetParameters),
-          onTap: service.resetGlassSettings,
+          onTap: () => service.resetGlassSettings(target),
         ),
       ],
     );
-  });
+  }
 
   Widget _slider(
-    BuildContext context,
     String title,
     String key,
     double value,
@@ -181,10 +181,10 @@ class GlassAppearanceControls extends StatelessWidget {
     required int divisions,
     int decimals = 1,
     bool percentage = false,
-    String? subtitle,
     bool enabled = true,
   }) => _ParamSlider(
     service: service,
+    target: target,
     title: title,
     settingKey: key,
     value: value,
@@ -193,7 +193,6 @@ class GlassAppearanceControls extends StatelessWidget {
     divisions: divisions,
     decimals: decimals,
     percentage: percentage,
-    subtitle: subtitle,
     enabled: enabled,
   );
 }
@@ -206,6 +205,7 @@ class GlassAppearanceControls extends StatelessWidget {
 class _ParamSlider extends StatefulWidget {
   const _ParamSlider({
     required this.service,
+    required this.target,
     required this.title,
     required this.settingKey,
     required this.value,
@@ -214,11 +214,11 @@ class _ParamSlider extends StatefulWidget {
     required this.divisions,
     required this.decimals,
     required this.percentage,
-    required this.subtitle,
     required this.enabled,
   });
 
   final ThemeService service;
+  final GlassTarget target;
   final String title;
   final String settingKey;
   final double value;
@@ -227,7 +227,6 @@ class _ParamSlider extends StatefulWidget {
   final int divisions;
   final int decimals;
   final bool percentage;
-  final String? subtitle;
   final bool enabled;
 
   @override
@@ -251,7 +250,11 @@ class _ParamSliderState extends State<_ParamSlider> {
           : box.localToGlobal(box.size.center(Offset.zero)).dy;
       final atTop = centerY > height / 2;
       _entry = OverlayEntry(
-        builder: (_) => _FloatingPreview(visible: _visible, atTop: atTop),
+        builder: (_) => _FloatingPreview(
+          visible: _visible,
+          atTop: atTop,
+          menu: widget.target == GlassTarget.menu,
+        ),
       );
       Overlay.of(context, rootOverlay: true).insert(_entry!);
       // 先以透明插进去，下一帧再显形，淡入才有动画可走。
@@ -292,7 +295,6 @@ class _ParamSliderState extends State<_ParamSlider> {
         GlassSettingTile(
           enabled: widget.enabled,
           title: Text(widget.title),
-          subtitle: widget.subtitle == null ? null : Text(widget.subtitle!),
           trailing: Text(
             formatted,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
@@ -311,6 +313,7 @@ class _ParamSliderState extends State<_ParamSlider> {
             onChangeStart: widget.enabled ? (_) => _showPreview() : null,
             onChanged: widget.enabled
                 ? (value) => widget.service.previewGlassSetting(
+                    widget.target,
                     widget.settingKey,
                     value,
                   )
@@ -330,10 +333,15 @@ class _ParamSliderState extends State<_ParamSlider> {
 
 /// 拖滑块时浮出来的那份预览。不吃点击：手指还按在滑块上，别挡住任何东西。
 class _FloatingPreview extends StatelessWidget {
-  const _FloatingPreview({required this.visible, required this.atTop});
+  const _FloatingPreview({
+    required this.visible,
+    required this.atTop,
+    required this.menu,
+  });
 
   final ValueListenable<bool> visible;
   final bool atTop;
+  final bool menu;
 
   @override
   Widget build(BuildContext context) {
@@ -372,7 +380,9 @@ class _FloatingPreview extends StatelessWidget {
                     ),
                   ],
                 ),
-                child: const _GlassPreviewStrip(),
+                child: menu
+                    ? const _GlassMenuPreviewStrip()
+                    : const _GlassPreviewStrip(),
               ),
             ),
           ),
@@ -390,18 +400,99 @@ class _FloatingPreview extends StatelessWidget {
 /// 「有东西可折射」的背景，走的是和全站 chrome 同一套 [GlassSurface]，
 /// 参数一变就跟着变。
 class _GlassPreview extends StatelessWidget {
-  const _GlassPreview();
+  const _GlassPreview({this.menu = false});
+
+  /// 画一块弹出菜单面板（菜单参数的预览），而不是导航 chrome。
+  final bool menu;
 
   @override
-  Widget build(BuildContext context) => const Padding(
-    padding: EdgeInsets.fromLTRB(16, 0, 16, 8),
-    child: _GlassPreviewStrip(),
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+    child: menu ? const _GlassMenuPreviewStrip() : const _GlassPreviewStrip(),
   );
+}
+
+/// 菜单预览：一块与 `showGlassMenu` 同款的面板（同圆角、同材质档、同一个
+/// [GlassMenuPanel] 标记），压在和导航预览同一块有纹理的底子上。
+///
+/// 菜单参数走 [GlassMenuPanel] 那条取值路径，导航预览里的胶囊读不到它
+/// ——没有这块，调菜单那一组滑块时页面上什么都不会变。
+class _GlassMenuPreviewStrip extends StatelessWidget {
+  const _GlassMenuPreviewStrip({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    final rows = <(IconData, String)>[
+      (Icons.share_outlined, t.common.share),
+      (Icons.copy_outlined, t.common.copy),
+      (Icons.download_outlined, t.common.download),
+    ];
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(16),
+      child: SizedBox(
+        height: 172,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            CustomPaint(painter: _PreviewBackdropPainter(cs)),
+            Center(
+              child: LiquidGlassScope(
+                backend: panelGlassBackend(context),
+                child: GlassMenuPanel(
+                  child: GlassSurface(
+                    height: null,
+                    width: 200,
+                    borderRadius: BorderRadius.circular(20),
+                    clipContent: true,
+                    liquidTouch: false,
+                    fillOverride: GlassTokens.panelFill(cs),
+                    padding: const EdgeInsets.symmetric(vertical: 6),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        for (final (icon, label) in rows)
+                          SizedBox(
+                            height: 44,
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 16,
+                              ),
+                              child: Row(
+                                children: [
+                                  Icon(
+                                    icon,
+                                    size: GlassTokens.iconSize,
+                                    color: cs.onSurface,
+                                  ),
+                                  const SizedBox(width: 12),
+                                  Text(
+                                    label,
+                                    style: theme.textTheme.bodyLarge?.copyWith(
+                                      color: cs.onSurface,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 /// 预览条本体：页面里那份和拖动时浮出来的那份共用。
 class _GlassPreviewStrip extends StatelessWidget {
-  const _GlassPreviewStrip();
+  const _GlassPreviewStrip({super.key});
 
   @override
   Widget build(BuildContext context) {

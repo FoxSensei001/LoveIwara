@@ -873,18 +873,12 @@ class _TranslationsSettingsJa extends TranslationsSettingsEn {
 	@override String get glassQualityAuto => 'Automatic';
 	@override String get glassQualityAutoDesc => 'Adapts to frame time; refraction can change as quality adjusts';
 	@override String get glassQualityStandard => 'Smooth';
-	@override String get glassQualityStandardDesc => 'Lightweight glass with highlights and consistent frame pacing';
 	@override String get glassQualityPremium => 'Full refraction';
-	@override String get glassQualityPremiumDesc => 'Keeps the full lens effect. Higher GPU cost; desktop platforms use lightweight glass';
-	@override String get glassQualityCurrent => 'Currently active';
-	@override String get glassChromeParametersDesc => 'Navigation glass parameters apply live to headers, buttons and the bottom bar';
 	@override String get glassPreview => 'Preview';
-	@override String get glassPremiumOnly => 'Only takes effect with the full refraction quality';
-	@override String get glassSaturationNeedsBlur => 'With the smooth quality, only takes effect when background blur is above 0';
 	@override String get glassOpacity => 'Opacity';
 	@override String get glassBlur => 'Background blur (sigma)';
-	@override String get glassBlurDesc => '0 keeps the background sharp. Blur adds a rendering pass and may reduce smoothness';
-	@override String get glassAdvancedParameters => 'Advanced navigation parameters';
+	@override String get glassTargetNav => 'ナビゲーション';
+	@override String get glassTargetMenu => 'メニュー';
 	@override String get glassThickness => 'Lens thickness';
 	@override String get glassRefractiveIndex => 'Refractive index';
 	@override String get glassLightIntensity => 'Highlight intensity';
@@ -6168,18 +6162,12 @@ extension on TranslationsJa {
 			'settings.glassQualityAuto' => 'Automatic',
 			'settings.glassQualityAutoDesc' => 'Adapts to frame time; refraction can change as quality adjusts',
 			'settings.glassQualityStandard' => 'Smooth',
-			'settings.glassQualityStandardDesc' => 'Lightweight glass with highlights and consistent frame pacing',
 			'settings.glassQualityPremium' => 'Full refraction',
-			'settings.glassQualityPremiumDesc' => 'Keeps the full lens effect. Higher GPU cost; desktop platforms use lightweight glass',
-			'settings.glassQualityCurrent' => 'Currently active',
-			'settings.glassChromeParametersDesc' => 'Navigation glass parameters apply live to headers, buttons and the bottom bar',
 			'settings.glassPreview' => 'Preview',
-			'settings.glassPremiumOnly' => 'Only takes effect with the full refraction quality',
-			'settings.glassSaturationNeedsBlur' => 'With the smooth quality, only takes effect when background blur is above 0',
 			'settings.glassOpacity' => 'Opacity',
 			'settings.glassBlur' => 'Background blur (sigma)',
-			'settings.glassBlurDesc' => '0 keeps the background sharp. Blur adds a rendering pass and may reduce smoothness',
-			'settings.glassAdvancedParameters' => 'Advanced navigation parameters',
+			'settings.glassTargetNav' => 'ナビゲーション',
+			'settings.glassTargetMenu' => 'メニュー',
 			'settings.glassThickness' => 'Lens thickness',
 			'settings.glassRefractiveIndex' => 'Refractive index',
 			'settings.glassLightIntensity' => 'Highlight intensity',
@@ -6514,14 +6502,14 @@ extension on TranslationsJa {
 			'settings.keybinding.actionGalleryPrevious' => '前の写真',
 			'settings.keybinding.actionGalleryZoomIn' => 'ズームイン',
 			'settings.keybinding.actionGalleryZoomOut' => 'ズームアウト',
-			_ => null,
-		} ?? switch (path) {
 			'settings.keybinding.actionGalleryResetZoom' => 'ズームリセット',
 			'settings.keybinding.actionGalleryPlayPause' => '再生 / 一時停止',
 			'settings.keybinding.actionGallerySeekBackward' => '巻き戻し',
 			'settings.keybinding.actionGallerySeekForward' => '早送り',
 			'settings.keybinding.actionGalleryToggleMute' => 'ミュート切替',
 			'settings.keybinding.actionPlayPause' => '再生 / 一時停止',
+			_ => null,
+		} ?? switch (path) {
 			'settings.keybinding.actionSpeedUp' => '再生速度を上げる',
 			'settings.keybinding.actionSpeedDown' => '再生速度を下げる',
 			'settings.keybinding.actionSeekForward' => '早送り',
@@ -7028,14 +7016,14 @@ extension on TranslationsJa {
 			'videoDetail.gestureGuide.quest.replay' => 'もう一度見る',
 			'videoDetail.gestureGuide.quest.pauseDemo' => 'デモを一時停止',
 			'videoDetail.gestureGuide.quest.resumeDemo' => 'デモを再開',
-			_ => null,
-		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.looping' => '操作デモ',
 			'videoDetail.gestureGuide.quest.still' => '静止図',
 			'videoDetail.gestureGuide.quest.done' => '確認して続ける',
 			'videoDetail.gestureGuide.quest.leftController' => '左手',
 			'videoDetail.gestureGuide.quest.rightController' => '右手',
 			'videoDetail.gestureGuide.quest.trigger' => '人差し指トリガー',
+			_ => null,
+		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.grip' => 'グリップボタン',
 			'videoDetail.gestureGuide.quest.bothGrips' => '両手のグリップ',
 			'videoDetail.gestureGuide.quest.stick' => 'スティック',
@@ -7542,14 +7530,14 @@ extension on TranslationsJa {
 			'download.restoredPaused.banner' => ({required Object num}) => '前回終了時に未完了だったタスク ${num} 件を一時停止しました',
 			'download.restoredPaused.resume' => 'すべて再開',
 			'download.restoredPaused.dismiss' => '閉じる',
-			_ => null,
-		} ?? switch (path) {
 			'download.actions.open' => '開く',
 			'download.actions.play' => '再生',
 			'download.actions.openWith' => '他のアプリで開く',
 			'download.actions.redownload' => '再ダウンロード',
 			'download.actions.relocate' => 'ファイルを移動…',
 			'download.actions.categorize' => '分類…',
+			_ => null,
+		} ?? switch (path) {
 			'download.actions.viewOnline' => 'オンラインページを見る',
 			'download.actions.delete' => '削除…',
 			'download.actions.redownloadStarted' => ({required Object count}) => '${count} 件の再ダウンロードを開始しました',
@@ -8056,14 +8044,14 @@ extension on TranslationsJa {
 			'translation.streamingTranslationDataTimeout' => 'ストリーミング翻訳データ受信タイムアウト',
 			'translation.dataReceptionTimeout' => 'データ受信タイムアウト',
 			'translation.streamDataParseError' => 'ストリームデータ解析エラー',
-			_ => null,
-		} ?? switch (path) {
 			'translation.streamingTranslationFailed' => 'ストリーミング翻訳失敗',
 			'translation.fallbackTranslationFailed' => '通常翻訳へのフォールバックも失敗',
 			'translation.translationSettings' => '翻訳設定',
 			'translation.enableGoogleTranslation' => 'Google翻訳を有効にする',
 			'translation.thinking' => '思考中…',
 			'translation.thoughtProcess' => '思考過程',
+			_ => null,
+		} ?? switch (path) {
 			'translation.modelCompatibility' => 'モデル互換性',
 			'translation.modelCompatibilityDescription' => '推論モデル(o1/o3、DeepSeek-R1、QwQ など)など最新モデルにリクエストパラメータを適合させます',
 			'translation.reasoningModel' => '推論モデル',
@@ -8570,14 +8558,14 @@ extension on TranslationsJa {
 			'firstTimeSetup.completion.agreementTitle' => '利用規約とコミュニティルール',
 			'firstTimeSetup.completion.agreementDesc' => '本アプリをご利用になる前に、利用規約とコミュニティルールをよくお読みいただき、同意してください。良好な利用環境の維持に役立ちます。',
 			'firstTimeSetup.completion.checkboxTitle' => '利用規約とコミュニティルールに同意しました',
-			_ => null,
-		} ?? switch (path) {
 			'firstTimeSetup.completion.checkboxSubtitle' => '不同意の場合、アプリを利用できません',
 			'firstTimeSetup.common.settingsChangeableTip' => 'これらの設定はいつでも設定画面で変更できます',
 			'firstTimeSetup.common.previousStep' => '前のステップ',
 			'firstTimeSetup.common.nextStep' => '次のステップ',
 			'firstTimeSetup.common.finishSetup' => '設定を完了',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => 'まず利用規約とコミュニティルールに同意してください',
+			_ => null,
+		} ?? switch (path) {
 			'proxyHelper.systemProxyDetected' => 'システムプロキシを検出',
 			'proxyHelper.copied' => 'コピーしました',
 			'proxyHelper.copy' => 'コピー',
@@ -9084,14 +9072,14 @@ extension on TranslationsJa {
 			'localMedia.webdav.editTitle' => 'NAS に再ログイン',
 			'localMedia.webdav.hint' => 'NAS の管理画面で WebDAV サービスを有効にしてから、アドレスとアカウントを入力してください。',
 			'localMedia.webdav.address' => 'アドレス',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.addressHint' => '例：192.168.1.10:5005',
 			'localMedia.webdav.username' => 'ユーザー名',
 			'localMedia.webdav.password' => 'パスワード',
 			'localMedia.webdav.displayName' => '名前（任意）',
 			'localMedia.webdav.connect' => '接続',
 			'localMedia.webdav.invalidAddress' => 'アドレスの形式が正しくありません',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.errorAuth' => 'ユーザー名またはパスワードが違います',
 			'localMedia.webdav.errorUnreachable' => 'サーバーに接続できません。アドレスとポート、端末と NAS が同じネットワークにあるか確認してください',
 			'localMedia.webdav.errorNotWebdav' => 'このアドレスは WebDAV サービスではありません',

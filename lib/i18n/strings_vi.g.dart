@@ -873,18 +873,12 @@ class _TranslationsSettingsVi extends TranslationsSettingsEn {
 	@override String get glassQualityAuto => 'Automatic';
 	@override String get glassQualityAutoDesc => 'Adapts to frame time; refraction can change as quality adjusts';
 	@override String get glassQualityStandard => 'Smooth';
-	@override String get glassQualityStandardDesc => 'Lightweight glass with highlights and consistent frame pacing';
 	@override String get glassQualityPremium => 'Full refraction';
-	@override String get glassQualityPremiumDesc => 'Keeps the full lens effect. Higher GPU cost; desktop platforms use lightweight glass';
-	@override String get glassQualityCurrent => 'Currently active';
-	@override String get glassChromeParametersDesc => 'Navigation glass parameters apply live to headers, buttons and the bottom bar';
 	@override String get glassPreview => 'Preview';
-	@override String get glassPremiumOnly => 'Only takes effect with the full refraction quality';
-	@override String get glassSaturationNeedsBlur => 'With the smooth quality, only takes effect when background blur is above 0';
 	@override String get glassOpacity => 'Opacity';
 	@override String get glassBlur => 'Background blur (sigma)';
-	@override String get glassBlurDesc => '0 keeps the background sharp. Blur adds a rendering pass and may reduce smoothness';
-	@override String get glassAdvancedParameters => 'Advanced navigation parameters';
+	@override String get glassTargetNav => 'Navigation';
+	@override String get glassTargetMenu => 'Menu';
 	@override String get glassThickness => 'Lens thickness';
 	@override String get glassRefractiveIndex => 'Refractive index';
 	@override String get glassLightIntensity => 'Highlight intensity';
@@ -6168,18 +6162,12 @@ extension on TranslationsVi {
 			'settings.glassQualityAuto' => 'Automatic',
 			'settings.glassQualityAutoDesc' => 'Adapts to frame time; refraction can change as quality adjusts',
 			'settings.glassQualityStandard' => 'Smooth',
-			'settings.glassQualityStandardDesc' => 'Lightweight glass with highlights and consistent frame pacing',
 			'settings.glassQualityPremium' => 'Full refraction',
-			'settings.glassQualityPremiumDesc' => 'Keeps the full lens effect. Higher GPU cost; desktop platforms use lightweight glass',
-			'settings.glassQualityCurrent' => 'Currently active',
-			'settings.glassChromeParametersDesc' => 'Navigation glass parameters apply live to headers, buttons and the bottom bar',
 			'settings.glassPreview' => 'Preview',
-			'settings.glassPremiumOnly' => 'Only takes effect with the full refraction quality',
-			'settings.glassSaturationNeedsBlur' => 'With the smooth quality, only takes effect when background blur is above 0',
 			'settings.glassOpacity' => 'Opacity',
 			'settings.glassBlur' => 'Background blur (sigma)',
-			'settings.glassBlurDesc' => '0 keeps the background sharp. Blur adds a rendering pass and may reduce smoothness',
-			'settings.glassAdvancedParameters' => 'Advanced navigation parameters',
+			'settings.glassTargetNav' => 'Navigation',
+			'settings.glassTargetMenu' => 'Menu',
 			'settings.glassThickness' => 'Lens thickness',
 			'settings.glassRefractiveIndex' => 'Refractive index',
 			'settings.glassLightIntensity' => 'Highlight intensity',
@@ -6514,14 +6502,14 @@ extension on TranslationsVi {
 			'settings.keybinding.actionGalleryPrevious' => 'Ảnh trước',
 			'settings.keybinding.actionGalleryZoomIn' => 'Phóng to',
 			'settings.keybinding.actionGalleryZoomOut' => 'Thu nhỏ',
-			_ => null,
-		} ?? switch (path) {
 			'settings.keybinding.actionGalleryResetZoom' => 'Đặt lại thu phóng',
 			'settings.keybinding.actionGalleryPlayPause' => 'Phát / Tạm dừng',
 			'settings.keybinding.actionGallerySeekBackward' => 'Tua lại',
 			'settings.keybinding.actionGallerySeekForward' => 'Tua tới',
 			'settings.keybinding.actionGalleryToggleMute' => 'Bật/tắt tiếng',
 			'settings.keybinding.actionPlayPause' => 'Phát / Tạm dừng',
+			_ => null,
+		} ?? switch (path) {
 			'settings.keybinding.actionSpeedUp' => 'Tăng tốc độ',
 			'settings.keybinding.actionSpeedDown' => 'Giảm tốc độ',
 			'settings.keybinding.actionSeekForward' => 'Tua tới',
@@ -7028,14 +7016,14 @@ extension on TranslationsVi {
 			'videoDetail.gestureGuide.quest.replay' => 'Phát lại demo',
 			'videoDetail.gestureGuide.quest.pauseDemo' => 'Tạm dừng demo',
 			'videoDetail.gestureGuide.quest.resumeDemo' => 'Tiếp tục demo',
-			_ => null,
-		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.looping' => 'Bản demo điều khiển',
 			'videoDetail.gestureGuide.quest.still' => 'Ảnh minh họa tĩnh',
 			'videoDetail.gestureGuide.quest.done' => 'Đã hiểu, tiếp tục',
 			'videoDetail.gestureGuide.quest.leftController' => 'Tay trái',
 			'videoDetail.gestureGuide.quest.rightController' => 'Tay phải',
 			'videoDetail.gestureGuide.quest.trigger' => 'Cò ngón trỏ',
+			_ => null,
+		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.grip' => 'Nút cầm',
 			'videoDetail.gestureGuide.quest.bothGrips' => 'Cả hai nút cầm',
 			'videoDetail.gestureGuide.quest.stick' => 'Cần điều khiển',
@@ -7542,14 +7530,14 @@ extension on TranslationsVi {
 			'download.restoredPaused.banner' => ({required Object num}) => '${num} tác vụ chưa hoàn thành từ phiên trước đã được tạm dừng',
 			'download.restoredPaused.resume' => 'Tiếp tục tất cả',
 			'download.restoredPaused.dismiss' => 'Bỏ qua',
-			_ => null,
-		} ?? switch (path) {
 			'download.actions.open' => 'Open',
 			'download.actions.play' => 'Play',
 			'download.actions.openWith' => 'Open with another app',
 			'download.actions.redownload' => 'Download again',
 			'download.actions.relocate' => 'Move files to…',
 			'download.actions.categorize' => 'Categorize…',
+			_ => null,
+		} ?? switch (path) {
 			'download.actions.viewOnline' => 'View online page',
 			'download.actions.delete' => 'Delete…',
 			'download.actions.redownloadStarted' => ({required Object count}) => 'Started downloading ${count} items again',
@@ -8056,14 +8044,14 @@ extension on TranslationsVi {
 			'translation.streamingTranslationDataTimeout' => 'Hết thời gian nhận dữ liệu dịch theo luồng',
 			'translation.dataReceptionTimeout' => 'Hết thời gian nhận dữ liệu',
 			'translation.streamDataParseError' => 'Lỗi phân tích dữ liệu luồng',
-			_ => null,
-		} ?? switch (path) {
 			'translation.streamingTranslationFailed' => 'Dịch theo luồng thất bại',
 			'translation.fallbackTranslationFailed' => 'Dịch dự phòng thông thường cũng thất bại',
 			'translation.translationSettings' => 'Cài đặt dịch',
 			'translation.enableGoogleTranslation' => 'Bật dịch Google',
 			'translation.thinking' => 'Đang suy nghĩ...',
 			'translation.thoughtProcess' => 'Quá trình suy nghĩ',
+			_ => null,
+		} ?? switch (path) {
 			'translation.modelCompatibility' => 'Tương thích mô hình',
 			'translation.modelCompatibilityDescription' => 'Điều chỉnh tham số yêu cầu cho các mô hình hiện đại như mô hình suy luận (o1/o3, DeepSeek-R1, QwQ)',
 			'translation.reasoningModel' => 'Mô hình suy luận',
@@ -8570,14 +8558,14 @@ extension on TranslationsVi {
 			'firstTimeSetup.completion.agreementTitle' => 'Thỏa thuận người dùng và quy tắc cộng đồng',
 			'firstTimeSetup.completion.agreementDesc' => 'Trước khi dùng ứng dụng này, vui lòng đọc kỹ và đồng ý với thỏa thuận người dùng và quy tắc cộng đồng. Các điều khoản này giúp duy trì môi trường tốt.',
 			'firstTimeSetup.completion.checkboxTitle' => 'Tôi đã đọc và đồng ý với thỏa thuận người dùng và quy tắc cộng đồng',
-			_ => null,
-		} ?? switch (path) {
 			'firstTimeSetup.completion.checkboxSubtitle' => 'Không đồng ý thì không thể dùng ứng dụng',
 			'firstTimeSetup.common.settingsChangeableTip' => 'Các cài đặt này có thể thay đổi bất cứ lúc nào trong Cài đặt',
 			'firstTimeSetup.common.previousStep' => 'Bước trước',
 			'firstTimeSetup.common.nextStep' => 'Bước tiếp theo',
 			'firstTimeSetup.common.finishSetup' => 'Hoàn tất thiết lập',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => 'Vui lòng đồng ý với thỏa thuận người dùng và quy tắc cộng đồng trước',
+			_ => null,
+		} ?? switch (path) {
 			'proxyHelper.systemProxyDetected' => 'Đã phát hiện proxy hệ thống',
 			'proxyHelper.copied' => 'Đã sao chép',
 			'proxyHelper.copy' => 'Sao chép',
@@ -9084,14 +9072,14 @@ extension on TranslationsVi {
 			'localMedia.webdav.editTitle' => 'Sign in to NAS again',
 			'localMedia.webdav.hint' => 'Turn on the WebDAV service in your NAS settings, then enter its address and account.',
 			'localMedia.webdav.address' => 'Address',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.addressHint' => 'e.g. 192.168.1.10:5005',
 			'localMedia.webdav.username' => 'Username',
 			'localMedia.webdav.password' => 'Password',
 			'localMedia.webdav.displayName' => 'Name (optional)',
 			'localMedia.webdav.connect' => 'Connect',
 			'localMedia.webdav.invalidAddress' => 'Invalid address',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.errorAuth' => 'Wrong username or password',
 			'localMedia.webdav.errorUnreachable' => 'Can\'t reach the server. Check the address and port, and that this device is on the same network as the NAS',
 			'localMedia.webdav.errorNotWebdav' => 'This address is not a WebDAV service',

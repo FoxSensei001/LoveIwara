@@ -873,18 +873,12 @@ class _TranslationsSettingsFr extends TranslationsSettingsEn {
 	@override String get glassQualityAuto => 'Automatic';
 	@override String get glassQualityAutoDesc => 'Adapts to frame time; refraction can change as quality adjusts';
 	@override String get glassQualityStandard => 'Smooth';
-	@override String get glassQualityStandardDesc => 'Lightweight glass with highlights and consistent frame pacing';
 	@override String get glassQualityPremium => 'Full refraction';
-	@override String get glassQualityPremiumDesc => 'Keeps the full lens effect. Higher GPU cost; desktop platforms use lightweight glass';
-	@override String get glassQualityCurrent => 'Currently active';
-	@override String get glassChromeParametersDesc => 'Navigation glass parameters apply live to headers, buttons and the bottom bar';
 	@override String get glassPreview => 'Preview';
-	@override String get glassPremiumOnly => 'Only takes effect with the full refraction quality';
-	@override String get glassSaturationNeedsBlur => 'With the smooth quality, only takes effect when background blur is above 0';
 	@override String get glassOpacity => 'Opacity';
 	@override String get glassBlur => 'Background blur (sigma)';
-	@override String get glassBlurDesc => '0 keeps the background sharp. Blur adds a rendering pass and may reduce smoothness';
-	@override String get glassAdvancedParameters => 'Advanced navigation parameters';
+	@override String get glassTargetNav => 'Navigation';
+	@override String get glassTargetMenu => 'Menu';
 	@override String get glassThickness => 'Lens thickness';
 	@override String get glassRefractiveIndex => 'Refractive index';
 	@override String get glassLightIntensity => 'Highlight intensity';
@@ -6168,18 +6162,12 @@ extension on TranslationsFr {
 			'settings.glassQualityAuto' => 'Automatic',
 			'settings.glassQualityAutoDesc' => 'Adapts to frame time; refraction can change as quality adjusts',
 			'settings.glassQualityStandard' => 'Smooth',
-			'settings.glassQualityStandardDesc' => 'Lightweight glass with highlights and consistent frame pacing',
 			'settings.glassQualityPremium' => 'Full refraction',
-			'settings.glassQualityPremiumDesc' => 'Keeps the full lens effect. Higher GPU cost; desktop platforms use lightweight glass',
-			'settings.glassQualityCurrent' => 'Currently active',
-			'settings.glassChromeParametersDesc' => 'Navigation glass parameters apply live to headers, buttons and the bottom bar',
 			'settings.glassPreview' => 'Preview',
-			'settings.glassPremiumOnly' => 'Only takes effect with the full refraction quality',
-			'settings.glassSaturationNeedsBlur' => 'With the smooth quality, only takes effect when background blur is above 0',
 			'settings.glassOpacity' => 'Opacity',
 			'settings.glassBlur' => 'Background blur (sigma)',
-			'settings.glassBlurDesc' => '0 keeps the background sharp. Blur adds a rendering pass and may reduce smoothness',
-			'settings.glassAdvancedParameters' => 'Advanced navigation parameters',
+			'settings.glassTargetNav' => 'Navigation',
+			'settings.glassTargetMenu' => 'Menu',
 			'settings.glassThickness' => 'Lens thickness',
 			'settings.glassRefractiveIndex' => 'Refractive index',
 			'settings.glassLightIntensity' => 'Highlight intensity',
@@ -6514,14 +6502,14 @@ extension on TranslationsFr {
 			'settings.keybinding.actionGalleryPrevious' => 'Photo précédente',
 			'settings.keybinding.actionGalleryZoomIn' => 'Zoom avant',
 			'settings.keybinding.actionGalleryZoomOut' => 'Zoom arrière',
-			_ => null,
-		} ?? switch (path) {
 			'settings.keybinding.actionGalleryResetZoom' => 'Réinitialiser le zoom',
 			'settings.keybinding.actionGalleryPlayPause' => 'Lecture / Pause',
 			'settings.keybinding.actionGallerySeekBackward' => 'Rembobiner',
 			'settings.keybinding.actionGallerySeekForward' => 'Avance rapide',
 			'settings.keybinding.actionGalleryToggleMute' => 'Activer/couper le son',
 			'settings.keybinding.actionPlayPause' => 'Lecture / Pause',
+			_ => null,
+		} ?? switch (path) {
 			'settings.keybinding.actionSpeedUp' => 'Augmenter la vitesse',
 			'settings.keybinding.actionSpeedDown' => 'Réduire la vitesse',
 			'settings.keybinding.actionSeekForward' => 'Avancer',
@@ -7028,14 +7016,14 @@ extension on TranslationsFr {
 			'videoDetail.gestureGuide.quest.replay' => 'Rejouer la démo',
 			'videoDetail.gestureGuide.quest.pauseDemo' => 'Mettre la démo en pause',
 			'videoDetail.gestureGuide.quest.resumeDemo' => 'Reprendre la démo',
-			_ => null,
-		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.looping' => 'Démo de la commande',
 			'videoDetail.gestureGuide.quest.still' => 'Illustration fixe',
 			'videoDetail.gestureGuide.quest.done' => 'Compris, continuer',
 			'videoDetail.gestureGuide.quest.leftController' => 'Main gauche',
 			'videoDetail.gestureGuide.quest.rightController' => 'Main droite',
 			'videoDetail.gestureGuide.quest.trigger' => 'Gâchette d\'index',
+			_ => null,
+		} ?? switch (path) {
 			'videoDetail.gestureGuide.quest.grip' => 'Bouton de préhension',
 			'videoDetail.gestureGuide.quest.bothGrips' => 'Les deux boutons de préhension',
 			'videoDetail.gestureGuide.quest.stick' => 'Stick',
@@ -7542,14 +7530,14 @@ extension on TranslationsFr {
 			'download.restoredPaused.banner' => ({required Object num}) => '${num} tâches inachevées de la dernière session ont été mises en pause',
 			'download.restoredPaused.resume' => 'Tout reprendre',
 			'download.restoredPaused.dismiss' => 'Ignorer',
-			_ => null,
-		} ?? switch (path) {
 			'download.actions.open' => 'Open',
 			'download.actions.play' => 'Play',
 			'download.actions.openWith' => 'Open with another app',
 			'download.actions.redownload' => 'Download again',
 			'download.actions.relocate' => 'Move files to…',
 			'download.actions.categorize' => 'Categorize…',
+			_ => null,
+		} ?? switch (path) {
 			'download.actions.viewOnline' => 'View online page',
 			'download.actions.delete' => 'Delete…',
 			'download.actions.redownloadStarted' => ({required Object count}) => 'Started downloading ${count} items again',
@@ -8056,14 +8044,14 @@ extension on TranslationsFr {
 			'translation.streamingTranslationDataTimeout' => 'Délai de réception des données de traduction en flux dépassé',
 			'translation.dataReceptionTimeout' => 'Délai de réception des données dépassé',
 			'translation.streamDataParseError' => 'Erreur d\'analyse des données du flux',
-			_ => null,
-		} ?? switch (path) {
 			'translation.streamingTranslationFailed' => 'Échec de la traduction en flux',
 			'translation.fallbackTranslationFailed' => 'Le repli vers la traduction normale a également échoué',
 			'translation.translationSettings' => 'Paramètres de traduction',
 			'translation.enableGoogleTranslation' => 'Activer la traduction Google',
 			'translation.thinking' => 'Réflexion...',
 			'translation.thoughtProcess' => 'Processus de réflexion',
+			_ => null,
+		} ?? switch (path) {
 			'translation.modelCompatibility' => 'Compatibilité des modèles',
 			'translation.modelCompatibilityDescription' => 'Adapter les paramètres de requête aux modèles récents tels que les modèles de raisonnement (o1/o3, DeepSeek-R1, QwQ)',
 			'translation.reasoningModel' => 'Modèle de raisonnement',
@@ -8570,14 +8558,14 @@ extension on TranslationsFr {
 			'firstTimeSetup.completion.agreementTitle' => 'Contrat d\'utilisation et règles de la communauté',
 			'firstTimeSetup.completion.agreementDesc' => 'Avant d\'utiliser cette application, veuillez lire attentivement et accepter notre contrat d\'utilisation et les règles de la communauté. Ces conditions aident à maintenir un bon environnement.',
 			'firstTimeSetup.completion.checkboxTitle' => 'J\'ai lu et j\'accepte le contrat d\'utilisation et les règles de la communauté',
-			_ => null,
-		} ?? switch (path) {
 			'firstTimeSetup.completion.checkboxSubtitle' => 'Vous ne pouvez pas utiliser l\'application si vous refusez',
 			'firstTimeSetup.common.settingsChangeableTip' => 'Ces réglages peuvent être modifiés à tout moment dans Réglages',
 			'firstTimeSetup.common.previousStep' => 'Étape précédente',
 			'firstTimeSetup.common.nextStep' => 'Étape suivante',
 			'firstTimeSetup.common.finishSetup' => 'Terminer la configuration',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => 'Veuillez d\'abord accepter le contrat d\'utilisation et les règles de la communauté',
+			_ => null,
+		} ?? switch (path) {
 			'proxyHelper.systemProxyDetected' => 'Proxy système détecté',
 			'proxyHelper.copied' => 'Copié',
 			'proxyHelper.copy' => 'Copier',
@@ -9084,14 +9072,14 @@ extension on TranslationsFr {
 			'localMedia.webdav.editTitle' => 'Sign in to NAS again',
 			'localMedia.webdav.hint' => 'Turn on the WebDAV service in your NAS settings, then enter its address and account.',
 			'localMedia.webdav.address' => 'Address',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.addressHint' => 'e.g. 192.168.1.10:5005',
 			'localMedia.webdav.username' => 'Username',
 			'localMedia.webdav.password' => 'Password',
 			'localMedia.webdav.displayName' => 'Name (optional)',
 			'localMedia.webdav.connect' => 'Connect',
 			'localMedia.webdav.invalidAddress' => 'Invalid address',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.errorAuth' => 'Wrong username or password',
 			'localMedia.webdav.errorUnreachable' => 'Can\'t reach the server. Check the address and port, and that this device is on the same network as the NAS',
 			'localMedia.webdav.errorNotWebdav' => 'This address is not a WebDAV service',

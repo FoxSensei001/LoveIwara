@@ -873,18 +873,12 @@ class _TranslationsSettingsZhTw extends TranslationsSettingsEn {
 	@override String get glassQualityAuto => '自動';
 	@override String get glassQualityAutoDesc => '依據影格耗時調整畫質，折射效果可能隨之變化';
 	@override String get glassQualityStandard => '流暢';
-	@override String get glassQualityStandardDesc => '輕量玻璃，保留高光並優先保持流暢';
 	@override String get glassQualityPremium => '完整折射';
-	@override String get glassQualityPremiumDesc => '固定使用完整透鏡，GPU 開銷較高；桌面平台使用輕量效果';
-	@override String get glassQualityCurrent => '目前生效';
-	@override String get glassChromeParametersDesc => '導覽玻璃參數即時套用至頂部膠囊、按鈕與底欄';
 	@override String get glassPreview => '預覽';
-	@override String get glassPremiumOnly => '僅在「完整折射」畫質下生效';
-	@override String get glassSaturationNeedsBlur => '「流暢」畫質下需背景模糊大於 0 才生效';
 	@override String get glassOpacity => '不透明度';
 	@override String get glassBlur => '背景模糊（sigma）';
-	@override String get glassBlurDesc => '0 保持背景清晰；模糊會增加一次渲染，可能降低流暢度';
-	@override String get glassAdvancedParameters => '導覽玻璃進階參數';
+	@override String get glassTargetNav => '導航';
+	@override String get glassTargetMenu => '選單';
 	@override String get glassThickness => '透鏡厚度';
 	@override String get glassRefractiveIndex => '折射率';
 	@override String get glassLightIntensity => '高光強度';
@@ -6168,18 +6162,12 @@ extension on TranslationsZhTw {
 			'settings.glassQualityAuto' => '自動',
 			'settings.glassQualityAutoDesc' => '依據影格耗時調整畫質，折射效果可能隨之變化',
 			'settings.glassQualityStandard' => '流暢',
-			'settings.glassQualityStandardDesc' => '輕量玻璃，保留高光並優先保持流暢',
 			'settings.glassQualityPremium' => '完整折射',
-			'settings.glassQualityPremiumDesc' => '固定使用完整透鏡，GPU 開銷較高；桌面平台使用輕量效果',
-			'settings.glassQualityCurrent' => '目前生效',
-			'settings.glassChromeParametersDesc' => '導覽玻璃參數即時套用至頂部膠囊、按鈕與底欄',
 			'settings.glassPreview' => '預覽',
-			'settings.glassPremiumOnly' => '僅在「完整折射」畫質下生效',
-			'settings.glassSaturationNeedsBlur' => '「流暢」畫質下需背景模糊大於 0 才生效',
 			'settings.glassOpacity' => '不透明度',
 			'settings.glassBlur' => '背景模糊（sigma）',
-			'settings.glassBlurDesc' => '0 保持背景清晰；模糊會增加一次渲染，可能降低流暢度',
-			'settings.glassAdvancedParameters' => '導覽玻璃進階參數',
+			'settings.glassTargetNav' => '導航',
+			'settings.glassTargetMenu' => '選單',
 			'settings.glassThickness' => '透鏡厚度',
 			'settings.glassRefractiveIndex' => '折射率',
 			'settings.glassLightIntensity' => '高光強度',
@@ -6514,14 +6502,14 @@ extension on TranslationsZhTw {
 			'settings.keybinding.actionGalleryPrevious' => '上一張',
 			'settings.keybinding.actionGalleryZoomIn' => '放大',
 			'settings.keybinding.actionGalleryZoomOut' => '縮小',
-			_ => null,
-		} ?? switch (path) {
 			'settings.keybinding.actionGalleryResetZoom' => '重置縮放',
 			'settings.keybinding.actionGalleryPlayPause' => '播放 / 暫停',
 			'settings.keybinding.actionGallerySeekBackward' => '快退',
 			'settings.keybinding.actionGallerySeekForward' => '快進',
 			'settings.keybinding.actionGalleryToggleMute' => '靜音切換',
 			'settings.keybinding.actionPlayPause' => '播放 / 暫停',
+			_ => null,
+		} ?? switch (path) {
 			'settings.keybinding.actionSpeedUp' => '加快倍速',
 			'settings.keybinding.actionSpeedDown' => '減慢倍速',
 			'settings.keybinding.actionSeekForward' => '快進',
@@ -7028,14 +7016,14 @@ extension on TranslationsZhTw {
 			'videoDetail.volume' => '音量',
 			'videoDetail.volumeMuted' => '音量已靜音',
 			'videoDetail.restoreDefaultZoom' => '還原',
-			_ => null,
-		} ?? switch (path) {
 			'videoDetail.gestureGuide.sampleVideo' => '範例影片',
 			'videoDetail.gestureGuide.title' => '手勢與互動指引',
 			'videoDetail.gestureGuide.viewGuide' => '檢視手勢與互動指引',
 			'videoDetail.gestureGuide.firstTimeIntro' => '花幾秒了解播放器手勢，之後可隨時在播放器設定裡再次檢視。',
 			'videoDetail.gestureGuide.startWatching' => '知道了，開始觀看',
 			'videoDetail.gestureGuide.basicTitle' => '基礎操作',
+			_ => null,
+		} ?? switch (path) {
 			'videoDetail.gestureGuide.zoomTitle' => '縮放 / 旋轉 / 平移',
 			'videoDetail.gestureGuide.restoreTip' => '點擊右下角「還原」按鈕可復位縮放、旋轉與位置。',
 			'videoDetail.gestureGuide.mTap' => '單擊：顯示 / 隱藏控制列',
@@ -7542,14 +7530,14 @@ extension on TranslationsZhTw {
 			'download.copy' => '複製',
 			'download.copySuccess' => '已複製',
 			'download.waiting' => '等待中',
-			_ => null,
-		} ?? switch (path) {
 			'download.paused' => '暫停中',
 			'download.downloadingOnlyDownloaded' => ({required Object downloaded}) => '下載中 ${downloaded}',
 			'download.galleryDownloadCompletedWithName' => ({required Object galleryName}) => '圖庫下載完成: ${galleryName}',
 			'download.downloadCompletedWithName' => ({required Object fileName}) => '下載完成: ${fileName}',
 			'download.searchTasks' => '搜尋下載任務...',
 			'download.statusLabel' => ({required Object label}) => '狀態: ${label}',
+			_ => null,
+		} ?? switch (path) {
 			'download.allStatus' => '所有狀態',
 			'download.typeLabel' => ({required Object label}) => '類型: ${label}',
 			'download.allTypes' => '所有類型',
@@ -8056,14 +8044,14 @@ extension on TranslationsZhTw {
 			'translation.notEnabled' => '未啟用',
 			'translation.deeplxTranslationService' => 'DeepLX 翻譯服務',
 			'translation.deeplxDescription' => 'DeepLX 是 DeepL 翻譯的開源實現，支援 Free、Pro 和 Official 三種端點模式',
-			_ => null,
-		} ?? switch (path) {
 			'translation.serverAddress' => '伺服器地址',
 			'translation.serverAddressHint' => 'https://api.deeplx.org',
 			'translation.serverAddressHelperText' => 'DeepLX 伺服器的基礎地址',
 			'translation.endpointType' => '端點類型',
 			'translation.freeEndpoint' => 'Free - 免費端點，可能有頻率限制',
 			'translation.proEndpoint' => 'Pro - 需要 dl_session，更穩定',
+			_ => null,
+		} ?? switch (path) {
 			'translation.officialEndpoint' => 'Official - 官方 API 格式',
 			'translation.finalRequestUrl' => '最終請求URL',
 			'translation.apiKeyOptional' => 'API Key (可選)',
@@ -8570,14 +8558,14 @@ extension on TranslationsZhTw {
 			'searchFilter.users' => '使用者',
 			'searchFilter.videos' => '影片',
 			'searchFilter.images' => '圖片',
-			_ => null,
-		} ?? switch (path) {
 			'searchFilter.posts' => '貼文',
 			'searchFilter.forumThreads' => '論壇主題',
 			'searchFilter.forumPosts' => '論壇貼文',
 			'searchFilter.playlists' => '播放清單',
 			'searchFilter.sortTypes.relevance' => '相關性',
 			'searchFilter.sortTypes.latest' => '最新',
+			_ => null,
+		} ?? switch (path) {
 			'searchFilter.sortTypes.views' => '觀看次數',
 			'searchFilter.sortTypes.likes' => '按讚數',
 			'searchFilter.drawerSubtitle' => '變更即時生效',
@@ -9084,14 +9072,14 @@ extension on TranslationsZhTw {
 			'localMedia.webdav.editTitle' => '重新登入 NAS',
 			'localMedia.webdav.hint' => '在 NAS 管理頁開啟 WebDAV 服務後，填入它的位址和帳號。',
 			'localMedia.webdav.address' => '位址',
-			_ => null,
-		} ?? switch (path) {
 			'localMedia.webdav.addressHint' => '例如 192.168.1.10:5005',
 			'localMedia.webdav.username' => '使用者名稱',
 			'localMedia.webdav.password' => '密碼',
 			'localMedia.webdav.displayName' => '名稱（可選）',
 			'localMedia.webdav.connect' => '連接',
 			'localMedia.webdav.invalidAddress' => '位址格式不對',
+			_ => null,
+		} ?? switch (path) {
 			'localMedia.webdav.errorAuth' => '使用者名稱或密碼不對',
 			'localMedia.webdav.errorUnreachable' => '連不上伺服器：檢查位址和連接埠，以及裝置和 NAS 是否在同一網路',
 			'localMedia.webdav.errorNotWebdav' => '這個位址不是 WebDAV 服務',

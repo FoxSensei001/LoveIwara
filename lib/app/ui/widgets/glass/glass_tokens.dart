@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'package:i_iwara/app/models/glass_appearance_settings.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_appearance_scope.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -383,26 +384,29 @@ abstract final class GlassTokens {
   ///
   /// 默认 34%（配 3.5 的背景模糊）；用户可在主题设置中调整底色浓度。
   /// 面板和导航分别保存不透明度，避免菜单可读性受导航调参影响。
-  static Color widgetsTint(ColorScheme cs) {
+  ///
+  /// [params] 为 null 时用导航那一套（菜单面板由调用方传菜单那套）。
+  static Color widgetsTint(ColorScheme cs, {GlassMaterialParams? params}) {
     final bool isDark = cs.brightness == Brightness.dark;
     // 深色模式反过来用**黑**：白纱（[widgetsWhiten]）在全暗背景上等于不生效，
     // 玻璃压到亮图片上时里头的浅色图标会糊掉，压暗的活只能由色调来干。
     // 包自己的 `backerColor`（Apple 的 dimming layer）看着更对口，但它在
     // **融合层那条路上被整只跳过**（会破坏 metaball 形变），而 header 一整行
     // 恰好都在融合层里——两条路会长得不一样，所以不用它。
-    final double? override = GlassPerfKnobs.tintAlpha;
+    final double alpha =
+        GlassPerfKnobs.tintAlpha ??
+        (params ?? glassAppearance.value.nav).opacity;
     return isDark
-        ? Colors.black.withValues(
-            alpha: override ?? glassAppearance.value.opacity,
-          )
-        : Colors.white.withValues(
-            alpha: override ?? glassAppearance.value.opacity,
-          );
+        ? Colors.black.withValues(alpha: alpha)
+        : Colors.white.withValues(alpha: alpha);
   }
 
   /// chrome 按下时的玻璃色调：与 [pressedFill] 同一口径（压深 8%）。
-  static Color widgetsPressedTint(ColorScheme cs) {
-    final Color base = widgetsTint(cs);
+  static Color widgetsPressedTint(
+    ColorScheme cs, {
+    GlassMaterialParams? params,
+  }) {
+    final Color base = widgetsTint(cs, params: params);
     return Color.alphaBlend(cs.onSurface.withValues(alpha: 0.08), base);
   }
 
@@ -417,14 +421,23 @@ abstract final class GlassTokens {
   ///
   /// 改用 `onSurface` 叠一层（iOS 弹窗里按钮那种灰底），浓度仍由用户的
   /// 「不透明度」决定：默认 34% → 17%，滑到 80% → 40%。
-  static Color widgetsTintOnPanel(ColorScheme cs) => cs.onSurface.withValues(
-    alpha: (GlassPerfKnobs.tintAlpha ?? glassAppearance.value.opacity) * 0.5,
+  static Color widgetsTintOnPanel(
+    ColorScheme cs, {
+    GlassMaterialParams? params,
+  }) => cs.onSurface.withValues(
+    alpha:
+        (GlassPerfKnobs.tintAlpha ??
+            (params ?? glassAppearance.value.nav).opacity) *
+        0.5,
   );
 
   /// [widgetsTintOnPanel] 的按下态：同 [widgetsPressedTint]，再压深 8%。
-  static Color widgetsPressedTintOnPanel(ColorScheme cs) => Color.alphaBlend(
+  static Color widgetsPressedTintOnPanel(
+    ColorScheme cs, {
+    GlassMaterialParams? params,
+  }) => Color.alphaBlend(
     cs.onSurface.withValues(alpha: 0.08),
-    widgetsTintOnPanel(cs),
+    widgetsTintOnPanel(cs, params: params),
   );
 
   // ---- 真·液态玻璃（liquid_glass_widgets 后端）----
@@ -445,8 +458,27 @@ abstract final class GlassTokens {
     /// 改由 `GlassOuterShadow` 画在形变层外面（见那个类）。
     bool shadow = true,
 
-    /// 独立模糊层的 sigma；为 null 时使用用户的导航玻璃参数。
+    /// 独立模糊层的 sigma；为 null 时取 [params] 里的模糊。
     double? blur,
+
+    /// 用哪一套用户参数；为 null 时用导航那一套。
+    GlassMaterialParams? params,
+  }) => _widgetsGlass(
+    cs,
+    tint: tint,
+    materialize: materialize,
+    shadow: shadow,
+    blur: blur,
+    p: params ?? glassAppearance.value.nav,
+  );
+
+  static lgw.LiquidGlassSettings _widgetsGlass(
+    ColorScheme cs, {
+    required Color tint,
+    required double materialize,
+    required bool shadow,
+    required double? blur,
+    required GlassMaterialParams p,
   }) => lgw.LiquidGlassSettings(
     glassColor: tint,
     // The theme slider controls visible tint opacity. Adaptive mode preserves
@@ -455,18 +487,20 @@ abstract final class GlassTokens {
     visibility: materialize,
     // 显式给影子（而不是用他们的 shadowElevation 去缩放默认值）：
     // 见 [widgetsShadow] 里那段「为什么要自己给」。空表＝这块不吐影子。
-    shadow: shadow ? widgetsShadow(alphaScale: materialize) : const [],
+    shadow: shadow
+        ? widgetsShadow(alphaScale: materialize, params: p)
+        : const [],
     // 默认不叠独立高斯模糊，用户可以在主题设置中实时调整。
     blur:
         blur ??
         (GlassPerfKnobs.benchBuild && GlassPerfKnobs.blur
             ? GlassPerfKnobs.blurSigma
-            : glassAppearance.value.blur),
-    thickness: glassAppearance.value.thickness,
-    refractiveIndex: glassAppearance.value.refractiveIndex,
-    lightIntensity: glassAppearance.value.lightIntensity,
-    saturation: glassAppearance.value.saturation,
-    chromaticAberration: glassAppearance.value.chromaticAberration,
+            : p.blur),
+    thickness: p.thickness,
+    refractiveIndex: p.refractiveIndex,
+    lightIntensity: p.lightIntensity,
+    saturation: p.saturation,
+    chromaticAberration: p.chromaticAberration,
   );
 
   /// 真玻璃档的投影（iOS 26 口径：一层弥散 + 一层贴地接触）。
@@ -483,18 +517,28 @@ abstract final class GlassTokens {
   ///
   /// ⚠️ 两个液态档的投影都**只在浅色下画**（深色背景本来就吃掉投影，包自己
   /// 按 iOS 26 的口径跳过）。传统档（假玻璃）一概不画，见上面那段 ⛔。
-  static List<BoxShadow> widgetsShadow({double alphaScale = 1}) => [
-    BoxShadow(
-      color: Colors.black.withValues(alpha: 0.07 * alphaScale),
-      blurRadius: 6,
-      offset: const Offset(0, 2),
-    ),
-    BoxShadow(
-      color: Colors.black.withValues(alpha: 0.03 * alphaScale),
-      blurRadius: 2,
-      offset: const Offset(0, 1),
-    ),
-  ].take(glassAppearance.value.shadows ? GlassPerfKnobs.shadows : 0).toList();
+  static List<BoxShadow> widgetsShadow({
+    double alphaScale = 1,
+    GlassMaterialParams? params,
+  }) =>
+      [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.07 * alphaScale),
+              blurRadius: 6,
+              offset: const Offset(0, 2),
+            ),
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.03 * alphaScale),
+              blurRadius: 2,
+              offset: const Offset(0, 1),
+            ),
+          ]
+          .take(
+            (params ?? glassAppearance.value.nav).shadows
+                ? GlassPerfKnobs.shadows
+                : 0,
+          )
+          .toList();
 
   /// **单块**玻璃（不在融合层里）那层 RepaintBoundary 的裁剪外扩。
   ///

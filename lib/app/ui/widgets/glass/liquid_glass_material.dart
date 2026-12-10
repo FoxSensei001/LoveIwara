@@ -428,20 +428,42 @@ class GlassOnOpaquePanel extends InheritedWidget {
   bool updateShouldNotify(GlassOnOpaquePanel oldWidget) => false;
 }
 
+/// 标记「这块玻璃是弹出菜单的面板」：液态档读到它就改用用户的**菜单参数**
+/// （[GlassAppearanceSettings.menu]，底色、模糊、折射……整套），而不是导航那套。
+///
+/// 由 `showGlassMenu` 的面板统一供，主题设置里的菜单预览也套它，两边走的是
+/// 同一条取值路径——预览看到什么，真菜单就是什么。
+class GlassMenuPanel extends InheritedWidget {
+  const GlassMenuPanel({super.key, required super.child});
+
+  static bool of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<GlassMenuPanel>() != null;
+
+  @override
+  bool updateShouldNotify(GlassMenuPanel oldWidget) => false;
+}
+
+/// 当前位置的玻璃该用哪一套用户参数：菜单面板里用菜单那套，其余用导航那套。
+GlassMaterialParams _paramsFor(BuildContext context) =>
+    GlassMenuPanel.of(context)
+    ? glassAppearance.value.menu
+    : glassAppearance.value.nav;
+
 /// [GlassTokens.widgetsTint] 与 [GlassTokens.widgetsTintOnPanel] 二选一。
 Color _widgetsTintFor(
   BuildContext context,
   ColorScheme cs, {
   bool pressed = false,
 }) {
+  final params = _paramsFor(context);
   if (GlassOnOpaquePanel.of(context)) {
     return pressed
-        ? GlassTokens.widgetsPressedTintOnPanel(cs)
-        : GlassTokens.widgetsTintOnPanel(cs);
+        ? GlassTokens.widgetsPressedTintOnPanel(cs, params: params)
+        : GlassTokens.widgetsTintOnPanel(cs, params: params);
   }
   return pressed
-      ? GlassTokens.widgetsPressedTint(cs)
-      : GlassTokens.widgetsTint(cs);
+      ? GlassTokens.widgetsPressedTint(cs, params: params)
+      : GlassTokens.widgetsTint(cs, params: params);
 }
 
 /// 把子树里**并排的几块玻璃收进同一层**，靠得够近时边缘互相吞并（metaball）。
@@ -921,6 +943,7 @@ class LiquidWidgetsGlassBox extends StatelessWidget {
               // 那段），关掉免得白花一次 GPU cutout。
               shadow: false,
               blur: GlassPerfKnobs.soloBlur ? null : 0,
+              params: _paramsFor(context),
             ),
             allowElevation: elevated,
             // 跟手形变会把玻璃推出布局边界，纹理不外扩就在层边缘硬切。
@@ -941,7 +964,10 @@ class LiquidWidgetsGlassBox extends StatelessWidget {
         // chrome 全部走这条单块路——本函数这份影子于是成了那边**唯一**的影子。
         return GlassOuterShadow(
           shadows: elevated && cs.brightness == Brightness.light
-              ? GlassTokens.widgetsShadow(alphaScale: m)
+              ? GlassTokens.widgetsShadow(
+                  alphaScale: m,
+                  params: _paramsFor(context),
+                )
               : const [],
           circle: circle,
           cornerRadius: radius,
