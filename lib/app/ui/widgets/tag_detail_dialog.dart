@@ -1,6 +1,6 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
-import 'package:super_clipboard/super_clipboard.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'package:i_iwara/app/models/tag.model.dart';
@@ -18,9 +18,7 @@ const String kTagTranslationFeedbackUrl =
 
 /// 复制文本到剪贴板并提示。
 void copyTagText(String text) {
-  final data = DataWriterItem();
-  data.add(Formats.plainText(text));
-  SystemClipboard.instance?.write([data]);
+  Clipboard.setData(ClipboardData(text: text));
   showAppToast(
     slang.t.common.copiedToClipboard,
     type: AppToastType.success,

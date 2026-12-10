@@ -32,7 +32,6 @@ import 'package:i_iwara/app/ui/pages/download/widgets/download_scale.dart';
 import 'package:i_iwara/app/ui/pages/download/widgets/video_download_task_item_widget.dart';
 import 'package:i_iwara/app/ui/pages/download/widgets/gallery_download_task_item_widget.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
-import 'package:super_clipboard/super_clipboard.dart';
 import 'package:i_iwara/app/ui/widgets/my_loading_more_indicator_widget.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_dropdown_field.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_header_overlay.dart';
@@ -2465,9 +2464,8 @@ void showDownloadDetailDialog(BuildContext context, DownloadTask task) async {
                         label: t.download.copy,
                         emphasized: true,
                         onPressed: () async {
-                          final item = DataWriterItem();
-                          item.add(Formats.plainText(prettyJson));
-                          await SystemClipboard.instance?.write([item]);
+                          await Clipboard.setData(
+                              ClipboardData(text: prettyJson));
 
                           if (context.mounted) {
                             showAppToast(

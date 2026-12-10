@@ -58,10 +58,10 @@ List<DavEntry> parsePropfind(
   var containsSelf = false;
   for (final response in document.findAllElements(
     'response',
-    namespace: _davNs,
+    namespaceUri: _davNs,
   )) {
     final href = response
-        .findElements('href', namespace: _davNs)
+        .findElements('href', namespaceUri: _davNs)
         .firstOrNull
         ?.innerText
         .trim();
@@ -78,27 +78,29 @@ List<DavEntry> parsePropfind(
     int? modifiedMs;
     for (final propstat in response.findElements(
       'propstat',
-      namespace: _davNs,
+      namespaceUri: _davNs,
     )) {
       final status = propstat
-          .findElements('status', namespace: _davNs)
+          .findElements('status', namespaceUri: _davNs)
           .firstOrNull
           ?.innerText;
       if (status != null && !status.contains(' 200')) continue;
-      final prop = propstat.findElements('prop', namespace: _davNs).firstOrNull;
+      final prop = propstat
+          .findElements('prop', namespaceUri: _davNs)
+          .firstOrNull;
       if (prop == null) continue;
       final resourceType = prop
-          .findElements('resourcetype', namespace: _davNs)
+          .findElements('resourcetype', namespaceUri: _davNs)
           .firstOrNull;
       if (resourceType != null &&
           resourceType
-              .findElements('collection', namespace: _davNs)
+              .findElements('collection', namespaceUri: _davNs)
               .isNotEmpty) {
         isDirectory = true;
       }
       size ??= int.tryParse(
         prop
-                .findElements('getcontentlength', namespace: _davNs)
+                .findElements('getcontentlength', namespaceUri: _davNs)
                 .firstOrNull
                 ?.innerText
                 .trim() ??
@@ -106,7 +108,7 @@ List<DavEntry> parsePropfind(
       );
       modifiedMs ??= _parseHttpDate(
         prop
-            .findElements('getlastmodified', namespace: _davNs)
+            .findElements('getlastmodified', namespaceUri: _davNs)
             .firstOrNull
             ?.innerText
             .trim(),

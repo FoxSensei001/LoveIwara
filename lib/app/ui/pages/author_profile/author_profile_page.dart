@@ -688,11 +688,12 @@ class _AuthorProfilePageState extends State<AuthorProfilePage>
                               icon: Icons.copy,
                               onTap: () => ImageUtils.copyLink(item),
                             ),
-                            MenuItem(
-                              title: t.galleryDetail.copyImage,
-                              icon: Icons.copy,
-                              onTap: () => ImageUtils.copyImage(item),
-                            ),
+                            if (ImageUtils.canCopyImage)
+                              MenuItem(
+                                title: t.galleryDetail.copyImage,
+                                icon: Icons.copy,
+                                onTap: () => ImageUtils.copyImage(item),
+                              ),
                             if (GetPlatform.isDesktop)
                               MenuItem(
                                 title: t.galleryDetail.saveAs,
@@ -891,11 +892,12 @@ class _AuthorProfilePageState extends State<AuthorProfilePage>
                                 icon: Icons.copy,
                                 onTap: () => ImageUtils.copyLink(item),
                               ),
-                              MenuItem(
-                                title: t.galleryDetail.copyImage,
-                                icon: Icons.copy,
-                                onTap: () => ImageUtils.copyImage(item),
-                              ),
+                              if (ImageUtils.canCopyImage)
+                                MenuItem(
+                                  title: t.galleryDetail.copyImage,
+                                  icon: Icons.copy,
+                                  onTap: () => ImageUtils.copyImage(item),
+                                ),
                               if (GetPlatform.isDesktop)
                                 MenuItem(
                                   title: t.galleryDetail.saveAs,

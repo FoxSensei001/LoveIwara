@@ -15,19 +15,21 @@ class RegistryUtil {
   /// [hive] 注册表根键，如 HKEY_CURRENT_USER
   /// [keyPath] 子键路径
   /// 返回打开的注册表键句柄
-  static int openKey(int hive, String keyPath) {
-    final phKey = calloc<HANDLE>();
-    final lpKeyPath = keyPath.toNativeUtf16();
-    try {
-      final result = RegOpenKeyEx(hive, lpKeyPath, 0, KEY_READ, phKey);
+  static HKEY openKey(HKEY hive, String keyPath) {
+    return using((arena) {
+      final phKey = arena<Pointer>();
+      final result = RegOpenKeyEx(
+        hive,
+        arena.pcwstr(keyPath),
+        0,
+        KEY_READ,
+        phKey,
+      );
       if (result != ERROR_SUCCESS) {
         throw Exception("无法打开注册表键: $keyPath");
       }
-      return phKey.value;
-    } finally {
-      free(phKey);
-      free(lpKeyPath);
-    }
+      return HKEY(phKey.value);
+    });
   }
 
   /// 查询指定注册表键的值
@@ -35,17 +37,15 @@ class RegistryUtil {
   /// [hKey] 注册表键句柄
   /// [valueName] 值的名称
   /// 返回值的内容，类型可以是 int 或 String，若查询失败则返回 null
-  static dynamic queryValue(int hKey, String valueName) {
-    final lpValueName = valueName.toNativeUtf16();
-    final lpType = calloc<DWORD>();
-    final lpData = calloc<BYTE>(MAX_ITEMLENGTH);
-    final lpcbData = calloc<DWORD>()..value = MAX_ITEMLENGTH;
+  static dynamic queryValue(HKEY hKey, String valueName) {
+    return using((arena) {
+      final lpType = arena<Uint32>();
+      final lpData = arena<Uint8>(MAX_ITEMLENGTH);
+      final lpcbData = arena<Uint32>()..value = MAX_ITEMLENGTH;
 
-    try {
       final status = RegQueryValueEx(
         hKey,
-        lpValueName,
-        nullptr,
+        arena.pcwstr(valueName),
         lpType,
         lpData,
         lpcbData,
@@ -57,24 +57,19 @@ class RegistryUtil {
 
       switch (lpType.value) {
         case REG_DWORD:
-          return lpData.cast<DWORD>().value;
+          return lpData.cast<Uint32>().value;
         case REG_SZ:
           return lpData.cast<Utf16>().toDartString();
         default:
           return null;
       }
-    } finally {
-      free(lpValueName);
-      free(lpType);
-      free(lpData);
-      free(lpcbData);
-    }
+    });
   }
 
   /// 关闭注册表键
   ///
   /// [hKey] 注册表键句柄
-  static void closeKey(int hKey) {
+  static void closeKey(HKEY hKey) {
     RegCloseKey(hKey);
   }
 }

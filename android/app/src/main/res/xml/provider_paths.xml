@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 只给 pasteboard 用：它把要复制的图片写进 context.cacheDir 再交出 content:// URI。
+     别加 external-path，那会把整个外部存储挂到这个 provider 上。 -->
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <cache-path
+        name="cache"
+        path="." />
+</paths>

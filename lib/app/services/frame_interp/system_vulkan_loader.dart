@@ -62,7 +62,7 @@ abstract final class SystemVulkanLoader {
   static String? _systemLoaderPath() {
     final buffer = wsalloc(MAX_PATH);
     try {
-      final length = GetSystemDirectory(buffer, MAX_PATH);
+      final length = GetSystemDirectory(buffer, MAX_PATH).value;
       if (length == 0 || length >= MAX_PATH) return null;
       return p.windows.join(buffer.toDartString(length: length), _fileName);
     } finally {
@@ -74,17 +74,13 @@ abstract final class SystemVulkanLoader {
   /// 有但读不出路径时为空串（当作别处的）。
   static String? _loadedLoaderPath() {
     const capacity = 1024;
-    final name = _fileName.toNativeUtf16();
-    final buffer = wsalloc(capacity);
-    try {
-      final module = GetModuleHandle(name);
-      if (module == 0) return null;
-      final length = GetModuleFileName(module, buffer, capacity);
+    return using((arena) {
+      final buffer = arena.pwstrBuffer(capacity);
+      final module = GetModuleHandle(arena.pcwstr(_fileName)).value;
+      if (module.address == 0) return null;
+      final length = GetModuleFileName(module, buffer, capacity).value;
       if (length == 0 || length >= capacity) return '';
       return buffer.toDartString(length: length);
-    } finally {
-      free(name);
-      free(buffer);
-    }
+    });
   }
 }

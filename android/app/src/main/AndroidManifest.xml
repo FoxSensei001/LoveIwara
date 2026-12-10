@@ -132,6 +132,17 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/video_provider_paths" />
         </provider>
+        <!-- pasteboard 插件「复制图片到剪贴板」要把图片落成临时文件再以 content://
+             交给剪贴板；authority 固定为 ${applicationId}.provider。 -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/provider_paths" />
+        </provider>
         <service
             android:name=".DownloadKeepAliveService"
             android:exported="false"

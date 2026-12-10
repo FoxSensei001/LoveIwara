@@ -341,7 +341,9 @@ class DesktopPlayerProbe {
 
   /// `App Paths`：软件装好后向系统登记「我的可执行文件在这儿」的地方——
   /// `开始 → 运行 → vlc` 能拉起来靠的就是它，装到哪个盘都查得到。
-  static Future<String?> _fromRegistryAppPaths(PlayerCandidate candidate) async {
+  static Future<String?> _fromRegistryAppPaths(
+    PlayerCandidate candidate,
+  ) async {
     if (!Platform.isWindows) return null;
     const roots = [
       r'SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths',
@@ -349,12 +351,13 @@ class DesktopPlayerProbe {
       r'SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\App Paths',
     ];
     for (final exe in candidate.executableNames) {
-      for (final hive in [RegistryHive.localMachine, RegistryHive.currentUser]) {
+      for (final hive in [LOCAL_MACHINE, CURRENT_USER]) {
         for (final root in roots) {
           final resolved = _normalizeRegistryPath(
             _readRegistryString(hive, '$root\\$exe', ''),
           );
-          if (resolved != null && await File(resolved).exists()) return resolved;
+          if (resolved != null && await File(resolved).exists())
+            return resolved;
         }
       }
     }
@@ -569,15 +572,15 @@ class DesktopPlayerProbe {
 
   /// 读一个注册表字符串值；键 / 值不存在时返回 null（而不是把异常抛出去）。
   static String? _readRegistryString(
-    RegistryHive hive,
+    PredefinedRegistryKey hive,
     String keyPath,
     String valueName,
   ) {
     if (!Platform.isWindows) return null;
     RegistryKey? key;
     try {
-      key = Registry.openPath(hive, path: keyPath);
-      return key.getStringValue(valueName, expandPaths: true);
+      key = hive.open(keyPath);
+      return key.getString(valueName, expandPaths: true);
     } catch (_) {
       return null;
     } finally {
@@ -644,14 +647,22 @@ class _ProbeContext {
     final roots = <String>{};
     // 注册表里的 Steam 安装路径最准（换过盘、装在非默认位置都认得），
     // Program Files 那两条只是兜底。
-    for (final hive in [RegistryHive.currentUser, RegistryHive.localMachine]) {
+    for (final hive in [CURRENT_USER, LOCAL_MACHINE]) {
       for (final keyPath in [
         r'SOFTWARE\Valve\Steam',
         r'SOFTWARE\WOW6432Node\Valve\Steam',
       ]) {
         final path =
-            DesktopPlayerProbe._readRegistryString(hive, keyPath, 'SteamPath') ??
-            DesktopPlayerProbe._readRegistryString(hive, keyPath, 'InstallPath');
+            DesktopPlayerProbe._readRegistryString(
+              hive,
+              keyPath,
+              'SteamPath',
+            ) ??
+            DesktopPlayerProbe._readRegistryString(
+              hive,
+              keyPath,
+              'InstallPath',
+            );
         if (path != null && path.isNotEmpty) {
           roots.add(path.replaceAll('/', r'\'));
         }
@@ -687,10 +698,10 @@ class _ProbeContext {
     final libraries = <String>{};
     RegistryKey? root;
     try {
-      root = Registry.openPath(RegistryHive.currentUser, path: librariesKey);
-      for (final name in root.subkeyNames) {
+      root = CURRENT_USER.open(librariesKey);
+      for (final name in root.keys) {
         final path = DesktopPlayerProbe._readRegistryString(
-          RegistryHive.currentUser,
+          CURRENT_USER,
           '$librariesKey\\$name',
           'OriginalPath',
         );
@@ -716,19 +727,13 @@ class _ProbeContext {
   /// 三个视图都要扫：64 位、32 位（WOW6432Node）、当前用户——免管理员安装的
   /// 软件只登记在 HKCU，DeoVR、mpv.net 这类都可能走那条。
   static Future<Map<String, String>> _uninstallLocations() async {
-    const roots = <(RegistryHive, String)>[
+    final roots = <(PredefinedRegistryKey, String)>[
+      (LOCAL_MACHINE, r'SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall'),
       (
-        RegistryHive.localMachine,
-        r'SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall',
-      ),
-      (
-        RegistryHive.localMachine,
+        LOCAL_MACHINE,
         r'SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall',
       ),
-      (
-        RegistryHive.currentUser,
-        r'SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall',
-      ),
+      (CURRENT_USER, r'SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall'),
     ];
 
     final result = <String, String>{};
@@ -737,8 +742,8 @@ class _ProbeContext {
       RegistryKey? root;
       List<String> names;
       try {
-        root = Registry.openPath(hive, path: rootPath);
-        names = root.subkeyNames.toList();
+        root = hive.open(rootPath);
+        names = root.keys;
       } catch (_) {
         continue;
       } finally {

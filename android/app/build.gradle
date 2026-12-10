@@ -16,7 +16,11 @@ apply plugin: "com.meta.spatial.plugin"
 
 android {
     namespace = "m.c.g.a.i_iwara"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications 23 / flutter_secure_storage 11 / androidx.core 1.19
+    // 的 AAR 元数据要求 compileSdk ≥ 37，Flutter 默认仍是 36。只抬编译期 SDK；
+    // targetSdk 照旧跟 Flutter 默认走——targetSdk 到 37 会让 Android 17 忽略
+    // 大屏方向限制（全屏方案依赖的 opt-out 会失效），那要单独评估。
+    compileSdk = Math.max(flutter.compileSdkVersion, 37)
     ndkVersion "27.0.12077973"
 
     compileOptions {

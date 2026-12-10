@@ -23,17 +23,21 @@ dependencies:
 
   get: ^5.0.0-release-candidate-9.2.1
   go_router: ^18.1.1
+  # 0.6 起整个改建在 nativeapi（一套 C++ 核心）上，0.5 的 API 挪到 legacy.dart
+  # 且全部标了废弃，窗口事件、全屏、关闭拦截的行为都有变化。窗口几何恢复、
+  # 原生全屏这几块依赖旧行为，又只能在 Windows/Linux 真机上验，先停在 0.5.x，
+  # 单独排一轮迁移。screen_retriever 0.3+ 同样换到 nativeapi，跟着一起停。
   window_manager: ^0.5.0
   # 恢复窗口前按各块屏幕的可见区校正位置（window_manager 自己就依赖它）
   screen_retriever: ^0.2.0
   crypto: ^3.0.6
   cryptography: ^2.7.0
-  win32: ^5.14.0
+  win32: ^6.4.0
   # 桌面端自动探测外部播放器要读注册表（App Paths / 卸载项 / Steam / Oculus 库），
   # 见 desktop_player_probe.dart。此前一直是传递依赖，现在直接用它，提为直接依赖。
-  win32_registry: ^2.1.0
+  win32_registry: ^3.0.3
   logger: ^2.5.0
-  flutter_secure_storage: ^10.0.0
+  flutter_secure_storage: ^11.2.0
   get_storage: ^2.1.1
   cached_network_image: ^4.0.4
   # 空间画廊：Dart 替原生下载图库文件到本机缓存（与 cached_network_image 同一只缓存），要直接用 DefaultCacheManager。
@@ -45,17 +49,17 @@ dependencies:
   flutter_animate: ^4.5.2
   photo_view: ^0.15.0
   flutter_svg: ^2.2.1
-  super_clipboard: ^0.9.1
+  pasteboard: ^0.6.2
   file_selector: ^1.0.3
   sqlite3: ^3.1.6
   sqlite3_flutter_libs: ^0.6.0+eol
   path_provider: ^2.1.5
   path: ^1.9.1
   # NAS（WebDAV）PROPFIND 响应解析。原先只是传递依赖，直接用就得显式声明。
-  xml: ^6.6.1
+  xml: ^7.0.1
   loading_more_list: ^7.1.0
   waterfall_flow: ^3.1.1
-  share_plus: ^12.0.1
+  share_plus: ^13.3.1
   # slang 三件套精确锁定：4.13+ 生成类名改为 Translations$xxx$en，
   # 与仓库内已生成的 strings*.g.dart 及其手写引用不兼容，升级需同步迁移
   slang: 4.12.1
@@ -65,9 +69,9 @@ dependencies:
   app_links: ^7.0.0
   flutter_file_dialog: ^3.0.2
   # 13.x 的 permission_handler_android 14 要求 compileSdk 37（Android 17 的
-  # ACCESS_LOCAL_NETWORK / CINNAMON_BUN 符号），本机与 CI 目前均停在 36。
-  # 待 Android SDK 37 就位后可解锁。
-  permission_handler: ^12.0.1
+  # ACCESS_LOCAL_NETWORK / CINNAMON_BUN 符号）；app 的 compileSdk 已抬到 37
+  # （见 android/app/build.gradle）。
+  permission_handler: ^13.1.1
   visibility_detector: ^0.4.0+2
   yaml: ^3.1.3
   screen_brightness: ^2.1.4
@@ -78,9 +82,9 @@ dependencies:
   flutter_colorpicker: ^1.1.0
   archive: ^4.0.9
   ffi: ^2.2.0
-  # 3.7.0 起插件自己的 buildscript 改成 AGP 9.1.0 / KGP 2.4.0，本项目刻意留在
-  # AGP 8.x（见 android/build.gradle）；停在 3.6.x，等 AGP 9 迁移时一起解锁。
-  volume_controller: ">=3.6.1 <3.7.0"
+  # 3.7.0 起插件自己的 buildscript 改成 AGP 9.1.0 / KGP 2.4.0；本项目已迁到
+  # AGP 9.3（android/settings.gradle），不再需要停在 3.6.x。
+  volume_controller: ^3.7.1
   battery_plus: ^7.0.0
   uuid: ^4.5.3
   # 17.0.0 起适配 Flutter 3.44+：16.x 内嵌的 editable_text 副本引用了已移除的
@@ -88,7 +92,7 @@ dependencies:
   extended_text_field: ^17.0.0
   tutorial_coach_mark: ^1.3.1
   connectivity_plus: 7.0.0
-  network_info_plus: ^7.0.0
+  network_info_plus: ^8.2.1
 
   media_kit: ^1.2.6
   media_kit_video: ^2.0.1
@@ -111,12 +115,12 @@ dependencies:
   html: ^0.15.6
   desktop_drop: ^0.8.4
 
-  device_info_plus: ^11.5.0
+  device_info_plus: ^13.3.0
   dartantic_ai: ^3.4.1
   # AI 服务要在 HTTP 层旁听 OpenAI 兼容端点的 `reasoning_content`（dartantic 丢了
   # 它，见 ai_reasoning_openai.dart）。本来就在依赖树里，这里只是提成直接依赖。
   http: ^1.6.0
-  flutter_local_notifications: ^22.0.1
+  flutter_local_notifications: ^23.0.3
   local_notifier: ^0.1.6
   # ⛔ 这里曾经还有 `liquid_glass_easy`（面板与菜单的折射透镜）。2026-10-31 删掉，
   # 别加回来：它的两条 lens 着色器在 Windows 上要经 ANGLE 翻成 HLSL 再由 D3D
@@ -206,10 +210,5 @@ dependency_overrides:
   # 求值时直接报错。本地拷一份只改这一行，上游发了修好的正式版就删掉这条。
   flutter_inappwebview_android:
     path: packages/flutter_inappwebview_android
-  # irondash_engine_context 0.5.5（最新正式版）安卓 so 按 4 KB 页对齐链接，
-  # 16 KB 页设备弹兼容性警告。本地拷一份只加 android/rust/build.rs 那一行
-  # 链接参数，上游发了修好的正式版就删掉这条。
-  irondash_engine_context:
-    path: packages/irondash_engine_context
 
 license: MIT
