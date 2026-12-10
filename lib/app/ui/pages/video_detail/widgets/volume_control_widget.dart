@@ -160,6 +160,15 @@ class _VolumeControlState extends State<VolumeControl>
                               if (newVolume > 0) {
                                 _volumeBeforeMute = null;
                               }
+                              // 拖动途中只改内存和播放器：每个指针事件都落库的话，
+                              // 一次拖动就是几十上百条同步写（主 isolate）。
+                              // 松手时在 onChangeEnd 里落一次。
+                              widget.myVideoStateController.setVolume(
+                                newVolume,
+                                save: false,
+                              );
+                            },
+                            onChangeEnd: (double newVolume) {
                               widget.myVideoStateController.setVolume(
                                 newVolume,
                               );

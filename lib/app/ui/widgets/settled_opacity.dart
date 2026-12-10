@@ -40,6 +40,29 @@ class SettledOpacity extends SingleChildRenderObjectWidget {
   }
 }
 
+/// [FadeTransition] 的「停稳了就不合成」版：动画停在 1.0 时直接画子树，不留
+/// `OpacityLayer`。给 [AnimatedSwitcher] 的 `transitionBuilder` 这类「过渡只有
+/// 几百毫秒、其余时间一直停在 1.0」的地方用。
+///
+/// ⛔ `FadeTransition` 同时还是一个重绘边界。它底下如果是一个滚动视口，这层
+/// 边界很可能正替视口挡着「一滚动就重画外面的页面」——那种地方别换成这个
+/// （`LoadingContentTransition` 就是，2026-12-10 核对过，没有换）。
+class SettledFadeTransition extends AnimatedWidget {
+  const SettledFadeTransition({
+    super.key,
+    required Animation<double> opacity,
+    this.child,
+  }) : super(listenable: opacity);
+
+  final Widget? child;
+
+  @override
+  Widget build(BuildContext context) {
+    final double value = (listenable as Animation<double>).value;
+    return SettledOpacity(opacity: value.clamp(0.0, 1.0), child: child);
+  }
+}
+
 class RenderSettledOpacity extends RenderProxyBox {
   RenderSettledOpacity({double opacity = 1.0, RenderBox? child})
     : _alpha = ui.Color.getAlphaFromOpacity(opacity),

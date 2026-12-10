@@ -12,6 +12,7 @@ import 'package:i_iwara/app/ui/pages/gallery_detail/widgets/photo_view_wrapper_o
 import 'package:i_iwara/app/ui/widgets/app_toast.dart';
 import 'package:i_iwara/app/ui/widgets/markdown_translation_controller.dart';
 import 'package:i_iwara/app/ui/widgets/poll/poll_embed_card.dart';
+import 'package:i_iwara/app/ui/widgets/settled_opacity.dart';
 import 'package:i_iwara/app/ui/widgets/translation_language_selector.dart';
 import 'package:i_iwara/app/ui/widgets/translation_powered_by_widget.dart';
 import 'package:i_iwara/app/utils/url_utils.dart';
@@ -1328,7 +1329,9 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
       duration: const Duration(milliseconds: 250),
       switchInCurve: Curves.easeOutCubic,
       switchOutCurve: Curves.easeInCubic,
-      transitionBuilder: (child, animation) => FadeTransition(
+      // 不用 FadeTransition：它停在 1.0 也留一个合成层，而这一段在每条评论 /
+      // 简介里常驻（没有译文时包着一个空盒子也照留）。
+      transitionBuilder: (child, animation) => SettledFadeTransition(
         opacity: animation,
         child: SizeTransition(
           sizeFactor: animation,
@@ -1475,13 +1478,33 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        AnimatedSwitcher(
-          duration: const Duration(milliseconds: 200),
-          layoutBuilder: (current, previous) => Stack(
-            alignment: Alignment.topLeft,
-            children: [...previous, ?current],
+        // 原文 ↔ 译文高度往往差很多。以前旧内容也参与 Stack 定尺寸：交叉淡化
+        // 期间高度先跳到两者较大值，旧内容退场那一帧再猛地跳到新高度。
+        // 现在旧内容只贴顶叠放、不参与定尺寸，高度只跟新内容走，
+        // 由外层 AnimatedSize 平滑过渡（超出部分被它裁掉，随淡出消失）。
+        AnimatedSize(
+          duration: const Duration(milliseconds: 260),
+          curve: Curves.easeOutCubic,
+          alignment: Alignment.topCenter,
+          child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 200),
+            // 默认的过渡是 FadeTransition，停在 1.0 也留一个合成层；正文绝大多数
+            // 时间都停在那里。key 的写法与默认实现一致。
+            transitionBuilder: (child, animation) => SettledFadeTransition(
+              key: ValueKey<Key?>(child.key),
+              opacity: animation,
+              child: child,
+            ),
+            layoutBuilder: (current, previous) => Stack(
+              alignment: Alignment.topLeft,
+              children: [
+                for (final p in previous)
+                  Positioned(left: 0, right: 0, top: 0, child: p),
+                ?current,
+              ],
+            ),
+            child: body,
           ),
-          child: body,
         ),
         _animatedTranslationReveal(footer),
       ],

@@ -41,7 +41,7 @@ String foldSearchText(String text) {
   for (final rune in text.runes) {
     var r = rune;
     if (r >= 0xFF01 && r <= 0xFF5E) r -= 0xFEE0; // 全角 ASCII → 半角
-    if (_punctOrSpace.hasMatch(String.fromCharCode(r))) continue;
+    if (_isPunctOrSpace(r)) continue;
     if (r >= 0x30A1 && r <= 0x30F6) r -= 0x60; // 片假名 → 平假名
     buf.writeCharCode(r);
   }
@@ -49,6 +49,16 @@ String foldSearchText(String text) {
 }
 
 final RegExp _punctOrSpace = RegExp(r'[\p{P}\p{S}\p{Z}\s_]', unicode: true);
+
+/// 每个码点的判定结果只算一次。
+///
+/// 判据仍是 [_punctOrSpace]，这里只是不让同一个字反复过正则：建索引要折叠词库里
+/// 全部名字（约 10 万个字符，不同的字只有几千个），逐字过正则占了建索引的绝大
+/// 部分时间，而建索引是在主 isolate 上、启动后头几秒里同步跑的。
+final Map<int, bool> _punctOrSpaceByRune = <int, bool>{};
+
+bool _isPunctOrSpace(int rune) => _punctOrSpaceByRune[rune] ??= _punctOrSpace
+    .hasMatch(String.fromCharCode(rune));
 
 /// 括号注释：`眼罩 (蒙眼)`、`CBT (阴茎睾丸虐待)`、`寝取られ(黒人)`。
 final RegExp _parenthetical = RegExp(r'\s*[（(][^）)]*[）)]');
@@ -60,25 +70,45 @@ final RegExp _parenthetical = RegExp(r'\s*[（(][^）)]*[）)]');
 final RegExp _unsafeInPhrase = RegExp(r'(^|\s)-|["{}\[\]\\]');
 
 /// 一个名字拆出的全部写法：`雅儿贝德/阿贝多` → 两个；括号注释去掉。
+///
+/// 两个正则都先用 `contains` 探一下再跑：绝大多数名字既没有斜杠也没有括号，
+/// 而建索引要过一遍词库里全部名字（一万五千多个）。
 Iterable<String> _variants(String name) sync* {
-  for (final part in name.split(RegExp(r'\s*[/／]\s*'))) {
-    final clean = part.replaceAll(_parenthetical, '').trim();
+  final parts = name.contains('/') || name.contains('／')
+      ? name.split(_variantSeparator)
+      : [name];
+  for (final part in parts) {
+    final clean = part.contains('(') || part.contains('（')
+        ? part.replaceAll(_parenthetical, '').trim()
+        : part.trim();
     if (clean.isNotEmpty) yield clean;
   }
 }
+
+final RegExp _variantSeparator = RegExp(r'\s*[/／]\s*');
 
 /// 音译人名的「名」：`蒂法·洛克哈特` → `蒂法`，`ティファ・ロックハート` → `ティファ`。
 ///
 /// 只认中点（`·` `・` `•`）——它只出现在音译的人名里；空格不算（`Big Boobs`
 /// 拆出 `Big` 就闹笑话了）。用户搜角色几乎只敲名，不敲全名。
 String? _givenName(String variant) {
-  final i = variant.indexOf(RegExp(r'[·・•]'));
+  final i = _firstMiddleDot(variant);
   if (i <= 0) return null;
   final given = variant.substring(0, i).trim();
   // ⛔ 两个假名的「名」太常见：`ヨル` 折叠后是 `よる`、`リタ` 撞上「やりたい」，
   // 词库里有 28 个这样的名（ヨル/リタ/シロ/ココ…）。这种只认全名。
   if (given.length < 3 && _kanaOnly.hasMatch(given)) return null;
   return given;
+}
+
+/// 第一个中点（`·` `・` `•`）的位置，没有就是 -1。
+int _firstMiddleDot(String text) {
+  var first = -1;
+  for (final dot in const ['·', '・', '•']) {
+    final i = text.indexOf(dot);
+    if (i >= 0 && (first < 0 || i < first)) first = i;
+  }
+  return first;
 }
 
 final RegExp _kanaOnly = RegExp(r'^[぀-ヿ]+$');

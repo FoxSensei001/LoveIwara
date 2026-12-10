@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:i_iwara/app/models/download/download_task.model.dart';
@@ -11,6 +12,7 @@ import 'package:i_iwara/app/ui/pages/download/widgets/download_scale.dart';
 import 'package:i_iwara/app/ui/pages/download/widgets/download_task_actions.dart';
 import 'package:i_iwara/app/ui/pages/local_media/widgets/local_container_card.dart';
 import 'package:i_iwara/app/ui/widgets/motion/ios_motion.dart';
+import 'package:i_iwara/app/ui/widgets/settled_opacity.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 
 /// 下载卡片的两种形态。
@@ -702,15 +704,16 @@ class _CompletedCover extends StatelessWidget {
         return Stack(
           fit: StackFit.expand,
           children: [
-            AnimatedOpacity(
+            // ⛔ 文件在的时候（绝大多数行）这里什么层都不能留。原来是
+            // AnimatedOpacity(1) 套 ColorFiltered(单位矩阵)：前者停在 1.0 也推
+            // 一个 OpacityLayer，后者不管矩阵是什么都推一个 ColorFilterLayer
+            // （一次离屏），列表里每个已完成任务的封面各两层。
+            TweenAnimationBuilder<double>(
               duration: const Duration(milliseconds: 220),
-              opacity: missing ? 0.45 : 1,
-              child: ColorFiltered(
-                colorFilter: ColorFilter.matrix(
-                  missing ? _greyscale : _identity,
-                ),
-                child: cover,
-              ),
+              tween: Tween<double>(end: missing ? 0.45 : 1),
+              builder: (context, opacity, child) =>
+                  SettledOpacity(opacity: opacity, child: child),
+              child: _Greyscale(enabled: missing, child: cover),
             ),
             ...badges,
             // 移动文件等批量操作期间，服务把这条标成「处理中」：已完成卡没有
@@ -754,19 +757,62 @@ class _CompletedCover extends StatelessWidget {
     );
   }
 
-  static const List<double> _identity = [
-    1, 0, 0, 0, 0, //
-    0, 1, 0, 0, 0, //
-    0, 0, 1, 0, 0, //
-    0, 0, 0, 1, 0, //
-  ];
+}
 
-  static const List<double> _greyscale = [
+/// 把子树褪成灰度；[enabled] 为 false 时直接画子树，不推层。
+///
+/// 不用 `enabled ? ColorFiltered(child) : child`：那样开关一翻，封面那棵子树的
+/// 位置就变了，图片会被卸掉重挂。这里渲染对象不换，只是画法不同。
+class _Greyscale extends SingleChildRenderObjectWidget {
+  const _Greyscale({required this.enabled, super.child});
+
+  final bool enabled;
+
+  @override
+  _RenderGreyscale createRenderObject(BuildContext context) =>
+      _RenderGreyscale(enabled);
+
+  @override
+  void updateRenderObject(BuildContext context, _RenderGreyscale renderObject) {
+    renderObject.enabled = enabled;
+  }
+}
+
+class _RenderGreyscale extends RenderProxyBox {
+  _RenderGreyscale(this._enabled);
+
+  static const ColorFilter _filter = ColorFilter.matrix(<double>[
     0.2126, 0.7152, 0.0722, 0, 0, //
     0.2126, 0.7152, 0.0722, 0, 0, //
     0.2126, 0.7152, 0.0722, 0, 0, //
     0, 0, 0, 1, 0, //
-  ];
+  ]);
+
+  bool _enabled;
+  set enabled(bool value) {
+    if (value == _enabled) return;
+    _enabled = value;
+    markNeedsCompositingBitsUpdate();
+    markNeedsPaint();
+  }
+
+  @override
+  bool get alwaysNeedsCompositing => child != null && _enabled;
+
+  @override
+  void paint(PaintingContext context, Offset offset) {
+    if (child == null || !_enabled) {
+      layer = null;
+      super.paint(context, offset);
+      return;
+    }
+    layer = context.pushColorFilter(
+      offset,
+      _filter,
+      super.paint,
+      oldLayer: layer as ColorFilterLayer?,
+    );
+  }
 }
 
 class _MissingChip extends StatelessWidget {

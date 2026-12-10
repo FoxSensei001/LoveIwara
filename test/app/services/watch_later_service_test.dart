@@ -364,6 +364,28 @@ void main() {
         reason: 'UPDATE 命中 0 行也推的话，全 App 所有播放都在交这份税',
       );
     });
+
+    test('⛔ 播到一半才加入 / 移除后撤销：之后的进度照记', () {
+      // 不在池里的视频上报一次之后会被记成「确认不在」，之后不再碰库。
+      // 这份记忆必须在条目进池的那一刻作废，否则边看边加的视频永远没有进度。
+      void report(int minutes) => service.reportPlaybackProgress(
+        videoId: 'v1',
+        position: Duration(minutes: minutes),
+        duration: const Duration(minutes: 10),
+      );
+
+      report(1);
+      service.addVideo(video('v1'));
+      report(3);
+      expect(service.query().single.progressPermil, 300);
+
+      final removed = service.query().single;
+      service.remove('v1', WatchLaterItemType.video);
+      report(4);
+      expect(service.restore(removed), isTrue);
+      report(5);
+      expect(service.query().single.progressPermil, 500);
+    });
   });
 
   group('撤销移除', () {

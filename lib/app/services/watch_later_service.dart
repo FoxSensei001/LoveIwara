@@ -211,6 +211,7 @@ class WatchLaterService extends GetxService {
       // [_updateProgressInternal] 会一路 `permil <= lastWritten` 提前返回，
       // 直到重看超过上次的进度为止——中间这段等于没在记进度。
       _lastWrittenPermil.remove('${item.itemType.name}:${item.itemId}');
+      _knownAbsent.remove('${item.itemType.name}:${item.itemId}');
       _enforceCapacity();
       _notifyChanged();
       return WatchLaterAddResult.added;
@@ -272,6 +273,7 @@ class WatchLaterService extends GetxService {
       );
       // 撤销把进度一起还原了，去重水位得跟着回到那个值（同 [_insert] 的道理）。
       _lastWrittenPermil.remove('${item.itemType.name}:${item.itemId}');
+      _knownAbsent.remove('${item.itemType.name}:${item.itemId}');
       _notifyChanged();
       return true;
     } catch (e) {
@@ -347,6 +349,9 @@ class WatchLaterService extends GetxService {
     required Duration duration,
   }) {
     if (duration.inMilliseconds <= 0) return;
+    if (_knownAbsent.contains('${WatchLaterItemType.video.name}:$videoId')) {
+      return;
+    }
     final permil = ((position.inMilliseconds / duration.inMilliseconds) * 1000)
         .round()
         .clamp(0, 1000);
@@ -450,6 +455,16 @@ class WatchLaterService extends GetxService {
   /// 不挡一道的话就是每秒好几条"值没变也照写"的 UPDATE。
   final Map<String, int> _lastWrittenPermil = <String, int>{};
 
+  /// 确认过**不在池里**的条目（`类型:id`）。
+  ///
+  /// 绝大多数视频都不在稍后再看里。没有这张表时，它们的 UPDATE 命中 0 行，上面
+  /// 那道去重的键随即被摘掉，于是下一次位置回调又发一条 UPDATE：全应用所有在线
+  /// 播放，都在主 isolate 上以每秒约 5 条的频率空写（过了 90% 之后是两条一组）。
+  ///
+  /// 行只会从 [_insert] 和撤销删除那两处进表，那两处会把键摘掉；池子有任何变动
+  /// （[_notifyChanged]）时整张清空，宁可多查一次库也不漏记进度。
+  final Set<String> _knownAbsent = <String>{};
+
   void _updateProgressInternal(
     String itemId,
     WatchLaterItemType itemType,
@@ -469,9 +484,12 @@ class WatchLaterService extends GetxService {
         ''',
         [permil, itemId, itemType.name],
       );
-      // 命中 0 行 = 这一条已经不在池里了（被移除 / 一键清已看完 / 超容量淘汰）。
+      // 命中 0 行 = 这一条不在池里（从没加过，或被移除 / 一键清已看完 / 超容量淘汰）。
       // 顺手把缓存键摘掉，让这份 map 自己收敛，而不用去四个删除出口各补一刀。
-      if (_db.updatedRows == 0) _lastWrittenPermil.remove(cacheKey);
+      if (_db.updatedRows == 0) {
+        _lastWrittenPermil.remove(cacheKey);
+        _knownAbsent.add(cacheKey);
+      }
     } catch (e) {
       LogUtils.e('更新观看进度失败', tag: _tag, error: e);
     }
@@ -503,5 +521,8 @@ class WatchLaterService extends GetxService {
     }
   }
 
-  void _notifyChanged() => watchLaterChangedNotifier.value++;
+  void _notifyChanged() {
+    _knownAbsent.clear();
+    watchLaterChangedNotifier.value++;
+  }
 }

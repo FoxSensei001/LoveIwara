@@ -44,8 +44,18 @@ class CachedListImage extends StatelessWidget {
       width: width,
       fit: fit,
       filterQuality: FilterQuality.low,
-      frameBuilder: (context, child, frame, loadedSynchronously) =>
-          frame == null ? placeholder(context, imageUrl) : child,
+      frameBuilder: (context, child, frame, loadedSynchronously) {
+        if (frame == null) return placeholder(context, imageUrl);
+        // 动图（gif / 动态 webp 头像）每换一帧都要重画。不隔开的话，重画的是它
+        // 所在的整张卡片（标题、统计、圆角裁剪全部重来），而且列表停着不动也一直
+        // 在跑：2026-12-10 平板实测，首页一屏里有动图头像时空闲 5 秒出 92 帧。
+        // 隔开后每帧只重画这一张图。
+        //
+        // ⛔ 只给动图加：每多一个重绘边界就多一个合成层，静态图加了是净亏
+        // （见 SettledOpacity 的说明）。判据是「到了第 3 帧」——静态图最多来两次
+        // （先出缓存里的，缓存过期复验后再出一次），动图会一直往下数。
+        return frame >= 2 ? RepaintBoundary(child: child) : child;
+      },
       errorBuilder: (context, error, _) =>
           errorWidget(context, imageUrl, error),
     );

@@ -147,16 +147,20 @@ class ConfigService extends GetxService {
   // - List 分支的 `jsonDecode` **根本没有 try**，一条脏数据会把异常抛出
   //   `_loadSettings`，而 `init()` 没有兜底 —— 整份配置就此加载失败。
   Future<void> _loadSettings() async {
+    // 整张表一次读完。原来是每个键各发一条 SELECT（一百七十多条），而这段跑在
+    // runApp 之前，白屏期里每一条都是纯延迟。表里不在枚举里的行（旧版本留下的
+    // 键）只是不去看它，和逐键查时一样。
+    final stored = <String, Object?>{
+      for (final row in _db.select('SELECT key, value FROM app_config'))
+        if (row['key'] case final String name) name: row['value'],
+    };
     for (final key in ConfigKey.values) {
-      final result = _db.select('SELECT value FROM app_config WHERE key = ?', [
-        key.key,
-      ]);
-      if (result.isEmpty) {
+      if (!stored.containsKey(key.key)) {
         await saveSetting(key, key.defaultValue);
         settings[key]!.value = key.defaultValue;
         continue;
       }
-      final storedValue = result.first['value'] as String;
+      final storedValue = stored[key.key] as String;
       settings[key]!.value = _parseStoredSettingOrDefault(key, storedValue);
     }
   }

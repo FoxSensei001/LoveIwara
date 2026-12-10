@@ -80,7 +80,6 @@ class TopToolbar extends StatefulWidget {
 
 class _TopToolbarState extends State<TopToolbar> {
   Timer? _timeTimer;
-  Timer? _wifiSignalTimer;
   DateTime _currentTime = DateTime.now();
 
   final Battery _battery = Battery();
@@ -114,7 +113,6 @@ class _TopToolbarState extends State<TopToolbar> {
   @override
   void dispose() {
     _timeTimer?.cancel();
-    _wifiSignalTimer?.cancel();
     _batterySubscription?.cancel();
     _connectivitySubscription?.cancel();
     super.dispose();
@@ -122,13 +120,15 @@ class _TopToolbarState extends State<TopToolbar> {
 
   void _initializeTime() {
     _currentTime = DateTime.now();
-    // 每秒更新一次时间
+    // 每秒看一眼，但只在「分钟」变了的时候才重建：显示的是 HH:mm，而这里的
+    // setState 重建的是整条顶栏（十来个按钮），顶栏淡出后子树也还挂着。
     _timeTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
-      if (mounted) {
-        setState(() {
-          _currentTime = DateTime.now();
-        });
+      if (!mounted) return;
+      final now = DateTime.now();
+      if (now.minute == _currentTime.minute && now.hour == _currentTime.hour) {
+        return;
       }
+      setState(() => _currentTime = now);
     });
   }
 
@@ -173,19 +173,10 @@ class _TopToolbarState extends State<TopToolbar> {
         }
       });
 
-      // 定期更新 WiFi 信号强度（如果是 WiFi）
-      _wifiSignalTimer?.cancel();
-      _wifiSignalTimer = Timer.periodic(const Duration(seconds: 5), (
-        timer,
-      ) async {
-        if (!mounted) {
-          timer.cancel();
-          return;
-        }
-        if (_connectivityResult == ConnectivityResult.wifi) {
-          await _updateWifiSignalStrength();
-        }
-      });
+      // 这里原来有一只 5 秒一跳的定时器去「刷新 WiFi 信号强度」，可
+      // [_updateWifiSignalStrength] 拿不到真实数值，每次只是把它重新设成 null 再
+      // setState——连着 WiFi 看视频时，每 5 秒白白重建一次整条顶栏。等真有信号
+      // 强度的来源了再把轮询加回来。
     } catch (_) {
       // 忽略异常，保持默认 none 状态
     }
@@ -205,12 +196,10 @@ class _TopToolbarState extends State<TopToolbar> {
 
         // 由于 network_info_plus 不直接提供信号强度，我们这里先设置为 null
         // 如果需要真实的信号强度，可能需要使用平台特定的代码
-        if (mounted) {
-          setState(() {
-            // 暂时设置为 null，表示不支持
-            // 如果有实际的信号强度 API，在这里设置
-            _wifiSignalStrength = null;
-          });
+        // 暂时恒为 null（表示不支持）；值没变就不 setState。
+        // 如果有实际的信号强度 API，在这里设置。
+        if (mounted && _wifiSignalStrength != null) {
+          setState(() => _wifiSignalStrength = null);
         }
       }
     } catch (_) {

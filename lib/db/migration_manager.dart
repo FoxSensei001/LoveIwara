@@ -48,6 +48,7 @@ import 'migrations/migration_v6_config.dart';
 import 'migrations/migration_v49_frame_interp_tasks.dart';
 import 'migrations/migration_v50_local_media_thumb_failed.dart';
 import 'migrations/migration_v51_local_media_link_target.dart';
+import 'migrations/migration_v52_save_path_and_favorite_item_indexes.dart';
 import 'migrations/migration_v7_config_storage.dart';
 
 /// 迁移管理器
@@ -101,8 +102,9 @@ class MigrationManager {
     MigrationV49FrameInterpTasks(),
     MigrationV50LocalMediaThumbFailed(),
     MigrationV51LocalMediaLinkTarget(),
+    MigrationV52SavePathAndFavoriteItemIndexes(),
     // [TODO_PLACEHOLDER] 将来新增的迁移在这里添加。
-    // ⛔ 新迁移的版本号必须**大于当前最大值**（现在是 51，下一条就是 52）。
+    // ⛔ 新迁移的版本号必须**大于当前最大值**（现在是 52，下一条就是 53）。
     //    绝不要回填 23~29 那段空洞：runMigrations 只跑 version > user_version
     //    的迁移，回填的那条在版本号已经越过它的设备上永远不会执行，且不报错。
     //    MigrationManager 的构造函数里有 assert 会在开发期挡下重复版本号。
