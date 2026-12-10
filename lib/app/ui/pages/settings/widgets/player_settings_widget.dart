@@ -8,7 +8,7 @@ import 'package:i_iwara/app/services/xr_capability.dart';
 import 'package:i_iwara/app/services/xr_immersive_service.dart';
 import 'package:i_iwara/app/ui/pages/settings/widgets/desktop_player_manager_dialog.dart';
 import 'package:i_iwara/app/ui/pages/settings/keybinding_settings_page.dart';
-import 'package:i_iwara/app/ui/pages/settings/widgets/three_section_slider.dart';
+import 'package:i_iwara/app/ui/pages/settings/widgets/control_area_editor.dart';
 import 'package:i_iwara/app/ui/pages/video_detail/controllers/my_video_state_controller.dart';
 import 'package:i_iwara/app/models/vr_format.model.dart';
 import 'package:i_iwara/app/ui/pages/video_detail/widgets/player/seek_preview.dart';
@@ -122,15 +122,6 @@ class PlayerSettingsWidget extends StatelessWidget {
   static const BorderRadius _kCardRadius = BorderRadius.all(
     Radius.circular(16),
   );
-
-  void _onThreeSectionSliderChangeFinished(
-    double leftRatio,
-    double middleRatio,
-    double rightRatio,
-  ) {
-    _configService[ConfigKey.VIDEO_LEFT_AND_RIGHT_CONTROL_AREA_RATIO] =
-        leftRatio;
-  }
 
   // 可选的播放倍速档位（与播放器内倍速菜单保持一致）
   static const List<double> _playbackSpeedOptions = [
@@ -253,28 +244,20 @@ class PlayerSettingsWidget extends StatelessWidget {
         ),
       );
     }
-    // 禁用态要看得出来：只是点不动、外观不变的话，用户只会以为这里坏了。
-    // 变化本身也要有过渡——切换上面那个时机下拉时，这一条会在可用/不可用之间
-    // 来回走，硬切一下很跳。
-    return AnimatedOpacity(
-      duration: MediaQuery.disableAnimationsOf(context)
-          ? Duration.zero
-          : const Duration(milliseconds: 200),
-      curve: Curves.easeOut,
-      opacity: enabled ? 1.0 : 0.38, // M3 的禁用态不透明度
-      child: IgnorePointer(
-        ignoring: !enabled,
-        child: ListTile(
-          leading: Icon(iconData, color: theme.colorScheme.onSurfaceVariant),
-          title: Text(label, style: theme.textTheme.bodyLarge),
-          subtitle: subtitle,
-          trailing: Icon(
-            Icons.chevron_right,
-            color: theme.colorScheme.onSurfaceVariant,
-          ),
-          onTap: onTap,
-        ),
+    // ⛔ 走 [GlassSettingTile] 而不是 Material 的 ListTile：开关行（[GlassSwitchItem]）
+    // 用的是它，图标 20px、图标到文字 12px；ListTile 是 24px 图标加更宽的间距，
+    // 两种行混排时文字左缘对不齐（用户 2026-12-10 在平板上看出来的）。
+    // 禁用态（压暗 + 过渡 + 不可点）也由它画。
+    return GlassSettingTile(
+      icon: iconData,
+      enabled: enabled,
+      title: Text(label, style: theme.textTheme.bodyLarge),
+      subtitle: subtitle,
+      trailing: Icon(
+        Icons.chevron_right,
+        color: theme.colorScheme.onSurfaceVariant,
       ),
+      onTap: onTap,
     );
   }
 
@@ -1099,40 +1082,25 @@ class PlayerSettingsWidget extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              ListTile(
-                leading: Icon(
-                  Icons.view_column,
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
+              GlassSettingTile(
+                icon: Icons.view_column,
                 title: Text(
                   t.settings.leftAndRightControlAreaWidth,
                   style: theme.textTheme.bodyLarge,
                 ),
-                subtitle: Text(
-                  t
-                      .settings
-                      .thisConfigurationDeterminesTheWidthOfTheControlAreasOnTheLeftAndRightSidesOfThePlayer,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
-                ),
               ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-                child: ThreeSectionSlider(
-                  onSlideChangeCallback: _onThreeSectionSliderChangeFinished,
-                  initialLeftRatio:
-                      _configService[ConfigKey
-                          .VIDEO_LEFT_AND_RIGHT_CONTROL_AREA_RATIO],
-                  initialMiddleRatio:
-                      (1 -
-                              _configService[ConfigKey
-                                      .VIDEO_LEFT_AND_RIGHT_CONTROL_AREA_RATIO] *
-                                  2)
+                child: ControlAreaEditor(
+                  initialRatio:
+                      (_configService[ConfigKey
+                                  .VIDEO_LEFT_AND_RIGHT_CONTROL_AREA_RATIO]
+                              as num)
                           .toDouble(),
-                  initialRightRatio:
+                  onCommit: (ratio) =>
                       _configService[ConfigKey
-                          .VIDEO_LEFT_AND_RIGHT_CONTROL_AREA_RATIO],
+                              .VIDEO_LEFT_AND_RIGHT_CONTROL_AREA_RATIO] =
+                          ratio,
                 ),
               ),
             ],
@@ -1494,8 +1462,9 @@ class _NumberSettingTileState extends State<_NumberSettingTile> {
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
     final hasError = _errorText != null;
-    return ListTile(
-      leading: Icon(widget.iconData, color: cs.onSurfaceVariant),
+    // 与其它设置行同一个行件，图标和文字才对得齐。
+    return GlassSettingTile(
+      icon: widget.iconData,
       title: Text(widget.label, style: theme.textTheme.bodyLarge),
       subtitle: hasError
           ? Text(

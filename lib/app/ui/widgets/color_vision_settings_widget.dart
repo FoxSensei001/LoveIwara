@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:i_iwara/app/ui/pages/settings/widgets/glass_setting_tiles.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_alert_dialog.dart';
 import 'package:get/get.dart';
 import 'package:i_iwara/app/services/app_service.dart';
@@ -123,11 +124,9 @@ class ColorVisionSettingsWidget extends StatelessWidget {
 
       if (embedded) {
         final theme = Theme.of(context);
-        return ListTile(
-          leading: Icon(
-            Icons.invert_colors,
-            color: theme.colorScheme.onSurfaceVariant,
-          ),
+        // 嵌在播放器设置的分组卡里：与相邻的开关行同一个行件，图标和文字才对得齐。
+        return GlassSettingTile(
+          icon: Icons.invert_colors,
           title: Text(
             t.colorVisionAssist.title,
             style: theme.textTheme.bodyLarge,

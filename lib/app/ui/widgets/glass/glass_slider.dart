@@ -6,9 +6,6 @@ import 'package:i_iwara/app/ui/widgets/glass/glass_tokens.dart';
 /// 与 [GlassSwitchListTile] 同一个理由：设置页里的滑块恒在滚动容器里，不接
 /// 真液态 lens，只统一颜色到 [GlassTokens]。是 `Slider` 的直接替换，参数
 /// 透传，不改变调用点的行为。
-///
-/// 自带独立三色轨道（`ThreeSectionSlider`）不在此列——那是自绘控件，不是
-/// `Slider`，样式已经自成一套。
 class GlassSlider extends StatelessWidget {
   const GlassSlider({
     super.key,
