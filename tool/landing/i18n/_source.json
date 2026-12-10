@@ -560,9 +560,9 @@
     "ja": "旧 <s>30</s> → 新 60"
   },
   {
-    "en": "Frame interpolation: doubles the frame rate",
-    "zh": "补帧：把视频补成两倍帧率",
-    "ja": "フレーム補間：フレームレートを2倍に"
+    "en": "Frame interpolation for downloaded videos",
+    "zh": "补帧：下载好的视频补成两倍帧率",
+    "ja": "フレーム補間：ダウンロード済み動画を2倍に"
   },
   {
     "en": "was <s>17%</s> → now 97%",
@@ -775,14 +775,114 @@
     "ja": "外れました。この細いバーに狙いを定める必要があります"
   },
   {
+    "en": "Recommended",
+    "zh": "推荐",
+    "ja": "おすすめ"
+  },
+  {
+    "en": "Slow on a phone? Let a computer do it",
+    "zh": "手机上补帧很慢，交给电脑来算",
+    "ja": "スマホでは時間がかかるので PC に任せる"
+  },
+  {
+    "en": "Phone",
+    "zh": "手机",
+    "ja": "スマホ"
+  },
+  {
+    "en": "Send",
+    "zh": "传过去",
+    "ja": "送信"
+  },
+  {
+    "en": "Computer · interpolates",
+    "zh": "电脑 · 补帧",
+    "ja": "PC · 補間"
+  },
+  {
+    "en": "Fetch result",
+    "zh": "取回成品",
+    "ja": "受け取り"
+  },
+  {
+    "en": "60 fps",
+    "zh": "60 帧/秒",
+    "ja": "60 fps"
+  },
+  {
+    "en": "<b>Turn it on manually on the computer</b>: Settings › LAN frame interpolation › \"LAN frame interpolation service\"",
+    "zh": "在<b>电脑上手动打开</b>「设置 › 局域网补帧」里的「局域网补帧服务」",
+    "ja": "<b>PC 側で手動でオン</b>：「設定 › LAN フレーム補間」の「LAN フレーム補間サービス」"
+  },
+  {
+    "en": "Off by default",
+    "zh": "默认关闭",
+    "ja": "既定はオフ"
+  },
+  {
+    "en": "Put both on the same Wi-Fi and enter the pairing code shown on the computer into the phone",
+    "zh": "手机和电脑连同一个 Wi-Fi，在手机上输入电脑显示的配对码",
+    "ja": "同じ Wi-Fi につなぎ、PC に表示されたペアリングコードをスマホに入力"
+  },
+  {
+    "en": "From then on the computer does the work and sends the file back, so the phone stays cool and keeps its battery",
+    "zh": "之后手机发起的补帧都在电脑上算，算完自动传回，手机不发烫也不耗电",
+    "ja": "以後の補間は PC が処理して自動で戻すので、スマホは熱くならず電池も減りません"
+  },
+  {
+    "en": "Series",
+    "zh": "作品",
+    "ja": "作品"
+  },
+  {
+    "en": "Characters",
+    "zh": "角色",
+    "ja": "キャラクター"
+  },
+  {
+    "en": "Music",
+    "zh": "音乐",
+    "ja": "音楽"
+  },
+  {
+    "en": "Search tags",
+    "zh": "搜索标签",
+    "ja": "タグを検索"
+  },
+  {
+    "en": "Featured",
+    "zh": "推荐",
+    "ja": "おすすめ"
+  },
+  {
+    "en": "Appearance",
+    "zh": "外观",
+    "ja": "外見"
+  },
+  {
+    "en": "Genshin Impact",
+    "zh": "原神",
+    "ja": "原神"
+  },
+  {
+    "en": "Blue Archive",
+    "zh": "碧蓝档案",
+    "ja": "ブルーアーカイブ"
+  },
+  {
+    "en": "Hatsune Miku",
+    "zh": "初音未来",
+    "ja": "初音ミク"
+  },
+  {
     "en": "Frame interpolation: 30 fps becomes 60",
     "zh": "补帧，30 帧变 60 帧",
     "ja": "フレーム補間：30fps が 60fps に"
   },
   {
-    "en": "Interpolates a video to twice the frame rate on your own device, and the original is kept; a phone can also hand the work to a computer on the same Wi-Fi (turn on \"LAN frame interpolation service\" on the computer first). Drag the divider: 30 fps on the left, 60 on the right.",
-    "zh": "在你自己的设备上把视频补成两倍帧率，原片保留；手机还能交给同一 Wi-Fi 下的电脑来算（要先在电脑上打开「局域网补帧服务」）。拖动分割线，左边是 30 帧，右边是 60 帧。",
-    "ja": "お使いの端末で動画を 2 倍のフレームレートに補間し、元の動画も残ります。スマホなら同じ Wi-Fi の PC に任せることもできます（先に PC で「LAN フレーム補間サービス」をオン）。分割線をドラッグすると、左が 30fps、右が 60fps です。"
+    "en": "Works on videos <b>already downloaded to your device</b>: it saves a copy at twice the frame rate and keeps the original. Drag the divider: 30 fps on the left, 60 on the right.",
+    "zh": "只对<b>已下载到本机</b>的视频生效：补成两倍帧率另存一份，原片保留。拖动分割线，左边是 30 帧，右边是 60 帧。",
+    "ja": "<b>端末にダウンロード済み</b>の動画が対象：2 倍のフレームレートで別に保存し、元の動画も残ります。分割線をドラッグすると、左が 30fps、右が 60fps です。"
   },
   {
     "en": "Drag the knob to compare the same animation",
@@ -885,6 +985,26 @@
     "ja": "新版：スクリーン上で直接ドラッグ。横でシーク、縦で音量"
   },
   {
+    "en": "Every tag, laid out by group",
+    "zh": "标签按分组摆出来",
+    "ja": "タグをグループごとに並べて表示"
+  },
+  {
+    "en": "Picking a tag used to mean knowing its English ID. Now every tag sits in a group (series, characters, music, appearance and more), with characters under their series, and you can search by Chinese, Japanese or English name.",
+    "zh": "以前选标签得先知道它的英文 id。现在全部标签按作品、角色、音乐、外观等分组摆出来，角色排在所属作品下面；中文、日文、英文名都能搜。",
+    "ja": "以前はタグの英語 ID を知らないと選べませんでした。今はすべてのタグを作品・キャラクター・音楽・外見などのグループに分けて並べ、キャラクターは作品の下に。中国語・日本語・英語の名前で検索できます。"
+  },
+  {
+    "en": "Old: one long list of English IDs",
+    "zh": "旧版：一长串英文 id，得自己认",
+    "ja": "旧版：英語 ID がずらりと並ぶだけ"
+  },
+  {
+    "en": "New: grouped, with names in your language",
+    "zh": "新版：分好组，显示你的语言的名字",
+    "ja": "新版：グループ分けされ、あなたの言語の名前で表示"
+  },
+  {
     "en": "Performance",
     "zh": "性能",
     "ja": "パフォーマンス"
@@ -975,19 +1095,19 @@
     "ja": "そのほか、再生の開始が速くなりました（動画ソースを最初に要求し、カードにホバーすると先読みします）。iOS 26 ではリストのスクロールでフレーム落ちしなくなりました。"
   },
   {
-    "en": "182 commits and 40 changes since 0.6.1. You can try all six highlights below to see how the old and new versions differ, and the performance changes were measured too.",
-    "zh": "0.6.1 以来 182 个提交、40 项改动。六个亮点都能亲手拨一下，看旧版和新版差在哪；性能的变化也一并量过了。",
-    "ja": "0.6.1 から 182 件のコミット、40 件の変更。6 つのハイライトはどれも実際に触って旧版との違いを確かめられます。パフォーマンスの変化も計測しました。"
+    "en": "182 commits and 42 changes since 0.6.1. You can try all seven highlights below to see how the old and new versions differ, and the performance changes were measured too.",
+    "zh": "0.6.1 以来 182 个提交、42 项改动。七个亮点都能亲手拨一下，看旧版和新版差在哪；性能的变化也一并量过了。",
+    "ja": "0.6.1 から 182 件のコミット、42 件の変更。7 つのハイライトはどれも実際に触って旧版との違いを確かめられます。パフォーマンスの変化も計測しました。"
   },
   {
-    "en": "Six highlights",
-    "zh": "六个亮点",
-    "ja": "6 つのハイライト"
+    "en": "Seven highlights",
+    "zh": "七个亮点",
+    "ja": "7 つのハイライト"
   },
   {
-    "en": "Full list · 40 changes",
-    "zh": "完整清单 · 40 项",
-    "ja": "全リスト · 40 件"
+    "en": "Full list · 42 changes",
+    "zh": "完整清单 · 42 项",
+    "ja": "全リスト · 42 件"
   },
   {
     "en": "New features",
