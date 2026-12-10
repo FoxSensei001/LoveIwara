@@ -45,6 +45,10 @@ import 'package:i_iwara/utils/logger_utils.dart';
 import 'package:i_iwara/utils/rx_ever.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 
+part 'local_folder_browse_page_data.dart';
+part 'local_folder_browse_page_actions.dart';
+part 'local_folder_browse_page_chrome.dart';
+
 /// 本地媒体库的目录浏览页。
 ///
 /// # 地址口径
@@ -94,6 +98,9 @@ class LocalFolderBrowsePage extends StatefulWidget {
 
 class _LocalFolderBrowsePageState extends State<LocalFolderBrowsePage>
     with SingleTickerProviderStateMixin {
+  /// 给拆到 part 文件里的扩展用：`setState` 是受保护成员，扩展里不能直接调。
+  void _update(VoidCallback fn) => setState(fn);
+
   final LocalMediaRepository _repo = LocalMediaRepository();
   final ScrollController _scrollController = ScrollController();
 
@@ -473,302 +480,14 @@ class _LocalFolderBrowsePageState extends State<LocalFolderBrowsePage>
   /// ——见 [_videoTotal] 那条同样的理由。
   List<LocalMediaFolder> _probedChildren = const <LocalMediaFolder>[];
 
-  void _recomputeVisibleChildren() {
-    // NAS 例外：它先落这一层、再逐个探子目录（见 `WebDavFolderScanner`），
-    // 占位卡片在探完前不写「空的」（计数行对没探过的只留白），挡掉的话首屏就
-    // 又回到「等所有子目录探完才出东西」。本机那两千个空目录的问题它没有：
-    // NAS 一层最多探 48 个，其余本来就是占位。
-    _probedChildren = _scanning && !(_source?.isRemote ?? false)
-        ? _children.where((folder) => folder.probedAt != null).toList()
-        : _children;
-    // 文件夹与图库都**整份在内存里**（`childFolders` 一次查完、图库上限 500），
-    // 所以这两类的搜索就地过滤，不必也不该再去打一次库。
-    final needle = _query.toLowerCase();
-    // ⛔ 只按 `name` 折小写比，**不要**碰 `sortName`：那是自然序 key，数字段被
-    // 重写过（`EP5` → `ep015`），拿它比等于给带数字的关键词判死刑。理由的全文在
-    // `LocalMediaRepository._itemFilter` 里——两边必须是同一个口径，否则同一个词
-    // 文件夹搜得到、文件搜不到。
-    _visibleChildren = needle.isEmpty
-        ? _probedChildren
-        : _probedChildren
-              .where((folder) => folder.name.toLowerCase().contains(needle))
-              .toList();
-    _visibleGalleries = needle.isEmpty
-        ? _galleries
-        : _galleries
-              .where((row) => row.title.toLowerCase().contains(needle))
-              .toList();
-    _updateToolRowLatch();
-    // 子目录 / 图库这一半变了，可能让这一层从「只有一类」变成「混着几类」或反过来
-    // ——条目那一半得跟着换口径（整页 ↔ 预览）。⛔ 只在真的变了时重读：这里在
-    // 扫描期间随 folderRevision 频繁进来，逐次重查条目就是逐次同步读库。
-    if (_loadedFilter != null && _effectiveFilter != _loadedFilter) {
-      _loadItems(keepLoaded: true);
-    }
-  }
-
-  /// 重新从库里读一遍这一层（目录 + 条目），滚动位置不动。
-  ///
-  /// ⛔ 条目**不许先清空再拉第一页**：那样用户滚到半截时来一次 `changeRevision`，
-  /// 列表当场缩回一页，滚动长度塌掉、位置被夹回去。见 [_reloadItemsKeepingLoaded]。
-  void _reloadFromDb() {
-    if (!mounted) return;
-    setState(() {
-      _loadInitialData();
-      _loadItems(keepLoaded: true);
-    });
-  }
-
-  /// 目录那一半（来源、这一层、子目录、置顶）+ 面包屑。不碰条目，不碰已下载图库。
-  void _loadInitialData() {
-    _loadFolderData();
-    _loadBreadcrumb();
-  }
-
-  /// 目录行那一半。`folderRevision` 只走这里。
-  void _loadFolderData() {
-    _source = _repo.getSource(widget.sourceId);
-    _folder = _repo.getFolder(
-      sourceId: widget.sourceId,
-      relPath: widget.relPath,
-    );
-    _children = _folder != null
-        ? _repo.childFolders(
-            sourceId: widget.sourceId,
-            parentRelPath: widget.relPath,
-            // 开关关着时，被隐藏的子目录**在仓储层就被滤掉了**（见
-            // `childFolders` 的文档）：这一页不必也不该自己再过滤一遍。
-            includeHidden: _showHidden,
-          )
-        : const <LocalMediaFolder>[];
-    _hiddenRelPaths = _repo.hiddenRelPaths(widget.sourceId);
-    _isHidden = _hiddenRelPaths.contains(widget.relPath);
-    _recomputeVisibleChildren();
-    _reloadPinnedKeys();
-  }
-
-  /// 面包屑只随 `(sourceId, relPath)` 变，目录行的封面 / 计数变化与它无关。
-  void _loadBreadcrumb() {
-    _breadcrumb = _repo.breadcrumb(
-      sourceId: widget.sourceId,
-      relPath: widget.relPath,
-    );
-  }
-
-  /// 这一层此刻该有哪些条目：按 [_filter] 决定读哪一类、读多少。
-  ///
-  /// [keepLoaded] ＝ 「别把用户已经翻出来的几页缩回去」。扫描落批 / 封面回填那条
-  /// `changeRevision` 信号走这里，它随时可能在用户滚到第 500 条时到来——重拉第一页
-  /// 的话列表当场缩短，滚动长度塌掉、位置被夹回顶上。
-  void _loadItems({bool keepLoaded = false}) {
-    if (_loading) return;
-    _loading = true;
-    try {
-      // 两类计数各查一次。⛔ 不能拿 `_videos.length` 当总数：它只是已经翻出来的
-      // 那几页，而「查看全部 1243 张」里的 1243 必须是真的总数。
-      _videoTotal = _countOf(LocalMediaItemKind.video, withQuery: false);
-      _imageTotal = _countOf(LocalMediaItemKind.image, withQuery: false);
-      if (_query.isEmpty) {
-        _videoCount = _videoTotal;
-        _imageCount = _imageTotal;
-      } else {
-        _videoCount = _countOf(LocalMediaItemKind.video, withQuery: true);
-        _imageCount = _countOf(LocalMediaItemKind.image, withQuery: true);
-      }
-
-      // ⛔ 先确认「当前这一档还存在吗」，再决定读什么。
-      //
-      // 筛在"视频"档时把最后一个视频删掉（或者重扫之后这一类整个没了），这一档就
-      // 成了一张不存在的门牌：筛选胶囊上那一段消失、高亮兜底跳回「全部」，而
-      // `_filter` 还指着 videos，于是 [_currentViewIsEmpty] 为真、整屏写着
-      // 「这个文件夹是空的」——可这一层还有两百个子文件夹。
-      if (!_filterStillExists) _filter = _BrowseFilter.all;
-
-      final effective = _effectiveFilter;
-      _loadedFilter = effective;
-      switch (effective) {
-        case _BrowseFilter.all:
-          // 预览：两类各读一小撮，不翻页。
-          _replace(
-            _videos,
-            _queryPage(LocalMediaItemKind.video, 0, _previewLoadCap),
-          );
-          _replace(
-            _images,
-            _queryPage(LocalMediaItemKind.image, 0, _previewLoadCap),
-          );
-          _cursorOffset = 0;
-          _exhausted = true;
-        case _BrowseFilter.videos:
-          final limit = keepLoaded
-              ? math.max(_pageSize, _videos.length)
-              : _pageSize;
-          _replace(_videos, _queryPage(LocalMediaItemKind.video, 0, limit));
-          _images.clear();
-          _cursorOffset = _videos.length;
-          _exhausted = _videos.length >= _videoCount;
-        case _BrowseFilter.images:
-          final limit = keepLoaded
-              ? math.max(_pageSize, _images.length)
-              : _pageSize;
-          _replace(_images, _queryPage(LocalMediaItemKind.image, 0, limit));
-          _videos.clear();
-          _cursorOffset = _images.length;
-          _exhausted = _images.length >= _imageCount;
-        case _BrowseFilter.folders:
-        case _BrowseFilter.galleries:
-          // 这两类整份在内存里（见 [_recomputeVisibleChildren]），一条库都不用查。
-          _videos.clear();
-          _images.clear();
-          _cursorOffset = 0;
-          _exhausted = true;
-      }
-      _updateToolRowLatch();
-    } finally {
-      _loading = false;
-    }
-  }
-
-  /// 这一层**实际**按哪一档来读、来画。
-  ///
-  /// 停在「全部」、而这一层只有一类东西（只有视频 / 只有子文件夹 / 只有图库…）时，
-  /// 预览就没有意义了：两行之后挂一条「查看全部」，逼用户多点一下才看得到其余的——
-  /// 可这一层根本没有别的东西要让位。这时直接当成那一档：完整列表、可翻页。
-  ///
-  /// ⛔ 只改读法与画法，**不改 [_filter]**：这一层后来又多出第二类东西（扫描落批、
-  /// 图库异步读回来）时，要自动回到预览，而不是被钉在某一档上。筛选胶囊此时本来
-  /// 就不出现（只有「全部」+ 一段，见 build 里的 `showSegments`）。
-  /// 口径与 [_segments] 一致：看不带搜索词的总数。
-  _BrowseFilter get _effectiveFilter {
-    if (_filter != _BrowseFilter.all) return _filter;
-    final present = <_BrowseFilter>[
-      if (_probedChildren.isNotEmpty) _BrowseFilter.folders,
-      if (_galleries.isNotEmpty) _BrowseFilter.galleries,
-      if (_videoTotal > 0) _BrowseFilter.videos,
-      if (_imageTotal > 0) _BrowseFilter.images,
-    ];
-    return present.length == 1 ? present.single : _BrowseFilter.all;
-  }
-
   /// [_loadItems] 上一次是按哪一档读的。与 [_effectiveFilter] 对不上＝这一层的构成
   /// 变了（多出/少了一类），条目得按新口径重读，见 [_recomputeVisibleChildren]。
   _BrowseFilter? _loadedFilter;
-
-  /// 当前这一档筛选在这一层还有没有对应的东西。
-  ///
-  /// 口径必须与 [_segments] 里"哪几段在场"**一字不差**：段没了而 `_filter` 还指着
-  /// 它，就是一张点不回去的门牌。同样用不带搜索词的总数——搜不到结果是"这次没搜着"，
-  /// 不是"这一类不存在"，那时候该留在这一档让用户改词。
-  bool get _filterStillExists => switch (_filter) {
-    _BrowseFilter.all => true,
-    _BrowseFilter.folders => _probedChildren.isNotEmpty,
-    _BrowseFilter.galleries => _galleries.isNotEmpty,
-    _BrowseFilter.videos => _videoTotal > 0,
-    _BrowseFilter.images => _imageTotal > 0,
-  };
 
   static void _replace(List<LocalMediaItem> target, List<LocalMediaItem> next) {
     target
       ..clear()
       ..addAll(next);
-  }
-
-  int _countOf(LocalMediaItemKind kind, {required bool withQuery}) {
-    return _repo.countItems(
-      sourceId: widget.sourceId,
-      kind: kind,
-      folderPath: _folder?.folderPath,
-      nameQuery: withQuery ? _query : null,
-      includeSubfolders: withQuery && _searchingSubtree,
-    );
-  }
-
-  List<LocalMediaItem> _queryPage(
-    LocalMediaItemKind kind,
-    int offset,
-    int limit,
-  ) {
-    return _repo.queryItems(
-      sourceId: widget.sourceId,
-      kind: kind,
-      order: _order,
-      folderPath: _folder?.folderPath,
-      nameQuery: _query.isEmpty ? null : _query,
-      includeSubfolders: _searchingSubtree,
-      offset: offset,
-      limit: limit,
-    );
-  }
-
-  /// 「已下载」根层那一格格图库。
-  ///
-  /// ⛔ 只在进页、换层、下拉刷新时调：它是一次 500 条的任务表查询 + 整批 JSON
-  /// 解析，挂在 `changeRevision` / `folderRevision` 上的话，扫描落批、封面回填
-  /// 每来一次就重拉一遍——而这些信号跟下载任务表毫无关系。
-  Future<void> _loadDownloadedGalleries() async {
-    if (!_showsDownloadedGalleries) {
-      // 作废可能还在飞的那一次（换层前发出去的），它回来时不许再把图库塞回来。
-      // 直接赋值不 setState：调用方（换层 / 刷新）紧接着就会重建。
-      _galleryGeneration++;
-      _galleries = const <DownloadedGalleryRow>[];
-      _visibleGalleries = const <DownloadedGalleryRow>[];
-      return;
-    }
-    if (!Get.isRegistered<DownloadService>()) return;
-    final generation = ++_galleryGeneration;
-    try {
-      // 已下载的图库超过 500 个时这一页只画前 500 个——那一栏「下载完成图库」是分页的，去那儿看全部。
-      final tasks = await DownloadService.to.repository
-          .getCompletedDownloadTasks(
-            offset: 0,
-            limit: 500,
-            mediaType: 'gallery',
-          );
-      if (!mounted || generation != _galleryGeneration) return;
-      final rows = await DownloadedGalleryRow.parseAllInBackground(tasks);
-      if (!mounted || generation != _galleryGeneration) return;
-      setState(() {
-        _galleries = rows;
-        _recomputeVisibleChildren();
-      });
-    } catch (e, s) {
-      LogUtils.e(
-        '读取已下载图库失败',
-        tag: 'LocalFolderBrowsePage',
-        error: e,
-        stackTrace: s,
-      );
-      if (!mounted || generation != _galleryGeneration) return;
-      setState(() {
-        _galleries = const <DownloadedGalleryRow>[];
-        _recomputeVisibleChildren();
-      });
-    }
-  }
-
-  /// 翻下一页。**只有**视频档与图片档有下一页可翻（见 [_loadItems] 的注释）。
-  void _loadMore() {
-    if (_loading || _exhausted) return;
-    final kind = switch (_effectiveFilter) {
-      _BrowseFilter.videos => LocalMediaItemKind.video,
-      _BrowseFilter.images => LocalMediaItemKind.image,
-      _ => null,
-    };
-    if (kind == null) return;
-
-    _loading = true;
-    try {
-      final items = _queryPage(kind, _cursorOffset, _pageSize);
-      (kind == LocalMediaItemKind.video ? _videos : _images).addAll(items);
-      _cursorOffset += items.length;
-      if (items.length < _pageSize) _exhausted = true;
-    } finally {
-      _loading = false;
-    }
-
-    if (mounted) {
-      setState(() {});
-    }
   }
 
   /// 换一档筛选：列表整只换人，所以回到顶上。
@@ -878,92 +597,9 @@ class _LocalFolderBrowsePageState extends State<LocalFolderBrowsePage>
     LocalMediaSortField.resolution,
   ];
 
-  /// 存档格式 `字段:asc|desc`。老版本存的是 [LocalMediaSort] 的名字，照旧认。
-  LocalMediaOrder _restoreOrder() {
-    if (!Get.isRegistered<ConfigService>()) return _defaultOrder;
-    final stored =
-        Get.find<ConfigService>()[ConfigKey.LOCAL_MEDIA_BROWSE_SORT_KEY];
-    if (stored is! String) return _defaultOrder;
-    const legacy = <String, LocalMediaOrder>{
-      'nameAsc': _defaultOrder,
-      'modifiedDesc': LocalMediaOrder(LocalMediaSortField.modified),
-      'sizeDesc': LocalMediaOrder(LocalMediaSortField.size),
-    };
-    if (legacy[stored] case final order?) return order;
-    final parts = stored.split(':');
-    if (parts.length != 2) return _defaultOrder;
-    for (final field in _browseSortFields) {
-      if (field.name == parts[0]) {
-        return LocalMediaOrder(field, ascending: parts[1] == 'asc');
-      }
-    }
-    return _defaultOrder;
-  }
-
-  void _persistOrder(LocalMediaOrder order) {
-    if (!Get.isRegistered<ConfigService>()) return;
-    Get.find<ConfigService>()[ConfigKey.LOCAL_MEDIA_BROWSE_SORT_KEY] =
-        '${order.field.name}:${order.ascending ? 'asc' : 'desc'}';
-  }
-
   /// 字段的默认方向：名称正序，其余（时间、大小、时长…）大的/新的在前。
   static bool _defaultAscending(LocalMediaSortField field) =>
       field == LocalMediaSortField.name;
-
-  /// [original]：有补帧成品时也播原片（菜单里的「播放原视频」）。
-  Future<void> _openVideo(LocalMediaItem item, {bool original = false}) async {
-    if (!item.isPlayableNow) {
-      // 不许只丢一句「不在磁盘上了」：说清是哪种找不到、给出路（重扫 / 认领
-      // 改名件 / 移除记录）。找回来了就直接打开找回的那一条。
-      final found = await showLocalItemMissingDialog(item);
-      if (mounted) _reloadFromDb();
-      if (found == null || !mounted) return;
-      item = found;
-    }
-    // 按**当前这一层目录**建池，让播放器底栏的「下一个」和播完续播都留在同目录里。
-    //
-    // ⛔ 排序必须是页面此刻正在用的那一档（[_order]），不能图省事写死一个默认值：
-    // 排序是池身份的一部分（见 `PlaybackQueueService.localLibraryQueueId` 与
-    // `LocalLibraryPlaybackQueue` 的类注释）。池按添加时间排、列表按名称排的话，
-    // 用户点第 3 集，「下一个」会是个毫不相干的东西。
-    //
-    // `folderPath` 传 `_folder?.folderPath`——和本页列条目时用的是同一个值
-    // （见 [_loadMore]），退化分支（`_folder == null`，见类注释）自然落成
-    // 「整个来源的扁平列表」，与页面显示的范围仍旧一致。
-    // ⚠️ 搜索着的时候池里仍是**整层**的视频，不是搜出来的那几条：池的身份只由
-    // （来源 + 目录 + 排序）构成，没有"关键词"这一维，硬塞进去等于给每个关键词
-    // 造一个池。代价是此刻按「下一个」可能跳到一条没在列表里的视频——比起为一次
-    // 临时的查找污染池身份（它还要被播放器、抽屉、XR 面板三处认），这是轻的那头。
-    PlaybackQueueRef? queueRef;
-    try {
-      final queue = PlaybackQueueService.to.openLocalLibrary(
-        sourceId: widget.sourceId,
-        // 「含子文件夹」搜出来的可能在下面某一层：池按它自己那一层建，
-        // 否则池里根本没有它，「下一个」无从谈起。
-        folderPath: _searchingSubtree ? item.folderPath : _folder?.folderPath,
-        // 名称正序时仍按老的 `nameAsc` 建池：播放器抽屉与 XR 面板开目录池时
-        // 写死的就是它（池身份含排序），同一个目录两种写法会变成两个池。
-        sort: LocalMediaSort.nameAsc,
-        order: _order == _defaultOrder ? null : _order,
-        title: _queueTitle,
-      );
-      queueRef = PlaybackQueueRef(
-        queueId: queue.queueId,
-        currentItemId: item.id,
-      );
-    } catch (e) {
-      // 建池失败（读库出错、服务还没起来）不该拦住播放：照旧只带播放目标过去，
-      // 无非是这一次没有「下一个」。
-      LogUtils.e('本机目录建播放池失败', tag: 'LocalFolderBrowsePage', error: e);
-    }
-
-    await NaviService.openLocalVideo(
-      localPath: item.resolvePlaybackTarget(),
-      localLibraryItemId: item.id,
-      playbackQueueRef: queueRef,
-      original: original,
-    );
-  }
 
   /// 大图页的顺序必须与网格一致：同一个口径（来源 + 这一层 + [_order]），不是
   /// 写死按名称排。
@@ -972,303 +608,6 @@ class _LocalFolderBrowsePageState extends State<LocalFolderBrowsePage>
   /// 第 120 张戛然而止。[_imageViewerLimit] 是防一个几十万张的目录一次性把路径
   /// 全读进内存的上限。
   static const int _imageViewerLimit = 5000;
-
-  void _openImage(LocalMediaItem item) {
-    var rows = <({String id, String path})>[];
-    try {
-      rows = _repo.itemPathsPage(
-        kind: LocalMediaItemKind.image,
-        sourceId: widget.sourceId,
-        folderPath: _folder?.folderPath,
-        order: _order,
-        // 搜索着的时候，相册里也只该有搜出来的那几张：网格上看得见的是什么，
-        // 左右滑过去的就该是什么。
-        nameQuery: _query.isEmpty ? null : _query,
-        includeSubfolders: _searchingSubtree,
-        limit: _imageViewerLimit,
-      );
-    } catch (e) {
-      LogUtils.w('读取大图页路径失败: $e', 'LocalFolderBrowsePage');
-    }
-    var paths = rows.map((row) => row.path).toList();
-    if (paths.isEmpty) {
-      rows = [for (final e in _images) (id: e.id, path: e.path)];
-      paths = _images.map((e) => e.path).toList();
-    }
-    // NAS 图：大图页要知道每张属于哪台 NAS、指纹是多少（缓存键），按 id 取回整条。
-    // 本地目录不走这一趟。
-    Map<String, LocalMediaItem>? davItems;
-    if (DavPath.isDav(item.path)) {
-      // 已经翻出来的直接用，其余一次批量查回（分片 `id IN (…)`）。⛔ 别逐条
-      // getItem：上限 [_imageViewerLimit] 张就是 5000 次同步查询，点一下卡一会儿。
-      final loaded = {for (final e in _images) e.id: e, item.id: item};
-      final fetched = _repo.getItemsByIds([
-        for (final row in rows)
-          if (!loaded.containsKey(row.id)) row.id,
-      ]);
-      davItems = {};
-      for (final row in rows) {
-        final full = loaded[row.id] ?? fetched[row.id];
-        if (full != null) davItems[row.path] = full;
-      }
-    }
-    openLocalImageViewer(context, paths, item.path, davItems: davItems);
-  }
-
-  /// 长按一个文件 → 「设置封面」（只有视频有）与「删除」。
-  ///
-  /// ⛔ 这两条是有门槛的，别顺手往里加。这张卡上曾经挂过「预览」和「移到分类」，
-  /// 两个都是把下载列表的语义搬到了本机文件上，已经整只删掉（见
-  /// `local_media_item_card.dart` 的类文档）。留下来的这两条都是**文件管理器本来
-  /// 就该有**的动作：一个改磁盘上的文件，一个改这条内容的门面。
-  ///
-  /// 「设置封面」只给视频：图片自己就是封面，给它挑封面没有意义。
-  Future<void> _showItemMenu(
-    BuildContext anchorContext,
-    LocalMediaItem item,
-  ) async {
-    final folderCoverSource = _folderCoverSourceOf(item);
-    await showLocalMediaItemMenu(
-      anchorContext: anchorContext,
-      item: item,
-      folderCoverSource: folderCoverSource,
-      onPlay: ({required bool original}) =>
-          _openVideo(item, original: original),
-      // 就站在这个目录里，「在文件夹中显示」是原地踏步。
-      showRevealInFolder: false,
-      onSetAsFolderCover: folderCoverSource != null
-          ? () => _setFolderCover(folderCoverSource)
-          : null,
-      onChanged: () {
-        if (mounted) _reloadFromDb();
-      },
-      onDeleted: (deletedItem) {
-        if (!mounted) return;
-        setState(() {
-          final videosBefore = _videos.length;
-          final imagesBefore = _images.length;
-          _videos.removeWhere((e) => e.id == deletedItem.id);
-          _images.removeWhere((e) => e.id == deletedItem.id);
-          final removedVideos = videosBefore - _videos.length;
-          final removedImages = imagesBefore - _images.length;
-          // 结果集缩短了：**正在翻页的那一类**删掉几条游标就退几条，否则下一页漏条。
-          final removed = _effectiveFilter == _BrowseFilter.videos
-              ? removedVideos
-              : _effectiveFilter == _BrowseFilter.images
-              ? removedImages
-              : 0;
-          _cursorOffset = math.max(0, _cursorOffset - removed);
-          // 计数跟着走：不减的话「查看全部 96 个」会一直比实际多，而那一档点进去
-          // 只有 95 条——一个永远对不上的数字比没有数字更让人疑心。
-          _videoTotal = math.max(0, _videoTotal - removedVideos);
-          _imageTotal = math.max(0, _imageTotal - removedImages);
-          _videoCount = math.max(0, _videoCount - removedVideos);
-          _imageCount = math.max(0, _imageCount - removedImages);
-          // 删掉的正好是这一档的最后一条：这一档就此不存在了，得退回「全部」，
-          // 否则筛选胶囊上那一段消失、整屏却报「这个文件夹是空的」（而这一层
-          // 可能还有两百个子文件夹）。[_loadItems] 里那道归一化会接手。
-          if (!_filterStillExists || _effectiveFilter != _loadedFilter) {
-            _loadItems();
-          }
-        });
-      },
-    );
-  }
-
-  /// 拿这一条当目录封面时用哪张图。
-  ///
-  /// 图片就是它自己；视频用卡片上正显示的那张（[LocalMediaItem.coverImagePath]：
-  /// 自定义封面 > sidecar > 抓帧缓存）——⛔ 别在这里另写一份优先级，卡片上看到
-  /// 的和设成目录封面的必须是同一张。
-  /// 视频还没派生出封面时返回 null——那一条菜单干脆不出现，比出现了点下去没反应好。
-  String? _folderCoverSourceOf(LocalMediaItem item) {
-    if (_folder == null) return null;
-    // NAS 图片的 path 是 `dav:/…`，设成目录封面会被 `Image.file` 画成碎图；
-    // 它能用的只有拉进本机缓存的那张（coverImagePath 已按此分流）。
-    if (item.kind == LocalMediaItemKind.image && !DavPath.isDav(item.path)) {
-      return item.path.isEmpty ? null : item.path;
-    }
-    final cover = item.coverImagePath;
-    return cover == null || cover.isEmpty ? null : cover;
-  }
-
-  void _setFolderCover(String coverPath) {
-    final ok = _repo.setFolderCover(
-      sourceId: widget.sourceId,
-      relPath: widget.relPath,
-      coverPath: coverPath,
-    );
-    if (!mounted) return;
-    if (ok) {
-      showAppToast(slang.t.localMedia.browse.folderCoverSet);
-      setState(_loadFolderData);
-    }
-  }
-
-  /// 顶栏那颗 ☆：「设为常用 / 取消常用」的快捷键。
-  ///
-  /// ⛔ 它和 ⋮ 菜单里那一条是**同一份实现**（[LocalFolderActions.handle]），不许
-  /// 在这里再写一遍置顶逻辑——两份各自算 `sortOrder`、各自发 toast，改一处另一处
-  /// 就开始说不一样的话。这里只负责"按下去"这件事。
-  void _togglePin() {
-    if (_folder == null) return;
-    unawaited(_folderActions.handle(context, _isPinned ? 'unpin' : 'pin'));
-  }
-
-  Future<void> _showLocationMenu(BuildContext anchorContext) async {
-    if (_breadcrumb.isEmpty) return;
-
-    final entries = <GlassMenuEntry>[
-      GlassMenuSectionHeader(slang.t.localMedia.browse.location),
-      for (final crumb in _breadcrumb)
-        GlassMenuOption<String>(
-          value: crumb.relPath,
-          label: crumb.isRoot
-              ? (_source?.displayName ?? slang.t.localMedia.title)
-              : (crumb.name.isNotEmpty
-                    ? crumb.name
-                    : (_source?.displayName ?? slang.t.localMedia.title)),
-          icon: crumb.isRoot ? Icons.storage_outlined : Icons.folder_outlined,
-          selected: crumb.relPath == widget.relPath,
-        ),
-    ];
-
-    final selectedRelPath = await showGlassMenu<String>(
-      anchorContext: anchorContext,
-      entries: entries,
-    );
-
-    if (!mounted || selectedRelPath == null) return;
-    if (selectedRelPath != widget.relPath) {
-      // 那一层已经在栈里（一路点进来的）：退回去，而不是在栈顶再压一份——
-      // 否则从第 5 层跳回第 2 层后，按返回会回到第 5 层，返回键倒着走。
-      // 只有从「常用目录」直达深层、栈里没有那一层时才 push。
-      final target = _LiveBrowsePages.routeOf(widget.sourceId, selectedRelPath);
-      final navigator = Navigator.of(context);
-      if (target != null && target.isActive && target.navigator == navigator) {
-        navigator.popUntil((route) => route == target);
-        return;
-      }
-      appRouter.push(
-        LocalFolderRoute.location(
-          sourceId: widget.sourceId,
-          relPath: selectedRelPath,
-        ),
-      );
-    }
-  }
-
-  /// 这一层目录能做的事，与**外面那张卡的 ⋮ 一模一样**（见 [LocalFolderActions]
-  /// 的类注释）。顶栏那颗 ☆ 只是「设为常用」的快捷键，不是它的唯一入口。
-  LocalFolderActions get _folderActions => LocalFolderActions(
-    sourceId: widget.sourceId,
-    relPath: widget.relPath,
-    folderPath: _folder?.folderPath,
-    pinned: _isPinned,
-    coverPinned: _folder?.coverPinned ?? false,
-    hidden: _isHidden,
-    displayName: (_folder == null || _folder!.name.isEmpty)
-        ? (_source?.displayName ?? '')
-        : _folder!.name,
-    canRescan: _source != null && Get.isRegistered<LocalMediaScanService>(),
-    // 「移除来源」：只要当前脚下这个源不是内建源，随时支持从浏览页中移除。
-    // 删完后 pop 弹回外层页面。
-    onRemove: (_source != null && !_source!.isBuiltIn)
-        ? () => unawaited(_removeThisSource())
-        : null,
-    // ⛔ 删的就是脚下这一层：留在原地是一屏空壳，而顶栏那些动作还都点得动
-    // （同 [_removeThisSource] 里那条 pop 的理由）。
-    onDeleted: () {
-      if (mounted) appRouter.pop();
-    },
-    // 刚把**脚下这一层**藏起来：开关开着就留在原地（卡片会变半透明，取消隐藏
-    // 的路还在原处），关着就得走——按约定这一层此刻不该存在，留着就是一页
-    // 「从目录树里再也走不回来」的内容。
-    onHidden: () {
-      if (!mounted) return;
-      if (_showHidden) {
-        setState(_loadFolderData);
-      } else {
-        appRouter.pop();
-      }
-    },
-    onChanged: () {
-      if (!mounted) return;
-      setState(_loadFolderData);
-    },
-  );
-
-  /// 在自己这一页上把脚下这个源删掉，然后把自己弹掉。
-  ///
-  /// ⛔ 删完必须 pop：这一页的全部内容都来自那个源，留在原地就是一屏"来源已经不
-  /// 在了"的空壳，而且顶栏那些动作还都点得动。
-  Future<void> _removeThisSource() async {
-    final source = _source;
-    if (source == null) return;
-    final removed = await confirmAndRemoveLocalSource(
-      context: context,
-      source: source,
-    );
-    if (!removed || !mounted) return;
-    // ⛔ 不止弹自己：一路点进来时，下面几层也全是这个源的目录页，只弹一层就落进
-    // 上一层的空壳（同上）。把栈顶连着的、属于这个源的目录页一口气弹掉，回到
-    // 进这个源之前的那一页（通常是首页）。
-    final navigator = Navigator.of(context);
-    final doomed = _LiveBrowsePages.routesOfSource(source.id);
-    final route = ModalRoute.of(context);
-    if (route == null || !doomed.contains(route) || !route.isCurrent) {
-      appRouter.pop();
-      return;
-    }
-    navigator.popUntil((r) => r.isFirst || !doomed.contains(r));
-  }
-
-  /// 顶栏的 ⋮：**排序**（这一页独有）+ 这一层目录的全套操作。
-  ///
-  /// ⛔ 下半截不许在这里手写。它原来只有「重新扫描」一条，于是"设为封面/恢复自动
-  /// 封面"这些外面卡片上有的事，进来之后反而做不了了（2026-09-11 用户报的"内外没
-  /// 对齐"）。条目和执行都从 [LocalFolderActions] 拿，加能力只改那一处。
-  Future<void> _showMoreMenu(BuildContext anchorContext) async {
-    final actions = _folderActions;
-    final selected = await showGlassMenu<Object>(
-      anchorContext: anchorContext,
-      entries: <GlassMenuEntry>[
-        GlassMenuSectionHeader(slang.t.localMedia.browse.sortBy),
-        // 选中的那一项再点一次＝翻方向（箭头画在它的图标上）。
-        for (final field in _browseSortFields)
-          GlassMenuOption<LocalMediaSortField>(
-            value: field,
-            label: LocalSortControls.labelForField(field),
-            icon: _order.field == field
-                ? (_order.ascending
-                      ? Icons.arrow_upward_rounded
-                      : Icons.arrow_downward_rounded)
-                : Icons.sort,
-            selected: _order.field == field,
-          ),
-        const GlassMenuSeparator(),
-        ...actions.entries(),
-      ],
-    );
-
-    if (!mounted || selected == null) return;
-
-    if (selected is LocalMediaSortField) {
-      final next = _order.field == selected
-          ? LocalMediaOrder(selected, ascending: !_order.ascending)
-          : LocalMediaOrder(selected, ascending: _defaultAscending(selected));
-      setState(() {
-        _order = next;
-        _loadItems();
-      });
-      // 换了排序，第一页的内容跟刚才毫无关系——不回顶就会落在新列表的末尾。
-      _resetScroll();
-      _persistOrder(next);
-      return;
-    }
-    if (!anchorContext.mounted) return;
-    await actions.handle(anchorContext, selected);
-  }
 
   /// 这个来源本该有目录树，但库里一行都没有——只可能是它上次扫描时
   /// 目录表还不存在（v31 之前加进来的源）。
@@ -1293,118 +632,6 @@ class _LocalFolderBrowsePageState extends State<LocalFolderBrowsePage>
       (_source?.offline ?? false);
 
   bool _requestingAccess = false;
-
-  Future<void> _grantMediaStoreAccess() async {
-    final source = _source;
-    if (source == null || _requestingAccess) return;
-    setState(() => _requestingAccess = true);
-    try {
-      final granted = await PermissionService.to.requestMediaStoreAccess();
-      if (!mounted) return;
-      if (!granted) {
-        showAppToast(
-          slang.t.localMedia.mediaStorePermissionDenied,
-          type: AppToastType.error,
-        );
-        return;
-      }
-      await _scanThisFolder();
-    } finally {
-      if (mounted) setState(() => _requestingAccess = false);
-    }
-  }
-
-  Widget _buildMediaStoreAccessHint(BuildContext context) => _buildNotice(
-    context,
-    visible: _needsMediaStoreAccess,
-    text: slang.t.localMedia.mediaStorePermissionNeeded,
-    actionLabel: slang.t.localMedia.mediaStoreGrantAction,
-    onAction: _requestingAccess
-        ? null
-        : () => unawaited(_grantMediaStoreAccess()),
-  );
-
-  Widget _buildRescanHint(BuildContext context) {
-    final canRescan =
-        _source != null && Get.isRegistered<LocalMediaScanService>();
-    return _buildNotice(
-      context,
-      visible: _needsRescanForTree,
-      text: slang.t.localMedia.browse.notScannedYet,
-      actionLabel: canRescan ? slang.t.localMedia.rescan : null,
-      onAction: () {
-        // 退场动画途中源可能已经没了（这一行还画着、但不接手势）。
-        final source = _source;
-        if (source != null) {
-          unawaited(LocalMediaScanService.to.scanSource(source));
-        }
-      },
-    );
-  }
-
-  /// [visible]：sliver 常驻，有无交给 [LocalRevealBox]（出现与消失都带动画）。
-  Widget _buildNotice(
-    BuildContext context, {
-    required bool visible,
-    required String text,
-    String? actionLabel,
-    VoidCallback? onAction,
-  }) {
-    final theme = Theme.of(context);
-    return SliverToBoxAdapter(
-      child: LocalRevealBox(
-        visible: visible,
-        // 里面有玻璃件：显隐走颜色通道 + materialize，不套透明度层（见
-        // [LocalRevealBox] 的文档）。
-        builder: (context, m) => Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-          child: Card(
-            margin: EdgeInsets.zero,
-            elevation: 0,
-            color: theme.colorScheme.surfaceContainerHighest.withValues(
-              alpha: 0.5 * m,
-            ),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(14, 10, 10, 10),
-              child: Row(
-                children: <Widget>[
-                  Icon(
-                    Icons.info_outline,
-                    size: 18,
-                    color: theme.colorScheme.primary.withValues(alpha: m),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Text(
-                      text,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant.withValues(
-                          alpha: m,
-                        ),
-                      ),
-                    ),
-                  ),
-                  if (actionLabel != null) ...[
-                    const SizedBox(width: 8),
-                    GlassButtonGroup(
-                      materialize: m,
-                      children: [
-                        GlassTextActionButton(
-                          label: actionLabel,
-                          emphasized: true,
-                          onPressed: onAction,
-                        ),
-                      ],
-                    ),
-                  ],
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
 
   String get _emptyStateText => _scanning
       ? slang.t.localMedia.browse.scanning
@@ -1526,195 +753,12 @@ class _LocalFolderBrowsePageState extends State<LocalFolderBrowsePage>
     ];
   }
 
-  /// 「查看全部 N 个 ›」——预览视图里每个区块的收尾。
-  ///
-  /// ⛔ 它不是"展开这一段"，而是**切到那一档**：展开 1243 张图片仍旧会把下面的
-  /// 区块推到天边去，那正是这次要解决的毛病。
-  Widget _buildViewAllSliver(String label, _BrowseFilter target) {
-    return SliverToBoxAdapter(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-        child: Align(
-          alignment: Alignment.center,
-          child: GlassButtonGroup(
-            children: [
-              GlassTextActionButton(
-                label: label,
-                onPressed: () => _switchFilter(target),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
   /// 顶栏两行之间的缝。与 `local_home_page.dart` 的 `_headerRowGap` 同值——两页
   /// 的 header 上下相连（从根页点进来），缝不一样宽会在切换的那一下看出跳动。
   static const double _toolRowGap = 6;
 
   /// 没有区块标题时，内容与 header 之间的缝。
   static const double _contentTopGap = 12;
-
-  /// 顶栏第二行：筛选胶囊 + 搜索。两者**互斥地占用这一行**。
-  ///
-  /// ⛔ 别想把它们并排塞进去：窄屏上 5 段胶囊本来就要退化成下拉钮，再分一半宽度
-  /// 给输入框，剩下的够写三个字。
-  Widget _buildToolRow(
-    BuildContext context,
-    List<({_BrowseFilter filter, String label, IconData icon})> segments,
-    bool showSegments, {
-    double materialize = 1.0,
-  }) {
-    final t = slang.t.localMedia.browse;
-    final colorScheme = Theme.of(context).colorScheme;
-
-    // 没有可筛的东西（只有一类）时，这一行本来就是为搜索而在的，不必再点一下展开。
-    final bool searchTakesRow = _searchOpen || !showSegments;
-    Widget searchRow(double materialize) {
-      return Row(
-        children: [
-          Expanded(
-            // 取焦层包在玻璃**外面**：内边距在 child 外层，当 child 会漏掉左边
-            // 那一条最常被点到的死区（见 [GlassSearchPillTapArea] 的类注释）。
-            child: GlassSearchPillTapArea(
-              focusNode: _searchFocus,
-              child: GlassSurface(
-                height: GlassTokens.pillHeight,
-                borderRadius: BorderRadius.circular(GlassTokens.pillHeight / 2),
-                padding: const EdgeInsets.only(left: 12, right: 6),
-                liquidTouch: false,
-                materialize: materialize,
-                child: Row(
-                  children: [
-                    Icon(
-                      Icons.search,
-                      size: 18,
-                      // 跟着材质一起淡入淡出（颜色通道，不建图层）：与筛选行交叉
-                      // 显隐的那 200ms 里，它不该满不透明地压在分段胶囊上。
-                      color: colorScheme.onSurfaceVariant.withValues(
-                        alpha: materialize.clamp(0.0, 1.0),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: GlassSearchInputField(
-                        controller: _searchController,
-                        focusNode: _searchFocus,
-                        hintText: t.searchHint,
-                        onChanged: _onSearchChanged,
-                        // 这里的回车不"提交"——结果早就跟着输入变了。它只是收键盘。
-                        onSubmitted: (_) => _searchFocus.unfocus(),
-                      ),
-                    ),
-                    // 有没有字跟着输入框走，而不是跟着页面重建走：⛔ 以前读的是
-                    // build 那一刻的 `text`，打第一个字时这一页并不重建（结果要等
-                    // 去抖），✕ 要等 260ms 后才冒出来；删光字时同理迟一拍才消失。
-                    ValueListenableBuilder<TextEditingValue>(
-                      valueListenable: _searchController,
-                      builder: (context, value, _) {
-                        if (value.text.isEmpty) return const SizedBox.shrink();
-                        return IconButton(
-                          icon: const Icon(Icons.close, size: 18),
-                          tooltip: t.clearSearch,
-                          onPressed: () {
-                            _searchDebounce?.cancel();
-                            _searchController.clear();
-                            setState(() {
-                              _query = '';
-                              _loadItems();
-                              _recomputeVisibleChildren();
-                            });
-                            // 列表从搜索结果缩回第一页，同 [_resetScroll] 的理由。
-                            _resetScroll();
-                            _searchFocus.requestFocus();
-                          },
-                        );
-                      },
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          if (showSegments) ...[
-            const SizedBox(width: 8),
-            GlassButtonGroup(
-              materialize: materialize,
-              children: [
-                GlassIconButton(
-                  icon: const Icon(Icons.close),
-                  tooltip: t.clearSearch,
-                  onPressed: _clearSearch,
-                ),
-              ],
-            ),
-          ],
-        ],
-      );
-    }
-
-    Widget segmentsRow(double materialize) {
-      final selected = segments.indexWhere((s) => s.filter == _filter);
-      return Row(
-        children: [
-          Expanded(
-            child: GlassAdaptiveSegmentedControl(
-              materialize: materialize,
-              // ⛔ 找不到就落回 0（「全部」）。重扫之后某一类可能整个消失，而
-              // `_filter` 还指着它——传 -1 进去分段控件会画不出高亮块。
-              selectedIndex: selected < 0 ? 0 : selected,
-              onChanged: (index) => _switchFilter(segments[index].filter),
-              items: <GlassSegmentItem>[
-                for (final segment in segments)
-                  GlassSegmentItem(
-                    label: segment.label,
-                    icon: Icon(segment.icon),
-                  ),
-              ],
-            ),
-          ),
-          const SizedBox(width: 8),
-          GlassButtonGroup(
-            materialize: materialize,
-            children: [
-              GlassIconButton(
-                icon: const Icon(Icons.search),
-                tooltip: t.searchInFolder,
-                onPressed: () {
-                  setState(() => _searchOpen = true);
-                  // 展开那一帧输入框还没进树，这一下取焦得等它落位。
-                  WidgetsBinding.instance.addPostFrameCallback((_) {
-                    if (mounted) _searchFocus.requestFocus();
-                  });
-                },
-              ),
-            ],
-          ),
-        ],
-      );
-    }
-
-    // ⛔ 筛选 ↔ 搜索不许硬切：两行叠在同一格里交叉显隐。显隐走 [GlassReveal]
-    // 喂给玻璃件的 `materialize`（材质淡入、不建 Opacity 层，液态折射不断），
-    // 与这一行整体出场时乘上的 [materialize] 相乘。不在场的那一行不接手势，
-    // 退场跑完整只不建。
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        GlassReveal(
-          visible: !searchTakesRow,
-          slideFrom: Offset.zero,
-          builder: (context, m) => segmentsRow(materialize * m),
-        ),
-        GlassReveal(
-          visible: searchTakesRow,
-          slideFrom: Offset.zero,
-          builder: (context, m) => searchRow(materialize * m),
-        ),
-      ],
-    );
-  }
 
   /// 搜索范围栏：有关键词时从结果顶上滑进来——左边「找到 N 项」，右边
   /// 「仅此文件夹 / 含子文件夹」二段胶囊。
@@ -1728,91 +772,6 @@ class _LocalFolderBrowsePageState extends State<LocalFolderBrowsePage>
   /// 没有子文件夹可搜（或在源根页）时整条不出现——只剩一个选项的开关不是开关。
   bool get _showsSearchScopeBar =>
       _query.isNotEmpty && _folder != null && _probedChildren.isNotEmpty;
-
-  /// [showHeaders]：下面紧跟着区块标题（它自带上边距）时，栏底不再多留缝。
-  Widget _buildSearchScopeBar(
-    BuildContext context, {
-    required bool showHeaders,
-  }) {
-    final t = slang.t.localMedia;
-    final colorScheme = Theme.of(context).colorScheme;
-    final bool visible = _showsSearchScopeBar;
-    final int found =
-        _visibleChildren.length +
-        _visibleGalleries.length +
-        _videoCount +
-        _imageCount;
-    // 高度收放与材质淡入是两件事：[GlassReveal] 管材质与位移（不建 Opacity
-    // 层，液态折射不断），外层 AnimatedSize 让下面的结果平滑让位 / 回填。
-    return AnimatedSize(
-      duration: GlassTokens.motionDuration,
-      curve: GlassTokens.motionCurve,
-      alignment: Alignment.topCenter,
-      child: GlassReveal(
-        visible: visible,
-        slideFrom: const Offset(0, -0.25),
-        builder: (context, m) => Padding(
-          // 栏顶到 header 底缘恒为 [_contentTopGap]，有无区块标题都不跳：
-          // 没有标题时列表顶部让位已经带着这道缝，栏就不再加上边距，改由
-          // 下边距把首排卡片隔开；有标题时反过来（标题自带上边距）。
-          padding: EdgeInsets.fromLTRB(
-            16,
-            showHeaders ? _contentTopGap : 0,
-            16,
-            showHeaders ? 0 : _contentTopGap,
-          ),
-          child: Row(
-            children: [
-              Text(
-                t.searchResultCount(count: found),
-                style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                  // 文字的淡入走颜色通道，同 [GlassSurface.materialize]。
-                  color: colorScheme.onSurfaceVariant.withValues(alpha: m),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: GlassAdaptiveSegmentedControl(
-                  alignment: Alignment.centerRight,
-                  height: 36,
-                  materialize: m,
-                  selectedIndex: _searchSubfolders ? 1 : 0,
-                  onChanged: (index) {
-                    final bool next = index == 1;
-                    if (next == _searchSubfolders) return;
-                    setState(() {
-                      _searchSubfolders = next;
-                      if (_query.isNotEmpty) _loadItems();
-                    });
-                    // 换了范围，结果整只换人、缩回第一页（同 [_resetScroll]）。
-                    if (_query.isNotEmpty) _resetScroll();
-                  },
-                  items: <GlassSegmentItem>[
-                    GlassSegmentItem(label: t.searchThisFolderOnly),
-                    GlassSegmentItem(label: t.searchIncludeSubfolders),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildSectionHeader(String title) {
-    return SliverToBoxAdapter(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-        child: Text(
-          title,
-          style: Theme.of(
-            context,
-          ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
-        ),
-      ),
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -2313,6 +1272,101 @@ class _LocalFolderBrowsePageState extends State<LocalFolderBrowsePage>
         ),
       ),
     );
+  }
+
+  Future<void> _showLocationMenu(BuildContext anchorContext) async {
+    if (_breadcrumb.isEmpty) return;
+
+    final entries = <GlassMenuEntry>[
+      GlassMenuSectionHeader(slang.t.localMedia.browse.location),
+      for (final crumb in _breadcrumb)
+        GlassMenuOption<String>(
+          value: crumb.relPath,
+          label: crumb.isRoot
+              ? (_source?.displayName ?? slang.t.localMedia.title)
+              : (crumb.name.isNotEmpty
+                    ? crumb.name
+                    : (_source?.displayName ?? slang.t.localMedia.title)),
+          icon: crumb.isRoot ? Icons.storage_outlined : Icons.folder_outlined,
+          selected: crumb.relPath == widget.relPath,
+        ),
+    ];
+
+    final selectedRelPath = await showGlassMenu<String>(
+      anchorContext: anchorContext,
+      entries: entries,
+    );
+
+    if (!mounted || selectedRelPath == null) return;
+    if (selectedRelPath != widget.relPath) {
+      // 那一层已经在栈里（一路点进来的）：退回去，而不是在栈顶再压一份——
+      // 否则从第 5 层跳回第 2 层后，按返回会回到第 5 层，返回键倒着走。
+      // 只有从「常用目录」直达深层、栈里没有那一层时才 push。
+      final target = _LiveBrowsePages.routeOf(widget.sourceId, selectedRelPath);
+      final navigator = Navigator.of(context);
+      if (target != null && target.isActive && target.navigator == navigator) {
+        navigator.popUntil((route) => route == target);
+        return;
+      }
+      appRouter.push(
+        LocalFolderRoute.location(
+          sourceId: widget.sourceId,
+          relPath: selectedRelPath,
+        ),
+      );
+    }
+  }
+
+  /// 顶栏的 ⋮：**排序**（这一页独有）+ 这一层目录的全套操作。
+  ///
+  /// ⛔ 下半截不许在这里手写。它原来只有「重新扫描」一条，于是"设为封面/恢复自动
+  /// 封面"这些外面卡片上有的事，进来之后反而做不了了（2026-09-11 用户报的"内外没
+  /// 对齐"）。条目和执行都从 [LocalFolderActions] 拿，加能力只改那一处。
+  Future<void> _showMoreMenu(BuildContext anchorContext) async {
+    final actions = _folderActions;
+    final selected = await showGlassMenu<Object>(
+      anchorContext: anchorContext,
+      entries: <GlassMenuEntry>[
+        GlassMenuSectionHeader(slang.t.localMedia.browse.sortBy),
+        // 选中的那一项再点一次＝翻方向（箭头画在它的图标上）。
+        for (final field in _LocalFolderBrowsePageState._browseSortFields)
+          GlassMenuOption<LocalMediaSortField>(
+            value: field,
+            label: LocalSortControls.labelForField(field),
+            icon: _order.field == field
+                ? (_order.ascending
+                      ? Icons.arrow_upward_rounded
+                      : Icons.arrow_downward_rounded)
+                : Icons.sort,
+            selected: _order.field == field,
+          ),
+        const GlassMenuSeparator(),
+        ...actions.entries(),
+      ],
+    );
+
+    if (!mounted || selected == null) return;
+
+    if (selected is LocalMediaSortField) {
+      final next = _order.field == selected
+          ? LocalMediaOrder(selected, ascending: !_order.ascending)
+          : LocalMediaOrder(
+              selected,
+              ascending: _LocalFolderBrowsePageState._defaultAscending(
+                selected,
+              ),
+            );
+      _update(() {
+        _order = next;
+        _loadItems();
+      });
+      // 换了排序，第一页的内容跟刚才毫无关系——不回顶就会落在新列表的末尾。
+      _resetScroll();
+      _persistOrder(next);
+      return;
+    }
+    if (!anchorContext.mounted) return;
+    await actions.handle(anchorContext, selected);
   }
 }
 
