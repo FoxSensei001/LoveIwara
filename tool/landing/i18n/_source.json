@@ -1,0 +1,1047 @@
+[
+  {
+    "en": "Android 7.0 or later",
+    "zh": "Android 7.0 及以上",
+    "ja": "Android 7.0 以降"
+  },
+  {
+    "en": "Download it in your browser and open it. The first time, Android asks you to let the browser “install unknown apps” — allow it, then go back.",
+    "zh": "用浏览器下载后点开安装。第一次会要求允许这个浏览器「安装未知应用」，允许后返回继续即可。",
+    "ja": "ブラウザでダウンロードして開きます。初回は「不明なアプリのインストール」の許可を求められるので、許可して戻ります。"
+  },
+  {
+    "en": "Horizon OS · separate Quest build",
+    "zh": "Horizon OS · 独立的 Quest 版",
+    "ja": "Horizon OS・Quest 専用版"
+  },
+  {
+    "en": "Turn on developer mode on the headset, then install with SideQuest or <code>adb install</code>. The regular Android build runs only as a flat window without the spatial features.",
+    "zh": "头显需开启开发者模式，再用 SideQuest 或 <code>adb install</code> 安装。普通安卓包装在头显上只是一块平面窗口，没有空间功能。",
+    "ja": "ヘッドセットで開発者モードを有効にし、SideQuest か <code>adb install</code> で入れます。通常の Android 版は平面ウィンドウのみで、空間機能はありません。"
+  },
+  {
+    "en": "iOS / iPadOS 15 or later",
+    "zh": "iOS / iPadOS 15 及以上",
+    "ja": "iOS / iPadOS 15 以降"
+  },
+  {
+    "en": "The IPA isn’t signed, so it can’t be installed directly. Sideload it with AltStore, SideStore or a similar tool, which signs it with your own Apple ID.",
+    "zh": "IPA 没有签名，不能直接安装。用 AltStore、SideStore 等侧载工具用你自己的 Apple ID 签名后安装。",
+    "ja": "IPA は未署名のため直接はインストールできません。AltStore や SideStore などで自分の Apple ID で署名してサイドロードします。"
+  },
+  {
+    "en": "macOS 12 or later",
+    "zh": "macOS 12 及以上",
+    "ja": "macOS 12 以降"
+  },
+  {
+    "en": "Open the DMG and drag the app into Applications. If the first launch says the developer can’t be verified, go to System Settings › Privacy & Security and click “Open Anyway”.",
+    "zh": "打开 DMG，把应用拖进「应用程序」。第一次打开如果提示无法验证开发者，到「系统设置 › 隐私与安全性」点「仍要打开」。",
+    "ja": "DMG を開いてアプリを「アプリケーション」へドラッグ。初回に開発元を確認できないと表示されたら、「システム設定 › プライバシーとセキュリティ」で「このまま開く」を押します。"
+  },
+  {
+    "en": "Windows 10 / 11 · x64",
+    "zh": "Windows 10 / 11 · x64",
+    "ja": "Windows 10 / 11・x64"
+  },
+  {
+    "en": "The installer isn’t code-signed, so SmartScreen shows “Windows protected your PC” — click “More info › Run anyway”. PCs with Smart App Control turned on block unsigned apps outright.",
+    "zh": "安装程序没有代码签名，SmartScreen 会提示「已保护你的电脑」，点「更多信息 › 仍要运行」。开启了「智能应用控制」的电脑会直接拦下未签名的程序。",
+    "ja": "インストーラーはコード署名されていないため SmartScreen が「PC を保護しました」と表示します。「詳細情報 › 実行」を押してください。スマート アプリ コントロールが有効な PC では未署名アプリはブロックされます。"
+  },
+  {
+    "en": "x64 · not well tested",
+    "zh": "x64 · 未经充分测试",
+    "ja": "x64・十分に未検証"
+  },
+  {
+    "en": "Unzip to get the tar.gz, extract the <code>bundle</code> folder from it, and run <code>i_iwara</code> inside. We have no test machine, so please report problems on GitHub.",
+    "zh": "先解压 zip 得到 tar.gz，再解压出 <code>bundle</code> 目录，运行其中的 <code>i_iwara</code>。缺少测试设备，遇到问题欢迎到 GitHub 反馈。",
+    "ja": "zip を展開して tar.gz を取り出し、さらに <code>bundle</code> フォルダーを展開して中の <code>i_iwara</code> を実行します。検証環境がないため、問題は GitHub へお知らせください。"
+  },
+  {
+    "en": "Your device",
+    "zh": "你的设备",
+    "ja": "お使いの端末"
+  },
+  {
+    "en": "Other CPU types",
+    "zh": "其他 CPU 架构",
+    "ja": "ほかの CPU"
+  },
+  {
+    "en": "Almost every recent phone",
+    "zh": "近几年的绝大多数手机",
+    "ja": "ここ数年のほぼすべてのスマホ"
+  },
+  {
+    "en": "Older 32-bit phones and TV boxes",
+    "zh": "32 位的老手机、电视盒子",
+    "ja": "古い 32 ビット端末・TV ボックス"
+  },
+  {
+    "en": "Emulators on PC, some Chromebooks",
+    "zh": "电脑上的安卓模拟器、Chromebook",
+    "ja": "PC のエミュレーター・一部の Chromebook"
+  },
+  {
+    "en": "Universal",
+    "zh": "通用版",
+    "ja": "ユニバーサル"
+  },
+  {
+    "en": "Not sure? Pick this — it’s just bigger",
+    "zh": "不确定就选它，体积大一些",
+    "ja": "迷ったらこれ（サイズ大きめ）"
+  },
+  {
+    "en": "Suggested",
+    "zh": "推荐",
+    "ja": "おすすめ"
+  },
+  {
+    "en": "How to install",
+    "zh": "怎么安装",
+    "ja": "インストール方法"
+  },
+  {
+    "en": "Quest APK",
+    "zh": "Quest 版 APK",
+    "ja": "Quest 版 APK"
+  },
+  {
+    "en": "The whole app lives in a spatial room; videos play on a screen you can place.",
+    "zh": "整个应用住在空间环境里，视频变成可以摆放的幕布。",
+    "ja": "アプリ全体が空間に入り、動画は好きな位置に置けるスクリーンで再生。"
+  },
+  {
+    "en": "Installer",
+    "zh": "安装程序",
+    "ja": "インストーラー"
+  },
+  {
+    "en": "ARM Windows detected: the x64 build runs on Windows 11 through emulation.",
+    "zh": "检测到 ARM 版 Windows：x64 版可以在 Windows 11 上通过仿真运行。",
+    "ja": "ARM 版 Windows を検出：x64 版は Windows 11 のエミュレーションで動きます。"
+  },
+  {
+    "en": "A smooth player",
+    "zh": "顺滑的播放器",
+    "ja": "なめらかなプレーヤー"
+  },
+  {
+    "en": "Built on libmpv: quality, speed, seek-bar previews, clickable timestamps and “Up next”. VR180 / 360° videos become a window you can drag around on a flat screen.",
+    "zh": "基于 libmpv：清晰度、倍速、进度条预览图、可点击的时间戳、「接着看」。VR180 / 360° 的片子能在平面屏上拖动环视。",
+    "ja": "libmpv ベース。画質・速度・シークバーのプレビュー・クリックできるタイムスタンプ・「続けて見る」。VR180 / 360° も平面画面でドラッグして見回せます。"
+  },
+  {
+    "en": "Watch on Meta Quest",
+    "zh": "在 Quest 里看",
+    "ja": "Meta Quest で見る"
+  },
+  {
+    "en": "A dedicated Quest build: the whole app lives in a spatial room, and videos play on a screen whose distance, curve and format you control — by hand or controller.",
+    "zh": "独立的 Quest 版：整个应用住在空间环境里，视频变成可以调远近、曲率和格式的幕布，手势和手柄都能操作。",
+    "ja": "Quest 専用版。アプリ全体が空間に入り、動画は距離・曲率・形式を変えられるスクリーンで再生。ハンドでもコントローラーでも。"
+  },
+  {
+    "en": "Search and filters",
+    "zh": "搜索与筛选",
+    "ja": "検索とフィルター"
+  },
+  {
+    "en": "Search videos, galleries, posts, users and the forum with detailed filters, and switch between iwara.tv and iwara.ai.",
+    "zh": "视频、图库、帖子、用户、论坛分类搜索，丰富的筛选；可以在 iwara.tv 和 iwara.ai 之间切换。",
+    "ja": "動画・ギャラリー・投稿・ユーザー・フォーラムを細かく絞り込んで検索。iwara.tv と iwara.ai を切り替えられます。"
+  },
+  {
+    "en": "Galleries",
+    "zh": "图库",
+    "ja": "ギャラリー"
+  },
+  {
+    "en": "Smooth zoom and pan, with a quality setting.",
+    "zh": "顺滑缩放和平移，可选画质。",
+    "ja": "なめらかな拡大・移動、画質も選べます。"
+  },
+  {
+    "en": "Community",
+    "zh": "社区",
+    "ja": "コミュニティ"
+  },
+  {
+    "en": "Post and reply on the forum, comment, and handle messages and notifications in the app.",
+    "zh": "论坛发帖回帖、评论、私信、站内通知都能在应用里完成。",
+    "ja": "フォーラムの投稿・返信、コメント、メッセージ、通知までアプリで。"
+  },
+  {
+    "en": "Local and downloads",
+    "zh": "本地与下载",
+    "ja": "ローカルとダウンロード"
+  },
+  {
+    "en": "Download videos and galleries; local favorites and history stay on your device.",
+    "zh": "下载视频和图库，本地收藏夹、浏览历史都存在你的设备上。",
+    "ja": "動画とギャラリーをダウンロード。お気に入りと履歴は端末に保存。"
+  },
+  {
+    "en": "12 interface languages",
+    "zh": "12 种界面语言",
+    "ja": "12 の表示言語"
+  },
+  {
+    "en": "Including the Quest spatial panels.",
+    "zh": "包括 Quest 上的空间面板。",
+    "ja": "Quest の空間パネルも含めて。"
+  },
+  {
+    "en": "Translation",
+    "zh": "一键翻译",
+    "ja": "ワンタップ翻訳"
+  },
+  {
+    "en": "Descriptions, comments, posts and messages.",
+    "zh": "简介、评论、帖子、私信都能翻译。",
+    "ja": "説明・コメント・投稿・メッセージを翻訳。"
+  },
+  {
+    "en": "Local favorites",
+    "zh": "本地收藏",
+    "ja": "ローカルお気に入り"
+  },
+  {
+    "en": "Custom folders, filter by tag.",
+    "zh": "自定义收藏夹，按标签筛选。",
+    "ja": "フォルダー分けとタグで絞り込み。"
+  },
+  {
+    "en": "Backup & restore",
+    "zh": "备份与恢复",
+    "ja": "バックアップと復元"
+  },
+  {
+    "en": "Export and import settings and history.",
+    "zh": "配置和历史记录导出、导入。",
+    "ja": "設定と履歴を書き出し・読み込み。"
+  },
+  {
+    "en": "App lock",
+    "zh": "应用锁",
+    "ja": "アプリロック"
+  },
+  {
+    "en": "PIN or biometrics.",
+    "zh": "PIN 码或生物识别。",
+    "ja": "PIN または生体認証。"
+  },
+  {
+    "en": "Made for desktop too",
+    "zh": "桌面也好用",
+    "ja": "デスクトップでも快適"
+  },
+  {
+    "en": "Responsive layouts, shortcuts, drop a file to play it.",
+    "zh": "响应式布局、快捷键、拖入本地文件直接播放。",
+    "ja": "レスポンシブ、ショートカット、ファイルをドロップして再生。"
+  },
+  {
+    "en": "Is it free? Is it official?",
+    "zh": "要钱吗？是官方的吗？",
+    "ja": "無料ですか？公式ですか？"
+  },
+  {
+    "en": "Free and open source (MIT). It’s an unofficial community client, not affiliated with Iwara, and it hosts no content.",
+    "zh": "免费、开源（MIT）。这是社区做的非官方客户端，与 Iwara 没有关联，也不托管任何内容。",
+    "ja": "無料・オープンソース（MIT）です。コミュニティによる非公式クライアントで、Iwara とは無関係、コンテンツも一切ホストしません。"
+  },
+  {
+    "en": "Does it collect my data?",
+    "zh": "会收集我的数据吗？",
+    "ja": "データを収集しますか？"
+  },
+  {
+    "en": "No. There’s no analytics or crash reporting in the app. It only goes online to load Iwara’s content and for features you use: update checks (GitHub), the tag dictionary (jsDelivr), translation (the service you pick), Oreno3d tags and so on. History, favorites and downloads stay on your device.",
+    "zh": "不会。应用里没有统计或崩溃上报。联网只为加载 Iwara 的内容，以及你用到的功能：检查更新（GitHub）、标签词库（jsDelivr）、翻译（你选的翻译服务）、Oreno3d 标签等。历史、收藏、下载都只存在你的设备上。",
+    "ja": "いいえ。解析やクラッシュ送信はありません。通信するのは Iwara のコンテンツの読み込みと、使う機能（更新確認＝GitHub、タグ辞書＝jsDelivr、翻訳＝選んだサービス、Oreno3d タグなど）だけです。履歴・お気に入り・ダウンロードは端末にだけ保存されます。"
+  },
+  {
+    "en": "How do I update?",
+    "zh": "怎么更新？",
+    "ja": "更新するには？"
+  },
+  {
+    "en": "By default the app checks for a new version every 24 hours (you can turn this off in settings), or check by hand under About. When there is one, download the new package and install it over the old one.",
+    "zh": "应用默认每 24 小时检查一次新版本（可在设置里关掉），也可以在「关于」里手动检查。有新版时下载新的安装包覆盖安装即可。",
+    "ja": "アプリは既定で 24 時間ごとに新しいバージョンを確認します（設定でオフ可）。「このアプリについて」から手動でも確認できます。新しい版が出たらパッケージをダウンロードして上書きインストールします。"
+  },
+  {
+    "en": "Which Android package should I get?",
+    "zh": "安卓该下哪个包？",
+    "ja": "Android はどれをダウンロードすれば？"
+  },
+  {
+    "en": "This page picks one for your device. Usually it’s arm64-v8a; older 32-bit devices need armeabi-v7a; emulators need x86_64. If you’re unsure, the universal build works everywhere — it’s just bigger. On Quest, use the Quest build.",
+    "zh": "本页已按你的设备选好。一般是 arm64-v8a；32 位老设备用 armeabi-v7a；模拟器用 x86_64；实在不确定就下通用版，只是体积大一些。Quest 请用 Quest 版。",
+    "ja": "このページがお使いの端末に合わせて選んでいます。通常は arm64-v8a、古い 32 ビット端末は armeabi-v7a、エミュレーターは x86_64。迷ったらユニバーサル版（サイズ大きめ）を。Quest は Quest 版を使ってください。"
+  },
+  {
+    "en": "Why does my system warn me?",
+    "zh": "为什么系统提示有风险？",
+    "ja": "なぜ警告が出るのですか？"
+  },
+  {
+    "en": "The packages aren’t distributed through an app store and aren’t commercially code-signed, so Android, Windows and macOS warn once. They’re built by GitHub Actions from the public source — check them on the Release page.",
+    "zh": "安装包没有经过应用商店分发，也没有商业代码签名，所以 Android、Windows、macOS 都会提示一次。安装包都由 GitHub Actions 从公开源码构建，可以到 Release 页核对。",
+    "ja": "アプリストア経由ではなく、商用のコード署名もないため、Android・Windows・macOS で一度警告が出ます。パッケージは公開ソースから GitHub Actions でビルドされており、Release ページで確認できます。"
+  },
+  {
+    "en": "Download for {name}",
+    "zh": "下载 {name} 版",
+    "ja": "{name} 版をダウンロード"
+  },
+  {
+    "en": "{name} detected. Not this device?",
+    "zh": "检测到 {name}。不是这台设备？",
+    "ja": "{name} を検出しました。別の端末？"
+  },
+  {
+    "en": "Pick another platform",
+    "zh": "选别的平台",
+    "ja": "ほかを選ぶ"
+  },
+  {
+    "en": "Latest release",
+    "zh": "最新版本",
+    "ja": "最新バージョン"
+  },
+  {
+    "en": "The third-party Iwara client, everywhere",
+    "zh": "Iwara 第三方客户端<br>全平台都能用",
+    "ja": "どの端末でも使える<br>Iwara クライアント"
+  },
+  {
+    "en": "Built with Flutter, one codebase runs on Android, Meta Quest, iPhone, Mac, Windows and Linux. A smoother player, finer filters, downloads and local favorites — and on Quest, a screen you can place in your room.",
+    "zh": "用 Flutter 写成，同一套代码跑在 Android、Meta Quest、iPhone、Mac、Windows 和 Linux 上。播放更顺、筛选更细，能下载、能本地收藏，在 Quest 里还能把视频放上一块幕布。",
+    "ja": "Flutter 製。ひとつのコードで Android・Meta Quest・iPhone・Mac・Windows・Linux に対応。なめらかな再生、細かな絞り込み、ダウンロードとローカルお気に入り。Quest では動画を好きな場所のスクリーンで。"
+  },
+  {
+    "en": "Download",
+    "zh": "下载",
+    "ja": "ダウンロード"
+  },
+  {
+    "en": "All platforms",
+    "zh": "全部平台",
+    "ja": "すべてのプラットフォーム"
+  },
+  {
+    "en": "Every package comes from GitHub Releases, and these buttons always point at the latest stable version. The one for your device is listed first.",
+    "zh": "安装包都来自 GitHub Release，下面的按钮始终指向最新的正式版。已按你的设备排好，排在最前面的就是推荐的那个。",
+    "ja": "パッケージはすべて GitHub Release から。ボタンは常に最新の正式版を指します。お使いの端末向けを先頭に並べています。"
+  },
+  {
+    "en": "Release notes",
+    "zh": "更新日志",
+    "ja": "更新履歴"
+  },
+  {
+    "en": "Older versions",
+    "zh": "历史版本",
+    "ja": "過去のバージョン"
+  },
+  {
+    "en": "What it does",
+    "zh": "能做的事",
+    "ja": "できること"
+  },
+  {
+    "en": "Browse, watch, discuss and collect — everything you do on Iwara, in an app.",
+    "zh": "浏览、观看、讨论、收藏，Iwara 上常用的事情都能在应用里做完。",
+    "ja": "閲覧・視聴・交流・お気に入り。Iwara でいつもすることをアプリで。"
+  },
+  {
+    "en": "Prefer the website? Try Iwara Enhanced",
+    "zh": "还是习惯用网页？试试 Iwara Enhanced",
+    "ja": "ウェブ派なら Iwara Enhanced を"
+  },
+  {
+    "en": "Our browser add-on. It gives creators a content studio (step-by-step publishing, drafts, templates, multilingual tags, a works wall), plus search, filters, translation, card previews and more — without changing how the site works.",
+    "zh": "我们的浏览器插件。给创作者做了内容管理系统（分步发布、草稿、模板、多语言标签、作品管理墙），还有搜索、筛选、翻译、卡片预览等一批网页优化，原来的用法一点不变。",
+    "ja": "私たちのブラウザー拡張。クリエイター向けの管理機能（段階的な投稿、下書き、テンプレート、多言語タグ、作品一覧）に加え、検索・フィルター・翻訳・カードプレビューなど。サイトの使い方はそのまま。"
+  },
+  {
+    "en": "Get it",
+    "zh": "下载与安装",
+    "ja": "入手する"
+  },
+  {
+    "en": "Questions",
+    "zh": "常见问题",
+    "ja": "よくある質問"
+  },
+  {
+    "en": "Not answered here? Ask on <a href=\"https://github.com/FoxSensei001/LoveIwara/issues\" rel=\"noopener\">GitHub</a> or join the <a href=\"https://t.me/+ITH4CV6Z_sc2ZWVl\" rel=\"noopener\">Telegram group</a>.",
+    "zh": "没找到答案？到 <a href=\"https://github.com/FoxSensei001/LoveIwara/issues\" rel=\"noopener\">GitHub</a> 提问，或加入 <a href=\"https://t.me/+ITH4CV6Z_sc2ZWVl\" rel=\"noopener\">Telegram 群</a>。",
+    "ja": "見つからなければ <a href=\"https://github.com/FoxSensei001/LoveIwara/issues\" rel=\"noopener\">GitHub</a> か <a href=\"https://t.me/+ITH4CV6Z_sc2ZWVl\" rel=\"noopener\">Telegram グループ</a>へ。"
+  },
+  {
+    "en": "The third-party Iwara client",
+    "zh": "Iwara 第三方客户端",
+    "ja": "Iwara クライアント"
+  },
+  {
+    "en": "Features",
+    "zh": "功能",
+    "ja": "機能"
+  },
+  {
+    "en": "FAQ",
+    "zh": "常见问题",
+    "ja": "よくある質問"
+  },
+  {
+    "en": "Automatic",
+    "zh": "自动",
+    "ja": "自動"
+  },
+  {
+    "en": "browser",
+    "zh": "跟随浏览器",
+    "ja": "ブラウザ"
+  },
+  {
+    "en": "System",
+    "zh": "跟随系统",
+    "ja": "システム"
+  },
+  {
+    "en": "Light",
+    "zh": "浅色",
+    "ja": "ライト"
+  },
+  {
+    "en": "Dark",
+    "zh": "深色",
+    "ja": "ダーク"
+  },
+  {
+    "en": "Unofficial, not affiliated with Iwara",
+    "zh": "非官方项目，与 Iwara 无关联",
+    "ja": "非公式・Iwara とは無関係"
+  },
+  {
+    "en": "No cookies, no analytics",
+    "zh": "本页无 Cookie、无统计",
+    "ja": "Cookie・解析なし"
+  },
+  {
+    "en": "Get the latest",
+    "zh": "下载最新版",
+    "ja": "最新版をダウンロード"
+  },
+  {
+    "en": "What changed in every release — the same notes the app shows under About › History Update Logs.",
+    "zh": "每个正式版都改了什么。和应用里「关于 › 历代更新日志」是同一份。",
+    "ja": "各リリースの変更点。アプリの「アバウト › 歴代アップデートログ」と同じ内容です。"
+  },
+  {
+    "en": "Release notes are written in Simplified Chinese, English and Japanese, so they are shown in Simplified Chinese here.",
+    "zh": "更新日志只有简体中文、英文和日文版，这里显示简体中文。",
+    "ja": "更新履歴は簡体字中国語・英語・日本語のみのため、ここでは簡体字中国語で表示しています。"
+  },
+  {
+    "en": "Release notes are written in Chinese, English and Japanese, so they are shown in English here.",
+    "zh": "更新日志只有中文、英文和日文版，这里显示英文。",
+    "ja": "更新履歴は中国語・英語・日本語のみのため、ここでは英語で表示しています。"
+  },
+  {
+    "en": "Coming soon",
+    "zh": "即将发布",
+    "ja": "近日公開"
+  },
+  {
+    "en": "Old and new version",
+    "zh": "旧版与新版",
+    "ja": "旧版と新版"
+  },
+  {
+    "en": "Divider between old and new",
+    "zh": "旧版与新版分割线",
+    "ja": "旧版と新版の分割線"
+  },
+  {
+    "en": "Search scope",
+    "zh": "搜索范围",
+    "ja": "検索範囲"
+  },
+  {
+    "en": "Spatial video screen: drag here",
+    "zh": "空间视频幕布：在这里拖动",
+    "ja": "空間ビデオのスクリーン：ここでドラッグ"
+  },
+  {
+    "en": "Performance comparison",
+    "zh": "性能对比",
+    "ja": "パフォーマンスの比較"
+  },
+  {
+    "en": "Jump to",
+    "zh": "跳到",
+    "ja": "移動先"
+  },
+  {
+    "en": "Forward {n} s",
+    "zh": "快进 {n} 秒",
+    "ja": "{n} 秒進む"
+  },
+  {
+    "en": "Back {n} s",
+    "zh": "快退 {n} 秒",
+    "ja": "{n} 秒戻る"
+  },
+  {
+    "en": "Search…",
+    "zh": "搜索…",
+    "ja": "検索…"
+  },
+  {
+    "en": "most popular this month, with a certain tag",
+    "zh": "近一个月最热门、带某标签的",
+    "ja": "今月いちばん人気で、あるタグが付いたもの"
+  },
+  {
+    "en": "this month",
+    "zh": "近一个月",
+    "ja": "今月"
+  },
+  {
+    "en": "most popular",
+    "zh": "最热门",
+    "ja": "いちばん人気"
+  },
+  {
+    "en": "a certain tag",
+    "zh": "某标签",
+    "ja": "あるタグ"
+  },
+  {
+    "en": "AI filled in <b>{n}</b> filters",
+    "zh": "AI 已填好 <b>{n}</b> 项",
+    "ja": "AI が <b>{n}</b> 項目を入力しました"
+  },
+  {
+    "en": "Picked <b>{n}</b> by hand (every one needs a tap)",
+    "zh": "已手动选好 <b>{n}</b> 项（每一项都要自己点）",
+    "ja": "手動で <b>{n}</b> 項目を選択（一つずつタップが必要）"
+  },
+  {
+    "en": "Expand all",
+    "zh": "全部展开",
+    "ja": "すべて開く"
+  },
+  {
+    "en": "Collapse all",
+    "zh": "全部收起",
+    "ja": "すべて閉じる"
+  },
+  {
+    "en": "Illustration",
+    "zh": "示意",
+    "ja": "イメージ"
+  },
+  {
+    "en": "fps",
+    "zh": "帧/秒",
+    "ja": "fps"
+  },
+  {
+    "en": "was <s>30</s> → now 60",
+    "zh": "旧 <s>30</s> → 新 60",
+    "ja": "旧 <s>30</s> → 新 60"
+  },
+  {
+    "en": "Frame interpolation: doubles the frame rate",
+    "zh": "补帧：把视频补成两倍帧率",
+    "ja": "フレーム補間：フレームレートを2倍に"
+  },
+  {
+    "en": "was <s>17%</s> → now 97%",
+    "zh": "旧 <s>17%</s> → 新 97%",
+    "ja": "旧 <s>17%</s> → 新 97%"
+  },
+  {
+    "en": "Recall when searching a character name",
+    "zh": "搜角色名的召回",
+    "ja": "キャラ名検索の網羅率"
+  },
+  {
+    "en": "Measured",
+    "zh": "实测",
+    "ja": "実測"
+  },
+  {
+    "en": "~",
+    "zh": "约",
+    "ja": "約"
+  },
+  {
+    "en": "s",
+    "zh": "秒",
+    "ja": "秒"
+  },
+  {
+    "en": "was <s>~21 s</s> → now ~2 s",
+    "zh": "旧 <s>约 21 秒</s> → 新 约 2 秒",
+    "ja": "旧 <s>約21秒</s> → 新 約2秒"
+  },
+  {
+    "en": "First frame on Windows with Liquid Glass on",
+    "zh": "Windows 开着液态玻璃时的第一帧",
+    "ja": "Windows でリキッドガラスをオンにした時の最初のフレーム"
+  },
+  {
+    "en": "Just paste a key",
+    "zh": "贴上密钥就能用",
+    "ja": "キーを貼るだけ"
+  },
+  {
+    "en": "Built-in AI providers",
+    "zh": "内置 AI 供应商",
+    "ja": "内蔵 AI プロバイダー"
+  },
+  {
+    "en": "Old",
+    "zh": "旧版",
+    "ja": "旧版"
+  },
+  {
+    "en": "New",
+    "zh": "新版",
+    "ja": "新版"
+  },
+  {
+    "en": "Old · 30 fps",
+    "zh": "旧版 · 30 帧/秒",
+    "ja": "旧版 · 30 fps"
+  },
+  {
+    "en": "New · 60 fps",
+    "zh": "新版 · 60 帧/秒",
+    "ja": "新版 · 60 fps"
+  },
+  {
+    "en": "Old · black bars",
+    "zh": "旧版 · 黑边",
+    "ja": "旧版 · 黒帯"
+  },
+  {
+    "en": "New · ambient",
+    "zh": "新版 · 环境光",
+    "ja": "新版 · 環境光"
+  },
+  {
+    "en": "A character name",
+    "zh": "某角色名",
+    "ja": "キャラ名"
+  },
+  {
+    "en": "Title text",
+    "zh": "标题文字",
+    "ja": "タイトル"
+  },
+  {
+    "en": "Tags",
+    "zh": "标签",
+    "ja": "タグ"
+  },
+  {
+    "en": "Japanese name",
+    "zh": "日文名",
+    "ja": "日本語名"
+  },
+  {
+    "en": "English name",
+    "zh": "英文名",
+    "ja": "英語名"
+  },
+  {
+    "en": "Chinese name",
+    "zh": "中文名",
+    "ja": "中国語名"
+  },
+  {
+    "en": "Recall (measured)",
+    "zh": "召回（实测）",
+    "ja": "網羅率（実測）"
+  },
+  {
+    "en": "Living room TV",
+    "zh": "客厅电视",
+    "ja": "リビングのテレビ"
+  },
+  {
+    "en": "Cast to",
+    "zh": "投屏到",
+    "ja": "キャスト先"
+  },
+  {
+    "en": "VPN on",
+    "zh": "VPN 已开",
+    "ja": "VPN オン"
+  },
+  {
+    "en": "Casting",
+    "zh": "投屏中",
+    "ja": "キャスト中"
+  },
+  {
+    "en": "Study projector",
+    "zh": "书房投影",
+    "ja": "書斎のプロジェクター"
+  },
+  {
+    "en": "VPN is on and not a single device was found",
+    "zh": "开着 VPN，一台设备都没搜到",
+    "ja": "VPN をオンにすると、デバイスが 1 台も見つかりません"
+  },
+  {
+    "en": "Bedroom box",
+    "zh": "卧室盒子",
+    "ja": "寝室のボックス"
+  },
+  {
+    "en": "The old version has no Google Cast",
+    "zh": "旧版不支持 Google Cast",
+    "ja": "旧版は Google Cast 非対応"
+  },
+  {
+    "en": "Enter a device IP manually",
+    "zh": "手动输入设备 IP",
+    "ja": "デバイスの IP を手動入力"
+  },
+  {
+    "en": "Sort",
+    "zh": "排序",
+    "ja": "並び替え"
+  },
+  {
+    "en": "Newest",
+    "zh": "最新",
+    "ja": "新着"
+  },
+  {
+    "en": "Popular",
+    "zh": "热门",
+    "ja": "人気"
+  },
+  {
+    "en": "Likes",
+    "zh": "点赞",
+    "ja": "いいね"
+  },
+  {
+    "en": "Time",
+    "zh": "时间",
+    "ja": "期間"
+  },
+  {
+    "en": "Any time",
+    "zh": "不限",
+    "ja": "指定なし"
+  },
+  {
+    "en": "Past week",
+    "zh": "近一周",
+    "ja": "過去1週間"
+  },
+  {
+    "en": "Past month",
+    "zh": "近一个月",
+    "ja": "過去1か月"
+  },
+  {
+    "en": "＋ A tag",
+    "zh": "＋ 某标签",
+    "ja": "＋ あるタグ"
+  },
+  {
+    "en": "＋ Add",
+    "zh": "＋ 添加",
+    "ja": "＋ 追加"
+  },
+  {
+    "en": "Missed — you have to aim at this thin control bar",
+    "zh": "没点中，要瞄准这条细细的控制条",
+    "ja": "外れました。この細いバーに狙いを定める必要があります"
+  },
+  {
+    "en": "Frame interpolation: 30 fps becomes 60",
+    "zh": "补帧，30 帧变 60 帧",
+    "ja": "フレーム補間：30fps が 60fps に"
+  },
+  {
+    "en": "Interpolates a video to twice the frame rate on your own device, and the original is kept; a phone can also hand the work to a computer on the same Wi-Fi (turn on \"LAN frame interpolation service\" on the computer first). Drag the divider: 30 fps on the left, 60 on the right.",
+    "zh": "在你自己的设备上把视频补成两倍帧率，原片保留；手机还能交给同一 Wi-Fi 下的电脑来算（要先在电脑上打开「局域网补帧服务」）。拖动分割线，左边是 30 帧，右边是 60 帧。",
+    "ja": "お使いの端末で動画を 2 倍のフレームレートに補間し、元の動画も残ります。スマホなら同じ Wi-Fi の PC に任せることもできます（先に PC で「LAN フレーム補間サービス」をオン）。分割線をドラッグすると、左が 30fps、右が 60fps です。"
+  },
+  {
+    "en": "Drag the knob to compare the same animation",
+    "zh": "拖动中间的圆钮，比较同一段动画",
+    "ja": "丸いつまみをドラッグして、同じアニメーションを比較"
+  },
+  {
+    "en": "Theater mode gets ambient light",
+    "zh": "剧院模式有了环境光",
+    "ja": "シアターモードに環境光"
+  },
+  {
+    "en": "A soft glow that follows the picture shows through the black bars. Left of the divider is the old plain black, right is the new look.",
+    "zh": "黑边里透出跟着画面变的柔光。分割线左边是旧版纯黑边，右边是新版。",
+    "ja": "黒帯に、映像に合わせて変わるやわらかな光がにじみます。分割線の左が従来の真っ黒な帯、右が新しい表示です。"
+  },
+  {
+    "en": "Drag the knob to compare the bars",
+    "zh": "拖动圆钮，比较黑边",
+    "ja": "つまみをドラッグして黒帯を比較"
+  },
+  {
+    "en": "Search finds what you mean",
+    "zh": "搜什么出什么",
+    "ja": "探したものが見つかる"
+  },
+  {
+    "en": "Search for a character or a series and the app also searches the matching tags and their Japanese / English / Chinese names, so far more relevant results come back.",
+    "zh": "搜角色名、作品名时，一并搜对应的标签和它的日 / 英 / 中名字，相关的结果多得多。",
+    "ja": "キャラ名や作品名で検索すると、対応するタグや日本語・英語・中国語の名前も一緒に検索し、関連する結果がずっと増えます。"
+  },
+  {
+    "en": "Old: matches text only, so results are sparse",
+    "zh": "旧版只按文字匹配，结果稀少",
+    "ja": "旧版：文字の一致だけなので結果が少ない"
+  },
+  {
+    "en": "New: also searches tags and names in every language",
+    "zh": "新版连标签和各语言名字一起搜",
+    "ja": "新版：タグや各言語の名前も一緒に検索"
+  },
+  {
+    "en": "Casting rewritten, with Chromecast",
+    "zh": "投屏重写，支持 Chromecast",
+    "ja": "キャストを作り直し、Chromecast に対応"
+  },
+  {
+    "en": "Finds more TVs and boxes, even with a VPN on and on iOS.",
+    "zh": "电视、盒子搜得更全，开着 VPN、在 iOS 上也能搜到。",
+    "ja": "テレビやボックスをより多く検出。VPN をオンにしていても、iOS でも見つかります。"
+  },
+  {
+    "en": "Old: DLNA only, and the list is empty with a VPN on",
+    "zh": "旧版只有 DLNA，开着 VPN 时列表是空的",
+    "ja": "旧版：DLNA のみで、VPN オンだと一覧が空"
+  },
+  {
+    "en": "New: DLNA + Google Cast. Tap a device",
+    "zh": "新版 DLNA + Google Cast，点设备试试",
+    "ja": "新版：DLNA + Google Cast。デバイスをタップしてみてください"
+  },
+  {
+    "en": "Search in one sentence, AI settings in one place",
+    "zh": "用一句话搜 + AI 设置集中",
+    "ja": "一言で検索、AI 設定は一か所に"
+  },
+  {
+    "en": "Say what you want to watch in plain words and AI fills in the search filters. 50-plus providers are built in; just paste a key.",
+    "zh": "用大白话说想看什么，AI 帮你填好搜索条件；内置 50 多家供应商，贴上密钥就能用。",
+    "ja": "見たいものを普通の言葉で伝えると、AI が検索条件を入力します。50 社以上のプロバイダーを内蔵、キーを貼るだけで使えます。"
+  },
+  {
+    "en": "Old: pick every filter by hand. Try it",
+    "zh": "旧版：条件要一项项点选，点点看",
+    "ja": "旧版：条件を一つずつ選びます。試してみてください"
+  },
+  {
+    "en": "New: say one sentence and the filters fill themselves",
+    "zh": "新版：说一句话，条件自动填好",
+    "ja": "新版：一言伝えるだけで条件が自動入力"
+  },
+  {
+    "en": "Drag the screen in Quest",
+    "zh": "在 Quest 里拖幕布",
+    "ja": "Quest でスクリーンをドラッグ"
+  },
+  {
+    "en": "Drag sideways to seek, up and down for volume. No hunting for buttons in space.",
+    "zh": "横拖调进度、竖拖调音量，空间里不用找按钮。",
+    "ja": "横にドラッグでシーク、縦にドラッグで音量。空間の中でボタンを探す必要はありません。"
+  },
+  {
+    "en": "Old: you can only aim at the thin bar at the bottom. Try dragging",
+    "zh": "旧版：只能瞄准底部那条细细的控制条，试着拖拖看",
+    "ja": "旧版：下の細いバーに狙いを定めるしかありません。ドラッグしてみてください"
+  },
+  {
+    "en": "New: drag right on the screen. Sideways to seek, vertically for volume",
+    "zh": "新版：直接在幕布上拖，横拖进度、竖拖音量",
+    "ja": "新版：スクリーン上で直接ドラッグ。横でシーク、縦で音量"
+  },
+  {
+    "en": "Performance",
+    "zh": "性能",
+    "ja": "パフォーマンス"
+  },
+  {
+    "en": "Faster, and easier on the battery",
+    "zh": "更快、更省电",
+    "ja": "速く、電池にもやさしく"
+  },
+  {
+    "en": "Every number below comes from an actual measurement, not an estimate.",
+    "zh": "下面每个数字都来自实际测量，不是估算。",
+    "ja": "以下の数字はすべて実測値で、推定ではありません。"
+  },
+  {
+    "en": "~21 s",
+    "zh": "约 21 秒",
+    "ja": "約21秒"
+  },
+  {
+    "en": "~2 s",
+    "zh": "约 2 秒",
+    "ja": "約2秒"
+  },
+  {
+    "en": "Full-screen redraws while idle",
+    "zh": "空闲时的整屏重绘",
+    "ja": "アイドル中の全画面再描画"
+  },
+  {
+    "en": "~480 frames every 4 s",
+    "zh": "每 4 秒约 480 帧",
+    "ja": "4 秒ごとに約 480 フレーム"
+  },
+  {
+    "en": "0",
+    "zh": "0",
+    "ja": "0"
+  },
+  {
+    "en": "Network drops to 4 Mbit/s for 50 s mid-playback",
+    "zh": "网速中途掉到 4 Mbit/s，持续 50 秒",
+    "ja": "再生中に回線が 4 Mbit/s まで落ちて 50 秒続く"
+  },
+  {
+    "en": "Stalls twice, 10.1 s in total",
+    "zh": "卡 2 次，共 10.1 秒",
+    "ja": "2 回停止、合計 10.1 秒"
+  },
+  {
+    "en": "No stalls",
+    "zh": "不卡",
+    "ja": "止まらない"
+  },
+  {
+    "en": "Background platform calls after you have watched a video",
+    "zh": "看过一次视频后的后台平台调用",
+    "ja": "動画を一度見たあとのバックグラウンドのプラットフォーム呼び出し"
+  },
+  {
+    "en": "~100 per second",
+    "zh": "每秒约 100 次",
+    "ja": "毎秒約 100 回"
+  },
+  {
+    "en": "CPU usage 7.0% → 0%",
+    "zh": "CPU 占用 7.0% → 0%",
+    "ja": "CPU 使用率 7.0% → 0%"
+  },
+  {
+    "en": "Compositing layers per list card",
+    "zh": "每张列表卡片的合成层",
+    "ja": "リストカード 1 枚あたりの合成レイヤー"
+  },
+  {
+    "en": "4 layers",
+    "zh": "4 层",
+    "ja": "4 レイヤー"
+  },
+  {
+    "en": "1 layer",
+    "zh": "1 层",
+    "ja": "1 レイヤー"
+  },
+  {
+    "en": "Also: playback starts sooner (the video source is requested first and preloaded when you hover a card), and scrolling lists on iOS 26 no longer drops frames.",
+    "zh": "另外：起播更快（视频源最先请求，悬停卡片就预加载），iOS 26 上滑动列表不再掉帧。",
+    "ja": "そのほか、再生の開始が速くなりました（動画ソースを最初に要求し、カードにホバーすると先読みします）。iOS 26 ではリストのスクロールでフレーム落ちしなくなりました。"
+  },
+  {
+    "en": "182 commits and 40 changes since 0.6.1. You can try all six highlights below to see how the old and new versions differ, and the performance changes were measured too.",
+    "zh": "0.6.1 以来 182 个提交、40 项改动。六个亮点都能亲手拨一下，看旧版和新版差在哪；性能的变化也一并量过了。",
+    "ja": "0.6.1 から 182 件のコミット、40 件の変更。6 つのハイライトはどれも実際に触って旧版との違いを確かめられます。パフォーマンスの変化も計測しました。"
+  },
+  {
+    "en": "Six highlights",
+    "zh": "六个亮点",
+    "ja": "6 つのハイライト"
+  },
+  {
+    "en": "Full list · 40 changes",
+    "zh": "完整清单 · 40 项",
+    "ja": "全リスト · 40 件"
+  },
+  {
+    "en": "New features",
+    "zh": "新功能",
+    "ja": "新機能"
+  },
+  {
+    "en": "Search & browsing",
+    "zh": "搜索与浏览",
+    "ja": "検索と閲覧"
+  },
+  {
+    "en": "Playback",
+    "zh": "播放",
+    "ja": "再生"
+  },
+  {
+    "en": "Downloads & local files",
+    "zh": "下载与本机文件",
+    "ja": "ダウンロードとローカルファイル"
+  },
+  {
+    "en": "Comments & community",
+    "zh": "评论与社区",
+    "ja": "コメントとコミュニティ"
+  },
+  {
+    "en": "Meta Quest",
+    "zh": "Meta Quest",
+    "ja": "Meta Quest"
+  },
+  {
+    "en": "Polish",
+    "zh": "体验细节",
+    "ja": "細かな改善"
+  },
+  {
+    "en": "Fixes",
+    "zh": "修复",
+    "ja": "修正"
+  },
+  {
+    "en": "{n} changes",
+    "zh": "{n} 项改动",
+    "ja": "{n} 件の変更"
+  },
+  {
+    "en": "Latest",
+    "zh": "最新",
+    "ja": "最新"
+  },
+  {
+    "en": "Pre-release",
+    "zh": "预发布",
+    "ja": "プレリリース"
+  }
+]

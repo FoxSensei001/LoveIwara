@@ -1,44 +1,34 @@
 <div align="center">
 
-<a href="https://github.com/FoxSensei001/LoveIwara">
-    <img src="assets/icon/launcher_icon_v2.png" alt="Love Iwara logo" title="Love Iwara logo" width="96"/>
+<a href="https://foxsensei001.github.io/LoveIwara/">
+    <img src="assets/icon/launcher_icon_v2.png" alt="Love Iwara logo" title="Love Iwara" width="112"/>
 </a>
 
 # Love Iwara <sup>(2i)</sup>
 
-**A fast, beautiful, cross-platform third-party Iwara client built with Flutter.**
+### The third-party Iwara client, everywhere
 
 One codebase → Android · Meta Quest · Windows · macOS · Linux · iOS
 
-[![Telegram Group](https://img.shields.io/badge/Telegram-Group-2CA5E0?style=flat&logo=telegram&logoColor=white)](https://t.me/+ITH4CV6Z_sc2ZWVl)
-[![GitHub stars](https://img.shields.io/github/stars/FoxSensei001/LoveIwara?label=stars&labelColor=27303D&color=0D1117&logo=github&logoColor=FFFFFF&style=flat)](https://github.com/FoxSensei001/LoveIwara)
-[![GitHub forks](https://img.shields.io/github/forks/FoxSensei001/LoveIwara?label=forks&labelColor=27303D&color=0D1117&logo=github&logoColor=FFFFFF&style=flat)](https://github.com/FoxSensei001/LoveIwara)
+<a href="https://foxsensei001.github.io/LoveIwara/"><img src="https://img.shields.io/badge/Download-website-0877d2?style=for-the-badge&logo=github&logoColor=white" alt="Download"></a>
+<a href="https://foxsensei001.github.io/LoveIwara/releases.html"><img src="https://img.shields.io/badge/Release%20notes-all%20versions-27303D?style=for-the-badge&logo=readme&logoColor=white" alt="Release notes"></a>
+<a href="https://t.me/+ITH4CV6Z_sc2ZWVl"><img src="https://img.shields.io/badge/Telegram-group-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram"></a>
+
 [![Latest release](https://img.shields.io/github/v/release/FoxSensei001/LoveIwara?label=release&labelColor=27303D&color=0D1117&logo=github&logoColor=FFFFFF&style=flat)](https://github.com/FoxSensei001/LoveIwara/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/FoxSensei001/LoveIwara/total?label=downloads&labelColor=27303D&color=0D1117&logo=github&logoColor=FFFFFF&style=flat)](https://github.com/FoxSensei001/LoveIwara/releases)
+[![GitHub stars](https://img.shields.io/github/stars/FoxSensei001/LoveIwara?label=stars&labelColor=27303D&color=0D1117&logo=github&logoColor=FFFFFF&style=flat)](https://github.com/FoxSensei001/LoveIwara)
 [![License: MIT](https://img.shields.io/github/license/FoxSensei001/LoveIwara?labelColor=27303D&color=0877d2)](LICENSE)
-[![GitHub issues](https://img.shields.io/github/issues/FoxSensei001/LoveIwara?labelColor=27303D&color=0D1117&logo=github&logoColor=FFFFFF&style=flat)](https://github.com/FoxSensei001/LoveIwara/issues)
-
 ![Flutter](https://img.shields.io/badge/Flutter-3.47-02569B?style=flat&logo=flutter&logoColor=white)
-![Dart](https://img.shields.io/badge/Dart-^3.8-0175C2?style=flat&logo=dart&logoColor=white)
-![Android](https://img.shields.io/badge/Android-3DDC84?style=flat&logo=android&logoColor=white)
-![Meta Quest](https://img.shields.io/badge/Meta_Quest-Horizon_OS-0467DF?style=flat&logo=meta&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-0078D6?style=flat&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0wIDBoMTEuMzc3djExLjM3Mkgwek0xMi42MjMgMEgyNHYxMS4zNzJIMTIuNjIzek0wIDEyLjYyM2gxMS4zNzdWMjRIMHpNMTIuNjIzIDEyLjYyM0gyNFYyNEgxMi42MjN6Ii8%2BPC9zdmc%2B)
-![macOS](https://img.shields.io/badge/macOS-000000?style=flat&logo=apple&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat&logo=linux&logoColor=black)
-![iOS](https://img.shields.io/badge/iOS-000000?style=flat&logo=apple&logoColor=white)
 
 **English** · [日本語](docs/readme/README_JA.md) · [简体中文](docs/readme/README_ZH.md) · [繁體中文](docs/readme/README_ZH_TW.md) · [한국어](docs/readme/README_KO.md) · [ภาษาไทย](docs/readme/README_TH.md) · [Bahasa Indonesia](docs/readme/README_ID.md) · [Tiếng Việt](docs/readme/README_VI.md) · [Español](docs/readme/README_ES.md) · [Русский](docs/readme/README_RU.md) · [Français](docs/readme/README_FR.md) · [Deutsch](docs/readme/README_DE.md)
 
+<br>
+
+<img src="docs/imgs/home_screen.png" alt="Love Iwara" width="860">
+
 </div>
 
----
-
-## 🌟 Introduction
-
-**Love Iwara** (also known as `i_iwara` or **2i**) is a third-party client for [Iwara](https://www.iwara.tv) built with Flutter. It aims to deliver a smooth, native-feeling experience across phones, tablets, and desktops — all from a single codebase covering **Android, Meta Quest, Windows, macOS, Linux, and iOS**.
-
-> [!NOTE]
-> This started as a learning project — my first attempt at a cross-platform Flutter app. Some code may not be perfectly polished, but it's actively maintained and packed with features. If you're learning Flutter too, I hope we can grow together. PRs and feedback are always welcome!
+<br>
 
 > [!IMPORTANT]
 > **Usage restrictions** — This project is for learning and personal reference only and is **not recommended for production use**. **Promotion of this project on any public platform is strictly prohibited.** Violations may result in maintenance being halted and the repository being removed.
@@ -46,15 +36,89 @@ One codebase → Android · Meta Quest · Windows · macOS · Linux · iOS
 > [!WARNING]
 > **Disclaimer** — The developer(s) have no affiliation with Iwara or its content providers. This application hosts **zero** content of its own.
 
-## ✨ Features
+## 📥 Download
 
-### 🖥️ Platforms
-| Android | Meta Quest | Windows | macOS | Linux | iOS |
-|:---:|:---:|:---:|:---:|:---:|:---:|
-| ✅ | ✅ *separate APK¹* | ✅ | ✅ | ⚠️ *untested²* | ✅ |
+**The [website](https://foxsensei001.github.io/LoveIwara/) picks the right package for your device**, and its buttons always point to the latest stable release. You can also pick one yourself on [GitHub Releases](https://github.com/FoxSensei001/LoveIwara/releases/latest).
 
-<sub>¹ The Quest build is its own arm64 APK for Horizon OS (Android 14+) carrying the Meta Spatial SDK — see [Meta Quest / VR](#-meta-quest--vr). The regular Android APK is unaffected and still supports Android 7.0+.</sub>
-<sub>² Linux builds are produced but currently untested due to a lack of test devices.</sub>
+| Platform | Requirements | Package | |
+|:---|:---|:---|:---:|
+| 🤖 **Android** | Android 7.0 or later | `arm64-v8a` · `armeabi-v7a` · `x86_64` · Universal `.apk` | [Download](https://foxsensei001.github.io/LoveIwara/#pf-android) |
+| 🥽 **Meta Quest** | Horizon OS · separate Quest build | `quest-arm64-v8a.apk` | [Download](https://foxsensei001.github.io/LoveIwara/#pf-quest) |
+| 📱 **iOS / iPadOS** | iOS / iPadOS 15 or later | `.ipa` (sign it yourself) | [Download](https://foxsensei001.github.io/LoveIwara/#pf-ios) |
+| 💻 **macOS** | macOS 12 or later | `.dmg` | [Download](https://foxsensei001.github.io/LoveIwara/#pf-macos) |
+| 🪟 **Windows** | Windows 10 / 11 · x64 | Installer `.exe` | [Download](https://foxsensei001.github.io/LoveIwara/#pf-windows) |
+| 🐧 **Linux** | x64 · not well tested | `.tar.gz` | [Download](https://foxsensei001.github.io/LoveIwara/#pf-linux) |
+
+<details>
+<summary><b>How to install</b></summary>
+
+- **Android** — Download it in your browser and open it. The first time, Android asks you to let the browser “install unknown apps” — allow it, then go back.
+  - `arm64-v8a` — Almost every recent phone
+  - `armeabi-v7a` — Older 32-bit phones and TV boxes
+  - `x86_64` — Emulators on PC, some Chromebooks
+  - Universal — Not sure? Pick this — it’s just bigger
+- **Meta Quest** — Turn on developer mode on the headset, then install with SideQuest or `adb install`. The regular Android build runs only as a flat window without the spatial features.
+- **iOS / iPadOS** — The IPA isn’t signed, so it can’t be installed directly. Sideload it with AltStore, SideStore or a similar tool, which signs it with your own Apple ID.
+- **macOS** — Open the DMG and drag the app into Applications. If the first launch says the developer can’t be verified, go to System Settings › Privacy & Security and click “Open Anyway”.
+- **Windows** — The installer isn’t code-signed, so SmartScreen shows “Windows protected your PC” — click “More info › Run anyway”. PCs with Smart App Control turned on block unsigned apps outright.
+- **Linux** — Unzip to get the tar.gz, extract the `bundle` folder from it, and run `i_iwara` inside. We have no test machine, so please report problems on GitHub.
+
+</details>
+
+## ✨ What it does
+
+Browse, watch, discuss and collect — everything you do on Iwara, in an app.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/imgs/video_preview.png" alt="A smooth player">
+      <h3>🎬 A smooth player</h3>
+      Built on libmpv: quality, speed, seek-bar previews, clickable timestamps and “Up next”. VR180 / 360° videos become a window you can drag around on a flat screen.
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/imgs/vr_video.jpg" alt="Watch on Meta Quest">
+      <h3>🥽 Watch on Meta Quest</h3>
+      A dedicated Quest build: the whole app lives in a spatial room, and videos play on a screen whose distance, curve and format you control — by hand or controller.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/imgs/search_result_page.png" alt="Search and filters">
+      <h3>🔍 Search and filters</h3>
+      Search videos, galleries, posts, users and the forum with detailed filters, and switch between iwara.tv and iwara.ai.
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/imgs/gallery_detail.png" alt="Galleries">
+      <h3>🖼️ Galleries</h3>
+      Smooth zoom and pan, with a quality setting.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/imgs/forum_page.png" alt="Community">
+      <h3>💬 Community</h3>
+      Post and reply on the forum, comment, and handle messages and notifications in the app.
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/imgs/local_page.png" alt="Local and downloads">
+      <h3>📂 Local and downloads</h3>
+      Download videos and galleries; local favorites and history stay on your device.
+    </td>
+  </tr>
+</table>
+
+| **🌍 12 interface languages** | **🈯 Translation** | **⭐ Local favorites** |
+|:---|:---|:---|
+| Including the Quest spatial panels. | Descriptions, comments, posts and messages. | Custom folders, filter by tag. |
+| **💾 Backup & restore** | **🔒 App lock** | **🖥️ Made for desktop too** |
+| Export and import settings and history. | PIN or biometrics. | Responsive layouts, shortcuts, drop a file to play it. |
+
+> [!TIP]
+> **Prefer the website?** If you're a **content creator**, or you'd rather keep using the Iwara website, please give our browser add-on **[Iwara Enhanced](https://github.com/FoxSensei001/iwara-enhanced)** a try. It adds a content management system built for creators (step-by-step publishing, drafts, templates, multilingual tags, a wall of all your uploads), plus a long list of improvements to search, filters, translation, card previews and more, and the site still works exactly the way you're used to. [Download & install →](https://foxsensei001.github.io/iwara-enhanced/)
+
+<details>
+<summary><b>📋 Full feature list</b></summary>
 
 ### 🎥 Video
 - Smooth playback powered by **media_kit** (libmpv)
@@ -67,30 +131,6 @@ One codebase → Android · Meta Quest · Windows · macOS · Linux · iOS
 - **"View distance"** — press and hold to push the picture away or pull it closer (image zoom for flat video, field of view for panoramic)
 - **Open in another app** — hand the current video to MX Player / VLC, to a VR player such as Skybox or Pigasus, or to a custom external player on desktop; prefers a local or already-downloaded file, with "copy link" as a fallback
 - Desktop: **drag & drop** local video files onto the window to play instantly
-
-### 🥽 Meta Quest / VR
-*Shipped as a separate `quest` APK built on the Meta Spatial SDK. The regular Android build links none of it and keeps its `minSdk` where it is.*
-
-**The app lives in a spatial environment.** Launching from the Quest home drops you straight into a resident immersive space. The entire app — browsing, search, comments, the soft keyboard — floats in front of you as a 2D panel; nothing about it is cut down. The panel is **gently curved** (a 30° arc — about a "3000R" monitor at its default 1.6 m width). It's the arc that's fixed, not the radius, so the curve looks the same however wide or narrow you drag the window.
-
-**Three windows, one set of gestures.** The app panel, the screen and the control panel each carry their own frame: the grip trigger drags a window by its body, the edges drag and the corners resize it around its centre, and windows keep facing you. Sizes and positions are remembered. Nothing appears until head tracking has settled — no window flashing up in the wrong place and then jumping.
-
-**The player becomes a screen in the space.** Open a video and it hands off automatically (optional).
-- **Screen shape** — flat, or three degrees of curvature. Distance, width and aspect are adjustable and are remembered *per aspect ratio*, so returning to a 4:3 clip restores the layout you set for 4:3.
-- **Video formats** — 2D / 3D, half & full side-by-side, half & full over-under, 180° and 360° equirect; auto-detected from the file and correctable by hand. EAC and fisheye are recognised, labelled unsupported, and offered to an external player instead.
-- **Playback** — 0.5×–3.0× speed, loop, volume, a scrub preview showing target time and delta, a buffering indicator on the screen itself, plus clock and battery on the panel.
-- **"Continue watching", inside the space** — the same sectioned video pools as the 2D app (source list, subscriptions, playlists, favourites, downloads, watch later), with covers. Switch videos without leaving the space; the panel shows a loading state and puts the old video back if the next one fails to load.
-- **Expiring links are handled** — sources are refreshed before they expire, and a mid-playback 404 triggers a refresh and resumes from where you were.
-- **Scenes** — passthrough, or a void.
-
-**Spatial gallery.** A gallery opens as one large stage plus a film strip, so a set of dozens of images — and the videos mixed in among them — stays a single object rather than dozens of layers. Slideshow at 3 / 5 / 10 / 20 s, standard or original quality, and a sideways drag on the stage to flip. Portrait images are fitted into a 16:9 box so a 9:16 illustration doesn't tower over you.
-
-**Hands or controllers.**
-- *Hands* — the official ray and pinch. A pinch anywhere off the panels toggles the control panel.
-- *Controllers* — A/X play-pause, B/Y dismisses the panel or returns to the app, Menu opens settings. The grip trigger grabs the screen without having to aim at it. The stick scrubs left/right with acceleration (a nudge is 5 s; hold and it builds up to 15 minutes per second) and pushes the screen nearer or further up/down.
-- Taking the headset off pauses playback and putting it back on resumes it; a system recenter re-places everything in front of you.
-
-**A first run starts with a lesson.** The headset's first-time guide isn't the touchscreen one ("pinch to zoom, hold for speed") carried over — there's no touchable picture in the space. Instead there are two courses, **spatial video** and **spatial gallery**: a controller illustration animates frame by frame along with its buttons and stick, the screen, panels and rays sit at their real geometry, and every move is shown for controllers *and* for bare hands. With the system's "reduce motion" on it draws a single informative still frame instead. Replayable any time from settings.
 
 ### 🌐 Browse & Discover
 - Multi-category **search**: videos · galleries · posts · users · forums
@@ -129,22 +169,97 @@ One codebase → Android · Meta Quest · Windows · macOS · Linux · iOS
 
 > Found something else? There are more hidden gems to discover — and more on the way. Got an idea? Open an [Issue](https://github.com/FoxSensei001/LoveIwara/issues) or drop by the [Telegram group](https://t.me/+ITH4CV6Z_sc2ZWVl).
 
-## 🗺️ Roadmap
+</details>
 
-**Quest support has landed** — see [Meta Quest / VR](#-meta-quest--vr) above. It ships as its own APK, produced by its own CI job, and the regular Android build is untouched.
+## 🥽 Meta Quest / VR
 
-Still open on the headset side:
+<table>
+  <tr>
+    <td width="50%"><img src="docs/imgs/vr_video.jpg" alt="The screen and its control panel"></td>
+    <td width="50%"><img src="docs/imgs/gallery_quest.jpg" alt="A gallery: one stage plus a film strip"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>The screen and its control panel</b></td>
+    <td align="center"><b>A gallery: one stage plus a film strip</b></td>
+  </tr>
+</table>
 
-- The GPU-memory release path for spatial panels is not yet effective.
-- The spatial scene shares the main thread with Flutter; the frame cost of that has never been measured.
-- The app panel is Activity-based and should migrate to a View-based panel, which the official guidance calls the lighter of the two.
-- EAC and fisheye projections are detected but handed off to an external player rather than rendered.
+*Shipped as a separate `quest` APK built on the Meta Spatial SDK. The regular Android build links none of it and keeps its `minSdk` where it is.*
 
-Elsewhere: downloads are still marked beta, and Linux is built but untested for want of a test machine.
+**The app lives in a spatial environment.** Launching from the Quest home drops you straight into a resident immersive space. The entire app — browsing, search, comments, the soft keyboard — floats in front of you as a 2D panel; nothing about it is cut down. The panel is **gently curved** (a 30° arc — about a "3000R" monitor at its default 1.6 m width). It's the arc that's fixed, not the radius, so the curve looks the same however wide or narrow you drag the window.
 
-Got a request? Open an [Issue](https://github.com/FoxSensei001/LoveIwara/issues) or drop by the [Telegram group](https://t.me/+ITH4CV6Z_sc2ZWVl).
+<details>
+<summary><b>Windows, the screen, the gallery and controls</b></summary>
 
-## 🧰 Tech Stack
+**Three windows, one set of gestures.** The app panel, the screen and the control panel each carry their own frame: the grip trigger drags a window by its body, the edges drag and the corners resize it around its centre, and windows keep facing you. Sizes and positions are remembered. Nothing appears until head tracking has settled — no window flashing up in the wrong place and then jumping.
+
+**The player becomes a screen in the space.** Open a video and it hands off automatically (optional).
+- **Screen shape** — flat, or three degrees of curvature. Distance, width and aspect are adjustable and are remembered *per aspect ratio*, so returning to a 4:3 clip restores the layout you set for 4:3.
+- **Video formats** — 2D / 3D, half & full side-by-side, half & full over-under, 180° and 360° equirect; auto-detected from the file and correctable by hand. EAC and fisheye are recognised, labelled unsupported, and offered to an external player instead.
+- **Playback** — 0.5×–3.0× speed, loop, volume, a scrub preview showing target time and delta, a buffering indicator on the screen itself, plus clock and battery on the panel.
+- **"Continue watching", inside the space** — the same sectioned video pools as the 2D app (source list, subscriptions, playlists, favourites, downloads, watch later), with covers. Switch videos without leaving the space; the panel shows a loading state and puts the old video back if the next one fails to load.
+- **Expiring links are handled** — sources are refreshed before they expire, and a mid-playback 404 triggers a refresh and resumes from where you were.
+- **Scenes** — passthrough, or a void.
+
+**Spatial gallery.** A gallery opens as one large stage plus a film strip, so a set of dozens of images — and the videos mixed in among them — stays a single object rather than dozens of layers. Slideshow at 3 / 5 / 10 / 20 s, standard or original quality, and a sideways drag on the stage to flip. Portrait images are fitted into a 16:9 box so a 9:16 illustration doesn't tower over you.
+
+**Hands or controllers.**
+- *Hands* — the official ray and pinch. A pinch anywhere off the panels toggles the control panel.
+- *Controllers* — A/X play-pause, B/Y dismisses the panel or returns to the app, Menu opens settings. The grip trigger grabs the screen without having to aim at it. The stick scrubs left/right with acceleration (a nudge is 5 s; hold and it builds up to 15 minutes per second) and pushes the screen nearer or further up/down.
+- Taking the headset off pauses playback and putting it back on resumes it; a system recenter re-places everything in front of you.
+
+**A first run starts with a lesson.** The headset's first-time guide isn't the touchscreen one ("pinch to zoom, hold for speed") carried over — there's no touchable picture in the space. Instead there are two courses, **spatial video** and **spatial gallery**: a controller illustration animates frame by frame along with its buttons and stick, the screen, panels and rays sit at their real geometry, and every move is shown for controllers *and* for bare hands. With the system's "reduce motion" on it draws a single informative still frame instead. Replayable any time from settings.
+
+</details>
+
+## 📸 More screenshots
+
+| | |
+|:---:|:---:|
+|<img src="docs/imgs/gallery.png" alt="Gallery list" width="420">|<img src="docs/imgs/search_page.png" alt="Search" width="420">|
+|<img src="docs/imgs/sub_page.png" alt="Subscriptions" width="420">|<img src="docs/imgs/thread_detail.png" alt="Thread detail" width="420">|
+|<img src="docs/imgs/user_detail_page.png" alt="Profile" width="420">|<img src="docs/imgs/settings_page.png" alt="Theme settings" width="420">|
+
+## ❓ Questions
+
+<details>
+<summary><b>Is it free? Is it official?</b></summary>
+
+Free and open source (MIT). It’s an unofficial community client, not affiliated with Iwara, and it hosts no content.
+
+</details>
+
+<details>
+<summary><b>Does it collect my data?</b></summary>
+
+No. There’s no analytics or crash reporting in the app. It only goes online to load Iwara’s content and for features you use: update checks (GitHub), the tag dictionary (jsDelivr), translation (the service you pick), Oreno3d tags and so on. History, favorites and downloads stay on your device.
+
+</details>
+
+<details>
+<summary><b>How do I update?</b></summary>
+
+By default the app checks for a new version every 24 hours (you can turn this off in settings), or check by hand under About. When there is one, download the new package and install it over the old one.
+
+[Release notes →](https://foxsensei001.github.io/LoveIwara/releases.html)
+
+</details>
+
+<details>
+<summary><b>Why does my system warn me?</b></summary>
+
+The packages aren’t distributed through an app store and aren’t commercially code-signed, so Android, Windows and macOS warn once. They’re built by GitHub Actions from the public source — check them on the Release page.
+
+[GitHub Releases →](https://github.com/FoxSensei001/LoveIwara/releases)
+
+</details>
+
+## 🛠️ Development
+
+> [!NOTE]
+> This started as a learning project — my first attempt at a cross-platform Flutter app. Some code may not be perfectly polished, but it's actively maintained and packed with features. If you're learning Flutter too, I hope we can grow together. PRs and feedback are always welcome!
+
+### 🧰 Tech Stack
 
 | Area | Library |
 |---|---|
@@ -157,28 +272,7 @@ Got a request? Open an [Issue](https://github.com/FoxSensei001/LoveIwara/issues)
 | i18n | **slang** |
 | Desktop shell | **window_manager** (custom title bar, drag & drop) |
 
-## 📸 Screenshots
-
-### 🥽 Meta Quest
-
-| The screen and its control panel | A gallery: one stage plus a film strip |
-|:-------------------------:|:-------------------------:|
-|<img src="docs/imgs/vr_video.jpg" width="420">|<img src="docs/imgs/gallery_quest.jpg" width="420">|
-
-### 📱 Phone & Desktop
-
-Screenshots use sample data and placeholder images. [Regenerate screenshots](docs/imgs/README.md).
-
-| | |
-|:---:|:---:|
-|<img src="docs/imgs/home_screen.png" alt="Video list" width="420">|<img src="docs/imgs/forum_page.png" alt="Forum" width="420">|
-|<img src="docs/imgs/gallery.png" alt="Gallery list" width="420">|<img src="docs/imgs/gallery_detail.png" alt="Gallery detail" width="420">|
-|<img src="docs/imgs/local_page.png" alt="Local files" width="420">|<img src="docs/imgs/search_page.png" alt="Search" width="420">|
-|<img src="docs/imgs/search_result_page.png" alt="Search results" width="420">|<img src="docs/imgs/settings_page.png" alt="Theme settings" width="420">|
-|<img src="docs/imgs/sub_page.png" alt="Subscriptions" width="420">|<img src="docs/imgs/thread_detail.png" alt="Thread detail" width="420">|
-|<img src="docs/imgs/user_detail_page.png" alt="Profile" width="420">|<img src="docs/imgs/video_preview.png" alt="Video preview" width="420">|
-
-## 🚀 Quick Start
+### 🚀 Quick Start
 
 ```bash
 # 1. Clone
@@ -267,6 +361,9 @@ flutter pub cache repair && flutter clean && flutter pub get
 flutter emulators && flutter emulators --launch <emulator_id>
 ```
 
+### Screenshots
+Screenshots use sample data and placeholder images. [Regenerate screenshots](docs/imgs/README.md).
+
 </details>
 
 <details>
@@ -316,11 +413,25 @@ steps:
 
 </details>
 
+### 🗺️ Roadmap
+
+**Quest support has landed** — see [Meta Quest / VR](#-meta-quest--vr) above. It ships as its own APK, produced by its own CI job, and the regular Android build is untouched.
+
+Still open on the headset side:
+
+- The GPU-memory release path for spatial panels is not yet effective.
+- The spatial scene shares the main thread with Flutter; the frame cost of that has never been measured.
+- The app panel is Activity-based and should migrate to a View-based panel, which the official guidance calls the lighter of the two.
+- EAC and fisheye projections are detected but handed off to an external player rather than rendered.
+
+Elsewhere: downloads are still marked beta, and Linux is built but untested for want of a test machine.
+
 ## 🌍 Internationalization
 
 The UI now ships in **12 languages**; translations are mostly machine-generated except for the original four (English / 简体中文 / 繁體中文 / 日本語), which are human-reviewed. If you'd like to help improve a translation, start from the Simplified Chinese template: [`lib/i18n/zh-CN.i18n.yaml`](lib/i18n/zh-CN.i18n.yaml), then run `dart run slang`. See **[`docs/i18n/README.md`](docs/i18n/README.md)** for the full per-language status and maintenance commands.
 
-### 🏷️ Iwara Tag Localization
+<details>
+<summary><b>🏷️ Iwara Tag Localization</b></summary>
 
 Iwara's raw tags are English-ish keys (e.g. `mother`, `blue_archive`). The app ships a community-maintained dictionary that maps every tag to **Simplified Chinese / Traditional Chinese / Japanese / English**, so tags render in your current language across detail pages, search, and the tag list page.
 
@@ -345,6 +456,8 @@ The third-party **Oreno3d** metadata (origins / characters / tags) is localized 
 > [!NOTE]
 > Both tag dictionaries above are maintained for **zh-CN / zh-TW / ja / en only** — they are *not* extended to the other 8 UI languages (ko / th / id / vi / es / ru / fr / de). These are 2600+ ACG / Vtuber / doujin-slang terms that lean on subculture-specific phrasing rather than literal translation; scaling AI translation to 12 languages without anyone able to review the result risks silently-wrong tags nobody catches. In UI languages outside those four, tags aren't translated into that language — they fall back to the dictionary's **English** name instead (e.g. `mother` → `Mother`). Only a tag missing from the dictionary entirely falls back to its raw key, and that happens regardless of UI language. Details and rationale: [`docs/i18n/README.md`](docs/i18n/README.md).
 
+</details>
+
 ## 🙏 Acknowledgments
 
 This project drew inspiration and learned many best practices from these excellent repositories:
@@ -358,18 +471,14 @@ This project drew inspiration and learned many best practices from these excelle
         <img src="https://opengraph.githubassets.com/1/iwrqk/iwrqk" alt="iwrqk/iwrqk" style="width: 100%; max-width: 500px;">
       </a>
       <br />
-      <sub><b>iwrqk/iwrqk</b></sub>
-      <br />
-      <sub>Excellent Flutter-implemented Iwara client</sub>
+      <b>iwrqk/iwrqk</b> — Excellent Flutter-implemented Iwara client
     </td>
     <td align="center" width="50%">
       <a href="https://github.com/wgh136/PicaComic">
         <img src="https://opengraph.githubassets.com/1/wgh136/PicaComic" alt="wgh136/PicaComic" style="width: 100%; max-width: 500px;">
       </a>
       <br />
-      <sub><b>wgh136/PicaComic</b></sub>
-      <br />
-      <sub>Well-structured Flutter comic application</sub>
+      <b>wgh136/PicaComic</b> — Well-structured Flutter comic application
     </td>
   </tr>
 </table>
@@ -388,8 +497,6 @@ Thanks to everyone who has contributed! 🎉
 
 </div>
 
-<sub>Made with [contrib.rocks](https://contrib.rocks)</sub>
-
 ## 🤝 Contributing
 
 Pull requests are welcome! For major changes, please open an issue first to discuss what you'd like to change. Before reporting a new issue, check the existing [issues](https://github.com/FoxSensei001/LoveIwara/issues). Questions? Join our [Telegram group](https://t.me/+ITH4CV6Z_sc2ZWVl).
@@ -401,5 +508,9 @@ Join us on Telegram: **[Click here to join the group](https://t.me/+ITH4CV6Z_sc2
 ---
 
 <div align="center">
-<sub>Made with ❤️ and Flutter · This is a fan-made client — please support official Iwara.</sub>
+
+**[Website](https://foxsensei001.github.io/LoveIwara/)** · **[Release notes](https://foxsensei001.github.io/LoveIwara/releases.html)** · **[Releases](https://github.com/FoxSensei001/LoveIwara/releases)** · **[Issues](https://github.com/FoxSensei001/LoveIwara/issues)** · **[Telegram](https://t.me/+ITH4CV6Z_sc2ZWVl)**
+
+Made with ❤️ and Flutter · This is a fan-made client — please support official Iwara.
+
 </div>

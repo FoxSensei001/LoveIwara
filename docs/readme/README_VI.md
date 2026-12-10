@@ -1,44 +1,34 @@
 <div align="center">
 
-<a href="https://github.com/FoxSensei001/LoveIwara">
-    <img src="../../assets/icon/launcher_icon_v2.png" alt="Love Iwara logo" title="Love Iwara logo" width="96"/>
+<a href="https://foxsensei001.github.io/LoveIwara/">
+    <img src="../../assets/icon/launcher_icon_v2.png" alt="Love Iwara logo" title="Love Iwara" width="112"/>
 </a>
 
 # Love Iwara <sup>(2i)</sup>
 
-**Một client bên thứ ba nhanh, đẹp, đa nền tảng cho Iwara, được xây dựng bằng Flutter.**
+### Ứng dụng khách Iwara bên thứ ba, dùng được ở mọi nơi
 
 Một codebase duy nhất → Android · Meta Quest · Windows · macOS · Linux · iOS
 
-[![Telegram Nhóm](https://img.shields.io/badge/Telegram-Nhóm-2CA5E0?style=flat&logo=telegram&logoColor=white)](https://t.me/+ITH4CV6Z_sc2ZWVl)
-[![GitHub stars](https://img.shields.io/github/stars/FoxSensei001/LoveIwara?label=stars&labelColor=27303D&color=0D1117&logo=github&logoColor=FFFFFF&style=flat)](https://github.com/FoxSensei001/LoveIwara)
-[![GitHub forks](https://img.shields.io/github/forks/FoxSensei001/LoveIwara?label=forks&labelColor=27303D&color=0D1117&logo=github&logoColor=FFFFFF&style=flat)](https://github.com/FoxSensei001/LoveIwara)
+<a href="https://foxsensei001.github.io/LoveIwara/"><img src="https://img.shields.io/badge/T%E1%BA%A3i%20b%E1%BA%A3n%20m%E1%BB%9Bi%20nh%E1%BA%A5t-trang%20ch%E1%BB%A7-0877d2?style=for-the-badge&logo=github&logoColor=white" alt="Tải bản mới nhất"></a>
+<a href="https://foxsensei001.github.io/LoveIwara/releases.html"><img src="https://img.shields.io/badge/Nh%E1%BA%ADt%20k%C3%BD%20c%E1%BA%ADp%20nh%E1%BA%ADt-m%E1%BB%8Di%20phi%C3%AAn%20b%E1%BA%A3n-27303D?style=for-the-badge&logo=readme&logoColor=white" alt="Nhật ký cập nhật"></a>
+<a href="https://t.me/+ITH4CV6Z_sc2ZWVl"><img src="https://img.shields.io/badge/Telegram-nh%C3%B3m-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram"></a>
+
 [![Latest release](https://img.shields.io/github/v/release/FoxSensei001/LoveIwara?label=release&labelColor=27303D&color=0D1117&logo=github&logoColor=FFFFFF&style=flat)](https://github.com/FoxSensei001/LoveIwara/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/FoxSensei001/LoveIwara/total?label=downloads&labelColor=27303D&color=0D1117&logo=github&logoColor=FFFFFF&style=flat)](https://github.com/FoxSensei001/LoveIwara/releases)
+[![GitHub stars](https://img.shields.io/github/stars/FoxSensei001/LoveIwara?label=stars&labelColor=27303D&color=0D1117&logo=github&logoColor=FFFFFF&style=flat)](https://github.com/FoxSensei001/LoveIwara)
 [![License: MIT](https://img.shields.io/github/license/FoxSensei001/LoveIwara?labelColor=27303D&color=0877d2)](../../LICENSE)
-[![GitHub issues](https://img.shields.io/github/issues/FoxSensei001/LoveIwara?labelColor=27303D&color=0D1117&logo=github&logoColor=FFFFFF&style=flat)](https://github.com/FoxSensei001/LoveIwara/issues)
-
 ![Flutter](https://img.shields.io/badge/Flutter-3.47-02569B?style=flat&logo=flutter&logoColor=white)
-![Dart](https://img.shields.io/badge/Dart-^3.8-0175C2?style=flat&logo=dart&logoColor=white)
-![Android](https://img.shields.io/badge/Android-3DDC84?style=flat&logo=android&logoColor=white)
-![Meta Quest](https://img.shields.io/badge/Meta_Quest-Horizon_OS-0467DF?style=flat&logo=meta&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-0078D6?style=flat&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0wIDBoMTEuMzc3djExLjM3Mkgwek0xMi42MjMgMEgyNHYxMS4zNzJIMTIuNjIzek0wIDEyLjYyM2gxMS4zNzdWMjRIMHpNMTIuNjIzIDEyLjYyM0gyNFYyNEgxMi42MjN6Ii8%2BPC9zdmc%2B)
-![macOS](https://img.shields.io/badge/macOS-000000?style=flat&logo=apple&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat&logo=linux&logoColor=black)
-![iOS](https://img.shields.io/badge/iOS-000000?style=flat&logo=apple&logoColor=white)
 
 [English](../../README.md) · [日本語](README_JA.md) · [简体中文](README_ZH.md) · [繁體中文](README_ZH_TW.md) · [한국어](README_KO.md) · [ภาษาไทย](README_TH.md) · [Bahasa Indonesia](README_ID.md) · **Tiếng Việt** · [Español](README_ES.md) · [Русский](README_RU.md) · [Français](README_FR.md) · [Deutsch](README_DE.md)
 
+<br>
+
+<img src="../imgs/home_screen.png" alt="Love Iwara" width="860">
+
 </div>
 
----
-
-## 🌟 Giới thiệu
-
-**Love Iwara** (còn được biết đến với tên `i_iwara` hoặc **2i**) là một client bên thứ ba dành cho [Iwara](https://www.iwara.tv), được xây dựng bằng Flutter. Mục tiêu của nó là mang lại trải nghiệm mượt mà, cảm giác gần với ứng dụng gốc trên điện thoại, máy tính bảng và máy tính để bàn — tất cả chỉ từ một codebase duy nhất bao phủ **Android, Meta Quest, Windows, macOS, Linux và iOS**.
-
-> [!NOTE]
-> Dự án này bắt đầu như một dự án để học tập — nỗ lực đầu tiên của tôi trong việc xây dựng một ứng dụng Flutter đa nền tảng. Một số đoạn code có thể chưa được trau chuốt hoàn hảo, nhưng dự án vẫn được duy trì tích cực và đầy đủ tính năng. Nếu bạn cũng đang học Flutter, tôi hy vọng chúng ta có thể cùng nhau phát triển. Luôn hoan nghênh PR và phản hồi!
+<br>
 
 > [!IMPORTANT]
 > **Hạn chế sử dụng** — Dự án này chỉ dành cho mục đích học tập và tham khảo cá nhân, **không khuyến khích sử dụng trong môi trường production**. **Nghiêm cấm quảng bá dự án này trên bất kỳ nền tảng công khai nào.** Vi phạm có thể dẫn đến việc ngừng bảo trì và xóa repository.
@@ -46,15 +36,89 @@ Một codebase duy nhất → Android · Meta Quest · Windows · macOS · Linux
 > [!WARNING]
 > **Miễn trừ trách nhiệm** — (Các) nhà phát triển không có bất kỳ liên kết nào với Iwara hay các nhà cung cấp nội dung của Iwara. Ứng dụng này **không** lưu trữ bất kỳ nội dung nào của riêng nó.
 
+## 📥 Tải xuống
+
+**[Trang chủ](https://foxsensei001.github.io/LoveIwara/) sẽ chọn sẵn gói cài phù hợp với thiết bị của bạn**, và các nút luôn trỏ tới bản chính thức mới nhất. Bạn cũng có thể tự chọn trên [GitHub Releases](https://github.com/FoxSensei001/LoveIwara/releases/latest).
+
+| Nền tảng | Yêu cầu | Gói cài | |
+|:---|:---|:---|:---:|
+| 🤖 **Android** | Android 7.0 trở lên | `arm64-v8a` · `armeabi-v7a` · `x86_64` · Bản đa năng `.apk` | [Tải xuống](https://foxsensei001.github.io/LoveIwara/#pf-android) |
+| 🥽 **Meta Quest** | Horizon OS · bản Quest riêng | `quest-arm64-v8a.apk` | [Tải xuống](https://foxsensei001.github.io/LoveIwara/#pf-quest) |
+| 📱 **iOS / iPadOS** | iOS / iPadOS 15 trở lên | `.ipa` (cần tự ký) | [Tải xuống](https://foxsensei001.github.io/LoveIwara/#pf-ios) |
+| 💻 **macOS** | macOS 12 trở lên | `.dmg` | [Tải xuống](https://foxsensei001.github.io/LoveIwara/#pf-macos) |
+| 🪟 **Windows** | Windows 10 / 11 · x64 | Trình cài đặt `.exe` | [Tải xuống](https://foxsensei001.github.io/LoveIwara/#pf-windows) |
+| 🐧 **Linux** | x64 · chưa thử nghiệm kỹ | `.tar.gz` | [Tải xuống](https://foxsensei001.github.io/LoveIwara/#pf-linux) |
+
+<details>
+<summary><b>Cách cài đặt</b></summary>
+
+- **Android** — Tải về bằng trình duyệt rồi mở file. Lần đầu, Android sẽ yêu cầu cho phép trình duyệt “cài đặt ứng dụng không xác định” — hãy cho phép rồi quay lại.
+  - `arm64-v8a` — Hầu hết điện thoại những năm gần đây
+  - `armeabi-v7a` — Điện thoại 32-bit đời cũ và TV box
+  - `x86_64` — Trình giả lập trên PC, một số Chromebook
+  - Bản đa năng — Không chắc? Cứ chọn bản này — chỉ nặng hơn một chút
+- **Meta Quest** — Bật chế độ nhà phát triển trên kính, rồi cài bằng SideQuest hoặc `adb install`. Bản Android thông thường chỉ chạy dưới dạng cửa sổ phẳng, không có các tính năng không gian.
+- **iOS / iPadOS** — IPA chưa được ký nên không thể cài trực tiếp. Hãy sideload bằng AltStore, SideStore hoặc công cụ tương tự — chúng sẽ ký ứng dụng bằng Apple ID của chính bạn.
+- **macOS** — Mở file DMG và kéo ứng dụng vào thư mục Applications. Nếu lần mở đầu tiên báo không thể xác minh nhà phát triển, hãy vào Cài đặt hệ thống › Quyền riêng tư & Bảo mật và bấm “Vẫn mở”.
+- **Windows** — Trình cài đặt không được ký mã nên SmartScreen hiện “Windows đã bảo vệ PC của bạn” — hãy bấm “Thông tin thêm › Vẫn chạy”. Máy bật Kiểm soát ứng dụng thông minh sẽ chặn hẳn các ứng dụng chưa ký.
+- **Linux** — Giải nén file zip để lấy tar.gz, rồi giải nén thư mục `bundle` từ đó và chạy `i_iwara` bên trong. Chúng mình không có máy để thử, nên nếu gặp lỗi hãy báo trên GitHub nhé.
+
+</details>
+
 ## ✨ Tính năng
 
-### 🖥️ Nền tảng
-| Android | Meta Quest | Windows | macOS | Linux | iOS |
-|:---:|:---:|:---:|:---:|:---:|:---:|
-| ✅ | ✅ *APK riêng¹* | ✅ | ✅ | ⚠️ *chưa được kiểm thử²* | ✅ |
+Duyệt, xem, trò chuyện và sưu tầm — mọi thứ bạn làm trên Iwara, gói gọn trong một ứng dụng.
 
-<sub>¹ Bản build Quest là một APK arm64 riêng dành cho Horizon OS (Android 14+), mang theo Meta Spatial SDK — xem [Meta Quest / VR](#-meta-quest--vr). APK Android thông thường không bị ảnh hưởng và vẫn hỗ trợ Android 7.0+.</sub>
-<sub>² Các bản build Linux vẫn được tạo ra nhưng hiện chưa được kiểm thử do thiếu thiết bị thử nghiệm.</sub>
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="../imgs/video_preview.png" alt="Trình phát mượt mà">
+      <h3>🎬 Trình phát mượt mà</h3>
+      Dựa trên libmpv: chất lượng, tốc độ, ảnh xem trước trên thanh tua, mốc thời gian bấm được và “Tiếp theo”. Video VR180 / 360° trở thành một khung cửa sổ bạn có thể kéo để nhìn quanh ngay trên màn hình phẳng.
+    </td>
+    <td width="50%" valign="top">
+      <img src="../imgs/vr_video.jpg" alt="Xem trên Meta Quest">
+      <h3>🥽 Xem trên Meta Quest</h3>
+      Bản Quest riêng: toàn bộ ứng dụng nằm trong căn phòng không gian, video phát trên màn hình mà bạn tự chỉnh khoảng cách, độ cong và định dạng — bằng tay hoặc tay cầm.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="../imgs/search_result_page.png" alt="Tìm kiếm và bộ lọc">
+      <h3>🔍 Tìm kiếm và bộ lọc</h3>
+      Tìm video, thư viện, bài viết, người dùng và diễn đàn với bộ lọc chi tiết, và chuyển qua lại giữa iwara.tv và iwara.ai.
+    </td>
+    <td width="50%" valign="top">
+      <img src="../imgs/gallery_detail.png" alt="Thư viện">
+      <h3>🖼️ Thư viện</h3>
+      Phóng to, kéo mượt mà, có thể chọn chất lượng ảnh.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="../imgs/forum_page.png" alt="Cộng đồng">
+      <h3>💬 Cộng đồng</h3>
+      Đăng bài và trả lời trên diễn đàn, bình luận, nhắn tin và xem thông báo ngay trong ứng dụng.
+    </td>
+    <td width="50%" valign="top">
+      <img src="../imgs/local_page.png" alt="Cục bộ và tải xuống">
+      <h3>📂 Cục bộ và tải xuống</h3>
+      Tải video và thư viện; mục yêu thích cục bộ và lịch sử được lưu trên thiết bị của bạn.
+    </td>
+  </tr>
+</table>
+
+| **🌍 12 ngôn ngữ giao diện** | **🈯 Dịch** | **⭐ Yêu thích cục bộ** |
+|:---|:---|:---|
+| Bao gồm cả các bảng điều khiển không gian trên Quest. | Mô tả, bình luận, bài viết và tin nhắn. | Thư mục tùy chỉnh, lọc theo thẻ. |
+| **💾 Sao lưu và khôi phục** | **🔒 Khóa ứng dụng** | **🖥️ Dùng tốt cả trên máy tính** |
+| Xuất và nhập cài đặt, lịch sử. | Mã PIN hoặc sinh trắc học. | Bố cục linh hoạt, phím tắt, thả file vào để phát ngay. |
+
+> [!TIP]
+> **Thích dùng trang web hơn?** Nếu bạn là **nhà sáng tạo nội dung**, hoặc muốn tiếp tục dùng trang Iwara, hãy thử tiện ích trình duyệt **[Iwara Enhanced](https://github.com/FoxSensei001/iwara-enhanced)** của chúng tôi. Tiện ích có hệ thống quản lý nội dung dành riêng cho nhà sáng tạo (đăng bài theo từng bước, bản nháp, mẫu, thẻ đa ngôn ngữ, tường tổng hợp tác phẩm), cùng rất nhiều cải tiến cho tìm kiếm, bộ lọc, dịch, xem trước thẻ…, mà cách dùng trang web vẫn y như cũ. [Tải về & cài đặt →](https://foxsensei001.github.io/iwara-enhanced/)
+
+<details>
+<summary><b>📋 Danh sách tính năng đầy đủ</b></summary>
 
 ### 🎥 Video
 - Phát mượt mà nhờ **media_kit** (libmpv)
@@ -67,30 +131,6 @@ Một codebase duy nhất → Android · Meta Quest · Windows · macOS · Linux
 - **"Khoảng cách xem"** — nhấn giữ để đẩy hình ảnh ra xa hoặc kéo lại gần (thu phóng hình ảnh với video phẳng, trường nhìn với video toàn cảnh)
 - **Mở bằng ứng dụng khác** — chuyển video hiện tại sang MX Player / VLC, sang trình phát VR như Skybox hoặc Pigasus, hoặc sang trình phát ngoài tùy chỉnh trên desktop; ưu tiên tệp cục bộ hoặc đã tải xuống, với "sao chép liên kết" làm phương án dự phòng
 - Desktop: **kéo và thả** tệp video cục bộ vào cửa sổ để phát ngay lập tức
-
-### 🥽 Meta Quest / VR
-*Được phát hành dưới dạng APK `quest` riêng, xây dựng trên Meta Spatial SDK. Bản build Android thông thường không liên kết với nó chút nào và `minSdk` vẫn giữ nguyên.*
-
-**Ứng dụng tồn tại trong một môi trường không gian.** Khởi chạy từ màn hình chính Quest sẽ đưa bạn thẳng vào một không gian đắm chìm thường trú. Toàn bộ ứng dụng — duyệt, tìm kiếm, bình luận, bàn phím ảo — trôi nổi trước mặt bạn dưới dạng một panel 2D; không có gì bị cắt bớt. Panel được **uốn cong nhẹ** (một cung 30° — tương đương màn hình có độ cong "3000R" ở chiều rộng mặc định 1,6 m). Cái cố định là cung, không phải bán kính, vì vậy độ cong trông giống nhau dù bạn kéo cửa sổ rộng hay hẹp đến đâu.
-
-**Ba cửa sổ, một bộ cử chỉ.** Panel ứng dụng, màn hình và panel điều khiển mỗi cái đều có khung riêng: nút grip trigger kéo cửa sổ bằng phần thân, các cạnh dùng để kéo, các góc dùng để thay đổi kích thước quanh tâm, và các cửa sổ luôn hướng về phía bạn. Kích thước và vị trí được ghi nhớ. Không có gì xuất hiện cho đến khi việc theo dõi đầu ổn định — không có cửa sổ nào lóe lên ở sai vị trí rồi mới nhảy đến đúng chỗ.
-
-**Trình phát trở thành một màn hình trong không gian.** Mở một video và nó sẽ tự động chuyển đổi (tùy chọn).
-- **Hình dạng màn hình** — phẳng, hoặc ba mức độ cong. Khoảng cách, chiều rộng và tỷ lệ khung hình có thể điều chỉnh và được ghi nhớ *theo từng tỷ lệ khung hình*, vì vậy khi quay lại một clip 4:3, bố cục bạn đã đặt cho 4:3 sẽ được khôi phục.
-- **Định dạng video** — 2D / 3D, side-by-side nửa và đầy đủ, over-under nửa và đầy đủ, equirectangular 180° và 360°; tự động phát hiện từ tệp và có thể chỉnh sửa thủ công. EAC và fisheye được nhận diện, gắn nhãn không hỗ trợ, và thay vào đó được đề nghị chuyển sang trình phát ngoài.
-- **Phát lại** — tốc độ 0.5×–3.0×, lặp lại, âm lượng, bản xem trước tua hiển thị thời gian mục tiêu và độ chênh lệch, chỉ báo bộ đệm ngay trên màn hình, cùng với đồng hồ và pin trên panel.
-- **"Xem tiếp", ngay trong không gian** — cùng các nhóm video được phân chia theo mục như ứng dụng 2D (danh sách nguồn, đăng ký theo dõi, danh sách phát, mục yêu thích, tải xuống, xem sau), kèm ảnh bìa. Chuyển video mà không cần rời khỏi không gian; panel sẽ hiển thị trạng thái đang tải và đưa video cũ trở lại nếu video tiếp theo tải không thành công.
-- **Xử lý liên kết hết hạn** — các nguồn được làm mới trước khi hết hạn, và lỗi 404 giữa chừng khi phát sẽ kích hoạt việc làm mới và tiếp tục từ chỗ bạn đang xem.
-- **Cảnh (Scenes)** — passthrough, hoặc khoảng không trống rỗng.
-
-**Thư viện ảnh không gian.** Thư viện ảnh mở ra dưới dạng một sân khấu lớn duy nhất cùng với một dải phim, do đó một bộ hàng chục hình ảnh — và các video xen lẫn trong đó — vẫn là một đối tượng duy nhất thay vì hàng chục lớp. Trình chiếu slideshow ở tốc độ 3 / 5 / 10 / 20 giây, chất lượng chuẩn hoặc gốc, và thao tác kéo ngang trên sân khấu để lật ảnh. Ảnh dọc được khớp vừa vào khung 16:9 để một hình minh họa 9:16 không lấn át bạn.
-
-**Tay không hoặc bộ điều khiển.**
-- *Tay không* — tia sáng và cử chỉ chụm ngón tay chính thức. Chụm ngón tay ở bất cứ đâu ngoài các panel sẽ bật/tắt panel điều khiển.
-- *Bộ điều khiển* — A/X phát/tạm dừng, B/Y đóng panel hoặc quay lại ứng dụng, Menu mở cài đặt. Nút grip trigger nắm lấy màn hình mà không cần nhắm vào nó. Cần điều khiển tua trái/phải có gia tốc (một lần đẩy nhẹ là 5 giây; giữ sẽ tăng dần lên đến 15 phút mỗi giây) và đẩy màn hình gần hơn hoặc xa hơn theo hướng lên/xuống.
-- Tháo tai nghe ra sẽ tạm dừng việc phát, và đeo lại sẽ tiếp tục phát; việc tái định tâm của hệ thống sẽ sắp xếp lại mọi thứ trước mặt bạn.
-
-**Lần khởi chạy đầu tiên bắt đầu bằng một bài học.** Hướng dẫn lần đầu của tai nghe không phải là phiên bản dành cho màn hình cảm ứng được mang sang ("chụm để phóng to, giữ để chỉnh tốc độ") — vì không có hình ảnh nào có thể chạm được trong không gian đó. Thay vào đó có hai khóa học, **video không gian** và **thư viện ảnh không gian**: một hình minh họa bộ điều khiển hoạt hình từng khung hình cùng với các nút và cần điều khiển của nó, màn hình, panel và tia sáng nằm đúng vị trí hình học thực tế, và mọi thao tác đều được hiển thị cho cả bộ điều khiển *và* tay không. Khi tùy chọn "giảm chuyển động" của hệ thống được bật, thay vào đó nó sẽ vẽ một khung hình tĩnh mang tính thông tin duy nhất. Có thể xem lại bất cứ lúc nào từ cài đặt.
 
 ### 🌐 Duyệt & Khám phá
 - **Tìm kiếm** đa danh mục: video · thư viện ảnh · bài viết · người dùng · diễn đàn
@@ -129,22 +169,97 @@ Một codebase duy nhất → Android · Meta Quest · Windows · macOS · Linux
 
 > Tìm thấy thứ gì khác nữa? Vẫn còn nhiều tính năng ẩn khác để khám phá — và còn nhiều thứ đang được phát triển. Có ý tưởng gì không? Hãy mở một [Issue](https://github.com/FoxSensei001/LoveIwara/issues) hoặc ghé qua [nhóm Telegram](https://t.me/+ITH4CV6Z_sc2ZWVl).
 
-## 🗺️ Lộ trình
+</details>
 
-**Hỗ trợ Quest đã hoàn thành** — xem [Meta Quest / VR](#-meta-quest--vr) ở trên. Nó được phát hành dưới dạng APK riêng, được tạo ra bởi một tác vụ CI riêng, và bản build Android thông thường không bị động chạm đến.
+## 🥽 Meta Quest / VR
 
-Những gì vẫn còn dang dở ở phía tai nghe:
+<table>
+  <tr>
+    <td width="50%"><img src="../imgs/vr_video.jpg" alt="Màn hình và panel điều khiển của nó"></td>
+    <td width="50%"><img src="../imgs/gallery_quest.jpg" alt="Một thư viện ảnh: một sân khấu cùng một dải phim"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Màn hình và panel điều khiển của nó</b></td>
+    <td align="center"><b>Một thư viện ảnh: một sân khấu cùng một dải phim</b></td>
+  </tr>
+</table>
 
-- Đường dẫn giải phóng bộ nhớ GPU cho các panel không gian vẫn chưa hoạt động hiệu quả.
-- Cảnh không gian dùng chung luồng chính với Flutter; chi phí khung hình của việc này chưa từng được đo lường.
-- Panel ứng dụng hiện dựa trên Activity và nên được di chuyển sang panel dựa trên View, vốn được hướng dẫn chính thức đánh giá là nhẹ hơn trong hai lựa chọn.
-- Các phép chiếu EAC và fisheye được phát hiện nhưng được chuyển cho trình phát ngoài thay vì được render.
+*Được phát hành dưới dạng APK `quest` riêng, xây dựng trên Meta Spatial SDK. Bản build Android thông thường không liên kết với nó chút nào và `minSdk` vẫn giữ nguyên.*
 
-Ở những nơi khác: tính năng tải xuống vẫn được đánh dấu là beta, và Linux được build nhưng chưa được kiểm thử do thiếu máy thử nghiệm.
+**Ứng dụng tồn tại trong một môi trường không gian.** Khởi chạy từ màn hình chính Quest sẽ đưa bạn thẳng vào một không gian đắm chìm thường trú. Toàn bộ ứng dụng — duyệt, tìm kiếm, bình luận, bàn phím ảo — trôi nổi trước mặt bạn dưới dạng một panel 2D; không có gì bị cắt bớt. Panel được **uốn cong nhẹ** (một cung 30° — tương đương màn hình có độ cong "3000R" ở chiều rộng mặc định 1,6 m). Cái cố định là cung, không phải bán kính, vì vậy độ cong trông giống nhau dù bạn kéo cửa sổ rộng hay hẹp đến đâu.
 
-Có yêu cầu gì không? Hãy mở một [Issue](https://github.com/FoxSensei001/LoveIwara/issues) hoặc ghé qua [nhóm Telegram](https://t.me/+ITH4CV6Z_sc2ZWVl).
+<details>
+<summary><b>Cửa sổ, màn chiếu, thư viện ảnh và cách điều khiển</b></summary>
 
-## 🧰 Ngăn xếp công nghệ
+**Ba cửa sổ, một bộ cử chỉ.** Panel ứng dụng, màn hình và panel điều khiển mỗi cái đều có khung riêng: nút grip trigger kéo cửa sổ bằng phần thân, các cạnh dùng để kéo, các góc dùng để thay đổi kích thước quanh tâm, và các cửa sổ luôn hướng về phía bạn. Kích thước và vị trí được ghi nhớ. Không có gì xuất hiện cho đến khi việc theo dõi đầu ổn định — không có cửa sổ nào lóe lên ở sai vị trí rồi mới nhảy đến đúng chỗ.
+
+**Trình phát trở thành một màn hình trong không gian.** Mở một video và nó sẽ tự động chuyển đổi (tùy chọn).
+- **Hình dạng màn hình** — phẳng, hoặc ba mức độ cong. Khoảng cách, chiều rộng và tỷ lệ khung hình có thể điều chỉnh và được ghi nhớ *theo từng tỷ lệ khung hình*, vì vậy khi quay lại một clip 4:3, bố cục bạn đã đặt cho 4:3 sẽ được khôi phục.
+- **Định dạng video** — 2D / 3D, side-by-side nửa và đầy đủ, over-under nửa và đầy đủ, equirectangular 180° và 360°; tự động phát hiện từ tệp và có thể chỉnh sửa thủ công. EAC và fisheye được nhận diện, gắn nhãn không hỗ trợ, và thay vào đó được đề nghị chuyển sang trình phát ngoài.
+- **Phát lại** — tốc độ 0.5×–3.0×, lặp lại, âm lượng, bản xem trước tua hiển thị thời gian mục tiêu và độ chênh lệch, chỉ báo bộ đệm ngay trên màn hình, cùng với đồng hồ và pin trên panel.
+- **"Xem tiếp", ngay trong không gian** — cùng các nhóm video được phân chia theo mục như ứng dụng 2D (danh sách nguồn, đăng ký theo dõi, danh sách phát, mục yêu thích, tải xuống, xem sau), kèm ảnh bìa. Chuyển video mà không cần rời khỏi không gian; panel sẽ hiển thị trạng thái đang tải và đưa video cũ trở lại nếu video tiếp theo tải không thành công.
+- **Xử lý liên kết hết hạn** — các nguồn được làm mới trước khi hết hạn, và lỗi 404 giữa chừng khi phát sẽ kích hoạt việc làm mới và tiếp tục từ chỗ bạn đang xem.
+- **Cảnh (Scenes)** — passthrough, hoặc khoảng không trống rỗng.
+
+**Thư viện ảnh không gian.** Thư viện ảnh mở ra dưới dạng một sân khấu lớn duy nhất cùng với một dải phim, do đó một bộ hàng chục hình ảnh — và các video xen lẫn trong đó — vẫn là một đối tượng duy nhất thay vì hàng chục lớp. Trình chiếu slideshow ở tốc độ 3 / 5 / 10 / 20 giây, chất lượng chuẩn hoặc gốc, và thao tác kéo ngang trên sân khấu để lật ảnh. Ảnh dọc được khớp vừa vào khung 16:9 để một hình minh họa 9:16 không lấn át bạn.
+
+**Tay không hoặc bộ điều khiển.**
+- *Tay không* — tia sáng và cử chỉ chụm ngón tay chính thức. Chụm ngón tay ở bất cứ đâu ngoài các panel sẽ bật/tắt panel điều khiển.
+- *Bộ điều khiển* — A/X phát/tạm dừng, B/Y đóng panel hoặc quay lại ứng dụng, Menu mở cài đặt. Nút grip trigger nắm lấy màn hình mà không cần nhắm vào nó. Cần điều khiển tua trái/phải có gia tốc (một lần đẩy nhẹ là 5 giây; giữ sẽ tăng dần lên đến 15 phút mỗi giây) và đẩy màn hình gần hơn hoặc xa hơn theo hướng lên/xuống.
+- Tháo tai nghe ra sẽ tạm dừng việc phát, và đeo lại sẽ tiếp tục phát; việc tái định tâm của hệ thống sẽ sắp xếp lại mọi thứ trước mặt bạn.
+
+**Lần khởi chạy đầu tiên bắt đầu bằng một bài học.** Hướng dẫn lần đầu của tai nghe không phải là phiên bản dành cho màn hình cảm ứng được mang sang ("chụm để phóng to, giữ để chỉnh tốc độ") — vì không có hình ảnh nào có thể chạm được trong không gian đó. Thay vào đó có hai khóa học, **video không gian** và **thư viện ảnh không gian**: một hình minh họa bộ điều khiển hoạt hình từng khung hình cùng với các nút và cần điều khiển của nó, màn hình, panel và tia sáng nằm đúng vị trí hình học thực tế, và mọi thao tác đều được hiển thị cho cả bộ điều khiển *và* tay không. Khi tùy chọn "giảm chuyển động" của hệ thống được bật, thay vào đó nó sẽ vẽ một khung hình tĩnh mang tính thông tin duy nhất. Có thể xem lại bất cứ lúc nào từ cài đặt.
+
+</details>
+
+## 📸 Thêm ảnh chụp màn hình
+
+| | |
+|:---:|:---:|
+|<img src="../imgs/gallery.png" alt="Gallery list" width="420">|<img src="../imgs/search_page.png" alt="Search" width="420">|
+|<img src="../imgs/sub_page.png" alt="Subscriptions" width="420">|<img src="../imgs/thread_detail.png" alt="Thread detail" width="420">|
+|<img src="../imgs/user_detail_page.png" alt="Profile" width="420">|<img src="../imgs/settings_page.png" alt="Theme settings" width="420">|
+
+## ❓ Câu hỏi thường gặp
+
+<details>
+<summary><b>Có miễn phí không? Có phải bản chính thức không?</b></summary>
+
+Miễn phí và mã nguồn mở (MIT). Đây là ứng dụng khách không chính thức do cộng đồng làm, không liên kết với Iwara và không lưu trữ bất kỳ nội dung nào.
+
+</details>
+
+<details>
+<summary><b>Ứng dụng có thu thập dữ liệu của tôi không?</b></summary>
+
+Không. Ứng dụng không có phân tích hay báo cáo sự cố. Nó chỉ kết nối mạng để tải nội dung từ Iwara và cho các tính năng bạn dùng: kiểm tra cập nhật (GitHub), từ điển thẻ (jsDelivr), dịch (dịch vụ bạn chọn), thẻ Oreno3d, v.v. Lịch sử, mục yêu thích và tải xuống chỉ nằm trên thiết bị của bạn.
+
+</details>
+
+<details>
+<summary><b>Cập nhật như thế nào?</b></summary>
+
+Mặc định ứng dụng kiểm tra phiên bản mới mỗi 24 giờ (có thể tắt trong cài đặt), hoặc bạn tự kiểm tra trong mục Giới thiệu. Khi có bản mới, hãy tải gói mới về và cài đè lên bản cũ.
+
+[Ghi chú phát hành →](https://foxsensei001.github.io/LoveIwara/releases.html)
+
+</details>
+
+<details>
+<summary><b>Vì sao hệ thống lại cảnh báo?</b></summary>
+
+Các gói này không phát hành qua cửa hàng ứng dụng và không có chữ ký mã thương mại, nên Android, Windows và macOS sẽ cảnh báo một lần. Chúng được GitHub Actions build từ mã nguồn công khai — bạn có thể đối chiếu trên trang Release.
+
+[GitHub Releases →](https://github.com/FoxSensei001/LoveIwara/releases)
+
+</details>
+
+## 🛠️ Tham gia phát triển
+
+> [!NOTE]
+> Dự án này bắt đầu như một dự án để học tập — nỗ lực đầu tiên của tôi trong việc xây dựng một ứng dụng Flutter đa nền tảng. Một số đoạn code có thể chưa được trau chuốt hoàn hảo, nhưng dự án vẫn được duy trì tích cực và đầy đủ tính năng. Nếu bạn cũng đang học Flutter, tôi hy vọng chúng ta có thể cùng nhau phát triển. Luôn hoan nghênh PR và phản hồi!
+
+### 🧰 Ngăn xếp công nghệ
 
 | Khu vực | Thư viện |
 |---|---|
@@ -157,28 +272,7 @@ Có yêu cầu gì không? Hãy mở một [Issue](https://github.com/FoxSensei0
 | i18n | **slang** |
 | Desktop shell | **window_manager** (thanh tiêu đề tùy chỉnh, kéo và thả) |
 
-## 📸 Ảnh chụp màn hình
-
-### 🥽 Meta Quest
-
-| Màn hình và panel điều khiển của nó | Một thư viện ảnh: một sân khấu cùng một dải phim |
-|:-------------------------:|:-------------------------:|
-|<img src="../imgs/vr_video.jpg" width="420">|<img src="../imgs/gallery_quest.jpg" width="420">|
-
-### 📱 Điện thoại & Desktop
-
-Ảnh chụp sử dụng dữ liệu mẫu và hình ảnh placeholder. [Tạo lại ảnh chụp](../imgs/README.md).
-
-| | |
-|:---:|:---:|
-|<img src="../imgs/home_screen.png" alt="Video list" width="420">|<img src="../imgs/forum_page.png" alt="Forum" width="420">|
-|<img src="../imgs/gallery.png" alt="Gallery list" width="420">|<img src="../imgs/gallery_detail.png" alt="Gallery detail" width="420">|
-|<img src="../imgs/local_page.png" alt="Local files" width="420">|<img src="../imgs/search_page.png" alt="Search" width="420">|
-|<img src="../imgs/search_result_page.png" alt="Search results" width="420">|<img src="../imgs/settings_page.png" alt="Theme settings" width="420">|
-|<img src="../imgs/sub_page.png" alt="Subscriptions" width="420">|<img src="../imgs/thread_detail.png" alt="Thread detail" width="420">|
-|<img src="../imgs/user_detail_page.png" alt="Profile" width="420">|<img src="../imgs/video_preview.png" alt="Video preview" width="420">|
-
-## 🚀 Bắt đầu nhanh
+### 🚀 Bắt đầu nhanh
 
 ```bash
 # 1. Clone
@@ -267,6 +361,9 @@ flutter pub cache repair && flutter clean && flutter pub get
 flutter emulators && flutter emulators --launch <emulator_id>
 ```
 
+### Ảnh chụp màn hình
+Ảnh chụp sử dụng dữ liệu mẫu và hình ảnh placeholder. [Tạo lại ảnh chụp](../imgs/README.md).
+
 </details>
 
 <details>
@@ -316,11 +413,25 @@ steps:
 
 </details>
 
+### 🗺️ Lộ trình
+
+**Hỗ trợ Quest đã hoàn thành** — xem [Meta Quest / VR](#-meta-quest--vr) ở trên. Nó được phát hành dưới dạng APK riêng, được tạo ra bởi một tác vụ CI riêng, và bản build Android thông thường không bị động chạm đến.
+
+Những gì vẫn còn dang dở ở phía tai nghe:
+
+- Đường dẫn giải phóng bộ nhớ GPU cho các panel không gian vẫn chưa hoạt động hiệu quả.
+- Cảnh không gian dùng chung luồng chính với Flutter; chi phí khung hình của việc này chưa từng được đo lường.
+- Panel ứng dụng hiện dựa trên Activity và nên được di chuyển sang panel dựa trên View, vốn được hướng dẫn chính thức đánh giá là nhẹ hơn trong hai lựa chọn.
+- Các phép chiếu EAC và fisheye được phát hiện nhưng được chuyển cho trình phát ngoài thay vì được render.
+
+Ở những nơi khác: tính năng tải xuống vẫn được đánh dấu là beta, và Linux được build nhưng chưa được kiểm thử do thiếu máy thử nghiệm.
+
 ## 🌍 Quốc tế hóa
 
 Hiện giao diện đã có **12 ngôn ngữ**; các bản dịch phần lớn được tạo bằng máy, ngoại trừ bốn ngôn ngữ ban đầu (English / 简体中文 / 繁體中文 / 日本語) đã được con người rà soát. Nếu bạn muốn giúp cải thiện một bản dịch, hãy bắt đầu từ mẫu tiếng Trung giản thể: [`lib/i18n/zh-CN.i18n.yaml`](../../lib/i18n/zh-CN.i18n.yaml), sau đó chạy `dart run slang`. Xem **[`docs/i18n/README.md`](../i18n/README.md)** (bằng tiếng Trung) để biết trạng thái đầy đủ theo từng ngôn ngữ và các lệnh bảo trì.
 
-### 🏷️ Bản địa hóa tag của Iwara
+<details>
+<summary><b>🏷️ Bản địa hóa tag của Iwara</b></summary>
 
 Các tag gốc của Iwara là các key mang dáng dấp tiếng Anh (ví dụ: `mother`, `blue_archive`). Ứng dụng đi kèm một từ điển được cộng đồng duy trì, ánh xạ mỗi tag sang **tiếng Trung giản thể / tiếng Trung phồn thể / tiếng Nhật / tiếng Anh**, nhờ đó các tag được hiển thị bằng ngôn ngữ hiện tại của bạn trên các trang chi tiết, tìm kiếm và trang danh sách tag.
 
@@ -345,6 +456,8 @@ Metadata của bên thứ ba **Oreno3d** (tác phẩm gốc / nhân vật / tag)
 > [!NOTE]
 > Cả hai từ điển tag ở trên chỉ được duy trì cho **zh-CN / zh-TW / ja / en** — chúng *không* được mở rộng sang 8 ngôn ngữ giao diện còn lại (ko / th / id / vi / es / ru / fr / de). Đây là hơn 2600 thuật ngữ ACG / Vtuber / tiếng lóng dōjin, vốn phụ thuộc nhiều vào cách diễn đạt đặc thù của tiểu văn hóa hơn là dịch theo nghĩa đen; mở rộng dịch bằng AI sang 12 ngôn ngữ mà không có ai có thể rà soát kết quả sẽ có nguy cơ để lại những tag dịch sai mà không ai phát hiện ra. Ở các ngôn ngữ giao diện ngoài bốn ngôn ngữ này, tag không được dịch sang ngôn ngữ đó — mà quay về dùng tên **tiếng Anh** có trong từ điển (ví dụ `mother` → `Mother`). Chỉ khi một tag hoàn toàn không có trong từ điển thì mới quay về hiển thị key gốc, và điều này xảy ra bất kể ngôn ngữ giao diện nào. Chi tiết và lý do: [`docs/i18n/README.md`](../i18n/README.md).
 
+</details>
+
 ## 🙏 Lời cảm ơn
 
 Dự án này đã lấy cảm hứng và học hỏi nhiều thực hành tốt từ các repository xuất sắc sau:
@@ -358,18 +471,14 @@ Dự án này đã lấy cảm hứng và học hỏi nhiều thực hành tốt
         <img src="https://opengraph.githubassets.com/1/iwrqk/iwrqk" alt="iwrqk/iwrqk" style="width: 100%; max-width: 500px;">
       </a>
       <br />
-      <sub><b>iwrqk/iwrqk</b></sub>
-      <br />
-      <sub>Client Iwara được triển khai bằng Flutter xuất sắc</sub>
+      <b>iwrqk/iwrqk</b> — Client Iwara được triển khai bằng Flutter xuất sắc
     </td>
     <td align="center" width="50%">
       <a href="https://github.com/wgh136/PicaComic">
         <img src="https://opengraph.githubassets.com/1/wgh136/PicaComic" alt="wgh136/PicaComic" style="width: 100%; max-width: 500px;">
       </a>
       <br />
-      <sub><b>wgh136/PicaComic</b></sub>
-      <br />
-      <sub>Ứng dụng đọc truyện tranh Flutter được cấu trúc tốt</sub>
+      <b>wgh136/PicaComic</b> — Ứng dụng đọc truyện tranh Flutter được cấu trúc tốt
     </td>
   </tr>
 </table>
@@ -388,8 +497,6 @@ Cảm ơn tất cả những ai đã đóng góp! 🎉
 
 </div>
 
-<sub>Được tạo với [contrib.rocks](https://contrib.rocks)</sub>
-
 ## 🤝 Đóng góp
 
 Rất hoan nghênh Pull request! Với các thay đổi lớn, vui lòng mở một issue trước để thảo luận về những gì bạn muốn thay đổi. Trước khi báo cáo một issue mới, hãy kiểm tra các [issue](https://github.com/FoxSensei001/LoveIwara/issues) hiện có. Có câu hỏi? Hãy tham gia [nhóm Telegram](https://t.me/+ITH4CV6Z_sc2ZWVl) của chúng tôi.
@@ -401,5 +508,9 @@ Gặp gỡ chúng tôi trên Telegram: **[Bấm vào đây để tham gia nhóm]
 ---
 
 <div align="center">
-<sub>Được tạo ra với ❤️ và Flutter · Đây là client do người hâm mộ tạo ra — vui lòng ủng hộ Iwara chính thức.</sub>
+
+**[Trang chủ](https://foxsensei001.github.io/LoveIwara/)** · **[Ghi chú phát hành](https://foxsensei001.github.io/LoveIwara/releases.html)** · **[Releases](https://github.com/FoxSensei001/LoveIwara/releases)** · **[Issues](https://github.com/FoxSensei001/LoveIwara/issues)** · **[Telegram](https://t.me/+ITH4CV6Z_sc2ZWVl)**
+
+Được tạo ra với ❤️ và Flutter · Đây là client do người hâm mộ tạo ra — vui lòng ủng hộ Iwara chính thức.
+
 </div>

@@ -1,44 +1,34 @@
 <div align="center">
 
-<a href="https://github.com/FoxSensei001/LoveIwara">
-    <img src="../../assets/icon/launcher_icon_v2.png" alt="Love Iwara logo" title="Love Iwara logo" width="96"/>
+<a href="https://foxsensei001.github.io/LoveIwara/">
+    <img src="../../assets/icon/launcher_icon_v2.png" alt="Love Iwara logo" title="Love Iwara" width="112"/>
 </a>
 
 # Love Iwara <sup>(2i)</sup>
 
-**一个用 Flutter 打造的、快速且美观的 Iwara 第三方跨平台客户端。**
+### Iwara 第三方客户端，全平台都能用
 
 一套代码 → Android · Meta Quest · Windows · macOS · Linux · iOS
 
-[![Telegram 群组](https://img.shields.io/badge/Telegram-群组-2CA5E0?style=flat&logo=telegram&logoColor=white)](https://t.me/+ITH4CV6Z_sc2ZWVl)
-[![GitHub stars](https://img.shields.io/github/stars/FoxSensei001/LoveIwara?label=stars&labelColor=27303D&color=0D1117&logo=github&logoColor=FFFFFF&style=flat)](https://github.com/FoxSensei001/LoveIwara)
-[![GitHub forks](https://img.shields.io/github/forks/FoxSensei001/LoveIwara?label=forks&labelColor=27303D&color=0D1117&logo=github&logoColor=FFFFFF&style=flat)](https://github.com/FoxSensei001/LoveIwara)
+<a href="https://foxsensei001.github.io/LoveIwara/"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%E6%9C%80%E6%96%B0%E7%89%88-%E5%AE%98%E7%BD%91-0877d2?style=for-the-badge&logo=github&logoColor=white" alt="下载最新版"></a>
+<a href="https://foxsensei001.github.io/LoveIwara/releases.html"><img src="https://img.shields.io/badge/%E6%9B%B4%E6%96%B0%E6%97%A5%E5%BF%97-%E5%8E%86%E4%BB%A3%E7%89%88%E6%9C%AC-27303D?style=for-the-badge&logo=readme&logoColor=white" alt="更新日志"></a>
+<a href="https://t.me/+ITH4CV6Z_sc2ZWVl"><img src="https://img.shields.io/badge/Telegram-%E4%BA%A4%E6%B5%81%E7%BE%A4-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram"></a>
+
 [![Latest release](https://img.shields.io/github/v/release/FoxSensei001/LoveIwara?label=release&labelColor=27303D&color=0D1117&logo=github&logoColor=FFFFFF&style=flat)](https://github.com/FoxSensei001/LoveIwara/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/FoxSensei001/LoveIwara/total?label=downloads&labelColor=27303D&color=0D1117&logo=github&logoColor=FFFFFF&style=flat)](https://github.com/FoxSensei001/LoveIwara/releases)
+[![GitHub stars](https://img.shields.io/github/stars/FoxSensei001/LoveIwara?label=stars&labelColor=27303D&color=0D1117&logo=github&logoColor=FFFFFF&style=flat)](https://github.com/FoxSensei001/LoveIwara)
 [![License: MIT](https://img.shields.io/github/license/FoxSensei001/LoveIwara?labelColor=27303D&color=0877d2)](../../LICENSE)
-[![GitHub issues](https://img.shields.io/github/issues/FoxSensei001/LoveIwara?labelColor=27303D&color=0D1117&logo=github&logoColor=FFFFFF&style=flat)](https://github.com/FoxSensei001/LoveIwara/issues)
-
 ![Flutter](https://img.shields.io/badge/Flutter-3.47-02569B?style=flat&logo=flutter&logoColor=white)
-![Dart](https://img.shields.io/badge/Dart-^3.8-0175C2?style=flat&logo=dart&logoColor=white)
-![Android](https://img.shields.io/badge/Android-3DDC84?style=flat&logo=android&logoColor=white)
-![Meta Quest](https://img.shields.io/badge/Meta_Quest-Horizon_OS-0467DF?style=flat&logo=meta&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-0078D6?style=flat&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0wIDBoMTEuMzc3djExLjM3Mkgwek0xMi42MjMgMEgyNHYxMS4zNzJIMTIuNjIzek0wIDEyLjYyM2gxMS4zNzdWMjRIMHpNMTIuNjIzIDEyLjYyM0gyNFYyNEgxMi42MjN6Ii8%2BPC9zdmc%2B)
-![macOS](https://img.shields.io/badge/macOS-000000?style=flat&logo=apple&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat&logo=linux&logoColor=black)
-![iOS](https://img.shields.io/badge/iOS-000000?style=flat&logo=apple&logoColor=white)
 
 [English](../../README.md) · [日本語](README_JA.md) · **简体中文** · [繁體中文](README_ZH_TW.md) · [한국어](README_KO.md) · [ภาษาไทย](README_TH.md) · [Bahasa Indonesia](README_ID.md) · [Tiếng Việt](README_VI.md) · [Español](README_ES.md) · [Русский](README_RU.md) · [Français](README_FR.md) · [Deutsch](README_DE.md)
-    
+
+<br>
+
+<img src="../imgs/home_screen.png" alt="Love Iwara" width="860">
+
 </div>
 
----
-
-## 🌟 简介
-
-**Love Iwara**（又名 `i_iwara` 或 **2i**）是一个使用 Flutter 构建的 [Iwara](https://www.iwara.tv) 第三方客户端。它的目标是在手机、平板与桌面端都提供顺滑、接近原生的体验——而这一切都来自同一套代码，覆盖 **Android、Meta Quest、Windows、macOS、Linux 和 iOS**。
-
-> [!NOTE]
-> 本项目最初是一个学习项目——我第一次尝试开发跨平台 Flutter 应用。部分代码可能还不够完善，但它一直在积极维护、功能也很丰富。如果你也在学习 Flutter，希望我们能一起进步。欢迎提交 PR 与反馈！
+<br>
 
 > [!IMPORTANT]
 > **使用限制** —— 本项目仅供学习与个人参考，**不建议用于生产环境**。**严禁在任何公开平台进行宣传推广。** 如有违反，将采取包括但不限于停止维护、删除仓库等措施。
@@ -46,15 +36,89 @@
 > [!WARNING]
 > **免责声明** —— 本应用的开发者与 Iwara 及其内容提供商没有任何关联，且本应用**不托管任何**内容。
 
-## ✨ 功能特性
+## 📥 下载安装
 
-### 🖥️ 支持平台
-| Android | Meta Quest | Windows | macOS | Linux | iOS |
-|:---:|:---:|:---:|:---:|:---:|:---:|
-| ✅ | ✅ *独立安装包¹* | ✅ | ✅ | ⚠️ *未测试²* | ✅ |
+**[官网](https://foxsensei001.github.io/LoveIwara/)会按你的设备挑好安装包**，按钮始终指向最新的正式版；也可以直接去 [GitHub Release](https://github.com/FoxSensei001/LoveIwara/releases/latest) 自己选。
 
-<sub>¹ Quest 版是面向 Horizon OS（Android 14+）的独立 arm64 安装包，内含 Meta Spatial SDK ——详见 [Meta Quest / VR](#-meta-quest--vr)。普通安卓包不受影响，仍然支持 Android 7.0+。</sub>
-<sub>² Linux 可以构建，但由于缺少测试设备，目前暂未经过测试。</sub>
+| 平台 | 系统要求 | 安装包 | |
+|:---|:---|:---|:---:|
+| 🤖 **Android** | Android 7.0 及以上 | `arm64-v8a` · `armeabi-v7a` · `x86_64` · 通用版 `.apk` | [下载](https://foxsensei001.github.io/LoveIwara/#pf-android) |
+| 🥽 **Meta Quest** | Horizon OS · 独立的 Quest 版 | `quest-arm64-v8a.apk` | [下载](https://foxsensei001.github.io/LoveIwara/#pf-quest) |
+| 📱 **iOS / iPadOS** | iOS / iPadOS 15 及以上 | `.ipa`（需自行签名） | [下载](https://foxsensei001.github.io/LoveIwara/#pf-ios) |
+| 💻 **macOS** | macOS 12 及以上 | `.dmg` | [下载](https://foxsensei001.github.io/LoveIwara/#pf-macos) |
+| 🪟 **Windows** | Windows 10 / 11 · x64 | 安装程序 `.exe` | [下载](https://foxsensei001.github.io/LoveIwara/#pf-windows) |
+| 🐧 **Linux** | x64 · 未经充分测试 | `.tar.gz` | [下载](https://foxsensei001.github.io/LoveIwara/#pf-linux) |
+
+<details>
+<summary><b>怎么安装</b></summary>
+
+- **Android** —— 用浏览器下载后点开安装。第一次会要求允许这个浏览器「安装未知应用」，允许后返回继续即可。
+  - `arm64-v8a` —— 近几年的绝大多数手机
+  - `armeabi-v7a` —— 32 位的老手机、电视盒子
+  - `x86_64` —— 电脑上的安卓模拟器、Chromebook
+  - 通用版 —— 不确定就选它，体积大一些
+- **Meta Quest** —— 头显需开启开发者模式，再用 SideQuest 或 `adb install` 安装。普通安卓包装在头显上只是一块平面窗口，没有空间功能。
+- **iOS / iPadOS** —— IPA 没有签名，不能直接安装。用 AltStore、SideStore 等侧载工具用你自己的 Apple ID 签名后安装。
+- **macOS** —— 打开 DMG，把应用拖进「应用程序」。第一次打开如果提示无法验证开发者，到「系统设置 › 隐私与安全性」点「仍要打开」。
+- **Windows** —— 安装程序没有代码签名，SmartScreen 会提示「已保护你的电脑」，点「更多信息 › 仍要运行」。开启了「智能应用控制」的电脑会直接拦下未签名的程序。
+- **Linux** —— 先解压 zip 得到 tar.gz，再解压出 `bundle` 目录，运行其中的 `i_iwara`。缺少测试设备，遇到问题欢迎到 GitHub 反馈。
+
+</details>
+
+## ✨ 能做的事
+
+浏览、观看、讨论、收藏，Iwara 上常用的事情都能在应用里做完。
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="../imgs/video_preview.png" alt="顺滑的播放器">
+      <h3>🎬 顺滑的播放器</h3>
+      基于 libmpv：清晰度、倍速、进度条预览图、可点击的时间戳、「接着看」。VR180 / 360° 的片子能在平面屏上拖动环视。
+    </td>
+    <td width="50%" valign="top">
+      <img src="../imgs/vr_video.jpg" alt="在 Quest 里看">
+      <h3>🥽 在 Quest 里看</h3>
+      独立的 Quest 版：整个应用住在空间环境里，视频变成可以调远近、曲率和格式的幕布，手势和手柄都能操作。
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="../imgs/search_result_page.png" alt="搜索与筛选">
+      <h3>🔍 搜索与筛选</h3>
+      视频、图库、帖子、用户、论坛分类搜索，丰富的筛选；可以在 iwara.tv 和 iwara.ai 之间切换。
+    </td>
+    <td width="50%" valign="top">
+      <img src="../imgs/gallery_detail.png" alt="图库">
+      <h3>🖼️ 图库</h3>
+      顺滑缩放和平移，可选画质。
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="../imgs/forum_page.png" alt="社区">
+      <h3>💬 社区</h3>
+      论坛发帖回帖、评论、私信、站内通知都能在应用里完成。
+    </td>
+    <td width="50%" valign="top">
+      <img src="../imgs/local_page.png" alt="本地与下载">
+      <h3>📂 本地与下载</h3>
+      下载视频和图库，本地收藏夹、浏览历史都存在你的设备上。
+    </td>
+  </tr>
+</table>
+
+| **🌍 12 种界面语言** | **🈯 一键翻译** | **⭐ 本地收藏** |
+|:---|:---|:---|
+| 包括 Quest 上的空间面板。 | 简介、评论、帖子、私信都能翻译。 | 自定义收藏夹，按标签筛选。 |
+| **💾 备份与恢复** | **🔒 应用锁** | **🖥️ 桌面也好用** |
+| 配置和历史记录导出、导入。 | PIN 码或生物识别。 | 响应式布局、快捷键、拖入本地文件直接播放。 |
+
+> [!TIP]
+> **想继续用网页版？** 如果你是**内容创作者**，或者更习惯在 Iwara 网站上看，请务必试试我们的浏览器插件 **[Iwara Enhanced](https://github.com/FoxSensei001/iwara-enhanced)**：里面有专为创作者做的内容管理系统（分步发布、草稿、模板、多语言标签、作品管理墙），以及搜索、筛选、翻译、卡片预览等一大批网页优化，原来的用法一点不变。[下载与安装 →](https://foxsensei001.github.io/iwara-enhanced/)
+
+<details>
+<summary><b>📋 完整功能清单</b></summary>
 
 ### 🎥 视频
 - 基于 **media_kit**（libmpv）的流畅播放
@@ -67,30 +131,6 @@
 - **「远近」**——按住即可把画面推远或拉近（平面片调画面缩放，环视片调视野角）
 - **用其他应用打开**——把当前视频交给 MX Player / VLC，交给 Skybox、Pigasus 这类 VR 播放器，桌面端还可自定义外部播放器；优先使用本地或已下载的文件，并提供「复制链接」兜底
 - 桌面端：将本地视频文件**拖拽**到窗口即可直接播放
-
-### 🥽 Meta Quest / VR
-*作为独立的 `quest` 安装包发布，基于 Meta Spatial SDK 构建。普通安卓包不链接其中任何内容，`minSdk` 也保持不变。*
-
-**整个应用住在一个空间环境里。** 从 Quest 主页点开就直接进入常驻的沉浸空间。应用的全部——浏览、搜索、评论、软键盘——作为一块 2D 面板悬浮在你面前，没有任何功能被裁剪。这块面板是**微曲面**的（30° 弧度，默认 1.6 m 宽时约合「3000R」那一档曲面屏）：定死的是弧度而不是半径，所以窗拉宽拉窄，弯的程度看上去始终一致。
-
-**三块窗，一套手势。** 应用面板、幕布、控制面板各自带一圈窗框：抓握扳机按在窗体上就能拖，四条边拖动、四个角以窗中心为原点缩放，窗始终面朝着你。尺寸与位置都会记住。头部追踪没稳之前一律不露面——不会出现「先在错的位置闪一下再跳过去」。
-
-**播放器会变成空间里的一块幕布。** 打开视频即自动交出（可关）。
-- **屏幕形状**——平面，或三档曲率。距离、幕宽与画幅都可调，并**按画面比例分别记忆**：回到一条 4:3 的片子，就恢复你为 4:3 设过的那套摆位。
-- **视频格式**——2D / 3D、左右半幅与全幅、上下半幅与全幅、180° 与 360° 环视；从文件自动识别，也可以手动纠正。EAC 与鱼眼会被识别出来、标注为不支持，并转交外部播放器。
-- **播放控制**——0.5×–3.0× 倍速、循环、音量、显示目标时间与增量的拖动预览、画在幕布正中的缓冲指示，面板上还有时钟与电量。
-- **空间里的「接着看」**——和 2D 应用同一套分区视频池（来源列表、订阅、播放列表、最爱、已下载、稍后再看），带封面。换片不必离开空间；面板会进入加载态，下一条加载失败就把上一条放回去。
-- **直链过期会自处理**——地址在到期前主动刷新；播到一半返回 404 也会触发刷新并从原位置续播。
-- **场景**——直通，或纯黑虚空。
-
-**空间画廊。** 图库打开后是一块大幕布加一条胶片，几十张图——以及混在其中的视频——始终是一个物体，而不是几十块合成层。幻灯片可选 3 / 5 / 10 / 20 秒，画质分标准与原图，在幕布上横向拖动即可翻页。竖图会被装进 16:9 的盒子里，9:16 的插画不会在你面前竖起一堵墙。
-
-**手势或手柄都行。**
-- *手势*——官方那套射线与捏合。在面板以外的任何地方捏一下，就是控制面板的显隐开关。
-- *手柄*——A/X 播放暂停，B/Y 收起面板或返回应用，Menu 打开设置。抓握扳机不用瞄准就能抓住幕布。摇杆左右拖动进度并带加速（轻推一下是 5 秒，按住能一路加到每秒 15 分钟），上下把幕布推远或拉近。
-- 摘下头显自动暂停、戴回来继续；系统重定位会把所有东西重新摆到你面前。
-
-**第一次进来会先上一课。** 头显上的首次指引不是把触屏那套「双指捏合、长按倍速」照搬过来——空间里根本没有可触摸的画面。取而代之的是**空间视频**与**空间画廊**两组课程：手柄贴图跟着按键与摇杆逐帧动，幕布、面板与射线按真实几何摆位，手柄与裸手各演示一遍。系统开了「减弱动态效果」就只画一帧有信息量的静止图；设置里随时可以重看。
 
 ### 🌐 浏览与发现
 - 多分类**搜索**：视频 · 图库 · 帖子 · 用户 · 论坛
@@ -129,22 +169,97 @@
 
 > 还有更多隐藏功能等你发现，也有更多功能在路上。有想法？欢迎提交 [Issue](https://github.com/FoxSensei001/LoveIwara/issues) 或加入 [Telegram 群组](https://t.me/+ITH4CV6Z_sc2ZWVl)。
 
-## 🗺️ 近期计划
+</details>
 
-**Quest 适配已经落地**——详见上面的 [Meta Quest / VR](#-meta-quest--vr)。它以独立安装包发布，由独立的 CI 任务产出，普通安卓包不受任何影响。
+## 🥽 Meta Quest / VR
 
-头显这边仍然开着的账：
+<table>
+  <tr>
+    <td width="50%"><img src="../imgs/vr_video.jpg" alt="幕布与它的控制面板"></td>
+    <td width="50%"><img src="../imgs/gallery_quest.jpg" alt="图库：一块幕布 + 一条胶片"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>幕布与它的控制面板</b></td>
+    <td align="center"><b>图库：一块幕布 + 一条胶片</b></td>
+  </tr>
+</table>
 
-- 空间面板的显存释放路径目前是失效的。
-- 空间场景与 Flutter 共用同一条主线程，这件事的帧开销从未量过。
-- 应用面板目前是 Activity 承载的，应当迁移到 View 承载的面板——官方明写后者是两者中更轻的那个。
-- EAC 与鱼眼投影能识别出来，但只能转交外部播放器，尚未自己渲染。
+*作为独立的 `quest` 安装包发布，基于 Meta Spatial SDK 构建。普通安卓包不链接其中任何内容，`minSdk` 也保持不变。*
 
-其他方面：下载仍标着测试版；Linux 能构建，但缺测试设备、始终未经测试。
+**整个应用住在一个空间环境里。** 从 Quest 主页点开就直接进入常驻的沉浸空间。应用的全部——浏览、搜索、评论、软键盘——作为一块 2D 面板悬浮在你面前，没有任何功能被裁剪。这块面板是**微曲面**的（30° 弧度，默认 1.6 m 宽时约合「3000R」那一档曲面屏）：定死的是弧度而不是半径，所以窗拉宽拉窄，弯的程度看上去始终一致。
 
-有需求？欢迎提交 [Issue](https://github.com/FoxSensei001/LoveIwara/issues) 或加入 [Telegram 群组](https://t.me/+ITH4CV6Z_sc2ZWVl)。
+<details>
+<summary><b>窗口、幕布、画廊与操作方式</b></summary>
 
-## 🧰 技术栈
+**三块窗，一套手势。** 应用面板、幕布、控制面板各自带一圈窗框：抓握扳机按在窗体上就能拖，四条边拖动、四个角以窗中心为原点缩放，窗始终面朝着你。尺寸与位置都会记住。头部追踪没稳之前一律不露面——不会出现「先在错的位置闪一下再跳过去」。
+
+**播放器会变成空间里的一块幕布。** 打开视频即自动交出（可关）。
+- **屏幕形状**——平面，或三档曲率。距离、幕宽与画幅都可调，并**按画面比例分别记忆**：回到一条 4:3 的片子，就恢复你为 4:3 设过的那套摆位。
+- **视频格式**——2D / 3D、左右半幅与全幅、上下半幅与全幅、180° 与 360° 环视；从文件自动识别，也可以手动纠正。EAC 与鱼眼会被识别出来、标注为不支持，并转交外部播放器。
+- **播放控制**——0.5×–3.0× 倍速、循环、音量、显示目标时间与增量的拖动预览、画在幕布正中的缓冲指示，面板上还有时钟与电量。
+- **空间里的「接着看」**——和 2D 应用同一套分区视频池（来源列表、订阅、播放列表、最爱、已下载、稍后再看），带封面。换片不必离开空间；面板会进入加载态，下一条加载失败就把上一条放回去。
+- **直链过期会自处理**——地址在到期前主动刷新；播到一半返回 404 也会触发刷新并从原位置续播。
+- **场景**——直通，或纯黑虚空。
+
+**空间画廊。** 图库打开后是一块大幕布加一条胶片，几十张图——以及混在其中的视频——始终是一个物体，而不是几十块合成层。幻灯片可选 3 / 5 / 10 / 20 秒，画质分标准与原图，在幕布上横向拖动即可翻页。竖图会被装进 16:9 的盒子里，9:16 的插画不会在你面前竖起一堵墙。
+
+**手势或手柄都行。**
+- *手势*——官方那套射线与捏合。在面板以外的任何地方捏一下，就是控制面板的显隐开关。
+- *手柄*——A/X 播放暂停，B/Y 收起面板或返回应用，Menu 打开设置。抓握扳机不用瞄准就能抓住幕布。摇杆左右拖动进度并带加速（轻推一下是 5 秒，按住能一路加到每秒 15 分钟），上下把幕布推远或拉近。
+- 摘下头显自动暂停、戴回来继续；系统重定位会把所有东西重新摆到你面前。
+
+**第一次进来会先上一课。** 头显上的首次指引不是把触屏那套「双指捏合、长按倍速」照搬过来——空间里根本没有可触摸的画面。取而代之的是**空间视频**与**空间画廊**两组课程：手柄贴图跟着按键与摇杆逐帧动，幕布、面板与射线按真实几何摆位，手柄与裸手各演示一遍。系统开了「减弱动态效果」就只画一帧有信息量的静止图；设置里随时可以重看。
+
+</details>
+
+## 📸 更多截图
+
+| | |
+|:---:|:---:|
+|<img src="../imgs/gallery.png" alt="Gallery list" width="420">|<img src="../imgs/search_page.png" alt="Search" width="420">|
+|<img src="../imgs/sub_page.png" alt="Subscriptions" width="420">|<img src="../imgs/thread_detail.png" alt="Thread detail" width="420">|
+|<img src="../imgs/user_detail_page.png" alt="Profile" width="420">|<img src="../imgs/settings_page.png" alt="Theme settings" width="420">|
+
+## ❓ 常见问题
+
+<details>
+<summary><b>要钱吗？是官方的吗？</b></summary>
+
+免费、开源（MIT）。这是社区做的非官方客户端，与 Iwara 没有关联，也不托管任何内容。
+
+</details>
+
+<details>
+<summary><b>会收集我的数据吗？</b></summary>
+
+不会。应用里没有统计或崩溃上报。联网只为加载 Iwara 的内容，以及你用到的功能：检查更新（GitHub）、标签词库（jsDelivr）、翻译（你选的翻译服务）、Oreno3d 标签等。历史、收藏、下载都只存在你的设备上。
+
+</details>
+
+<details>
+<summary><b>怎么更新？</b></summary>
+
+应用默认每 24 小时检查一次新版本（可在设置里关掉），也可以在「关于」里手动检查。有新版时下载新的安装包覆盖安装即可。
+
+[更新日志 →](https://foxsensei001.github.io/LoveIwara/releases.html)
+
+</details>
+
+<details>
+<summary><b>为什么系统提示有风险？</b></summary>
+
+安装包没有经过应用商店分发，也没有商业代码签名，所以 Android、Windows、macOS 都会提示一次。安装包都由 GitHub Actions 从公开源码构建，可以到 Release 页核对。
+
+[GitHub Releases →](https://github.com/FoxSensei001/LoveIwara/releases)
+
+</details>
+
+## 🛠️ 参与开发
+
+> [!NOTE]
+> 本项目最初是一个学习项目——我第一次尝试开发跨平台 Flutter 应用。部分代码可能还不够完善，但它一直在积极维护、功能也很丰富。如果你也在学习 Flutter，希望我们能一起进步。欢迎提交 PR 与反馈！
+
+### 🧰 技术栈
 
 | 领域 | 库 |
 |---|---|
@@ -157,28 +272,7 @@
 | 国际化 | **slang** |
 | 桌面外壳 | **window_manager**（自定义标题栏、拖拽） |
 
-## 📸 截图展示
-
-### 🥽 Meta Quest
-
-| 幕布与它的控制面板 | 图库：一块幕布 + 一条胶片 |
-|:-------------------------:|:-------------------------:|
-|<img src="../imgs/vr_video.jpg" width="420">|<img src="../imgs/gallery_quest.jpg" width="420">|
-
-### 📱 手机与桌面
-
-截图使用示例数据和占位图。[重新生成截图](../imgs/README.md)。
-
-| | |
-|:---:|:---:|
-|<img src="../imgs/home_screen.png" alt="Video list" width="420">|<img src="../imgs/forum_page.png" alt="Forum" width="420">|
-|<img src="../imgs/gallery.png" alt="Gallery list" width="420">|<img src="../imgs/gallery_detail.png" alt="Gallery detail" width="420">|
-|<img src="../imgs/local_page.png" alt="Local files" width="420">|<img src="../imgs/search_page.png" alt="Search" width="420">|
-|<img src="../imgs/search_result_page.png" alt="Search results" width="420">|<img src="../imgs/settings_page.png" alt="Theme settings" width="420">|
-|<img src="../imgs/sub_page.png" alt="Subscriptions" width="420">|<img src="../imgs/thread_detail.png" alt="Thread detail" width="420">|
-|<img src="../imgs/user_detail_page.png" alt="Profile" width="420">|<img src="../imgs/video_preview.png" alt="Video preview" width="420">|
-
-## 🚀 快速开始
+### 🚀 快速开始
 
 ```bash
 # 1. 克隆仓库
@@ -267,6 +361,9 @@ flutter pub cache repair && flutter clean && flutter pub get
 flutter emulators && flutter emulators --launch <emulator_id>
 ```
 
+### 截图展示
+截图使用示例数据和占位图。[重新生成截图](../imgs/README.md)。
+
 </details>
 
 <details>
@@ -316,11 +413,25 @@ steps:
 
 </details>
 
+### 🗺️ 近期计划
+
+**Quest 适配已经落地**——详见上面的 [Meta Quest / VR](#-meta-quest--vr)。它以独立安装包发布，由独立的 CI 任务产出，普通安卓包不受任何影响。
+
+头显这边仍然开着的账：
+
+- 空间面板的显存释放路径目前是失效的。
+- 空间场景与 Flutter 共用同一条主线程，这件事的帧开销从未量过。
+- 应用面板目前是 Activity 承载的，应当迁移到 View 承载的面板——官方明写后者是两者中更轻的那个。
+- EAC 与鱼眼投影能识别出来，但只能转交外部播放器，尚未自己渲染。
+
+其他方面：下载仍标着测试版；Linux 能构建，但缺测试设备、始终未经测试。
+
 ## 🌍 国际化
 
 界面目前支持 **12 门语言**；除最初那四门（English / 简体中文 / 繁體中文 / 日本語，已人工校对）外，其余均为机器翻译，尚待人工校对。如果你愿意协助改进，请从简体中文模板入手：[`lib/i18n/zh-CN.i18n.yaml`](../../lib/i18n/zh-CN.i18n.yaml)，然后运行 `dart run slang`。完整的分语言状态与维护命令见 **[`docs/i18n/README.md`](../i18n/README.md)**。
 
-### 🏷️ Iwara 标签本地化
+<details>
+<summary><b>🏷️ Iwara 标签本地化</b></summary>
 
 Iwara 的原始标签是英文式的 key（如 `mother`、`blue_archive`）。App 内置了一份社区维护的词库，把每个标签映射为 **简体中文 / 繁体中文 / 日语 / 英语**，因此在详情页、搜索、标签列表页都会按你当前的语言展示标签。
 
@@ -345,6 +456,8 @@ Iwara 的原始标签是英文式的 key（如 `mother`、`blue_archive`）。Ap
 > [!NOTE]
 > 以上两份标签词库只维护 **zh-CN / zh-TW / ja / en** 四门语言，**没有**随界面语言一起扩展到其余 8 门（ko / th / id / vi / es / ru / fr / de）。这 2600+ 条 ACG / Vtuber / 同人黑话严重依赖亚文化圈子约定俗成的译法而非字面直译，把 AI 翻译铺到没人能校对的语言上，只会留下没人发现的错译。在这四门之外的界面语言里，标签不会被翻译成该语言，而是回退显示词库里的**英文**译名（如 `mother` → `Mother`）。只有当某个标签完全不在词库里时，才会回退到原始 key，这与界面语言无关。详细说明见 [`docs/i18n/README.md`](../i18n/README.md)。
 
+</details>
+
 ## 🙏 致谢
 
 本项目在开发过程中受到以下优秀项目的启发，并从中学习了许多实现方式与最佳实践：
@@ -358,18 +471,14 @@ Iwara 的原始标签是英文式的 key（如 `mother`、`blue_archive`）。Ap
         <img src="https://opengraph.githubassets.com/1/iwrqk/iwrqk" alt="iwrqk/iwrqk" style="width: 100%; max-width: 500px;">
       </a>
       <br />
-      <sub><b>iwrqk/iwrqk</b></sub>
-      <br />
-      <sub>优秀的 Flutter 实现的 Iwara 客户端</sub>
+      <b>iwrqk/iwrqk</b> —— 优秀的 Flutter 实现的 Iwara 客户端
     </td>
     <td align="center" width="50%">
       <a href="https://github.com/wgh136/PicaComic">
         <img src="https://opengraph.githubassets.com/1/wgh136/PicaComic" alt="wgh136/PicaComic" style="width: 100%; max-width: 500px;">
       </a>
       <br />
-      <sub><b>wgh136/PicaComic</b></sub>
-      <br />
-      <sub>结构良好的 Flutter 漫画应用</sub>
+      <b>wgh136/PicaComic</b> —— 结构良好的 Flutter 漫画应用
     </td>
   </tr>
 </table>
@@ -388,8 +497,6 @@ Iwara 的原始标签是英文式的 key（如 `mother`、`blue_archive`）。Ap
 
 </div>
 
-<sub>通过 [contrib.rocks](https://contrib.rocks) 生成</sub>
-
 ## 🤝 贡献
 
 欢迎提交 Pull Request！对于重大更改，请先打开一个 issue 来讨论你想要更改的内容。在报告新问题之前，请先查看已有的 [issues](https://github.com/FoxSensei001/LoveIwara/issues)。有任何疑问？欢迎加入我们的 [Telegram 群组](https://t.me/+ITH4CV6Z_sc2ZWVl)。
@@ -401,5 +508,9 @@ Iwara 的原始标签是英文式的 key（如 `mother`、`blue_archive`）。Ap
 ---
 
 <div align="center">
-<sub>用 ❤️ 与 Flutter 打造 · 这是一个粉丝制作的客户端，请支持 Iwara 官方。</sub>
+
+**[官网](https://foxsensei001.github.io/LoveIwara/)** · **[更新日志](https://foxsensei001.github.io/LoveIwara/releases.html)** · **[Releases](https://github.com/FoxSensei001/LoveIwara/releases)** · **[Issues](https://github.com/FoxSensei001/LoveIwara/issues)** · **[Telegram](https://t.me/+ITH4CV6Z_sc2ZWVl)**
+
+用 ❤️ 与 Flutter 打造 · 这是一个粉丝制作的客户端，请支持 Iwara 官方。
+
 </div>

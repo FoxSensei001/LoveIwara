@@ -1,0 +1,52 @@
+# 落地页（GitHub Pages，gh-pages 分支）自动更新。
+#
+# 什么时候跑：
+# - 在 GitHub 上发布 / 编辑 / 撤回一个 Release：下载区、更新日志页按最新的 Release 列表重新生成，
+#   新版本（例如 0.9.0）发出去之后自动出现在更新日志页上，不用再手动跑构建；
+# - master 上 update_logs.yaml 或 tool/landing/ 有改动：更新日志文案、页面本身改了也会同步；
+# - Actions 页面手动触发。
+#
+# 下载区平时不需要这一步：页面打开时会实时查 GitHub 的最新 Release。
+# 只列已发布的 Release（草稿不算），所以 update_logs.yaml 里先写好下一版也不会提前露出来。
+name: Landing page
+
+on:
+  release:
+    types: [published, edited, unpublished, deleted]
+  push:
+    branches: [master]
+    paths:
+      - 'update_logs.yaml'
+      - 'tool/landing/**'
+      - '.github/workflows/landing.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# 连发几次只保留最后一次，避免两次推送 gh-pages 撞车
+concurrency:
+  group: landing-page
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: master
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Fetch gh-pages
+        run: git fetch --no-tags --depth=1 origin gh-pages:refs/remotes/origin/gh-pages || true
+      - name: Build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tool/landing/build.mjs
+      - name: Publish to gh-pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node tool/landing/publish-pages.mjs --push
