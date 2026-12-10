@@ -1,0 +1,3488 @@
+[
+{
+"id": "diva_miku",
+"type": "general",
+"zh": "歌姬初音",
+"en": "Diva Miku",
+"ja": "ディーヴァミク",
+"diff": [
+"p"
+],
+"A": {
+"g": "character",
+"sub": "vocal_synth",
+"p": "hatsune_miku",
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "vocal_synth",
+"p": "vocaloid",
+"alias": null
+}
+},
+{
+"id": "dl",
+"type": "general",
+"zh": "下载",
+"en": "DL",
+"ja": "ダウンロード",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "format",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "docking",
+"type": "general",
+"zh": "尿道对接",
+"en": "Docking",
+"ja": "ドッキング",
+"diff": [
+"sub"
+],
+"A": {
+"g": "act",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "act",
+"sub": "sex",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "doctor",
+"type": "general",
+"zh": "博士",
+"en": "Doctor",
+"ja": "ドクター",
+"diff": [
+"g",
+"p"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": "arknights",
+"alias": null
+}
+},
+{
+"id": "dog",
+"type": "general",
+"zh": "狗",
+"en": "Dog",
+"ja": "犬",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "fetish",
+"sub": "monster",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "dola",
+"type": "general",
+"zh": "多拉",
+"en": "Dola",
+"ja": "ドーラ",
+"diff": [
+"g",
+"p"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "vtuber",
+"p": "nijisanji",
+"alias": null
+}
+},
+{
+"id": "dongfang_zhizi",
+"type": "general",
+"zh": "东方栀子",
+"en": "Dongfang Zhizi",
+"ja": "東方梔子",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "vocal_synth",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "donut_hole",
+"type": "general",
+"zh": "甜甜圈洞",
+"en": "Donut Hole",
+"ja": "ドーナツホール",
+"diff": [
+"p"
+],
+"A": {
+"g": "music",
+"sub": "song",
+"p": "gumi",
+"alias": null
+},
+"B": {
+"g": "music",
+"sub": "song",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "dooby",
+"type": "general",
+"zh": "Dooby",
+"en": "Dooby",
+"ja": "Dooby",
+"diff": [
+"g"
+],
+"A": {
+"g": "creator",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "vtuber",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "double_penetration",
+"type": "general",
+"zh": "双重插入",
+"en": "Double Penetration",
+"ja": "二穴挿入",
+"diff": [
+"sub"
+],
+"A": {
+"g": "act",
+"sub": "group",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "act",
+"sub": "sex",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "double_vaginal",
+"type": "general",
+"zh": "双插阴道",
+"en": "Double Vaginal",
+"ja": "一穴二本",
+"diff": [
+"sub"
+],
+"A": {
+"g": "act",
+"sub": "group",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "act",
+"sub": "sex",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "dr_mei",
+"type": "general",
+"zh": "MEI博士",
+"en": "Dr. MEI",
+"ja": "MEI博士",
+"diff": [
+"p"
+],
+"A": {
+"g": "character",
+"sub": "game",
+"p": "overwatch",
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": "honkai_impact_3",
+"alias": null
+}
+},
+{
+"id": "dreamseeker",
+"type": "general",
+"zh": "寻梦者",
+"en": "Dreamseeker",
+"ja": "夢追い人",
+"diff": [
+"g",
+"p"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": "honkai_impact_3",
+"alias": null
+}
+},
+{
+"id": "dreizehn",
+"type": "general",
+"zh": "德莱茨茵",
+"en": "Dreizehn",
+"ja": "ドライツェーン",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "drugs",
+"type": "general",
+"zh": "药物",
+"en": "Drugs",
+"ja": "薬物",
+"diff": [
+"sub"
+],
+"A": {
+"g": "fetish",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "fetish",
+"sub": "domination",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "earlette",
+"type": "general",
+"zh": "厄莱特",
+"en": "Earlette",
+"ja": "アーレット",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "easter",
+"type": "general",
+"zh": "复活节",
+"en": "Easter",
+"ja": "イースター",
+"diff": [
+"g"
+],
+"A": {
+"g": "outfit",
+"sub": "costume",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+}
+},
+{
+"id": "edging",
+"type": "general",
+"zh": "边缘控制",
+"en": "Edging",
+"ja": "エッジング",
+"diff": [
+"sub"
+],
+"A": {
+"g": "act",
+"sub": "masturbation",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "act",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "ejaculation",
+"type": "general",
+"zh": "射精",
+"en": "Ejaculation",
+"ja": "射精",
+"diff": [
+"alias"
+],
+"A": {
+"g": "fetish",
+"sub": "fluid",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "fetish",
+"sub": "fluid",
+"p": null,
+"alias": "cumshot"
+}
+},
+{
+"id": "ellie_minibot",
+"type": "general",
+"zh": "Ellie Minibot",
+"en": "Ellie Minibot",
+"ja": "エリー・ミニボット",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "vtuber",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "elma",
+"type": "general",
+"zh": "艾露玛",
+"en": "Elma",
+"ja": "エルマ",
+"diff": [
+"g",
+"p"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "anime_manga",
+"p": "kobayashi-san_chi_no_maidragon",
+"alias": null
+}
+},
+{
+"id": "embarrassed",
+"type": "general",
+"zh": "害羞",
+"en": "Embarrassed",
+"ja": "照れ",
+"diff": [
+"g"
+],
+"A": {
+"g": "appearance",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "fetish",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "emotionless",
+"type": "general",
+"zh": "无表情",
+"en": "Emotionless",
+"ja": "無表情",
+"diff": [
+"g"
+],
+"A": {
+"g": "appearance",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "fetish",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "enema",
+"type": "general",
+"zh": "灌肠",
+"en": "Enema",
+"ja": "浣腸",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "fluid",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "act",
+"sub": "anal",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "entropy",
+"type": "general",
+"zh": "熵",
+"en": "Entropy",
+"ja": "エントロピー",
+"diff": [
+"g",
+"p"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": "honkai_impact_3",
+"alias": null
+}
+},
+{
+"id": "epis",
+"type": "general",
+"zh": "艾比丝",
+"en": "Epis",
+"ja": "エピス",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "eroge",
+"type": "general",
+"zh": "美少女游戏",
+"en": "Eroge",
+"ja": "エロゲ",
+"diff": [
+"g"
+],
+"A": {
+"g": "genre",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "work",
+"sub": "game",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "erotic_sign",
+"type": "general",
+"zh": "催情标记",
+"en": "Erotic Sign",
+"ja": "エロマーク",
+"diff": [
+"sub"
+],
+"A": {
+"g": "appearance",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "appearance",
+"sub": "body",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "esper_zero_female",
+"type": "general",
+"zh": "零号女性超能力者",
+"en": "Esper Zero Female",
+"ja": "エスパーゼロ女性",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "estela",
+"type": "general",
+"zh": "艾丝特拉",
+"en": "Estela",
+"ja": "エステラ",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "eternity",
+"type": "general",
+"zh": "永恒",
+"en": "Eternity",
+"ja": "エタニティ",
+"diff": [
+"g",
+"p"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": "last_origin",
+"alias": null
+}
+},
+{
+"id": "evanescia",
+"type": "general",
+"zh": "绯英",
+"en": "Evanescia",
+"ja": "緋英",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "extreme_content",
+"type": "general",
+"zh": "极端内容",
+"en": "Extreme Content",
+"ja": "過激な表現",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "fetish",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "face_sit",
+"type": "general",
+"zh": "颜面骑乘",
+"en": "Face Sit",
+"ja": "顔面騎乗",
+"diff": [
+"sub"
+],
+"A": {
+"g": "act",
+"sub": "position",
+"p": null,
+"alias": "facesitting"
+},
+"B": {
+"g": "act",
+"sub": "oral",
+"p": null,
+"alias": "facesitting"
+}
+},
+{
+"id": "facesitting",
+"type": "general",
+"zh": "颜面骑乘",
+"en": "Facesitting",
+"ja": "顔面騎乗",
+"diff": [
+"sub"
+],
+"A": {
+"g": "act",
+"sub": "position",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "act",
+"sub": "oral",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "fap_hero",
+"type": "general",
+"zh": "撸管英雄",
+"en": "Fap Hero",
+"ja": "ファップヒーロー",
+"diff": [
+"sub"
+],
+"A": {
+"g": "genre",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "genre",
+"sub": "music_video",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "faphero",
+"type": "general",
+"zh": "Fap Hero",
+"en": "Fap Hero",
+"ja": "Fap Hero",
+"diff": [
+"sub"
+],
+"A": {
+"g": "genre",
+"sub": "other",
+"p": null,
+"alias": "fap_hero"
+},
+"B": {
+"g": "genre",
+"sub": "music_video",
+"p": null,
+"alias": "fap_hero"
+}
+},
+{
+"id": "female",
+"type": "general",
+"zh": "女性",
+"en": "Female",
+"ja": "女性",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "appearance",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "fight",
+"type": "general",
+"zh": "战斗",
+"en": "Fight",
+"ja": "戦闘",
+"diff": [
+"sub"
+],
+"A": {
+"g": "genre",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "genre",
+"sub": "story",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "fishnets",
+"type": "general",
+"zh": "网袜",
+"en": "Fishnets",
+"ja": "網タイツ",
+"diff": [
+"sub"
+],
+"A": {
+"g": "outfit",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "outfit",
+"sub": "underwear",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "flavia",
+"type": "general",
+"zh": "弗拉维亚",
+"en": "Flavia",
+"ja": "フラヴィア",
+"diff": [
+"g",
+"p"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": "strinova",
+"alias": null
+}
+},
+{
+"id": "flexible",
+"type": "general",
+"zh": "柔软",
+"en": "Flexible",
+"ja": "軟体",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "body",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "appearance",
+"sub": "body",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "florence",
+"type": "general",
+"zh": "芙洛伦",
+"en": "Florence",
+"ja": "フローレンス",
+"diff": [
+"g",
+"p"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": "girls_frontline",
+"alias": null
+}
+},
+{
+"id": "foot_licking",
+"type": "general",
+"zh": "舔脚",
+"en": "Foot Licking",
+"ja": "足舐め",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "body",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "act",
+"sub": "oral",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "fragrans",
+"type": "general",
+"zh": "珐格兰丝",
+"en": "Fragrans",
+"ja": "フラグランス",
+"diff": [
+"g",
+"p"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": "strinova",
+"alias": null
+}
+},
+{
+"id": "fream",
+"type": "general",
+"zh": "fream",
+"en": "fream",
+"ja": "fream",
+"diff": [
+"g"
+],
+"A": {
+"g": "creator",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "vtuber",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "freckles",
+"type": "general",
+"zh": "雀斑",
+"en": "Freckles",
+"ja": "そばかす",
+"diff": [
+"sub"
+],
+"A": {
+"g": "appearance",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "appearance",
+"sub": "body",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "free_use",
+"type": "general",
+"zh": "自由使用",
+"en": "Free Use",
+"ja": "フリーユース",
+"diff": [
+"sub"
+],
+"A": {
+"g": "fetish",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "fetish",
+"sub": "domination",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "freja",
+"type": "general",
+"zh": "弗蕾亚",
+"en": "Freja",
+"ja": "フレイヤ",
+"diff": [
+"g",
+"p"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": "overwatch",
+"alias": null
+}
+},
+{
+"id": "fren_e_lustario",
+"type": "general",
+"zh": "芙莲·E·露丝塔莉欧",
+"en": "Furen E. Lustario",
+"ja": "フレン・E・ルスタリオ",
+"diff": [
+"alias"
+],
+"A": {
+"g": "character",
+"sub": "vtuber",
+"p": "nijisanji",
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "vtuber",
+"p": "nijisanji",
+"alias": "furen_e_lustario"
+}
+},
+{
+"id": "french_kiss",
+"type": "general",
+"zh": "舌吻",
+"en": "French Kiss",
+"ja": "フレンチキス",
+"diff": [
+"sub"
+],
+"A": {
+"g": "act",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "act",
+"sub": "oral",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "froggyloch",
+"type": "general",
+"zh": "froggyloch",
+"en": "froggyloch",
+"ja": "froggyloch",
+"diff": [
+"g"
+],
+"A": {
+"g": "creator",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "vtuber",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "fuchsia",
+"type": "general",
+"zh": "紫红色",
+"en": "Fuchsia",
+"ja": "フクシャ",
+"diff": [
+"sub"
+],
+"A": {
+"g": "appearance",
+"sub": "hair_eyes",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "appearance",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "fukkireta",
+"type": "general",
+"zh": "Fukkireta",
+"en": "Fukkireta",
+"ja": "吹っ切れた",
+"diff": [
+"p"
+],
+"A": {
+"g": "music",
+"sub": "song",
+"p": "kasane_teto",
+"alias": null
+},
+"B": {
+"g": "music",
+"sub": "song",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "fukuharae_nanaharu",
+"type": "general",
+"zh": "伏祓七々春",
+"en": "Fukuharae Nanaharu",
+"ja": "伏祓七々春",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "vtuber",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "furen_e_lustario",
+"type": "general",
+"zh": "芙莲·E·露丝塔莉雅",
+"en": "Furen E Lustario",
+"ja": "フレン・E・ルスタリオ",
+"diff": [
+"alias"
+],
+"A": {
+"g": "character",
+"sub": "vtuber",
+"p": "nijisanji",
+"alias": "fren_e_lustario"
+},
+"B": {
+"g": "character",
+"sub": "vtuber",
+"p": "nijisanji",
+"alias": null
+}
+},
+{
+"id": "futa_on_female",
+"type": "general",
+"zh": "扶她对女性",
+"en": "Futa on Female",
+"ja": "ふたなり×女",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "body",
+"p": null,
+"alias": "futanari_on_female"
+},
+"B": {
+"g": "act",
+"sub": "sex",
+"p": null,
+"alias": "futanari_on_female"
+}
+},
+{
+"id": "futa_on_male",
+"type": "general",
+"zh": "扶她对男性",
+"en": "Futa on Male",
+"ja": "ふたなり×男",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "body",
+"p": null,
+"alias": "futanari_on_male"
+},
+"B": {
+"g": "act",
+"sub": "sex",
+"p": null,
+"alias": "futanari_on_male"
+}
+},
+{
+"id": "futaba_minato",
+"type": "general",
+"zh": "双叶凑音",
+"en": "Futaba Minato",
+"ja": "双葉湊音",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "vocal_synth",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "futanari_on_female",
+"type": "general",
+"zh": "扶他×女性",
+"en": "Futanari on Female",
+"ja": "ふたなり×女性",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "body",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "act",
+"sub": "sex",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "futanari_on_futanari",
+"type": "general",
+"zh": "扶他×扶他",
+"en": "Futanari on Futanari",
+"ja": "ふたなり×ふたなり",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "body",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "act",
+"sub": "sex",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "futanari_on_male",
+"type": "general",
+"zh": "扶他×男性",
+"en": "Futanari on Male",
+"ja": "ふたなり×男性",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "body",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "act",
+"sub": "sex",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "futasub",
+"type": "general",
+"zh": "扶她受",
+"en": "Futa Submissive",
+"ja": "ふたなり受け",
+"diff": [
+"sub"
+],
+"A": {
+"g": "fetish",
+"sub": "body",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "fetish",
+"sub": "domination",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "g4l",
+"type": "general",
+"zh": "G4L",
+"en": "G4L",
+"ja": "G4L",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "music",
+"sub": "song",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "galatea",
+"type": "general",
+"zh": "伽拉忒亚",
+"en": "Galatea",
+"ja": "ガラテア",
+"diff": [
+"g",
+"p"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": "strinova",
+"alias": null
+}
+},
+{
+"id": "ganimata",
+"type": "general",
+"zh": "外八字",
+"en": "Bow-legged",
+"ja": "がに股",
+"diff": [
+"g"
+],
+"A": {
+"g": "act",
+"sub": "position",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "appearance",
+"sub": "body",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "geega",
+"type": "general",
+"zh": "Geega",
+"en": "Geega",
+"ja": "Geega",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "vtuber",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "gentleman",
+"type": "general",
+"zh": "绅士",
+"en": "Gentleman",
+"ja": "紳士",
+"diff": [
+"g"
+],
+"A": {
+"g": "music",
+"sub": "song",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+}
+},
+{
+"id": "gentleman_frame",
+"type": "general",
+"zh": "绅士框",
+"en": "Gentleman Frame",
+"ja": "紳士枠",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "format",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "gentleman_hand",
+"type": "general",
+"zh": "绅士手",
+"en": "Gentleman Hand",
+"ja": "紳士手",
+"diff": [
+"g",
+"alias"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "genre",
+"sub": "other",
+"p": null,
+"alias": "gentleman_hands"
+}
+},
+{
+"id": "gentleman_hands",
+"type": "general",
+"zh": "绅士手",
+"en": "Gentleman Hands",
+"ja": "紳士手",
+"diff": [
+"g",
+"alias"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": "gentleman_hand"
+},
+"B": {
+"g": "genre",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "gimmexgimme",
+"type": "general",
+"zh": "Gimme×Gimme",
+"en": "Gimme×Gimme",
+"ja": "Gimme×Gimme",
+"diff": [
+"p"
+],
+"A": {
+"g": "music",
+"sub": "song",
+"p": "hatsune_miku",
+"alias": null
+},
+"B": {
+"g": "music",
+"sub": "song",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "glide",
+"type": "general",
+"zh": "Glide",
+"en": "Glide",
+"ja": "グライド",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "music",
+"sub": "song",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "glowing_tattoo",
+"type": "general",
+"zh": "发光纹身",
+"en": "Glowing Tattoo",
+"ja": "光るタトゥー",
+"diff": [
+"sub"
+],
+"A": {
+"g": "appearance",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "appearance",
+"sub": "body",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "gokkun",
+"type": "general",
+"zh": "吞精",
+"en": "Gokkun",
+"ja": "ゴックン",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "fluid",
+"p": null,
+"alias": "cum_swallowing"
+},
+"B": {
+"g": "act",
+"sub": "oral",
+"p": null,
+"alias": "cum_swallowing"
+}
+},
+{
+"id": "gothic_lolita",
+"type": "general",
+"zh": "哥特萝莉",
+"en": "Gothic Lolita",
+"ja": "ゴシック・ロリータ",
+"diff": [
+"sub"
+],
+"A": {
+"g": "outfit",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "outfit",
+"sub": "costume",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "grace",
+"type": "general",
+"zh": "格莉丝",
+"en": "Grace",
+"ja": "グレース",
+"diff": [
+"g",
+"p",
+"alias"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": "zenless_zone_zero",
+"alias": "grace_howard"
+}
+},
+{
+"id": "grimm",
+"type": "general",
+"zh": "戮兽",
+"en": "Grimm",
+"ja": "グリム",
+"diff": [
+"g",
+"p"
+],
+"A": {
+"g": "character",
+"sub": "anime_manga",
+"p": "rwby",
+"alias": null
+},
+"B": {
+"g": "fetish",
+"sub": "monster",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "grimmi",
+"type": "general",
+"zh": "Grimmi",
+"en": "Grimmi",
+"ja": "Grimmi",
+"diff": [
+"g"
+],
+"A": {
+"g": "creator",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "vtuber",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "gun",
+"type": "general",
+"zh": "枪",
+"en": "Gun",
+"ja": "銃",
+"diff": [
+"g"
+],
+"A": {
+"g": "outfit",
+"sub": "accessory",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+}
+},
+{
+"id": "gwen",
+"type": "general",
+"zh": "格温",
+"en": "Gwen",
+"ja": "グウェン",
+"diff": [
+"sub",
+"p"
+],
+"A": {
+"g": "character",
+"sub": "game",
+"p": "league_of_legends",
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "hair_pull",
+"type": "general",
+"zh": "扯发",
+"en": "Hair Pull",
+"ja": "髪引っ張り",
+"diff": [
+"g"
+],
+"A": {
+"g": "act",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "fetish",
+"sub": "domination",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "hairy_armpits",
+"type": "general",
+"zh": "腋毛",
+"en": "Hairy Armpits",
+"ja": "脇毛",
+"diff": [
+"alias"
+],
+"A": {
+"g": "appearance",
+"sub": "body",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "appearance",
+"sub": "body",
+"p": null,
+"alias": "armpit_hair"
+}
+},
+{
+"id": "halloween",
+"type": "general",
+"zh": "万圣节",
+"en": "Halloween",
+"ja": "ハロウィン",
+"diff": [
+"g"
+],
+"A": {
+"g": "outfit",
+"sub": "costume",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+}
+},
+{
+"id": "halo",
+"type": "general",
+"zh": "光环",
+"en": "Halo",
+"ja": "ヘイロー",
+"diff": [
+"g"
+],
+"A": {
+"g": "appearance",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "outfit",
+"sub": "accessory",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "handcuffs",
+"type": "general",
+"zh": "手铐",
+"en": "Handcuffs",
+"ja": "手錠",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "domination",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "outfit",
+"sub": "accessory",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "happyhalloween",
+"type": "general",
+"zh": "万圣节快乐",
+"en": "Happy Halloween",
+"ja": "ハッピーハロウィン",
+"diff": [
+"g",
+"alias"
+],
+"A": {
+"g": "genre",
+"sub": "other",
+"p": null,
+"alias": "halloween"
+},
+"B": {
+"g": "music",
+"sub": "song",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "hardcore",
+"type": "general",
+"zh": "重口",
+"en": "Hardcore",
+"ja": "ハードコア",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "act",
+"sub": "sex",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "hardstyle",
+"type": "general",
+"zh": "Hardstyle",
+"en": "Hardstyle",
+"ja": "ハードスタイル",
+"diff": [
+"sub"
+],
+"A": {
+"g": "genre",
+"sub": "music_video",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "genre",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "harem",
+"type": "general",
+"zh": "后宫",
+"en": "Harem",
+"ja": "ハーレム",
+"diff": [
+"g"
+],
+"A": {
+"g": "act",
+"sub": "group",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "fetish",
+"sub": "relationship",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "hariya_kaho",
+"type": "general",
+"zh": "针谷佳穗",
+"en": "Kaho Hariya",
+"ja": "針谷佳穂",
+"diff": [
+"sub",
+"p"
+],
+"A": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "anime_manga",
+"p": "hibike_euphonium",
+"alias": null
+}
+},
+{
+"id": "heels",
+"type": "general",
+"zh": "高跟鞋",
+"en": "Heels",
+"ja": "ヒール",
+"diff": [
+"alias"
+],
+"A": {
+"g": "outfit",
+"sub": "accessory",
+"p": null,
+"alias": "high_heels"
+},
+"B": {
+"g": "outfit",
+"sub": "accessory",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "helena",
+"type": "general",
+"zh": "海伦娜",
+"en": "Helena",
+"ja": "ヘレナ",
+"diff": [
+"p"
+],
+"A": {
+"g": "character",
+"sub": "game",
+"p": "dead_or_alive",
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": "azur_lane",
+"alias": null
+}
+},
+{
+"id": "helia",
+"type": "general",
+"zh": "赫丽娅",
+"en": "Helia",
+"ja": "ヘリア",
+"diff": [
+"g",
+"p"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": "honkai_impact_3",
+"alias": null
+}
+},
+{
+"id": "henrietta",
+"type": "general",
+"zh": "亨丽埃塔",
+"en": "Henrietta",
+"ja": "ヘンリエッタ",
+"diff": [
+"sub"
+],
+"A": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "anime_manga",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "hentai",
+"type": "general",
+"zh": "变态",
+"en": "Hentai",
+"ja": "変態",
+"diff": [
+"sub"
+],
+"A": {
+"g": "genre",
+"sub": "animation",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "genre",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "hestia_happiness",
+"type": "general",
+"zh": "赫斯提亚·哈皮内斯",
+"en": "Hestia Happiness",
+"ja": "ヘスティアハピネス",
+"diff": [
+"sub"
+],
+"A": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "vtuber",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "heywood",
+"type": "general",
+"zh": "海伍德",
+"en": "Heywood",
+"ja": "ヘイウッド",
+"diff": [
+"p"
+],
+"A": {
+"g": "character",
+"sub": "game",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": "kantai_collection",
+"alias": null
+}
+},
+{
+"id": "hiraguchi",
+"type": "general",
+"zh": "平口",
+"en": "Hiraguchi",
+"ja": "平口",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "creator",
+"sub": null,
+"p": null,
+"alias": null
+}
+},
+{
+"id": "homeless",
+"type": "general",
+"zh": "无家可归",
+"en": "Homeless",
+"ja": "ホームレス",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "relationship",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+}
+},
+{
+"id": "honey_flash",
+"type": "general",
+"zh": "甜心闪光",
+"en": "Honey Flash",
+"ja": "ハニーフラッシュ",
+"diff": [
+"g"
+],
+"A": {
+"g": "genre",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "music",
+"sub": "song",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "horny",
+"type": "general",
+"zh": "好色",
+"en": "Horny",
+"ja": "性的に興奮した",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "fetish",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "horny_female",
+"type": "general",
+"zh": "发情女性",
+"en": "Horny Female",
+"ja": "性興奮した女性",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "fetish",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "horse_cock",
+"type": "general",
+"zh": "马阴茎",
+"en": "Horse Cock",
+"ja": "馬並み",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "body",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "appearance",
+"sub": "body",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "hot_spring",
+"type": "general",
+"zh": "温泉",
+"en": "Hot Spring",
+"ja": "温泉",
+"diff": [
+"g"
+],
+"A": {
+"g": "genre",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+}
+},
+{
+"id": "hotel_room",
+"type": "general",
+"zh": "酒店房间",
+"en": "Hotel Room",
+"ja": "ホテルの部屋",
+"diff": [
+"g"
+],
+"A": {
+"g": "genre",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+}
+},
+{
+"id": "house_work",
+"type": "general",
+"zh": "家务",
+"en": "House Work",
+"ja": "家事",
+"diff": [
+"g"
+],
+"A": {
+"g": "genre",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+}
+},
+{
+"id": "hsin",
+"type": "general",
+"zh": "心月狐",
+"en": "Hsin",
+"ja": "シン",
+"diff": [
+"sub"
+],
+"A": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "original",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "huge_insertion",
+"type": "general",
+"zh": "巨大插入",
+"en": "Huge Insertion",
+"ja": "巨大挿入",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "body",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "act",
+"sub": "sex",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "humanization",
+"type": "general",
+"zh": "拟人化",
+"en": "Humanization",
+"ja": "擬人化",
+"diff": [
+"g"
+],
+"A": {
+"g": "appearance",
+"sub": "species",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "genre",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "humanoid_farm",
+"type": "general",
+"zh": "人形农场",
+"en": "Humanoid Farm",
+"ja": "人型ファーム",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "fetish",
+"sub": "domination",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "illyasviel_von_einzbern",
+"type": "general",
+"zh": "伊莉雅丝菲尔·冯·爱因兹贝伦",
+"en": "Illyasviel von Einzbern",
+"ja": "イリヤスフィール・フォン・アインツベルン",
+"diff": [
+"sub"
+],
+"A": {
+"g": "character",
+"sub": "anime_manga",
+"p": "fate",
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": "fate",
+"alias": null
+}
+},
+{
+"id": "inami_sakura",
+"type": "general",
+"zh": "伊波樱",
+"en": "Sakura Inami",
+"ja": "伊波桜",
+"diff": [
+"sub",
+"p"
+],
+"A": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "anime_manga",
+"p": "kyoukai_no_kanata",
+"alias": null
+}
+},
+{
+"id": "indoors",
+"type": "general",
+"zh": "室内",
+"en": "Indoors",
+"ja": "屋内",
+"diff": [
+"g"
+],
+"A": {
+"g": "genre",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+}
+},
+{
+"id": "insemination",
+"type": "general",
+"zh": "授精",
+"en": "Insemination",
+"ja": "授精",
+"diff": [
+"sub"
+],
+"A": {
+"g": "fetish",
+"sub": "fluid",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "fetish",
+"sub": "body",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "invisible_body",
+"type": "general",
+"zh": "隐形身体",
+"en": "Invisible Body",
+"ja": "透明ボディ",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "appearance",
+"sub": "body",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "iowa",
+"type": "general",
+"zh": "衣阿华",
+"en": "Iowa",
+"ja": "アイオワ",
+"diff": [
+"p"
+],
+"A": {
+"g": "character",
+"sub": "game",
+"p": "azur_lane",
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": "kantai_collection",
+"alias": null
+}
+},
+{
+"id": "ippan_josei",
+"type": "general",
+"zh": "一般女性",
+"en": "Ippan Josei",
+"ja": "一般女性",
+"diff": [
+"g",
+"p"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "anime_manga",
+"p": "my_hero_academia",
+"alias": null
+}
+},
+{
+"id": "itagaki_kanoe",
+"type": "general",
+"zh": "板垣鹿江",
+"en": "Kanoe Itagaki",
+"ja": "板垣カノエ",
+"diff": [
+"sub",
+"p"
+],
+"A": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": "blue_archive",
+"alias": null
+}
+},
+{
+"id": "itzy",
+"type": "general",
+"zh": "ITZY",
+"en": "ITZY",
+"ja": "ITZY",
+"diff": [
+"p"
+],
+"A": {
+"g": "music",
+"sub": "artist",
+"p": "kpop",
+"alias": null
+},
+"B": {
+"g": "music",
+"sub": "artist",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "iwara_exclusive",
+"type": "general",
+"zh": "Iwara独占",
+"en": "Iwara Exclusive",
+"ja": "Iwara限定",
+"diff": [
+"g"
+],
+"A": {
+"g": "format",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+}
+},
+{
+"id": "jail",
+"type": "general",
+"zh": "监狱",
+"en": "Jail",
+"ja": "刑務所",
+"diff": [
+"g"
+],
+"A": {
+"g": "genre",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+}
+},
+{
+"id": "japanese",
+"type": "general",
+"zh": "日本",
+"en": "Japanese",
+"ja": "日本",
+"diff": [
+"g"
+],
+"A": {
+"g": "format",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+}
+},
+{
+"id": "jk",
+"type": "general",
+"zh": "女高中生",
+"en": "JK",
+"ja": "女子高生",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "appearance",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "js",
+"type": "general",
+"zh": "女小学生",
+"en": "JS",
+"ja": "女子小学生",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "appearance",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "junko",
+"type": "general",
+"zh": "盾子",
+"en": "Junko",
+"ja": "ジュンコ",
+"diff": [
+"sub",
+"p"
+],
+"A": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": "danganronpa",
+"alias": null
+}
+},
+{
+"id": "junko_furuta",
+"type": "character",
+"zh": "古田顺子",
+"en": "Junko Furuta",
+"ja": "古田順子",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "juri",
+"type": "general",
+"zh": "朱莉",
+"en": "Juri",
+"ja": "ジュリ",
+"diff": [
+"sub",
+"p",
+"alias"
+],
+"A": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": "street_fighter",
+"alias": "juri_han"
+}
+},
+{
+"id": "juumonji_kaho",
+"type": "general",
+"zh": "十文字佳穗",
+"en": "Kaho Juumonji",
+"ja": "十文字かほ",
+"diff": [
+"sub",
+"p"
+],
+"A": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "anime_manga",
+"p": "hyouka",
+"alias": null
+}
+},
+{
+"id": "kaat",
+"type": "general",
+"zh": "Kaat",
+"en": "Kaat",
+"ja": "カート",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "creator",
+"sub": null,
+"p": null,
+"alias": null
+}
+},
+{
+"id": "kaine",
+"type": "general",
+"zh": "凯妮",
+"en": "Kaine",
+"ja": "カイネ",
+"diff": [
+"p"
+],
+"A": {
+"g": "character",
+"sub": "game",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": "nier_replicant",
+"alias": null
+}
+},
+{
+"id": "kamiishi_yayoi",
+"type": "general",
+"zh": "上石弥生",
+"en": "Yayoi Kamiishi",
+"ja": "上石弥生",
+"diff": [
+"sub",
+"p"
+],
+"A": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "anime_manga",
+"p": "hibike_euphonium",
+"alias": null
+}
+},
+{
+"id": "kana_anaberal",
+"type": "general",
+"zh": "卡娜·阿纳贝拉尔",
+"en": "Kana Anaberal",
+"ja": "カーナ・アナベラル",
+"diff": [
+"sub",
+"p"
+],
+"A": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": "touhou",
+"alias": null
+}
+},
+{
+"id": "kanami",
+"type": "general",
+"zh": "加奈美",
+"en": "Kanami",
+"ja": "カナミ",
+"diff": [
+"sub",
+"p"
+],
+"A": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": "strinova",
+"alias": null
+}
+},
+{
+"id": "kang_xi",
+"type": "general",
+"zh": "康熙",
+"en": "Kangxi",
+"ja": "康熙",
+"diff": [
+"g"
+],
+"A": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": "kangxi"
+},
+"B": {
+"g": "creator",
+"sub": null,
+"p": null,
+"alias": "kangxi"
+}
+},
+{
+"id": "kangxi",
+"type": "general",
+"zh": "康熙",
+"en": "Kangxi",
+"ja": "康熙",
+"diff": [
+"g"
+],
+"A": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "creator",
+"sub": null,
+"p": null,
+"alias": null
+}
+},
+{
+"id": "kanikama",
+"type": "general",
+"zh": "蟹肉棒",
+"en": "Kanikama",
+"ja": "カニカマ",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "creator",
+"sub": null,
+"p": null,
+"alias": null
+}
+},
+{
+"id": "kenzaki_ririka",
+"type": "general",
+"zh": "剑崎梨梨花",
+"en": "Ririka Kenzaki",
+"ja": "剣崎梨々花",
+"diff": [
+"sub",
+"p"
+],
+"A": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "anime_manga",
+"p": "hibike_euphonium",
+"alias": null
+}
+},
+{
+"id": "kitakami_futaba",
+"type": "general",
+"zh": "北上双叶",
+"en": "Futaba Kitakami",
+"ja": "北上双葉",
+"diff": [
+"sub"
+],
+"A": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "vtuber",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "knot",
+"type": "general",
+"zh": "成结",
+"en": "Knotting",
+"ja": "ノッティング",
+"diff": [
+"sub"
+],
+"A": {
+"g": "fetish",
+"sub": "monster",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "fetish",
+"sub": "body",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "kokonoe_rin",
+"type": "general",
+"zh": "九重凛",
+"en": "Rin Kokonoe",
+"ja": "九重りん",
+"diff": [
+"sub"
+],
+"A": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "anime_manga",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "kokonuts",
+"type": "general",
+"zh": "KokoNuts",
+"en": "KokoNuts",
+"ja": "KokoNuts",
+"diff": [
+"g"
+],
+"A": {
+"g": "music",
+"sub": "song",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "creator",
+"sub": null,
+"p": null,
+"alias": null
+}
+},
+{
+"id": "komai_ume",
+"type": "general",
+"zh": "狛犬梅",
+"en": "Komai Ume",
+"ja": "狛犬うめ",
+"diff": [
+"sub"
+],
+"A": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "vtuber",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "komi_shouko",
+"type": "general",
+"zh": "古见硝子",
+"en": "Shouko Komi",
+"ja": "古見硝子",
+"diff": [
+"alias"
+],
+"A": {
+"g": "character",
+"sub": "anime_manga",
+"p": null,
+"alias": "shouko_komi"
+},
+"B": {
+"g": "character",
+"sub": "anime_manga",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "konko",
+"type": "general",
+"zh": "Konko",
+"en": "Konko",
+"ja": "コン狐",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "original",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "kotora_lilii",
+"type": "general",
+"zh": "小寅百合",
+"en": "Lilii Kotora",
+"ja": "小寅百合ヰ",
+"diff": [
+"sub"
+],
+"A": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "vtuber",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "krushdafight",
+"type": "general",
+"zh": "KRUSHDAFIGHT",
+"en": "KRUSHDAFIGHT",
+"ja": "KRUSHDAFIGHT",
+"diff": [
+"g"
+],
+"A": {
+"g": "music",
+"sub": "song",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "creator",
+"sub": null,
+"p": null,
+"alias": null
+}
+},
+{
+"id": "kuchiba_chisa",
+"type": "general",
+"zh": "朽叶千咲",
+"en": "Kuchiba Chisa",
+"ja": "朽葉千咲",
+"diff": [
+"sub",
+"p"
+],
+"A": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": "wuthering_waves",
+"alias": null
+}
+},
+{
+"id": "kuromaru",
+"type": "general",
+"zh": "黑丸",
+"en": "Kuromaru",
+"ja": "クロマル",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "kurosyunomiya_lilin",
+"type": "general",
+"zh": "黑朱之宫莉琳",
+"en": "Lilin Kurosyunomiya",
+"ja": "黒朱ノ宮リリン",
+"diff": [
+"sub"
+],
+"A": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "vtuber",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "kyo_chan",
+"type": "general",
+"zh": "Kyo-chan",
+"en": "Kyo-chan",
+"ja": "キョーちゃん",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "creator",
+"sub": null,
+"p": null,
+"alias": null
+}
+},
+{
+"id": "laimu",
+"type": "general",
+"zh": "来梦",
+"en": "Laimu",
+"ja": "らいむ",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "vtuber",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "lainie",
+"type": "general",
+"zh": "莱妮",
+"en": "Lainie",
+"ja": "レイニー",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "laplus_darkness",
+"type": "general",
+"zh": "拉普拉斯·达克尼斯",
+"en": "La+ Darknesss",
+"ja": "ラプラス・ダークネス",
+"diff": [
+"alias"
+],
+"A": {
+"g": "character",
+"sub": "vtuber",
+"p": "hololive",
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "vtuber",
+"p": "hololive",
+"alias": "laplus_darknesss"
+}
+},
+{
+"id": "laplus_darknesss",
+"type": "general",
+"zh": "拉普拉斯·达克尼斯",
+"en": "La+ Darknesss",
+"ja": "ラプラス・ダークネス",
+"diff": [
+"alias"
+],
+"A": {
+"g": "character",
+"sub": "vtuber",
+"p": "hololive",
+"alias": "laplus_darkness"
+},
+"B": {
+"g": "character",
+"sub": "vtuber",
+"p": "hololive",
+"alias": null
+}
+},
+{
+"id": "large_insertions",
+"type": "general",
+"zh": "巨大插入",
+"en": "Large Insertions",
+"ja": "巨大挿入",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "body",
+"p": null,
+"alias": "huge_insertion"
+},
+"B": {
+"g": "act",
+"sub": "sex",
+"p": null,
+"alias": "huge_insertion"
+}
+},
+{
+"id": "laser_beam",
+"type": "general",
+"zh": "激光光束",
+"en": "Laser Beam",
+"ja": "レーザービーム",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "music",
+"sub": "song",
+"p": null,
+"alias": null
+}
+}
+]

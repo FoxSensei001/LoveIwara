@@ -380,7 +380,7 @@ class PopCoordinator {
 
     final topRoute = _peekTopRoute(navigator);
     if (topRoute is PopupRoute) {
-      navigator.pop();
+      _popRespectingScope(navigator, topRoute);
       return true;
     }
 
@@ -400,7 +400,25 @@ class PopCoordinator {
     if (navigator == null || !navigator.canPop()) {
       return false;
     }
-    navigator.pop();
+    _popRespectingScope(navigator, _peekTopRoute(navigator));
     return true;
+  }
+
+  /// 弹掉最上面那条路由，但先尊重它里面的 [PopScope]。
+  ///
+  /// 弹层里可以有自己的层级（标签面板的分组 → 作品、抽屉里原地换出来的子页）：
+  /// 它们用 `PopScope(canPop: false)` 声明「这次返回先归我」。直接 `pop()` 会
+  /// 绕过这个声明，一按返回整只弹层就没了；这里改走 `maybePop()`，由路由回调
+  /// 那些 PopScope 自己退一层。这次返回照样算已消费。
+  static void _popRespectingScope(
+    NavigatorState navigator,
+    Route<dynamic>? topRoute,
+  ) {
+    if (topRoute is ModalRoute &&
+        topRoute.popDisposition == RoutePopDisposition.doNotPop) {
+      unawaited(navigator.maybePop());
+      return;
+    }
+    navigator.pop();
   }
 }

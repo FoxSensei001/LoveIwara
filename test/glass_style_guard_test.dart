@@ -587,8 +587,6 @@ const _rawMaterialButtonBaseline = <String, int>{
       2,
   'lib/app/ui/pages/popular_media_list/widgets/media_description_widget.dart':
       2,
-  'lib/app/ui/pages/popular_media_list/widgets/remove_search_tag_dialog.dart':
-      1,
   'lib/app/ui/pages/post_detail/post_detail_page.dart': 2,
   'lib/app/ui/pages/settings/about_page.dart': 4,
   'lib/app/ui/pages/settings/block_settings_page.dart': 5,

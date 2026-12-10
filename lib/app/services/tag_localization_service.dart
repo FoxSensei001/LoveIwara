@@ -6,6 +6,7 @@ import 'package:i_iwara/utils/rx_ever.dart';
 
 import 'package:i_iwara/app/models/tag.model.dart';
 import 'package:i_iwara/app/services/config_service.dart';
+import 'package:i_iwara/app/services/tag_catalog.dart';
 import 'package:i_iwara/app/services/tag_dictionary_refresh.dart';
 import 'package:i_iwara/app/services/tag_name_index.dart';
 import 'package:i_iwara/common/constants.dart';
@@ -70,6 +71,9 @@ class TagLocalizationService extends GetxService {
   /// 全语言名称索引，供搜索按标签补路（见 [matchName]）。
   TagNameIndex? _nameIndex;
 
+  /// 带分组的标签目录，供统一标签选择 / 浏览组件使用（见 [catalog]）。
+  TagCatalog? _catalog;
+
   /// 当前 [_entries] 对应的语言 key，用于判断是否需要重建。
   String? _loadedLocaleKey;
 
@@ -115,6 +119,14 @@ class TagLocalizationService extends GetxService {
   static TagNameMatch? matchName(String text) {
     if (!Get.isRegistered<TagLocalizationService>()) return null;
     return to._nameIndex?.match(text);
+  }
+
+  /// 注册安全的标签目录：服务未注册或词库还没加载时为 null。
+  ///
+  /// 每次词库加载 / 刷新 / 换语言都会换成一份新目录，调用方不要长期持有旧的。
+  static TagCatalog? get catalog {
+    if (!Get.isRegistered<TagLocalizationService>()) return null;
+    return to._catalog;
   }
 
   /// 注册安全的本地搜索：服务未就绪时返回空列表。
@@ -262,6 +274,8 @@ class TagLocalizationService extends GetxService {
       // ⭐ 名称索引要**全语言**：中文用户搜「初音未来」要拿到日文名「初音ミク」去
       // 补一路文本搜索。与上面那张只物化当前语言的表分开放，互不牵连。
       _nameIndex = TagNameIndex.fromTags(tags);
+      // 目录只解析字段（几毫秒），搜索用的折叠文本等到第一次搜索才建。
+      _catalog = TagCatalog.fromTags(tags, localeKey);
       _loadedLocaleKey = localeKey;
       dataVersion.value++;
       LogUtils.i('标签词库已就绪（$localeKey，${_entries.length} 条）', '标签本地化');

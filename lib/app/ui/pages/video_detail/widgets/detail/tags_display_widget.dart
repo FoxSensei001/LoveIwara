@@ -1,13 +1,22 @@
+import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../../models/tag.model.dart';
-import 'package:i_iwara/app/services/tag_localization_service.dart';
+import 'package:i_iwara/app/models/tag.model.dart';
+import 'package:i_iwara/app/services/content_block_service.dart';
+import 'package:i_iwara/app/services/user_preference_service.dart';
+import 'package:i_iwara/app/ui/widgets/app_toast.dart';
 import 'package:i_iwara/app/ui/widgets/tag_detail_dialog.dart';
+import 'package:i_iwara/app/ui/widgets/tag_picker/tag_picker.dart';
+import 'package:i_iwara/i18n/strings.g.dart' as slang;
 
-/// 标签流式布局（展示用）。
+/// 作品详情里的标签墙（视频详情、图库详情、卡片预览弹窗共用）。
 ///
-/// 「原文/译文」切换由外层（如 [IwaraTagsSection]）通过 [showOriginal] 控制；
-/// 本组件仅负责渲染、点击跳转，以及长按 / 右键弹出标签详情。
+/// 内部是统一的 [TagDisplay]：按分组排序，点标签 = [onTagTap]（跳标签列表）；
+/// 末尾「⋯」打开操作表：看视频 / 常用（常用标签池）/ 屏蔽（本地屏蔽规则）/
+/// 复制 / 详情（译名、原名、复制、翻译反馈）。标签上的长按 / 右键也打开详情，
+/// 只做加速。
+///
+/// 「原文/译文」切换由外层（如 `IwaraTagsSection`）通过 [showOriginal] 控制。
 class TagsDisplayWidget extends StatelessWidget {
   final List<Tag> tags;
   final Function(Tag)? onTagTap;
@@ -15,6 +24,7 @@ class TagsDisplayWidget extends StatelessWidget {
   /// 是否展示原始 key（false 时展示当前语言译名）。
   final bool showOriginal;
 
+  /// 旧参数，保留只为不改调用点；间距由 [TagDisplay] 统一决定。
   final double spacing;
   final double runSpacing;
 
@@ -27,65 +37,53 @@ class TagsDisplayWidget extends StatelessWidget {
     this.runSpacing = 4.0,
   });
 
-  void _handleTagTap(Tag tag) {
-    // 如果有标签点击回调，优先调用回调
-    if (onTagTap != null) {
-      onTagTap!(tag);
-      return;
+  /// 本地屏蔽 / 取消屏蔽（写本地屏蔽规则，不碰账号上的标签黑名单），与标签
+  /// 详情弹窗里的同名动作一致。
+  static Future<void> _toggleBlock(ContentBlockService service, String id) {
+    final t = slang.t.settings.blockSettings;
+    if (service.isTagBlocked(id)) {
+      final done = service.unblockTag(id);
+      showAppToast(t.tagUnblocked, type: AppToastType.success);
+      return done;
     }
-    // 否则保持原来的复制行为（复制原始 key）
-    copyTagText(tag.id);
-  }
-
-  Widget _buildTagChip(BuildContext context, Tag tag) {
-    final localized = TagLocalizationService.displayName(tag.id);
-    final hasTranslation = localized != tag.id;
-    final label = showOriginal ? tag.id : localized;
-    // 悬浮提示展示「另一面」：当前显示译名则提示原始 key，反之亦然。
-    final tooltip = hasTranslation ? (showOriginal ? localized : tag.id) : null;
-
-    final chip = MouseRegion(
-      cursor: SystemMouseCursors.click,
-      child: InkWell(
-        onTap: () => _handleTagTap(tag),
-        // 长按 / 右键：弹出标签详情（译文 + 原始 key + 复制 + 反馈）。
-        onLongPress: () => showTagDetailDialog(context, tag),
-        onSecondaryTap: () => showTagDetailDialog(context, tag),
-        borderRadius: BorderRadius.circular(16),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-          decoration: BoxDecoration(
-            color: tag.sensitive
-                ? Colors.red.withAlpha(20)
-                : Colors.grey.withAlpha(20),
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: tag.sensitive
-                  ? Colors.red.withAlpha(51)
-                  : Colors.grey.withAlpha(51),
-              width: 1,
-            ),
-          ),
-          child: Text(label, style: const TextStyle(fontSize: 13, height: 1.2)),
-        ),
-      ),
-    );
-
-    if (tooltip != null) {
-      return Tooltip(message: tooltip, child: chip);
-    }
-    return chip;
+    final done = service.blockTags([id]);
+    showAppToast(t.tagBlocked, type: AppToastType.success);
+    return done;
   }
 
   @override
   Widget build(BuildContext context) {
-    if (tags.isEmpty) {
-      return const SizedBox.shrink();
-    }
-    return Wrap(
-      spacing: spacing,
-      runSpacing: runSpacing,
-      children: tags.map((tag) => _buildTagChip(context, tag)).toList(),
+    if (tags.isEmpty) return const SizedBox.shrink();
+    final byId = {for (final tag in tags) tag.id: tag};
+    Tag tagOf(String id) => byId[id] ?? tagModelOf(id);
+
+    final pref = Get.isRegistered<UserPreferenceService>()
+        ? Get.find<UserPreferenceService>()
+        : null;
+    final blocker = Get.isRegistered<ContentBlockService>()
+        ? Get.find<ContentBlockService>()
+        : null;
+    final tap = onTagTap;
+
+    return TagDisplay(
+      tags: [for (final tag in tags) tag.id],
+      original: showOriginal,
+      // 没给跳转时保持旧行为：点一下复制原名。
+      onTap: (id) => tap != null ? tap(tagOf(id)) : copyTagText(id),
+      onWatch: tap == null ? null : (id) => tap(tagOf(id)),
+      onToggleFavorite: pref == null
+          ? null
+          : (id) {
+              if (pref.isUserSearchTagId(id)) {
+                pref.removeVideoSearchTagById(id);
+              } else {
+                pref.addVideoSearchTag(tagOf(id));
+              }
+            },
+      isFavorite: pref?.isUserSearchTagId,
+      onBlock: blocker == null ? null : (id) => _toggleBlock(blocker, id),
+      isBlocked: blocker?.isTagBlocked,
+      onInfo: (id) => showTagDetailDialog(context, tagOf(id)),
     );
   }
 }

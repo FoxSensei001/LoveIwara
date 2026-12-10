@@ -1,0 +1,1415 @@
+[
+ {
+  "id": "diva_miku",
+  "g": "character",
+  "sub": "vocal_synth",
+  "p": "vocaloid",
+  "alias": null,
+  "pick": "B",
+  "why": "初音变体，同初音挂 vocaloid"
+ },
+ {
+  "id": "dl",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "规则10 下载→other"
+ },
+ {
+  "id": "docking",
+  "g": "act",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "包皮对接属性行为但非常规性交"
+ },
+ {
+  "id": "doctor",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "通用词，规则11不硬挂明日方舟"
+ },
+ {
+  "id": "dog",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "含义不明，保守"
+ },
+ {
+  "id": "dola",
+  "g": "character",
+  "sub": "vtuber",
+  "p": "nijisanji",
+  "alias": null,
+  "pick": "B",
+  "why": "彩虹社 ドーラ，MMD 有模型"
+ },
+ {
+  "id": "dongfang_zhizi",
+  "g": "character",
+  "sub": "vocal_synth",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "东方栀子是中文歌声合成角色"
+ },
+ {
+  "id": "donut_hole",
+  "g": "music",
+  "sub": "song",
+  "p": "gumi",
+  "alias": null,
+  "pick": "A",
+  "why": "ハチ曲 GUMI 演唱"
+ },
+ {
+  "id": "dooby",
+  "g": "character",
+  "sub": "vtuber",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "Dooby 是独立 3D VTuber"
+ },
+ {
+  "id": "double_penetration",
+  "g": "act",
+  "sub": "group",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "双插需多人，归多人构成"
+ },
+ {
+  "id": "double_vaginal",
+  "g": "act",
+  "sub": "group",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "一穴二本需多人，同双插"
+ },
+ {
+  "id": "dr_mei",
+  "g": "character",
+  "sub": "game",
+  "p": "honkai_impact_3",
+  "alias": null,
+  "pick": "B",
+  "why": "MEI博士 是崩坏3角色"
+ },
+ {
+  "id": "dreamseeker",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "出处不确定，保守"
+ },
+ {
+  "id": "dreizehn",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "出处不确定，保守"
+ },
+ {
+  "id": "drugs",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "下药题材，保守 fetish/other"
+ },
+ {
+  "id": "earlette",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "含义不明，保守"
+ },
+ {
+  "id": "easter",
+  "g": "genre",
+  "sub": "setting",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "规则7 节日→genre/setting"
+ },
+ {
+  "id": "edging",
+  "g": "act",
+  "sub": "masturbation",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "寸止多见于自慰/手淫语境"
+ },
+ {
+  "id": "ejaculation",
+  "g": "fetish",
+  "sub": "fluid",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "规则12 射精与颜射类近义不算 alias"
+ },
+ {
+  "id": "ellie_minibot",
+  "g": "character",
+  "sub": "vtuber",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "Twitch 机器人 VTuber"
+ },
+ {
+  "id": "elma",
+  "g": "character",
+  "sub": "anime_manga",
+  "p": "kobayashi-san_chi_no_maidragon",
+  "alias": null,
+  "pick": "B",
+  "why": "小林家的龙女仆 艾露玛"
+ },
+ {
+  "id": "embarrassed",
+  "g": "appearance",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "表情归外观其他"
+ },
+ {
+  "id": "emotionless",
+  "g": "appearance",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "表情归外观其他"
+ },
+ {
+  "id": "enema",
+  "g": "fetish",
+  "sub": "fluid",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "灌肠属液体类癖好"
+ },
+ {
+  "id": "entropy",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "出处不确定，保守"
+ },
+ {
+  "id": "epis",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "出处不确定，保守"
+ },
+ {
+  "id": "eroge",
+  "g": "genre",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "游戏类型词，非具体作品"
+ },
+ {
+  "id": "erotic_sign",
+  "g": "appearance",
+  "sub": "body",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "规则3 淫纹为身体静态特征"
+ },
+ {
+  "id": "esper_zero_female",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "含义不明，保守"
+ },
+ {
+  "id": "estela",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "出处不确定，保守"
+ },
+ {
+  "id": "eternity",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "通用词，出处不确定"
+ },
+ {
+  "id": "evanescia",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "出处不确定，保守"
+ },
+ {
+  "id": "extreme_content",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "规则10 分级/警示→other"
+ },
+ {
+  "id": "face_sit",
+  "g": "act",
+  "sub": "position",
+  "p": null,
+  "alias": "facesitting",
+  "pick": "A",
+  "why": "颜面骑乘是体位；alias 正确"
+ },
+ {
+  "id": "facesitting",
+  "g": "act",
+  "sub": "position",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "颜面骑乘是体位"
+ },
+ {
+  "id": "fap_hero",
+  "g": "genre",
+  "sub": "music_video",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "Fap Hero 是节拍 PMV 视频形式"
+ },
+ {
+  "id": "faphero",
+  "g": "genre",
+  "sub": "music_video",
+  "p": null,
+  "alias": "fap_hero",
+  "pick": "B",
+  "why": "同 fap_hero，节拍 PMV 形式"
+ },
+ {
+  "id": "female",
+  "g": "appearance",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "规则8 性别构成→appearance/other"
+ },
+ {
+  "id": "fight",
+  "g": "genre",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "打斗不一定是剧情"
+ },
+ {
+  "id": "fishnets",
+  "g": "outfit",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "网袜是袜类非内衣，保守"
+ },
+ {
+  "id": "flavia",
+  "g": "character",
+  "sub": "game",
+  "p": "strinova",
+  "alias": null,
+  "pick": "B",
+  "why": "卡拉彼丘角色 Flavia"
+ },
+ {
+  "id": "flexible",
+  "g": "appearance",
+  "sub": "body",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "规则3 柔韧是静态身体特征"
+ },
+ {
+  "id": "florence",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "多作品同名，规则11"
+ },
+ {
+  "id": "foot_licking",
+  "g": "fetish",
+  "sub": "body",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "足控属身体癖好，非口交"
+ },
+ {
+  "id": "fragrans",
+  "g": "character",
+  "sub": "game",
+  "p": "strinova",
+  "alias": null,
+  "pick": "B",
+  "why": "卡拉彼丘角色 珐格兰丝"
+ },
+ {
+  "id": "fream",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "含义不明，保守 other"
+ },
+ {
+  "id": "freckles",
+  "g": "appearance",
+  "sub": "body",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "规则3 雀斑是静态身体特征"
+ },
+ {
+  "id": "free_use",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "自由使用题材，非典型支配"
+ },
+ {
+  "id": "freja",
+  "g": "character",
+  "sub": "game",
+  "p": "overwatch",
+  "alias": null,
+  "pick": "B",
+  "why": "守望先锋2 新英雄 Freja"
+ },
+ {
+  "id": "fren_e_lustario",
+  "g": "character",
+  "sub": "vtuber",
+  "p": "nijisanji",
+  "alias": null,
+  "pick": "A",
+  "why": "官方英文名 Fren 为规范"
+ },
+ {
+  "id": "french_kiss",
+  "g": "act",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "接吻不是口交"
+ },
+ {
+  "id": "froggyloch",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "含义不明，保守 other"
+ },
+ {
+  "id": "fuchsia",
+  "g": "appearance",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "颜色泛指，不限发瞳"
+ },
+ {
+  "id": "fukkireta",
+  "g": "music",
+  "sub": "song",
+  "p": "kasane_teto",
+  "alias": null,
+  "pick": "A",
+  "why": "吹っ切れた 是重音Teto 曲"
+ },
+ {
+  "id": "fukuharae_nanaharu",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "出处不确定，保守"
+ },
+ {
+  "id": "furen_e_lustario",
+  "g": "character",
+  "sub": "vtuber",
+  "p": "nijisanji",
+  "alias": "fren_e_lustario",
+  "pick": "A",
+  "why": "罗马字变体→alias fren"
+ },
+ {
+  "id": "futa_on_female",
+  "g": "fetish",
+  "sub": "body",
+  "p": null,
+  "alias": "futanari_on_female",
+  "pick": "A",
+  "why": "扶她配对归身体癖好"
+ },
+ {
+  "id": "futa_on_male",
+  "g": "fetish",
+  "sub": "body",
+  "p": null,
+  "alias": "futanari_on_male",
+  "pick": "A",
+  "why": "扶她配对归身体癖好"
+ },
+ {
+  "id": "futaba_minato",
+  "g": "character",
+  "sub": "vocal_synth",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "双葉湊音为歌声合成角色"
+ },
+ {
+  "id": "futanari_on_female",
+  "g": "fetish",
+  "sub": "body",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "扶她配对归身体癖好"
+ },
+ {
+  "id": "futanari_on_futanari",
+  "g": "fetish",
+  "sub": "body",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "扶她配对归身体癖好"
+ },
+ {
+  "id": "futanari_on_male",
+  "g": "fetish",
+  "sub": "body",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "扶她配对归身体癖好"
+ },
+ {
+  "id": "futasub",
+  "g": "fetish",
+  "sub": "domination",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "重点在受方角色，属支配"
+ },
+ {
+  "id": "g4l",
+  "g": "music",
+  "sub": "song",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "G4L 是 MMD 常用舞曲"
+ },
+ {
+  "id": "galatea",
+  "g": "character",
+  "sub": "game",
+  "p": "strinova",
+  "alias": null,
+  "pick": "B",
+  "why": "卡拉彼丘角色 伽拉忒亚"
+ },
+ {
+  "id": "ganimata",
+  "g": "fetish",
+  "sub": "body",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "蹲开腿姿势展示，规则3→fetish/body"
+ },
+ {
+  "id": "geega",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "出处不确定，保守"
+ },
+ {
+  "id": "gentleman",
+  "g": "music",
+  "sub": "song",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "PSY《Gentleman》是 MMD 舞曲"
+ },
+ {
+  "id": "gentleman_frame",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "含义不明，保守"
+ },
+ {
+  "id": "gentleman_hand",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "单复数变体，以单数为规范"
+ },
+ {
+  "id": "gentleman_hands",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": "gentleman_hand",
+  "pick": "A",
+  "why": "单复数变体→alias gentleman_hand"
+ },
+ {
+  "id": "gimmexgimme",
+  "g": "music",
+  "sub": "song",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "初音与镜音铃合唱，不单挂"
+ },
+ {
+  "id": "glide",
+  "g": "music",
+  "sub": "song",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "グライド 是 GUMI 曲"
+ },
+ {
+  "id": "glowing_tattoo",
+  "g": "appearance",
+  "sub": "body",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "规则3 纹身为身体静态特征"
+ },
+ {
+  "id": "gokkun",
+  "g": "fetish",
+  "sub": "fluid",
+  "p": null,
+  "alias": "cum_swallowing",
+  "pick": "A",
+  "why": "规则1 吞精→fetish/fluid"
+ },
+ {
+  "id": "gothic_lolita",
+  "g": "outfit",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "哥特萝莉是时装风格非角色扮演"
+ },
+ {
+  "id": "grace",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "通用词，规则11不挂绝区零"
+ },
+ {
+  "id": "grimm",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "RWBY/空洞骑士同名，规则11保守"
+ },
+ {
+  "id": "grimmi",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "含义不明，保守 other"
+ },
+ {
+  "id": "gun",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "道具泛词，保守 other"
+ },
+ {
+  "id": "gwen",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "LoL/蜘蛛格温等多出处，规则11"
+ },
+ {
+  "id": "hair_pull",
+  "g": "fetish",
+  "sub": "domination",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "扯头发是粗暴支配元素"
+ },
+ {
+  "id": "hairy_armpits",
+  "g": "appearance",
+  "sub": "body",
+  "p": null,
+  "alias": "armpit_hair",
+  "pick": "B",
+  "why": "腋毛同一事物语序变体，规则12"
+ },
+ {
+  "id": "halloween",
+  "g": "genre",
+  "sub": "setting",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "规则7 节日→genre/setting"
+ },
+ {
+  "id": "halo",
+  "g": "appearance",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "光环多为角色身体特征（如碧蓝档案）"
+ },
+ {
+  "id": "handcuffs",
+  "g": "fetish",
+  "sub": "domination",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "手铐属束缚支配"
+ },
+ {
+  "id": "happyhalloween",
+  "g": "music",
+  "sub": "song",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "Junky《Happy Halloween》是 MMD 舞曲"
+ },
+ {
+  "id": "hardcore",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "重口是题材标签"
+ },
+ {
+  "id": "hardstyle",
+  "g": "genre",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "音乐风格，非视频形式"
+ },
+ {
+  "id": "harem",
+  "g": "fetish",
+  "sub": "relationship",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "后宫是关系题材"
+ },
+ {
+  "id": "hariya_kaho",
+  "g": "character",
+  "sub": "anime_manga",
+  "p": "hibike_euphonium",
+  "alias": null,
+  "pick": "B",
+  "why": "吹响上低音号 针谷佳穗"
+ },
+ {
+  "id": "heels",
+  "g": "outfit",
+  "sub": "accessory",
+  "p": null,
+  "alias": "high_heels",
+  "pick": "A",
+  "why": "缩写→alias high_heels"
+ },
+ {
+  "id": "helena",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "DOA/碧蓝航线同名，规则11"
+ },
+ {
+  "id": "helia",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "出处不确定，保守"
+ },
+ {
+  "id": "henrietta",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "多作品同名，规则11"
+ },
+ {
+  "id": "hentai",
+  "g": "genre",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "泛称，非画风"
+ },
+ {
+  "id": "hestia_happiness",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "出处不确定，保守"
+ },
+ {
+  "id": "heywood",
+  "g": "character",
+  "sub": "game",
+  "p": "kantai_collection",
+  "alias": null,
+  "pick": "B",
+  "why": "舰C 海伍德·L·E"
+ },
+ {
+  "id": "hiraguchi",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "含义不明，保守"
+ },
+ {
+  "id": "homeless",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "含义宽泛，保守 other"
+ },
+ {
+  "id": "honey_flash",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "含义不明，保守 other"
+ },
+ {
+  "id": "horny",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "随手描述词→other"
+ },
+ {
+  "id": "horny_female",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "随手描述词→other"
+ },
+ {
+  "id": "horse_cock",
+  "g": "appearance",
+  "sub": "body",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "规则3 尺寸为静态身体特征"
+ },
+ {
+  "id": "hot_spring",
+  "g": "genre",
+  "sub": "setting",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "规则7 地点→genre/setting"
+ },
+ {
+  "id": "hotel_room",
+  "g": "genre",
+  "sub": "setting",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "规则7 地点→genre/setting"
+ },
+ {
+  "id": "house_work",
+  "g": "genre",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "家务是内容题材"
+ },
+ {
+  "id": "hsin",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "出处不确定，保守"
+ },
+ {
+  "id": "huge_insertion",
+  "g": "fetish",
+  "sub": "body",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "巨物插入属身体癖好"
+ },
+ {
+  "id": "humanization",
+  "g": "genre",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "拟人化是创作类型"
+ },
+ {
+  "id": "humanoid_farm",
+  "g": "fetish",
+  "sub": "domination",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "人类牧场属支配题材"
+ },
+ {
+  "id": "illyasviel_von_einzbern",
+  "g": "character",
+  "sub": "anime_manga",
+  "p": "fate",
+  "alias": null,
+  "pick": "A",
+  "why": "伊莉雅主流形象来自魔伊动画"
+ },
+ {
+  "id": "inami_sakura",
+  "g": "character",
+  "sub": "anime_manga",
+  "p": "kyoukai_no_kanata",
+  "alias": null,
+  "pick": "B",
+  "why": "境界的彼方 伊波樱"
+ },
+ {
+  "id": "indoors",
+  "g": "genre",
+  "sub": "setting",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "规则7 场景→genre/setting"
+ },
+ {
+  "id": "insemination",
+  "g": "fetish",
+  "sub": "fluid",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "规则1 授精属体液"
+ },
+ {
+  "id": "invisible_body",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "透明人是题材癖好"
+ },
+ {
+  "id": "iowa",
+  "g": "character",
+  "sub": "game",
+  "p": "kantai_collection",
+  "alias": null,
+  "pick": "B",
+  "why": "舰C 衣阿华是主流"
+ },
+ {
+  "id": "ippan_josei",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "泛称一般女性→other"
+ },
+ {
+  "id": "itagaki_kanoe",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "出处不确定，保守"
+ },
+ {
+  "id": "itzy",
+  "g": "music",
+  "sub": "artist",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "艺人不挂 kpop 泛类"
+ },
+ {
+  "id": "iwara_exclusive",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "规则10 平台→other"
+ },
+ {
+  "id": "jail",
+  "g": "genre",
+  "sub": "setting",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "规则7 地点→genre/setting"
+ },
+ {
+  "id": "japanese",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "国籍/语言泛词→other"
+ },
+ {
+  "id": "jk",
+  "g": "appearance",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "年龄外观→appearance/other"
+ },
+ {
+  "id": "js",
+  "g": "appearance",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "年龄外观→appearance/other"
+ },
+ {
+  "id": "junko",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "弹丸/东方同名，规则11"
+ },
+ {
+  "id": "junko_furuta",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "真实人物，非角色"
+ },
+ {
+  "id": "juri",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "多出处同名，规则11"
+ },
+ {
+  "id": "juumonji_kaho",
+  "g": "character",
+  "sub": "anime_manga",
+  "p": "hyouka",
+  "alias": null,
+  "pick": "B",
+  "why": "冰菓 十文字佳穗"
+ },
+ {
+  "id": "kaat",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "含义不明，保守"
+ },
+ {
+  "id": "kaine",
+  "g": "character",
+  "sub": "game",
+  "p": "nier_replicant",
+  "alias": null,
+  "pick": "B",
+  "why": "尼尔 人工生命 凯妮"
+ },
+ {
+  "id": "kamiishi_yayoi",
+  "g": "character",
+  "sub": "anime_manga",
+  "p": "hibike_euphonium",
+  "alias": null,
+  "pick": "B",
+  "why": "吹响上低音号 上石弥生"
+ },
+ {
+  "id": "kana_anaberal",
+  "g": "character",
+  "sub": "game",
+  "p": "touhou",
+  "alias": null,
+  "pick": "B",
+  "why": "东方旧作 梦时空角色"
+ },
+ {
+  "id": "kanami",
+  "g": "character",
+  "sub": "game",
+  "p": "strinova",
+  "alias": null,
+  "pick": "B",
+  "why": "卡拉彼丘角色 加奈美"
+ },
+ {
+  "id": "kang_xi",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": "kangxi",
+  "pick": "new",
+  "why": "身份不明，保守 other；保留 alias"
+ },
+ {
+  "id": "kangxi",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "身份不明，保守 other"
+ },
+ {
+  "id": "kanikama",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "含义不明，保守"
+ },
+ {
+  "id": "kenzaki_ririka",
+  "g": "character",
+  "sub": "anime_manga",
+  "p": "hibike_euphonium",
+  "alias": null,
+  "pick": "B",
+  "why": "吹响上低音号 剑崎梨梨花"
+ },
+ {
+  "id": "kitakami_futaba",
+  "g": "character",
+  "sub": "vtuber",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "北上双葉是 VTuber"
+ },
+ {
+  "id": "knot",
+  "g": "fetish",
+  "sub": "monster",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "犬类成结属异种"
+ },
+ {
+  "id": "kokonoe_rin",
+  "g": "character",
+  "sub": "anime_manga",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "萝莉的时间 九重凛"
+ },
+ {
+  "id": "kokonuts",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "含义不明，保守 other"
+ },
+ {
+  "id": "komai_ume",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "出处不确定，保守"
+ },
+ {
+  "id": "komi_shouko",
+  "g": "character",
+  "sub": "anime_manga",
+  "p": null,
+  "alias": "shouko_komi",
+  "pick": "A",
+  "why": "姓名语序互换→alias"
+ },
+ {
+  "id": "konko",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "含义不明，保守"
+ },
+ {
+  "id": "kotora_lilii",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "出处不确定，保守"
+ },
+ {
+  "id": "krushdafight",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "含义不明，保守 other"
+ },
+ {
+  "id": "kuchiba_chisa",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "出处不确定，保守"
+ },
+ {
+  "id": "kuromaru",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "含义不明，保守"
+ },
+ {
+  "id": "kurosyunomiya_lilin",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "出处不确定，保守"
+ },
+ {
+  "id": "kyo_chan",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "含义不明，保守"
+ },
+ {
+  "id": "laimu",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "含义不明，保守"
+ },
+ {
+  "id": "lainie",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "含义不明，保守"
+ },
+ {
+  "id": "laplus_darkness",
+  "g": "character",
+  "sub": "vtuber",
+  "p": "hololive",
+  "alias": null,
+  "pick": "A",
+  "why": "正确拼写为规范"
+ },
+ {
+  "id": "laplus_darknesss",
+  "g": "character",
+  "sub": "vtuber",
+  "p": "hololive",
+  "alias": "laplus_darkness",
+  "pick": "A",
+  "why": "多一个 s 的拼写变体→alias"
+ },
+ {
+  "id": "large_insertions",
+  "g": "fetish",
+  "sub": "body",
+  "p": null,
+  "alias": "huge_insertion",
+  "pick": "A",
+  "why": "巨物插入属身体癖好"
+ },
+ {
+  "id": "laser_beam",
+  "g": "music",
+  "sub": "song",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "Perfume《レーザービーム》MMD 舞曲"
+ }
+]

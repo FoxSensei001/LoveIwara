@@ -62,6 +62,14 @@ void main() {
     knownKeys: ids.toSet(),
   );
 
+  // 分组表（可选）：一级组 g、二级组 u、父级 p、知名度 r（1 不写）、
+  // 同义指向 a、不进浏览 h。没有这份文件时产物里就没有这些字段。
+  final groupFile = File('$base/iwara_tag_groups.json');
+  final groups = groupFile.existsSync()
+      ? ((jsonDecode(groupFile.readAsStringSync()) as Map<String, dynamic>)['groups']
+            as Map<String, dynamic>)
+      : const <String, dynamic>{};
+
   final tags = <String, dynamic>{};
   for (final id in ids) {
     final m = meta[id] ?? const <String, dynamic>{};
@@ -78,6 +86,17 @@ void main() {
       's': sensitive ? 1 : 0,
       'n': {for (final l in kLangs) l: names[l] ?? ''},
     };
+    final g = groups[id];
+    if (g is Map) {
+      final entry = tags[id] as Map<String, dynamic>;
+      if (g['g'] is String) entry['g'] = g['g'];
+      if (g['sub'] is String) entry['u'] = g['sub'];
+      if (g['p'] is String && ids.contains(g['p'])) entry['p'] = g['p'];
+      final rank = (g['rank'] as num?)?.toInt() ?? 1;
+      if (rank > 1) entry['r'] = rank;
+      if (g['alias'] is String && ids.contains(g['alias'])) entry['a'] = g['alias'];
+      if (g['hide'] == 1) entry['h'] = 1;
+    }
   }
 
   final payload = {'count': tags.length, 'tags': tags};

@@ -1,0 +1,1415 @@
+[
+ {
+  "id": "1_boy",
+  "g": "appearance",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "规则8 人数性别构成"
+ },
+ {
+  "id": "1_girl",
+  "g": "appearance",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "规则8 人数性别构成"
+ },
+ {
+  "id": "2160p",
+  "g": "format",
+  "sub": "quality",
+  "p": null,
+  "alias": "4k",
+  "pick": "B",
+  "why": "2160p 即 4K UHD 分辨率，同一个东西"
+ },
+ {
+  "id": "2d",
+  "g": "genre",
+  "sub": "animation",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "规则6 画风→genre/animation"
+ },
+ {
+  "id": "3d_custom_girl",
+  "g": "work",
+  "sub": "game",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "KISS 出的 PC 游戏，作品而非工具"
+ },
+ {
+  "id": "3p",
+  "g": "act",
+  "sub": "group",
+  "p": null,
+  "alias": "threesome",
+  "pick": "B",
+  "why": "3P 是 threesome 的日式缩写"
+ },
+ {
+  "id": "4p",
+  "g": "act",
+  "sub": "group",
+  "p": null,
+  "alias": "foursome",
+  "pick": "B",
+  "why": "4P 是 foursome 的日式缩写"
+ },
+ {
+  "id": "69_position",
+  "g": "act",
+  "sub": "position",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "标签字面就是体位名，规则2 体位"
+ },
+ {
+  "id": "accidental_sex",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "规则2 情境归 fetish/other"
+ },
+ {
+  "id": "addiction",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "含义不明（歌名/题材均可），保守 other"
+ },
+ {
+  "id": "age_age_again",
+  "g": "music",
+  "sub": "song",
+  "p": "hatsune_miku",
+  "alias": null,
+  "pick": "new",
+  "why": "Mitchie M 曲，演唱者初音未来"
+ },
+ {
+  "id": "ahegao",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "表情非身体部位展示，fetish/other"
+ },
+ {
+  "id": "ai",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "AI 可指 AI 生成或角色名，含义不定"
+ },
+ {
+  "id": "ai_music",
+  "g": "format",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "AI 生成音乐是产物属性非制作工具"
+ },
+ {
+  "id": "ai_voice",
+  "g": "format",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "AI 配音是产物属性非制作工具"
+ },
+ {
+  "id": "akiha_tohno",
+  "g": "character",
+  "sub": "game",
+  "p": "melty_blood",
+  "alias": null,
+  "pick": "B",
+  "why": "月姬角色，月姬标签不存在，挂同系列逝血之战"
+ },
+ {
+  "id": "alcohol",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "醉酒题材，fetish/other"
+ },
+ {
+  "id": "alexandrina",
+  "g": "character",
+  "sub": "game",
+  "p": "zenless_zone_zero",
+  "alias": null,
+  "pick": "B",
+  "why": "绝区零维多利亚家政的亚历山德丽娜（莱娜）"
+ },
+ {
+  "id": "alice",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "规则11 多部作品同名"
+ },
+ {
+  "id": "alice_thymefield",
+  "g": "character",
+  "sub": "game",
+  "p": "zenless_zone_zero",
+  "alias": null,
+  "pick": "B",
+  "why": "绝区零角色爱丽丝·泰姆菲尔德"
+ },
+ {
+  "id": "alicia_solid",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "出处不明，保守 character/other"
+ },
+ {
+  "id": "all_the_way_through",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "贯穿题材，非身体部位展示"
+ },
+ {
+  "id": "almond_eye",
+  "g": "appearance",
+  "sub": "hair_eyes",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "杏眼是眼型；赛马杏目未进赛马娘"
+ },
+ {
+  "id": "alpha",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "名字在多作品出现，保守 other"
+ },
+ {
+  "id": "amalee",
+  "g": "music",
+  "sub": "artist",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "AmaLee 是翻唱歌手"
+ },
+ {
+  "id": "amane_konata",
+  "g": "character",
+  "sub": "vtuber",
+  "p": "hololive",
+  "alias": "amane_kanata",
+  "pick": "B",
+  "why": "天音かなた的拼写变体，挂 hololive"
+ },
+ {
+  "id": "anal_licking",
+  "g": "act",
+  "sub": "oral",
+  "p": null,
+  "alias": "rimjob",
+  "pick": "B",
+  "why": "舔肛与 rimjob 同一个东西"
+ },
+ {
+  "id": "anal_tail",
+  "g": "act",
+  "sub": "toy",
+  "p": null,
+  "alias": "tail_plug",
+  "pick": "B",
+  "why": "尾巴肛塞即 tail plug"
+ },
+ {
+  "id": "ani_grok",
+  "g": "character",
+  "sub": "other",
+  "p": "grok_ai",
+  "alias": null,
+  "pick": "B",
+  "why": "Ani 是 xAI Grok 的伴侣角色"
+ },
+ {
+  "id": "anime_style",
+  "g": "genre",
+  "sub": "animation",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "规则6 画风→genre/animation"
+ },
+ {
+  "id": "annelitta",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "出处不明的人名，保守 character/other"
+ },
+ {
+  "id": "ao_buta",
+  "g": "work",
+  "sub": "anime_manga",
+  "p": null,
+  "alias": "seishun_buta_yarou",
+  "pick": "B",
+  "why": "青ブタ 是青春猪头少年的缩写"
+ },
+ {
+  "id": "apple_pie",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "含义不明，保守 other"
+ },
+ {
+  "id": "arcueid_brunestud",
+  "g": "character",
+  "sub": "game",
+  "p": "melty_blood",
+  "alias": null,
+  "pick": "B",
+  "why": "月姬角色，挂同系列逝血之战"
+ },
+ {
+  "id": "arielle",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "人名但出处不明，character/other"
+ },
+ {
+  "id": "armpit_hair",
+  "g": "appearance",
+  "sub": "body",
+  "p": null,
+  "alias": "hairy_armpits",
+  "pick": "B",
+  "why": "腋毛与 hairy armpits 同一个东西"
+ },
+ {
+  "id": "armpit_sex",
+  "g": "act",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "非插入式性交方式，与乳交臀交统一 act/other"
+ },
+ {
+  "id": "armpits",
+  "g": "appearance",
+  "sub": "body",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "规则3 静态身体特征 腋下"
+ },
+ {
+  "id": "artemisia_bell_ashcroft",
+  "g": "character",
+  "sub": "anime_manga",
+  "p": "date_a_live",
+  "alias": null,
+  "pick": "B",
+  "why": "约会大作战（第四季/小说）DEM 魔术师"
+ },
+ {
+  "id": "arusu_maria",
+  "g": "character",
+  "sub": "game",
+  "p": "date_a_live",
+  "alias": null,
+  "pick": "B",
+  "why": "出自游戏《约会大作战 或守安装》"
+ },
+ {
+  "id": "arusu_marina",
+  "g": "character",
+  "sub": "game",
+  "p": "date_a_live",
+  "alias": null,
+  "pick": "B",
+  "why": "出自游戏《约会大作战 或守安装》"
+ },
+ {
+  "id": "ashe",
+  "g": "character",
+  "sub": "game",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "守望先锋与英雄联盟都有艾希，规则11"
+ },
+ {
+  "id": "asian",
+  "g": "appearance",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "人种非奇幻种族，appearance/other"
+ },
+ {
+  "id": "ass_focus",
+  "g": "format",
+  "sub": "camera",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "规则4 xx_focus→format/camera"
+ },
+ {
+  "id": "ass_job",
+  "g": "act",
+  "sub": "other",
+  "p": null,
+  "alias": "buttjob",
+  "pick": "A",
+  "why": "臀交，与 buttjob 同义，统一 act/other"
+ },
+ {
+  "id": "ass_shake",
+  "g": "fetish",
+  "sub": "body",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "规则3 摇臀→fetish/body"
+ },
+ {
+  "id": "ass_spread",
+  "g": "fetish",
+  "sub": "body",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "规则3 掰开→fetish/body"
+ },
+ {
+  "id": "ass_view",
+  "g": "format",
+  "sub": "camera",
+  "p": null,
+  "alias": "ass_cam",
+  "pick": "new",
+  "why": "规则4 镜头→format/camera；与 ass_cam 同一个东西"
+ },
+ {
+  "id": "astolfo",
+  "g": "character",
+  "sub": "anime_manga",
+  "p": "fate",
+  "alias": null,
+  "pick": "B",
+  "why": "原出 Fate/Apocrypha 非 FGO，挂 fate"
+ },
+ {
+  "id": "asukagawa_chise",
+  "g": "character",
+  "sub": "anime_manga",
+  "p": "ssss_dynazenon",
+  "alias": null,
+  "pick": "B",
+  "why": "SSSS.DYNAZENON 的飞鸟川千濑；碧蓝档案是和乐千世"
+ },
+ {
+  "id": "atago",
+  "g": "character",
+  "sub": "game",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "碧蓝航线与舰C 都有爱宕，规则11"
+ },
+ {
+  "id": "audience",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "被围观题材，fetish/other"
+ },
+ {
+  "id": "audrey",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "人名出处不明，character/other"
+ },
+ {
+  "id": "ayase_momo",
+  "g": "character",
+  "sub": "anime_manga",
+  "p": null,
+  "alias": "momo_ayase",
+  "pick": "B",
+  "why": "语序互换，同一角色（胆大党）"
+ },
+ {
+  "id": "ayato_haruno",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "人名出处不明，character/other"
+ },
+ {
+  "id": "baby_bump",
+  "g": "appearance",
+  "sub": "body",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "规则3 孕肚→appearance/body"
+ },
+ {
+  "id": "baizhi",
+  "g": "character",
+  "sub": "game",
+  "p": "wuthering_waves",
+  "alias": null,
+  "pick": "B",
+  "why": "白芷是鸣潮角色；原神的是白术"
+ },
+ {
+  "id": "bakunyu",
+  "g": "appearance",
+  "sub": "body",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "规则12 爆乳 vs 巨乳 属近义不算 alias"
+ },
+ {
+  "id": "bandages",
+  "g": "outfit",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "绷带不是配饰，outfit/other"
+ },
+ {
+  "id": "bangdream",
+  "g": "work",
+  "sub": "game",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "站上模型主要来自少女乐团派对游戏"
+ },
+ {
+  "id": "bare_feet",
+  "g": "outfit",
+  "sub": "exposure",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "规则5 赤脚→outfit/exposure"
+ },
+ {
+  "id": "bare_legs",
+  "g": "outfit",
+  "sub": "exposure",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "规则5 裸腿→outfit/exposure"
+ },
+ {
+  "id": "bbc",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": "big_black_cock",
+  "pick": "A",
+  "why": "种族题材癖好，非静态身体特征"
+ },
+ {
+  "id": "bbpere",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "含义不明，保守 other"
+ },
+ {
+  "id": "beep_block_fuckway",
+  "g": "genre",
+  "sub": "parody",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "Beep Block Skyway 的恶搞版"
+ },
+ {
+  "id": "between_breasts",
+  "g": "act",
+  "sub": "other",
+  "p": null,
+  "alias": "paizuri",
+  "pick": "A",
+  "why": "乳交，与 paizuri 同义，统一 act/other"
+ },
+ {
+  "id": "beyond_the_boundary",
+  "g": "work",
+  "sub": "anime_manga",
+  "p": null,
+  "alias": "kyoukai_no_kanata",
+  "pick": "B",
+  "why": "境界的彼方英文名与罗马字同一作品"
+ },
+ {
+  "id": "big_black_cock",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "种族题材癖好，与 bbc 统一"
+ },
+ {
+  "id": "big_cock",
+  "g": "appearance",
+  "sub": "body",
+  "p": null,
+  "alias": "big_penis",
+  "pick": "B",
+  "why": "巨根三个拼法统一指向 big_penis"
+ },
+ {
+  "id": "big_dick",
+  "g": "appearance",
+  "sub": "body",
+  "p": null,
+  "alias": "big_penis",
+  "pick": "B",
+  "why": "巨根三个拼法统一指向 big_penis"
+ },
+ {
+  "id": "big_penis",
+  "g": "appearance",
+  "sub": "body",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "作为规范 id，自身不设 alias"
+ },
+ {
+  "id": "bilibili",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "规则10 平台→other"
+ },
+ {
+  "id": "bimbo",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "bimbo 是题材原型，fetish/other"
+ },
+ {
+  "id": "bismarck",
+  "g": "character",
+  "sub": "game",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "碧蓝航线与舰C 都有俾斯麦，规则11"
+ },
+ {
+  "id": "blanc",
+  "g": "character",
+  "sub": "game",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "海王星与 NIKKE 都有 Blanc，规则11"
+ },
+ {
+  "id": "bleached",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "含义不定（题材/作品），保守 other"
+ },
+ {
+  "id": "bo_peep",
+  "g": "character",
+  "sub": "film_tv",
+  "p": "disney",
+  "alias": null,
+  "pick": "B",
+  "why": "玩具总动员角色，无该作标签，挂迪士尼"
+ },
+ {
+  "id": "body_invasion",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "体内侵入不必是怪物，fetish/other"
+ },
+ {
+  "id": "body_writing",
+  "g": "fetish",
+  "sub": "domination",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "人体涂鸦多为羞辱，domination"
+ },
+ {
+  "id": "boobjob",
+  "g": "act",
+  "sub": "other",
+  "p": null,
+  "alias": "paizuri",
+  "pick": "A",
+  "why": "乳交，统一 act/other"
+ },
+ {
+  "id": "boots",
+  "g": "outfit",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "靴子是衣物非配饰"
+ },
+ {
+  "id": "bopeep",
+  "g": "character",
+  "sub": "film_tv",
+  "p": "disney",
+  "alias": "bo_peep",
+  "pick": "B",
+  "why": "bo_peep 拼写变体，挂迪士尼"
+ },
+ {
+  "id": "boryeon",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "人名出处不明，character/other"
+ },
+ {
+  "id": "bouncing_ass",
+  "g": "fetish",
+  "sub": "body",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "规则3 晃动→fetish/body"
+ },
+ {
+  "id": "bouncing_breasts",
+  "g": "fetish",
+  "sub": "body",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "规则3 乳摇→fetish/body"
+ },
+ {
+  "id": "bowsette",
+  "g": "character",
+  "sub": "game",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "同人衍生角色，无马里奥标签，任天堂是厂商不挂"
+ },
+ {
+  "id": "brainfuck",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "脑奸属猎奇题材，fetish/other"
+ },
+ {
+  "id": "breast_feeding",
+  "g": "fetish",
+  "sub": "fluid",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "规则1 母乳→fluid"
+ },
+ {
+  "id": "breeding",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "繁殖题材，fetish/other"
+ },
+ {
+  "id": "bunny_bot",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "含义不明，保守 other"
+ },
+ {
+  "id": "bunny_bot_dance",
+  "g": "genre",
+  "sub": "dance",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "字面是舞蹈，genre/dance"
+ },
+ {
+  "id": "bunny_style",
+  "g": "outfit",
+  "sub": "costume",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "兔女郎装扮，outfit/costume"
+ },
+ {
+  "id": "buttjob",
+  "g": "act",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "臀交，统一 act/other"
+ },
+ {
+  "id": "cant_stop_me",
+  "g": "music",
+  "sub": "song",
+  "p": "twice",
+  "alias": "i_cant_stop_me",
+  "pick": "B",
+  "why": "TWICE 的 I CAN'T STOP ME 省略写法"
+ },
+ {
+  "id": "cast_off",
+  "g": "outfit",
+  "sub": "exposure",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "规则5 可脱→outfit/exposure"
+ },
+ {
+  "id": "catch_catch",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "含义不明，保守 other"
+ },
+ {
+  "id": "cd4",
+  "g": "format",
+  "sub": "tool",
+  "p": null,
+  "alias": "c4d",
+  "pick": "B",
+  "why": "C4D 的拼写错位"
+ },
+ {
+  "id": "celestia",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "小马宝莉与弹丸论破等同名，规则11"
+ },
+ {
+  "id": "cervix",
+  "g": "appearance",
+  "sub": "body",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "规则3 静态身体部位"
+ },
+ {
+  "id": "charlotte",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "原神等多作品有夏洛蒂，规则11"
+ },
+ {
+  "id": "chastity_dildo",
+  "g": "act",
+  "sub": "toy",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "道具使用→act/toy"
+ },
+ {
+  "id": "chewy",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "含义不明，保守 other"
+ },
+ {
+  "id": "chie_abasto",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "人名出处不明，character/other"
+ },
+ {
+  "id": "christmas",
+  "g": "genre",
+  "sub": "setting",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "规则7 节日→genre/setting"
+ },
+ {
+  "id": "chugoku_usagi",
+  "g": "character",
+  "sub": "vocal_synth",
+  "p": "voicevox",
+  "alias": null,
+  "pick": "B",
+  "why": "中国うさぎ 是 VOICEVOX 角色"
+ },
+ {
+  "id": "cinderella",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "NIKKE 与迪士尼等同名，规则11"
+ },
+ {
+  "id": "clitoris_leash",
+  "g": "fetish",
+  "sub": "domination",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "牵引调教，fetish/domination"
+ },
+ {
+  "id": "clothed_female_nude_female",
+  "g": "outfit",
+  "sub": "exposure",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "规则5 着装状态→outfit/exposure"
+ },
+ {
+  "id": "clothed_female_nude_male",
+  "g": "outfit",
+  "sub": "exposure",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "规则5 着装状态→outfit/exposure"
+ },
+ {
+  "id": "clothed_male_nude_female",
+  "g": "outfit",
+  "sub": "exposure",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "规则5 男穿女裸→outfit/exposure"
+ },
+ {
+  "id": "cock_hero",
+  "g": "genre",
+  "sub": "music_video",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "配乐节奏剪辑视频，近 PMV"
+ },
+ {
+  "id": "cock_worship",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "崇拜题材，fetish/other"
+ },
+ {
+  "id": "comic",
+  "g": "genre",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "漫画形式，genre/other"
+ },
+ {
+  "id": "commission",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "规则10 委托→other"
+ },
+ {
+  "id": "conqueror",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "含义不明，保守 other"
+ },
+ {
+  "id": "contest",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "活动/比赛，近规则10，other"
+ },
+ {
+  "id": "convenient_censoring",
+  "g": "format",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "遮挡是画面处理，format/other"
+ },
+ {
+  "id": "coralie",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "崩坏3 出处拿不准，保守 other"
+ },
+ {
+  "id": "corruption",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "恶堕题材，fetish/other"
+ },
+ {
+  "id": "cottontailva",
+  "g": "creator",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "CottontailVA 是配音/音声创作者"
+ },
+ {
+  "id": "countdown",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "含义不明，保守 other"
+ },
+ {
+  "id": "cover",
+  "g": "genre",
+  "sub": "music_video",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "规则9 翻唱→genre/music_video"
+ },
+ {
+  "id": "covert_sex",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "规则2 隐秘性交→fetish/other"
+ },
+ {
+  "id": "creampie",
+  "g": "fetish",
+  "sub": "fluid",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "规则1 内射→fluid"
+ },
+ {
+  "id": "crelly",
+  "g": "creator",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "模型/动画作者"
+ },
+ {
+  "id": "crime_miku",
+  "g": "character",
+  "sub": "vocal_synth",
+  "p": "hatsune_miku",
+  "alias": null,
+  "pick": "A",
+  "why": "初音未来衍生形象，挂 hatsune_miku"
+ },
+ {
+  "id": "cross_dressing",
+  "g": "outfit",
+  "sub": "other",
+  "p": null,
+  "alias": "crossdressing",
+  "pick": "B",
+  "why": "异装是穿着，outfit/other"
+ },
+ {
+  "id": "cross_section",
+  "g": "format",
+  "sub": "camera",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "规则4 剖面图→format/camera"
+ },
+ {
+  "id": "crossdressing",
+  "g": "outfit",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "异装是穿着，outfit/other"
+ },
+ {
+  "id": "crotch_tattoo",
+  "g": "appearance",
+  "sub": "body",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "纹身是静态身体特征"
+ },
+ {
+  "id": "crotchless",
+  "g": "outfit",
+  "sub": "exposure",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "开裆露出，outfit/exposure"
+ },
+ {
+  "id": "crying",
+  "g": "appearance",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "表情外观，appearance/other"
+ },
+ {
+  "id": "cum_in_mouth",
+  "g": "fetish",
+  "sub": "fluid",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "规则1 口内射精→fluid"
+ },
+ {
+  "id": "cum_in_pussy",
+  "g": "fetish",
+  "sub": "fluid",
+  "p": null,
+  "alias": "creampie",
+  "pick": "A",
+  "why": "规则1；与 creampie 同一个东西"
+ },
+ {
+  "id": "cum_inflation",
+  "g": "fetish",
+  "sub": "fluid",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "规则1 体液→fluid"
+ },
+ {
+  "id": "cum_inside",
+  "g": "fetish",
+  "sub": "fluid",
+  "p": null,
+  "alias": "creampie",
+  "pick": "A",
+  "why": "规则1；与 creampie 同一个东西"
+ },
+ {
+  "id": "cum_outside",
+  "g": "fetish",
+  "sub": "fluid",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "规则1 射精→fluid"
+ },
+ {
+  "id": "cum_swallowing",
+  "g": "fetish",
+  "sub": "fluid",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "规则1 吞精→fluid"
+ },
+ {
+  "id": "cum_swap",
+  "g": "fetish",
+  "sub": "fluid",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "规则1 精液交换→fluid"
+ },
+ {
+  "id": "cumflation",
+  "g": "fetish",
+  "sub": "fluid",
+  "p": null,
+  "alias": "cum_inflation",
+  "pick": "A",
+  "why": "规则1；cum_inflation 拼写变体"
+ },
+ {
+  "id": "cunny",
+  "g": "appearance",
+  "sub": "body",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "静态身体部位，appearance/body"
+ },
+ {
+  "id": "cupitan",
+  "g": "character",
+  "sub": "game",
+  "p": "granblue_fantasy",
+  "alias": null,
+  "pick": "B",
+  "why": "碧蓝幻想角色库皮坦"
+ },
+ {
+  "id": "cute",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "泛形容词，other"
+ },
+ {
+  "id": "cynical_night_plan",
+  "g": "music",
+  "sub": "song",
+  "p": "hatsune_miku",
+  "alias": null,
+  "pick": "A",
+  "why": "Ayase 曲，初音未来演唱"
+ },
+ {
+  "id": "danball_senki",
+  "g": "work",
+  "sub": "game",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "原作是 Level-5 的游戏"
+ },
+ {
+  "id": "dancing_while_having_sex",
+  "g": "genre",
+  "sub": "dance",
+  "p": null,
+  "alias": "dance_and_sex",
+  "pick": "A",
+  "why": "与 dance_and_sex 同一个东西"
+ },
+ {
+  "id": "danica",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "人名出处不明，character/other"
+ },
+ {
+  "id": "dark_magician_girl",
+  "g": "character",
+  "sub": "anime_manga",
+  "p": "yu_gi_oh",
+  "alias": null,
+  "pick": "B",
+  "why": "游戏王原作漫画/动画，规范 id yu_gi_oh"
+ },
+ {
+  "id": "darling_dance",
+  "g": "music",
+  "sub": "song",
+  "p": "hatsune_miku",
+  "alias": null,
+  "pick": "A",
+  "why": "かいりきベア 曲，初音未来演唱"
+ },
+ {
+  "id": "daten_route",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "含义不明，保守 other"
+ },
+ {
+  "id": "deep_blue_town",
+  "g": "music",
+  "sub": "song",
+  "p": "hatsune_miku",
+  "alias": null,
+  "pick": "A",
+  "why": "ペペロンP 曲，初音未来演唱"
+ },
+ {
+  "id": "defloration",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "规则2 破处→fetish/other"
+ },
+ {
+  "id": "delilah",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "人名出处不明，character/other"
+ },
+ {
+  "id": "delta",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "多作品同名（影之强者等），规则11"
+ },
+ {
+  "id": "demenishiki",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "含义不明，保守 other"
+ },
+ {
+  "id": "denia",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "人名出处不明，character/other"
+ },
+ {
+  "id": "diaper",
+  "g": "outfit",
+  "sub": "underwear",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "尿布是穿着物，outfit/underwear"
+ }
+]

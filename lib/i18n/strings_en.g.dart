@@ -107,6 +107,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final TranslationsTagsPromoEn tagsPromo = TranslationsTagsPromoEn.internal(_root);
 	late final TranslationsUserRoleEn userRole = TranslationsUserRoleEn.internal(_root);
 	late final TranslationsDonateEn donate = TranslationsDonateEn.internal(_root);
+	late final TranslationsTagPickerEn tagPicker = TranslationsTagPickerEn.internal(_root);
 }
 
 // Path: personalProfile
@@ -3706,9 +3707,6 @@ class TranslationsMarkdownEn {
 
 	/// en: 'Support auto convert link below:'
 	String get supportAutoConvertLinkBelow => 'Support auto convert link below:';
-
-	/// en: '🎬 Video Link\n🖼️ Image Link\n👤 User Link\n📌 Forum Link\n🎵 Playlist Link\n💬 Thread Link'
-	String get convertLinkExample => '🎬 Video Link\n🖼️ Image Link\n👤 User Link\n📌 Forum Link\n🎵 Playlist Link\n💬 Thread Link';
 
 	/// en: 'Mention User'
 	String get mentionUser => 'Mention User';
@@ -8577,6 +8575,203 @@ class TranslationsDonateEn {
 	String get programName => 'Creator Program';
 }
 
+// Path: tagPicker
+class TranslationsTagPickerEn {
+	TranslationsTagPickerEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Tags'
+	String get title => 'Tags';
+
+	/// en: 'Search tags'
+	String get searchHint => 'Search tags';
+
+	/// en: 'Clear search'
+	String get clearSearch => 'Clear search';
+
+	/// en: 'Tr'
+	String get translatedShort => 'Tr';
+
+	/// en: 'ID'
+	String get originalShort => 'ID';
+
+	/// en: 'Show translated names'
+	String get showTranslated => 'Show translated names';
+
+	/// en: 'Show original names'
+	String get showOriginal => 'Show original names';
+
+	/// en: 'Browse all tags'
+	String get browseAll => 'Browse all tags';
+
+	/// en: 'Browse by group'
+	String get browseByGroup => 'Browse by group';
+
+	/// en: 'Back'
+	String get back => 'Back';
+
+	/// en: 'Close'
+	String get close => 'Close';
+
+	/// en: 'For you'
+	String get recommended => 'For you';
+
+	/// en: 'All groups'
+	String get allGroups => 'All groups';
+
+	/// en: 'Search'
+	String get searchTitle => 'Search';
+
+	/// en: 'No matching tags'
+	String get noMatch => 'No matching tags';
+
+	/// en: 'Not in dictionary'
+	String get unknownTag => 'Not in dictionary';
+
+	/// en: 'Exclude'
+	String get exclude => 'Exclude';
+
+	/// en: 'Switch to include'
+	String get toInclude => 'Switch to include';
+
+	/// en: 'Switch to exclude'
+	String get toExclude => 'Switch to exclude';
+
+	/// en: 'Select'
+	String get select => 'Select';
+
+	/// en: 'Deselect'
+	String get deselect => 'Deselect';
+
+	/// en: 'Remove ${name}'
+	String removeTag({required Object name}) => 'Remove ${name}';
+
+	/// en: 'All'
+	String get modeAll => 'All';
+
+	/// en: 'Any'
+	String get modeAny => 'Any';
+
+	/// en: 'How multiple tags match'
+	String get modeLabel => 'How multiple tags match';
+
+	/// en: 'Clear'
+	String get clear => 'Clear';
+
+	/// en: 'Cancel'
+	String get cancel => 'Cancel';
+
+	/// en: 'Apply'
+	String get apply => 'Apply';
+
+	/// en: 'Done'
+	String get done => 'Done';
+
+	/// en: '${n} selected'
+	String selectedCount({required Object n}) => '${n} selected';
+
+	/// en: '${used} of ${limit} used'
+	String limitUsed({required Object used, required Object limit}) => '${used} of ${limit} used';
+
+	/// en: 'Up to ${limit}'
+	String limitReached({required Object limit}) => 'Up to ${limit}';
+
+	/// en: 'Already on the list'
+	String get alreadyListed => 'Already on the list';
+
+	/// en: 'same as ${name}'
+	String sameAs({required Object name}) => 'same as ${name}';
+
+	/// en: 'Other'
+	String get otherBlock => 'Other';
+
+	/// en: '${n} tags under ${name}'
+	String drillInto({required Object n, required Object name}) => '${n} tags under ${name}';
+
+	/// en: 'On this page'
+	String get toc => 'On this page';
+
+	/// en: 'Pick a category'
+	String get needCategory => 'Pick a category';
+
+	late final TranslationsTagPickerHomeEn home = TranslationsTagPickerHomeEn.internal(_root);
+	late final TranslationsTagPickerWorkEn work = TranslationsTagPickerWorkEn.internal(_root);
+	late final TranslationsTagPickerDisplayEn display = TranslationsTagPickerDisplayEn.internal(_root);
+	late final TranslationsTagPickerManageEn manage = TranslationsTagPickerManageEn.internal(_root);
+	Map<String, String> get groups => {
+		'work': 'Works',
+		'character': 'Characters',
+		'music': 'Music',
+		'genre': 'Genres',
+		'appearance': 'Appearance',
+		'outfit': 'Outfits',
+		'adult': 'Adult',
+		'creator': 'Creators',
+		'format': 'Format',
+		'category': 'Categories',
+		'other': 'Other',
+	};
+	Map<String, String> get subs => {
+		'work_game': 'Games',
+		'work_anime_manga': 'Anime · Manga',
+		'work_vtuber': 'VTubers',
+		'work_vocal_synth': 'Virtual singers',
+		'work_film_tv': 'Film · TV',
+		'work_other': 'Other',
+		'character_game': 'Games',
+		'character_anime_manga': 'Anime · Manga',
+		'character_vtuber': 'VTubers',
+		'character_vocal_synth': 'Virtual singers',
+		'character_film_tv': 'Film · TV',
+		'character_original': 'Original',
+		'character_other': 'Other',
+		'music_song': 'Songs',
+		'music_artist': 'Artists · Groups',
+		'appearance_hair_eyes': 'Hair · Eyes',
+		'appearance_body': 'Body',
+		'appearance_species': 'Species · Kemonomimi',
+		'appearance_other': 'Other',
+		'outfit_swimwear': 'Swimwear',
+		'outfit_underwear': 'Underwear',
+		'outfit_uniform': 'Uniforms',
+		'outfit_traditional': 'Traditional',
+		'outfit_costume': 'Costumes',
+		'outfit_accessory': 'Accessories',
+		'outfit_exposure': 'State of dress',
+		'outfit_other': 'Other',
+		'act_sex': 'Sex',
+		'act_oral': 'Oral',
+		'act_anal': 'Anal',
+		'act_masturbation': 'Masturbation',
+		'act_toy': 'Toys',
+		'act_group': 'Group',
+		'act_position': 'Positions',
+		'act_other': 'Other acts',
+		'fetish_relationship': 'Relationships',
+		'fetish_domination': 'Domination',
+		'fetish_body': 'Body',
+		'fetish_fluid': 'Fluids',
+		'fetish_monster': 'Monsters',
+		'fetish_other': 'Other fetishes',
+		'genre_dance': 'Dance',
+		'genre_story': 'Story',
+		'genre_music_video': 'MV · Covers',
+		'genre_animation': 'Art style · Animation',
+		'genre_parody': 'Parody',
+		'genre_setting': 'Settings · Holidays',
+		'genre_other': 'Other',
+		'format_quality': 'Quality',
+		'format_orientation': 'Aspect',
+		'format_camera': 'Camera · View',
+		'format_vr': 'VR',
+		'format_tool': 'Tools',
+		'format_other': 'Other',
+	};
+}
+
 // Path: common.pagination
 class TranslationsCommonPaginationEn {
 	TranslationsCommonPaginationEn.internal(this._root);
@@ -13061,6 +13256,123 @@ class TranslationsFrameInterpRemoteEn {
 	String downloading({required Object percent}) => 'Fetching result · ${percent}%';
 }
 
+// Path: tagPicker.home
+class TranslationsTagPickerHomeEn {
+	TranslationsTagPickerHomeEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Favorites'
+	String get pool => 'Favorites';
+
+	/// en: 'Recent'
+	String get recent => 'Recent';
+
+	/// en: 'Used before'
+	String get used => 'Used before';
+
+	/// en: 'Sensitive'
+	String get sens => 'Sensitive';
+
+	/// en: 'Tags in this folder'
+	String get folderTop => 'Tags in this folder';
+
+	/// en: 'Popular'
+	String get hot => 'Popular';
+
+	/// en: 'My favorites'
+	String get mine => 'My favorites';
+}
+
+// Path: tagPicker.work
+class TranslationsTagPickerWorkEn {
+	TranslationsTagPickerWorkEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Characters'
+	String get characters => 'Characters';
+
+	/// en: 'Parts · Sequels'
+	String get sequels => 'Parts · Sequels';
+
+	/// en: 'Other'
+	String get others => 'Other';
+}
+
+// Path: tagPicker.display
+class TranslationsTagPickerDisplayEn {
+	TranslationsTagPickerDisplayEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Tag actions'
+	String get actions => 'Tag actions';
+
+	/// en: 'Watch'
+	String get watch => 'Watch';
+
+	/// en: 'Favorite'
+	String get favorite => 'Favorite';
+
+	/// en: 'Block'
+	String get block => 'Block';
+
+	/// en: 'Copy'
+	String get copy => 'Copy';
+
+	/// en: 'Watch videos tagged ${name}'
+	String watchTag({required Object name}) => 'Watch videos tagged ${name}';
+
+	/// en: 'Add to favorites'
+	String get addFavorite => 'Add to favorites';
+
+	/// en: 'Remove from favorites'
+	String get removeFavorite => 'Remove from favorites';
+
+	/// en: 'Block this tag'
+	String get blockTag => 'Block this tag';
+
+	/// en: 'Copy original name'
+	String get copyId => 'Copy original name';
+
+	/// en: 'Copied ${id}'
+	String copied({required Object id}) => 'Copied ${id}';
+}
+
+// Path: tagPicker.manage
+class TranslationsTagPickerManageEn {
+	TranslationsTagPickerManageEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Block tags'
+	String get blockTitle => 'Block tags';
+
+	/// en: 'Add'
+	String get add => 'Add';
+
+	/// en: 'Replace tag'
+	String get replaceTitle => 'Replace tag';
+
+	/// en: 'Replace'
+	String get replace => 'Replace';
+
+	/// en: 'Details'
+	String get details => 'Details';
+
+	/// en: 'Unblock this tag'
+	String get unblockTag => 'Unblock this tag';
+}
+
 // Path: settings.downloadSettings.pathTemplateEditor
 class TranslationsSettingsDownloadSettingsPathTemplateEditorEn {
 	TranslationsSettingsDownloadSettingsPathTemplateEditorEn.internal(this._root);
@@ -15267,7 +15579,6 @@ extension on Translations {
 			'markdown.iwaraSpecialMarkdownSyntax' => 'Iwara Special Markdown Syntax',
 			'markdown.internalLink' => 'Internal Link',
 			'markdown.supportAutoConvertLinkBelow' => 'Support auto convert link below:',
-			'markdown.convertLinkExample' => '🎬 Video Link\n🖼️ Image Link\n👤 User Link\n📌 Forum Link\n🎵 Playlist Link\n💬 Thread Link',
 			'markdown.mentionUser' => 'Mention User',
 			'markdown.mentionUserDescription' => 'Input @ followed by username, will be automatically converted to user link',
 			'markdown.markdownBasicSyntax' => 'Markdown Basic Syntax',
@@ -15596,9 +15907,9 @@ extension on Translations {
 			'download.actions.redownload' => 'Download again',
 			'download.actions.relocate' => 'Move files to…',
 			'download.actions.categorize' => 'Categorize…',
+			'download.actions.viewOnline' => 'View online page',
 			_ => null,
 		} ?? switch (path) {
-			'download.actions.viewOnline' => 'View online page',
 			'download.actions.delete' => 'Delete…',
 			'download.actions.redownloadStarted' => ({required Object count}) => 'Started downloading ${count} items again',
 			'download.actions.redownloadNone' => 'Nothing to download again',
@@ -16110,9 +16421,9 @@ extension on Translations {
 			'translation.enableGoogleTranslation' => 'Enable Google Translation',
 			'translation.thinking' => 'Thinking...',
 			'translation.thoughtProcess' => 'Thought Process',
+			'translation.modelCompatibility' => 'Model Compatibility',
 			_ => null,
 		} ?? switch (path) {
-			'translation.modelCompatibility' => 'Model Compatibility',
 			'translation.modelCompatibilityDescription' => 'Adapt request parameters for modern models such as reasoning models (o1/o3, DeepSeek-R1, QwQ)',
 			'translation.reasoningModel' => 'Reasoning Model',
 			'translation.reasoningModelDescription' => 'For o1/o3, DeepSeek-R1, QwQ, etc. Folds the prompt into the user message, omits temperature, and uses max_completion_tokens',
@@ -16624,9 +16935,9 @@ extension on Translations {
 			'firstTimeSetup.common.nextStep' => 'Next step',
 			'firstTimeSetup.common.finishSetup' => 'Finish setup',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => 'Please agree to the user agreement and community rules first',
+			'proxyHelper.systemProxyDetected' => 'System proxy detected',
 			_ => null,
 		} ?? switch (path) {
-			'proxyHelper.systemProxyDetected' => 'System proxy detected',
 			'proxyHelper.copied' => 'Copied',
 			'proxyHelper.copy' => 'Copy',
 			'tagSelector.selectTags' => 'Select Tags',
@@ -17138,9 +17449,9 @@ extension on Translations {
 			'localMedia.webdav.displayName' => 'Name (optional)',
 			'localMedia.webdav.connect' => 'Connect',
 			'localMedia.webdav.invalidAddress' => 'Invalid address',
+			'localMedia.webdav.errorAuth' => 'Wrong username or password',
 			_ => null,
 		} ?? switch (path) {
-			'localMedia.webdav.errorAuth' => 'Wrong username or password',
 			'localMedia.webdav.errorUnreachable' => 'Can\'t reach the server. Check the address and port, and that this device is on the same network as the NAS',
 			'localMedia.webdav.errorNotWebdav' => 'This address is not a WebDAV service',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => 'Connection failed (${code})',
@@ -17571,6 +17882,138 @@ extension on Translations {
 			'donate.openWeb' => 'Tip on the website',
 			'donate.whyOnlySome' => ({required Object program}) => 'Why do only some creators have this button? Tips can only go to creators who joined Iwara\'s ${program}, so the button only appears on their videos, galleries and profiles.',
 			'donate.programName' => 'Creator Program',
+			'tagPicker.title' => 'Tags',
+			'tagPicker.searchHint' => 'Search tags',
+			'tagPicker.clearSearch' => 'Clear search',
+			'tagPicker.translatedShort' => 'Tr',
+			'tagPicker.originalShort' => 'ID',
+			'tagPicker.showTranslated' => 'Show translated names',
+			'tagPicker.showOriginal' => 'Show original names',
+			'tagPicker.browseAll' => 'Browse all tags',
+			'tagPicker.browseByGroup' => 'Browse by group',
+			'tagPicker.back' => 'Back',
+			'tagPicker.close' => 'Close',
+			'tagPicker.recommended' => 'For you',
+			'tagPicker.allGroups' => 'All groups',
+			'tagPicker.searchTitle' => 'Search',
+			'tagPicker.noMatch' => 'No matching tags',
+			'tagPicker.unknownTag' => 'Not in dictionary',
+			'tagPicker.exclude' => 'Exclude',
+			'tagPicker.toInclude' => 'Switch to include',
+			'tagPicker.toExclude' => 'Switch to exclude',
+			'tagPicker.select' => 'Select',
+			'tagPicker.deselect' => 'Deselect',
+			'tagPicker.removeTag' => ({required Object name}) => 'Remove ${name}',
+			'tagPicker.modeAll' => 'All',
+			'tagPicker.modeAny' => 'Any',
+			'tagPicker.modeLabel' => 'How multiple tags match',
+			'tagPicker.clear' => 'Clear',
+			'tagPicker.cancel' => 'Cancel',
+			'tagPicker.apply' => 'Apply',
+			'tagPicker.done' => 'Done',
+			'tagPicker.selectedCount' => ({required Object n}) => '${n} selected',
+			'tagPicker.limitUsed' => ({required Object used, required Object limit}) => '${used} of ${limit} used',
+			'tagPicker.limitReached' => ({required Object limit}) => 'Up to ${limit}',
+			'tagPicker.alreadyListed' => 'Already on the list',
+			'tagPicker.sameAs' => ({required Object name}) => 'same as ${name}',
+			'tagPicker.otherBlock' => 'Other',
+			'tagPicker.drillInto' => ({required Object n, required Object name}) => '${n} tags under ${name}',
+			'tagPicker.toc' => 'On this page',
+			'tagPicker.needCategory' => 'Pick a category',
+			'tagPicker.home.pool' => 'Favorites',
+			'tagPicker.home.recent' => 'Recent',
+			'tagPicker.home.used' => 'Used before',
+			'tagPicker.home.sens' => 'Sensitive',
+			'tagPicker.home.folderTop' => 'Tags in this folder',
+			'tagPicker.home.hot' => 'Popular',
+			'tagPicker.home.mine' => 'My favorites',
+			'tagPicker.work.characters' => 'Characters',
+			'tagPicker.work.sequels' => 'Parts · Sequels',
+			'tagPicker.work.others' => 'Other',
+			'tagPicker.display.actions' => 'Tag actions',
+			'tagPicker.display.watch' => 'Watch',
+			'tagPicker.display.favorite' => 'Favorite',
+			'tagPicker.display.block' => 'Block',
+			'tagPicker.display.copy' => 'Copy',
+			'tagPicker.display.watchTag' => ({required Object name}) => 'Watch videos tagged ${name}',
+			'tagPicker.display.addFavorite' => 'Add to favorites',
+			'tagPicker.display.removeFavorite' => 'Remove from favorites',
+			'tagPicker.display.blockTag' => 'Block this tag',
+			'tagPicker.display.copyId' => 'Copy original name',
+			'tagPicker.display.copied' => ({required Object id}) => 'Copied ${id}',
+			'tagPicker.manage.blockTitle' => 'Block tags',
+			'tagPicker.manage.add' => 'Add',
+			'tagPicker.manage.replaceTitle' => 'Replace tag',
+			'tagPicker.manage.replace' => 'Replace',
+			'tagPicker.manage.details' => 'Details',
+			'tagPicker.manage.unblockTag' => 'Unblock this tag',
+			'tagPicker.groups.work' => 'Works',
+			'tagPicker.groups.character' => 'Characters',
+			'tagPicker.groups.music' => 'Music',
+			'tagPicker.groups.genre' => 'Genres',
+			'tagPicker.groups.appearance' => 'Appearance',
+			'tagPicker.groups.outfit' => 'Outfits',
+			'tagPicker.groups.adult' => 'Adult',
+			'tagPicker.groups.creator' => 'Creators',
+			'tagPicker.groups.format' => 'Format',
+			'tagPicker.groups.category' => 'Categories',
+			'tagPicker.groups.other' => 'Other',
+			'tagPicker.subs.work_game' => 'Games',
+			'tagPicker.subs.work_anime_manga' => 'Anime · Manga',
+			'tagPicker.subs.work_vtuber' => 'VTubers',
+			'tagPicker.subs.work_vocal_synth' => 'Virtual singers',
+			'tagPicker.subs.work_film_tv' => 'Film · TV',
+			'tagPicker.subs.work_other' => 'Other',
+			_ => null,
+		} ?? switch (path) {
+			'tagPicker.subs.character_game' => 'Games',
+			'tagPicker.subs.character_anime_manga' => 'Anime · Manga',
+			'tagPicker.subs.character_vtuber' => 'VTubers',
+			'tagPicker.subs.character_vocal_synth' => 'Virtual singers',
+			'tagPicker.subs.character_film_tv' => 'Film · TV',
+			'tagPicker.subs.character_original' => 'Original',
+			'tagPicker.subs.character_other' => 'Other',
+			'tagPicker.subs.music_song' => 'Songs',
+			'tagPicker.subs.music_artist' => 'Artists · Groups',
+			'tagPicker.subs.appearance_hair_eyes' => 'Hair · Eyes',
+			'tagPicker.subs.appearance_body' => 'Body',
+			'tagPicker.subs.appearance_species' => 'Species · Kemonomimi',
+			'tagPicker.subs.appearance_other' => 'Other',
+			'tagPicker.subs.outfit_swimwear' => 'Swimwear',
+			'tagPicker.subs.outfit_underwear' => 'Underwear',
+			'tagPicker.subs.outfit_uniform' => 'Uniforms',
+			'tagPicker.subs.outfit_traditional' => 'Traditional',
+			'tagPicker.subs.outfit_costume' => 'Costumes',
+			'tagPicker.subs.outfit_accessory' => 'Accessories',
+			'tagPicker.subs.outfit_exposure' => 'State of dress',
+			'tagPicker.subs.outfit_other' => 'Other',
+			'tagPicker.subs.act_sex' => 'Sex',
+			'tagPicker.subs.act_oral' => 'Oral',
+			'tagPicker.subs.act_anal' => 'Anal',
+			'tagPicker.subs.act_masturbation' => 'Masturbation',
+			'tagPicker.subs.act_toy' => 'Toys',
+			'tagPicker.subs.act_group' => 'Group',
+			'tagPicker.subs.act_position' => 'Positions',
+			'tagPicker.subs.act_other' => 'Other acts',
+			'tagPicker.subs.fetish_relationship' => 'Relationships',
+			'tagPicker.subs.fetish_domination' => 'Domination',
+			'tagPicker.subs.fetish_body' => 'Body',
+			'tagPicker.subs.fetish_fluid' => 'Fluids',
+			'tagPicker.subs.fetish_monster' => 'Monsters',
+			'tagPicker.subs.fetish_other' => 'Other fetishes',
+			'tagPicker.subs.genre_dance' => 'Dance',
+			'tagPicker.subs.genre_story' => 'Story',
+			'tagPicker.subs.genre_music_video' => 'MV · Covers',
+			'tagPicker.subs.genre_animation' => 'Art style · Animation',
+			'tagPicker.subs.genre_parody' => 'Parody',
+			'tagPicker.subs.genre_setting' => 'Settings · Holidays',
+			'tagPicker.subs.genre_other' => 'Other',
+			'tagPicker.subs.format_quality' => 'Quality',
+			'tagPicker.subs.format_orientation' => 'Aspect',
+			'tagPicker.subs.format_camera' => 'Camera · View',
+			'tagPicker.subs.format_vr' => 'VR',
+			'tagPicker.subs.format_tool' => 'Tools',
+			'tagPicker.subs.format_other' => 'Other',
 			_ => null,
 		};
 	}

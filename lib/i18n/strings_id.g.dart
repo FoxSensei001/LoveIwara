@@ -106,6 +106,7 @@ class TranslationsId extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsTagsPromoId tagsPromo = _TranslationsTagsPromoId._(_root);
 	@override late final _TranslationsUserRoleId userRole = _TranslationsUserRoleId._(_root);
 	@override late final _TranslationsDonateId donate = _TranslationsDonateId._(_root);
+	@override late final _TranslationsTagPickerId tagPicker = _TranslationsTagPickerId._(_root);
 }
 
 // Path: personalProfile
@@ -1447,7 +1448,6 @@ class _TranslationsMarkdownId extends TranslationsMarkdownEn {
 	@override String get iwaraSpecialMarkdownSyntax => 'Sintaks Markdown Khusus Iwara';
 	@override String get internalLink => 'Tautan Internal';
 	@override String get supportAutoConvertLinkBelow => 'Mendukung konversi otomatis tautan berikut:';
-	@override String get convertLinkExample => '🎬 Tautan Video\n🖼️ Tautan Gambar\n👤 Tautan Pengguna\n📌 Tautan Forum\n🎵 Tautan Daftar Putar\n💬 Tautan Topik';
 	@override String get mentionUser => 'Sebutkan Pengguna';
 	@override String get mentionUserDescription => 'Masukkan @ diikuti nama pengguna, akan otomatis diubah menjadi tautan pengguna';
 	@override String get markdownBasicSyntax => 'Sintaks Dasar Markdown';
@@ -3382,6 +3382,126 @@ class _TranslationsDonateId extends TranslationsDonateEn {
 	@override String get programName => 'Program Kreator';
 }
 
+// Path: tagPicker
+class _TranslationsTagPickerId extends TranslationsTagPickerEn {
+	_TranslationsTagPickerId._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Tag';
+	@override String get searchHint => 'Cari tag';
+	@override String get clearSearch => 'Hapus pencarian';
+	@override String get translatedShort => 'Tr';
+	@override String get originalShort => 'ID';
+	@override String get showTranslated => 'Tampilkan nama terjemahan';
+	@override String get showOriginal => 'Tampilkan nama asli';
+	@override String get browseAll => 'Jelajahi semua tag';
+	@override String get browseByGroup => 'Jelajahi per grup';
+	@override String get back => 'Kembali';
+	@override String get close => 'Tutup';
+	@override String get recommended => 'Rekomendasi';
+	@override String get allGroups => 'Semua grup';
+	@override String get searchTitle => 'Pencarian';
+	@override String get noMatch => 'Tidak ada tag yang cocok';
+	@override String get unknownTag => 'Tidak ada di kamus';
+	@override String get exclude => 'Kecualikan';
+	@override String get toInclude => 'Ubah jadi sertakan';
+	@override String get toExclude => 'Ubah jadi kecualikan';
+	@override String get select => 'Pilih';
+	@override String get deselect => 'Batal pilih';
+	@override String removeTag({required Object name}) => 'Hapus ${name}';
+	@override String get modeAll => 'Semua';
+	@override String get modeAny => 'Salah satu';
+	@override String get modeLabel => 'Cara mencocokkan beberapa tag';
+	@override String get clear => 'Kosongkan';
+	@override String get cancel => 'Batal';
+	@override String get apply => 'Terapkan';
+	@override String get done => 'Selesai';
+	@override String selectedCount({required Object n}) => '${n} dipilih';
+	@override String limitUsed({required Object used, required Object limit}) => '${used} dari ${limit} terpakai';
+	@override String limitReached({required Object limit}) => 'Maksimal ${limit}';
+	@override String get alreadyListed => 'Sudah ada di daftar';
+	@override String sameAs({required Object name}) => 'sama dengan ${name}';
+	@override String get otherBlock => 'Lainnya';
+	@override String drillInto({required Object n, required Object name}) => '${n} tag di bawah ${name}';
+	@override String get toc => 'Di halaman ini';
+	@override String get needCategory => 'Pilih kategori';
+	@override late final _TranslationsTagPickerHomeId home = _TranslationsTagPickerHomeId._(_root);
+	@override late final _TranslationsTagPickerWorkId work = _TranslationsTagPickerWorkId._(_root);
+	@override late final _TranslationsTagPickerDisplayId display = _TranslationsTagPickerDisplayId._(_root);
+	@override late final _TranslationsTagPickerManageId manage = _TranslationsTagPickerManageId._(_root);
+	@override Map<String, String> get groups => {
+		'work': 'Karya',
+		'character': 'Karakter',
+		'music': 'Musik',
+		'genre': 'Genre',
+		'appearance': 'Penampilan',
+		'outfit': 'Pakaian',
+		'adult': 'Dewasa',
+		'creator': 'Kreator',
+		'format': 'Format',
+		'category': 'Kategori',
+		'other': 'Lainnya',
+	};
+	@override Map<String, String> get subs => {
+		'work_game': 'Game',
+		'work_anime_manga': 'Anime · Manga',
+		'work_vtuber': 'VTuber',
+		'work_vocal_synth': 'Penyanyi virtual',
+		'work_film_tv': 'Film · TV',
+		'work_other': 'Lainnya',
+		'character_game': 'Game',
+		'character_anime_manga': 'Anime · Manga',
+		'character_vtuber': 'VTuber',
+		'character_vocal_synth': 'Penyanyi virtual',
+		'character_film_tv': 'Film · TV',
+		'character_original': 'Orisinal',
+		'character_other': 'Lainnya',
+		'music_song': 'Lagu',
+		'music_artist': 'Penyanyi · Grup',
+		'appearance_hair_eyes': 'Rambut · Mata',
+		'appearance_body': 'Tubuh',
+		'appearance_species': 'Spesies · Telinga hewan',
+		'appearance_other': 'Lainnya',
+		'outfit_swimwear': 'Baju renang',
+		'outfit_underwear': 'Pakaian dalam',
+		'outfit_uniform': 'Seragam',
+		'outfit_traditional': 'Tradisional',
+		'outfit_costume': 'Kostum',
+		'outfit_accessory': 'Aksesori',
+		'outfit_exposure': 'Keadaan pakaian',
+		'outfit_other': 'Lainnya',
+		'act_sex': 'Seks',
+		'act_oral': 'Oral',
+		'act_anal': 'Anal',
+		'act_masturbation': 'Masturbasi',
+		'act_toy': 'Mainan',
+		'act_group': 'Beramai-ramai',
+		'act_position': 'Posisi',
+		'act_other': 'Tindakan lain',
+		'fetish_relationship': 'Hubungan',
+		'fetish_domination': 'Dominasi',
+		'fetish_body': 'Tubuh',
+		'fetish_fluid': 'Cairan',
+		'fetish_monster': 'Monster',
+		'fetish_other': 'Fetis lain',
+		'genre_dance': 'Tari',
+		'genre_story': 'Cerita',
+		'genre_music_video': 'MV · Cover',
+		'genre_animation': 'Gaya gambar · Animasi',
+		'genre_parody': 'Parodi',
+		'genre_setting': 'Latar · Hari raya',
+		'genre_other': 'Lainnya',
+		'format_quality': 'Kualitas',
+		'format_orientation': 'Rasio layar',
+		'format_camera': 'Kamera · Sudut pandang',
+		'format_vr': 'VR',
+		'format_tool': 'Alat',
+		'format_other': 'Lainnya',
+	};
+}
+
 // Path: common.pagination
 class _TranslationsCommonPaginationId extends TranslationsCommonPaginationEn {
 	_TranslationsCommonPaginationId._(TranslationsId root) : this._root = root, super.internal(root);
@@ -5284,6 +5404,69 @@ class _TranslationsFrameInterpRemoteId extends TranslationsFrameInterpRemoteEn {
 	@override String get remotePreparing => 'Komputer sedang bersiap…';
 	@override String processing({required Object percent, required Object speed}) => 'Diproses di komputer · ${percent}% · ${speed} fps';
 	@override String downloading({required Object percent}) => 'Mengambil hasil · ${percent}%';
+}
+
+// Path: tagPicker.home
+class _TranslationsTagPickerHomeId extends TranslationsTagPickerHomeEn {
+	_TranslationsTagPickerHomeId._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get pool => 'Favorit';
+	@override String get recent => 'Terbaru';
+	@override String get used => 'Pernah dipakai';
+	@override String get sens => 'Sensitif';
+	@override String get folderTop => 'Tag di folder ini';
+	@override String get hot => 'Populer';
+	@override String get mine => 'Favorit saya';
+}
+
+// Path: tagPicker.work
+class _TranslationsTagPickerWorkId extends TranslationsTagPickerWorkEn {
+	_TranslationsTagPickerWorkId._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get characters => 'Karakter';
+	@override String get sequels => 'Bagian · Sekuel';
+	@override String get others => 'Lainnya';
+}
+
+// Path: tagPicker.display
+class _TranslationsTagPickerDisplayId extends TranslationsTagPickerDisplayEn {
+	_TranslationsTagPickerDisplayId._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get actions => 'Tindakan tag';
+	@override String get watch => 'Tonton';
+	@override String get favorite => 'Favorit';
+	@override String get block => 'Blokir';
+	@override String get copy => 'Salin';
+	@override String watchTag({required Object name}) => 'Tonton video ${name}';
+	@override String get addFavorite => 'Tambah ke favorit';
+	@override String get removeFavorite => 'Hapus dari favorit';
+	@override String get blockTag => 'Blokir tag ini';
+	@override String get copyId => 'Salin nama asli';
+	@override String copied({required Object id}) => '${id} disalin';
+}
+
+// Path: tagPicker.manage
+class _TranslationsTagPickerManageId extends TranslationsTagPickerManageEn {
+	_TranslationsTagPickerManageId._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get blockTitle => 'Blokir tag';
+	@override String get add => 'Tambahkan';
+	@override String get replaceTitle => 'Ganti tag';
+	@override String get replace => 'Ganti';
+	@override String get details => 'Detail';
+	@override String get unblockTag => 'Buka blokir tag ini';
 }
 
 // Path: settings.downloadSettings.pathTemplateEditor
@@ -7207,7 +7390,6 @@ extension on TranslationsId {
 			'markdown.iwaraSpecialMarkdownSyntax' => 'Sintaks Markdown Khusus Iwara',
 			'markdown.internalLink' => 'Tautan Internal',
 			'markdown.supportAutoConvertLinkBelow' => 'Mendukung konversi otomatis tautan berikut:',
-			'markdown.convertLinkExample' => '🎬 Tautan Video\n🖼️ Tautan Gambar\n👤 Tautan Pengguna\n📌 Tautan Forum\n🎵 Tautan Daftar Putar\n💬 Tautan Topik',
 			'markdown.mentionUser' => 'Sebutkan Pengguna',
 			'markdown.mentionUserDescription' => 'Masukkan @ diikuti nama pengguna, akan otomatis diubah menjadi tautan pengguna',
 			'markdown.markdownBasicSyntax' => 'Sintaks Dasar Markdown',
@@ -7536,9 +7718,9 @@ extension on TranslationsId {
 			'download.actions.redownload' => 'Download again',
 			'download.actions.relocate' => 'Move files to…',
 			'download.actions.categorize' => 'Categorize…',
+			'download.actions.viewOnline' => 'View online page',
 			_ => null,
 		} ?? switch (path) {
-			'download.actions.viewOnline' => 'View online page',
 			'download.actions.delete' => 'Delete…',
 			'download.actions.redownloadStarted' => ({required Object count}) => 'Started downloading ${count} items again',
 			'download.actions.redownloadNone' => 'Nothing to download again',
@@ -8050,9 +8232,9 @@ extension on TranslationsId {
 			'translation.enableGoogleTranslation' => 'Aktifkan Terjemahan Google',
 			'translation.thinking' => 'Berpikir...',
 			'translation.thoughtProcess' => 'Proses Pemikiran',
+			'translation.modelCompatibility' => 'Kompatibilitas Model',
 			_ => null,
 		} ?? switch (path) {
-			'translation.modelCompatibility' => 'Kompatibilitas Model',
 			'translation.modelCompatibilityDescription' => 'Sesuaikan parameter permintaan untuk model modern seperti model penalaran (o1/o3, DeepSeek-R1, QwQ)',
 			'translation.reasoningModel' => 'Model Penalaran',
 			'translation.reasoningModelDescription' => 'Untuk o1/o3, DeepSeek-R1, QwQ, dll. Melipat prompt ke dalam pesan pengguna, menghilangkan temperature, dan menggunakan max_completion_tokens',
@@ -8564,9 +8746,9 @@ extension on TranslationsId {
 			'firstTimeSetup.common.nextStep' => 'Langkah berikutnya',
 			'firstTimeSetup.common.finishSetup' => 'Selesaikan penyiapan',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => 'Silakan setujui perjanjian pengguna dan aturan komunitas terlebih dahulu',
+			'proxyHelper.systemProxyDetected' => 'Proksi sistem terdeteksi',
 			_ => null,
 		} ?? switch (path) {
-			'proxyHelper.systemProxyDetected' => 'Proksi sistem terdeteksi',
 			'proxyHelper.copied' => 'Disalin',
 			'proxyHelper.copy' => 'Salin',
 			'tagSelector.selectTags' => 'Pilih Tag',
@@ -9078,9 +9260,9 @@ extension on TranslationsId {
 			'localMedia.webdav.displayName' => 'Name (optional)',
 			'localMedia.webdav.connect' => 'Connect',
 			'localMedia.webdav.invalidAddress' => 'Invalid address',
+			'localMedia.webdav.errorAuth' => 'Wrong username or password',
 			_ => null,
 		} ?? switch (path) {
-			'localMedia.webdav.errorAuth' => 'Wrong username or password',
 			'localMedia.webdav.errorUnreachable' => 'Can\'t reach the server. Check the address and port, and that this device is on the same network as the NAS',
 			'localMedia.webdav.errorNotWebdav' => 'This address is not a WebDAV service',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => 'Connection failed (${code})',
@@ -9511,6 +9693,138 @@ extension on TranslationsId {
 			'donate.openWeb' => 'Beri tip di situs web',
 			'donate.whyOnlySome' => ({required Object program}) => 'Kenapa hanya sebagian kreator yang punya tombol ini? Hanya kreator yang ikut ${program} Iwara yang bisa menerima tip, jadi tombolnya hanya muncul di video, galeri, dan profil mereka.',
 			'donate.programName' => 'Program Kreator',
+			'tagPicker.title' => 'Tag',
+			'tagPicker.searchHint' => 'Cari tag',
+			'tagPicker.clearSearch' => 'Hapus pencarian',
+			'tagPicker.translatedShort' => 'Tr',
+			'tagPicker.originalShort' => 'ID',
+			'tagPicker.showTranslated' => 'Tampilkan nama terjemahan',
+			'tagPicker.showOriginal' => 'Tampilkan nama asli',
+			'tagPicker.browseAll' => 'Jelajahi semua tag',
+			'tagPicker.browseByGroup' => 'Jelajahi per grup',
+			'tagPicker.back' => 'Kembali',
+			'tagPicker.close' => 'Tutup',
+			'tagPicker.recommended' => 'Rekomendasi',
+			'tagPicker.allGroups' => 'Semua grup',
+			'tagPicker.searchTitle' => 'Pencarian',
+			'tagPicker.noMatch' => 'Tidak ada tag yang cocok',
+			'tagPicker.unknownTag' => 'Tidak ada di kamus',
+			'tagPicker.exclude' => 'Kecualikan',
+			'tagPicker.toInclude' => 'Ubah jadi sertakan',
+			'tagPicker.toExclude' => 'Ubah jadi kecualikan',
+			'tagPicker.select' => 'Pilih',
+			'tagPicker.deselect' => 'Batal pilih',
+			'tagPicker.removeTag' => ({required Object name}) => 'Hapus ${name}',
+			'tagPicker.modeAll' => 'Semua',
+			'tagPicker.modeAny' => 'Salah satu',
+			'tagPicker.modeLabel' => 'Cara mencocokkan beberapa tag',
+			'tagPicker.clear' => 'Kosongkan',
+			'tagPicker.cancel' => 'Batal',
+			'tagPicker.apply' => 'Terapkan',
+			'tagPicker.done' => 'Selesai',
+			'tagPicker.selectedCount' => ({required Object n}) => '${n} dipilih',
+			'tagPicker.limitUsed' => ({required Object used, required Object limit}) => '${used} dari ${limit} terpakai',
+			'tagPicker.limitReached' => ({required Object limit}) => 'Maksimal ${limit}',
+			'tagPicker.alreadyListed' => 'Sudah ada di daftar',
+			'tagPicker.sameAs' => ({required Object name}) => 'sama dengan ${name}',
+			'tagPicker.otherBlock' => 'Lainnya',
+			'tagPicker.drillInto' => ({required Object n, required Object name}) => '${n} tag di bawah ${name}',
+			'tagPicker.toc' => 'Di halaman ini',
+			'tagPicker.needCategory' => 'Pilih kategori',
+			'tagPicker.home.pool' => 'Favorit',
+			'tagPicker.home.recent' => 'Terbaru',
+			'tagPicker.home.used' => 'Pernah dipakai',
+			'tagPicker.home.sens' => 'Sensitif',
+			'tagPicker.home.folderTop' => 'Tag di folder ini',
+			'tagPicker.home.hot' => 'Populer',
+			'tagPicker.home.mine' => 'Favorit saya',
+			'tagPicker.work.characters' => 'Karakter',
+			'tagPicker.work.sequels' => 'Bagian · Sekuel',
+			'tagPicker.work.others' => 'Lainnya',
+			'tagPicker.display.actions' => 'Tindakan tag',
+			'tagPicker.display.watch' => 'Tonton',
+			'tagPicker.display.favorite' => 'Favorit',
+			'tagPicker.display.block' => 'Blokir',
+			'tagPicker.display.copy' => 'Salin',
+			'tagPicker.display.watchTag' => ({required Object name}) => 'Tonton video ${name}',
+			'tagPicker.display.addFavorite' => 'Tambah ke favorit',
+			'tagPicker.display.removeFavorite' => 'Hapus dari favorit',
+			'tagPicker.display.blockTag' => 'Blokir tag ini',
+			'tagPicker.display.copyId' => 'Salin nama asli',
+			'tagPicker.display.copied' => ({required Object id}) => '${id} disalin',
+			'tagPicker.manage.blockTitle' => 'Blokir tag',
+			'tagPicker.manage.add' => 'Tambahkan',
+			'tagPicker.manage.replaceTitle' => 'Ganti tag',
+			'tagPicker.manage.replace' => 'Ganti',
+			'tagPicker.manage.details' => 'Detail',
+			'tagPicker.manage.unblockTag' => 'Buka blokir tag ini',
+			'tagPicker.groups.work' => 'Karya',
+			'tagPicker.groups.character' => 'Karakter',
+			'tagPicker.groups.music' => 'Musik',
+			'tagPicker.groups.genre' => 'Genre',
+			'tagPicker.groups.appearance' => 'Penampilan',
+			'tagPicker.groups.outfit' => 'Pakaian',
+			'tagPicker.groups.adult' => 'Dewasa',
+			'tagPicker.groups.creator' => 'Kreator',
+			'tagPicker.groups.format' => 'Format',
+			'tagPicker.groups.category' => 'Kategori',
+			'tagPicker.groups.other' => 'Lainnya',
+			'tagPicker.subs.work_game' => 'Game',
+			'tagPicker.subs.work_anime_manga' => 'Anime · Manga',
+			'tagPicker.subs.work_vtuber' => 'VTuber',
+			'tagPicker.subs.work_vocal_synth' => 'Penyanyi virtual',
+			'tagPicker.subs.work_film_tv' => 'Film · TV',
+			'tagPicker.subs.work_other' => 'Lainnya',
+			_ => null,
+		} ?? switch (path) {
+			'tagPicker.subs.character_game' => 'Game',
+			'tagPicker.subs.character_anime_manga' => 'Anime · Manga',
+			'tagPicker.subs.character_vtuber' => 'VTuber',
+			'tagPicker.subs.character_vocal_synth' => 'Penyanyi virtual',
+			'tagPicker.subs.character_film_tv' => 'Film · TV',
+			'tagPicker.subs.character_original' => 'Orisinal',
+			'tagPicker.subs.character_other' => 'Lainnya',
+			'tagPicker.subs.music_song' => 'Lagu',
+			'tagPicker.subs.music_artist' => 'Penyanyi · Grup',
+			'tagPicker.subs.appearance_hair_eyes' => 'Rambut · Mata',
+			'tagPicker.subs.appearance_body' => 'Tubuh',
+			'tagPicker.subs.appearance_species' => 'Spesies · Telinga hewan',
+			'tagPicker.subs.appearance_other' => 'Lainnya',
+			'tagPicker.subs.outfit_swimwear' => 'Baju renang',
+			'tagPicker.subs.outfit_underwear' => 'Pakaian dalam',
+			'tagPicker.subs.outfit_uniform' => 'Seragam',
+			'tagPicker.subs.outfit_traditional' => 'Tradisional',
+			'tagPicker.subs.outfit_costume' => 'Kostum',
+			'tagPicker.subs.outfit_accessory' => 'Aksesori',
+			'tagPicker.subs.outfit_exposure' => 'Keadaan pakaian',
+			'tagPicker.subs.outfit_other' => 'Lainnya',
+			'tagPicker.subs.act_sex' => 'Seks',
+			'tagPicker.subs.act_oral' => 'Oral',
+			'tagPicker.subs.act_anal' => 'Anal',
+			'tagPicker.subs.act_masturbation' => 'Masturbasi',
+			'tagPicker.subs.act_toy' => 'Mainan',
+			'tagPicker.subs.act_group' => 'Beramai-ramai',
+			'tagPicker.subs.act_position' => 'Posisi',
+			'tagPicker.subs.act_other' => 'Tindakan lain',
+			'tagPicker.subs.fetish_relationship' => 'Hubungan',
+			'tagPicker.subs.fetish_domination' => 'Dominasi',
+			'tagPicker.subs.fetish_body' => 'Tubuh',
+			'tagPicker.subs.fetish_fluid' => 'Cairan',
+			'tagPicker.subs.fetish_monster' => 'Monster',
+			'tagPicker.subs.fetish_other' => 'Fetis lain',
+			'tagPicker.subs.genre_dance' => 'Tari',
+			'tagPicker.subs.genre_story' => 'Cerita',
+			'tagPicker.subs.genre_music_video' => 'MV · Cover',
+			'tagPicker.subs.genre_animation' => 'Gaya gambar · Animasi',
+			'tagPicker.subs.genre_parody' => 'Parodi',
+			'tagPicker.subs.genre_setting' => 'Latar · Hari raya',
+			'tagPicker.subs.genre_other' => 'Lainnya',
+			'tagPicker.subs.format_quality' => 'Kualitas',
+			'tagPicker.subs.format_orientation' => 'Rasio layar',
+			'tagPicker.subs.format_camera' => 'Kamera · Sudut pandang',
+			'tagPicker.subs.format_vr' => 'VR',
+			'tagPicker.subs.format_tool' => 'Alat',
+			'tagPicker.subs.format_other' => 'Lainnya',
 			_ => null,
 		};
 	}

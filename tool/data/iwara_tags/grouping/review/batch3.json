@@ -1,0 +1,155 @@
+[
+ {
+  "id": "night",
+  "g": "genre",
+  "sub": "setting",
+  "p": null,
+  "alias": null,
+  "rule": "7",
+  "why": "时间场景：夜晚"
+ },
+ {
+  "id": "night_club",
+  "g": "genre",
+  "sub": "setting",
+  "p": null,
+  "alias": null,
+  "rule": "7",
+  "why": "地点：夜总会"
+ },
+ {
+  "id": "otaku_room",
+  "g": "genre",
+  "sub": "setting",
+  "p": null,
+  "alias": null,
+  "rule": "7",
+  "why": "地点：宅男房间"
+ },
+ {
+  "id": "outdoors",
+  "g": "genre",
+  "sub": "setting",
+  "p": null,
+  "alias": null,
+  "rule": "7",
+  "why": "场景：户外"
+ },
+ {
+  "id": "playground",
+  "g": "genre",
+  "sub": "setting",
+  "p": null,
+  "alias": null,
+  "rule": "7",
+  "why": "地点：游乐场"
+ },
+ {
+  "id": "pool",
+  "g": "genre",
+  "sub": "setting",
+  "p": null,
+  "alias": null,
+  "rule": "7",
+  "why": "地点：泳池"
+ },
+ {
+  "id": "prison",
+  "g": "genre",
+  "sub": "setting",
+  "p": null,
+  "alias": null,
+  "rule": "7",
+  "why": "地点：监狱"
+ },
+ {
+  "id": "pov",
+  "g": "format",
+  "sub": "camera",
+  "p": null,
+  "alias": null,
+  "rule": "4",
+  "why": "第一人称视角"
+ },
+ {
+  "id": "pov_eye_contact",
+  "g": "format",
+  "sub": "camera",
+  "p": null,
+  "alias": null,
+  "rule": "4",
+  "why": "POV 视角变体"
+ },
+ {
+  "id": "pov_only",
+  "g": "format",
+  "sub": "camera",
+  "p": null,
+  "alias": null,
+  "rule": "4",
+  "why": "POV 视角变体"
+ },
+ {
+  "id": "nsfw",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "rule": "10",
+  "why": "分级标记"
+ },
+ {
+  "id": "public_sex",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "rule": "2",
+  "why": "户外性爱是情境不是做法"
+ },
+ {
+  "id": "presenting",
+  "g": "fetish",
+  "sub": "body",
+  "p": null,
+  "alias": null,
+  "rule": "3",
+  "why": "撅起展示属身体部位展示"
+ },
+ {
+  "id": "prinz_eugen",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "rule": "11",
+  "why": "舰C/碧蓝都有，无压倒主流"
+ },
+ {
+  "id": "shoukaku",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "rule": "11",
+  "why": "舰C/碧蓝都有翔鹤"
+ },
+ {
+  "id": "oral_sex",
+  "g": "act",
+  "sub": "oral",
+  "p": null,
+  "alias": null,
+  "rule": "12",
+  "why": "口交含舔阴，是 blowjob 上位"
+ },
+ {
+  "id": "nipple_fondle",
+  "g": "act",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "rule": "12",
+  "why": "揉乳头是玩弄乳头的下位"
+ }
+]

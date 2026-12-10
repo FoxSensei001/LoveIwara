@@ -1,0 +1,3473 @@
+[
+{
+"id": "1_boy",
+"type": "general",
+"zh": "1个男孩",
+"en": "1 Boy",
+"ja": "1人の男の子",
+"diff": [
+"g"
+],
+"A": {
+"g": "appearance",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+}
+},
+{
+"id": "1_girl",
+"type": "general",
+"zh": "1个女孩",
+"en": "1 Girl",
+"ja": "1人の女の子",
+"diff": [
+"g"
+],
+"A": {
+"g": "appearance",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+}
+},
+{
+"id": "2160p",
+"type": "general",
+"zh": "2160p",
+"en": "2160p",
+"ja": "2160p",
+"diff": [
+"alias"
+],
+"A": {
+"g": "format",
+"sub": "quality",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "format",
+"sub": "quality",
+"p": null,
+"alias": "4k"
+}
+},
+{
+"id": "2d",
+"type": "general",
+"zh": "2D",
+"en": "2D",
+"ja": "2D",
+"diff": [
+"g"
+],
+"A": {
+"g": "genre",
+"sub": "animation",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "format",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "3d_custom_girl",
+"type": "source",
+"zh": "3D定制少女",
+"en": "3D Custom Girl",
+"ja": "3Dカスタム少女",
+"diff": [
+"g"
+],
+"A": {
+"g": "format",
+"sub": "tool",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "work",
+"sub": "game",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "3p",
+"type": "general",
+"zh": "3P",
+"en": "3P",
+"ja": "3P",
+"diff": [
+"alias"
+],
+"A": {
+"g": "act",
+"sub": "group",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "act",
+"sub": "group",
+"p": null,
+"alias": "threesome"
+}
+},
+{
+"id": "4p",
+"type": "general",
+"zh": "4P",
+"en": "4P",
+"ja": "4P",
+"diff": [
+"alias"
+],
+"A": {
+"g": "act",
+"sub": "group",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "act",
+"sub": "group",
+"p": null,
+"alias": "foursome"
+}
+},
+{
+"id": "69_position",
+"type": "general",
+"zh": "69式",
+"en": "69 Position",
+"ja": "69",
+"diff": [
+"sub"
+],
+"A": {
+"g": "act",
+"sub": "oral",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "act",
+"sub": "position",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "accidental_sex",
+"type": "general",
+"zh": "意外性行为",
+"en": "Accidental Sex",
+"ja": "ハプニングセックス",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "act",
+"sub": "sex",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "addiction",
+"type": "general",
+"zh": "上瘾",
+"en": "Addiction",
+"ja": "中毒",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "music",
+"sub": "song",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "age_age_again",
+"type": "general",
+"zh": "Age Age Again",
+"en": "Age Age Again",
+"ja": "アゲアゲアゲイン",
+"diff": [
+"p"
+],
+"A": {
+"g": "music",
+"sub": "song",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "music",
+"sub": "song",
+"p": "vocaloid",
+"alias": null
+}
+},
+{
+"id": "ahegao",
+"type": "general",
+"zh": "阿黑颜",
+"en": "Ahegao",
+"ja": "アヘ顔",
+"diff": [
+"sub"
+],
+"A": {
+"g": "fetish",
+"sub": "body",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "fetish",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "ai",
+"type": "general",
+"zh": "AI",
+"en": "AI",
+"ja": "AI",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "format",
+"sub": "tool",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "ai_music",
+"type": "general",
+"zh": "AI音乐",
+"en": "AI Music",
+"ja": "AI音楽",
+"diff": [
+"sub"
+],
+"A": {
+"g": "format",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "format",
+"sub": "tool",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "ai_voice",
+"type": "general",
+"zh": "AI配音",
+"en": "AI Voice",
+"ja": "AI音声",
+"diff": [
+"sub"
+],
+"A": {
+"g": "format",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "format",
+"sub": "tool",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "akiha_tohno",
+"type": "character",
+"zh": "远野秋叶",
+"en": "Akiha Tohno",
+"ja": "遠野秋葉",
+"diff": [
+"p"
+],
+"A": {
+"g": "character",
+"sub": "game",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": "melty_blood",
+"alias": null
+}
+},
+{
+"id": "alcohol",
+"type": "general",
+"zh": "酒精",
+"en": "Alcohol",
+"ja": "酒",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+}
+},
+{
+"id": "alexandrina",
+"type": "general",
+"zh": "亚历山德丽娜",
+"en": "Alexandrina",
+"ja": "アレクサンドリナ",
+"diff": [
+"g",
+"p"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": "zenless_zone_zero",
+"alias": null
+}
+},
+{
+"id": "alice",
+"type": "character",
+"zh": "爱丽丝",
+"en": "Alice",
+"ja": "アリス",
+"diff": [
+"sub"
+],
+"A": {
+"g": "character",
+"sub": "game",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "alice_thymefield",
+"type": "general",
+"zh": "爱丽丝·泰姆菲尔德",
+"en": "Alice Thymefield",
+"ja": "アリス・タイムフィールド",
+"diff": [
+"sub",
+"p"
+],
+"A": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": "zenless_zone_zero",
+"alias": null
+}
+},
+{
+"id": "alicia_solid",
+"type": "general",
+"zh": "阿莉西娅·索利德",
+"en": "Alicia Solid",
+"ja": "アリシア・ソリッド",
+"diff": [
+"sub"
+],
+"A": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "original",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "all_the_way_through",
+"type": "general",
+"zh": "贯通",
+"en": "All the Way Through",
+"ja": "貫通",
+"diff": [
+"sub"
+],
+"A": {
+"g": "fetish",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "fetish",
+"sub": "body",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "almond_eye",
+"type": "general",
+"zh": "杏眼",
+"en": "Almond Eye",
+"ja": "アーモンドアイ",
+"diff": [
+"g",
+"p"
+],
+"A": {
+"g": "appearance",
+"sub": "hair_eyes",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": "uma_musume",
+"alias": null
+}
+},
+{
+"id": "alpha",
+"type": "general",
+"zh": "阿尔法",
+"en": "Alpha",
+"ja": "アルファ",
+"diff": [
+"g",
+"p"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": "punishing_gray_raven",
+"alias": null
+}
+},
+{
+"id": "amalee",
+"type": "general",
+"zh": "AmaLee",
+"en": "AmaLee",
+"ja": "AmaLee",
+"diff": [
+"g"
+],
+"A": {
+"g": "music",
+"sub": "artist",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "vtuber",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "amane_konata",
+"type": "general",
+"zh": "天音此方",
+"en": "Amane Konata",
+"ja": "天音こなた",
+"diff": [
+"p",
+"alias"
+],
+"A": {
+"g": "character",
+"sub": "vtuber",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "vtuber",
+"p": "hololive",
+"alias": "amane_kanata"
+}
+},
+{
+"id": "anal_licking",
+"type": "general",
+"zh": "舔肛",
+"en": "Anal Licking",
+"ja": "アナル舐め",
+"diff": [
+"alias"
+],
+"A": {
+"g": "act",
+"sub": "oral",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "act",
+"sub": "oral",
+"p": null,
+"alias": "rimjob"
+}
+},
+{
+"id": "anal_tail",
+"type": "general",
+"zh": "尾巴肛塞",
+"en": "Anal Tail",
+"ja": "尻尾プラグ",
+"diff": [
+"alias"
+],
+"A": {
+"g": "act",
+"sub": "toy",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "act",
+"sub": "toy",
+"p": null,
+"alias": "tail_plug"
+}
+},
+{
+"id": "ani_grok",
+"type": "general",
+"zh": "Ani Grok",
+"en": "Ani Grok",
+"ja": "Ani Grok",
+"diff": [
+"p"
+],
+"A": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "other",
+"p": "grok_ai",
+"alias": null
+}
+},
+{
+"id": "anime_style",
+"type": "general",
+"zh": "二次元风格",
+"en": "Anime Style",
+"ja": "アニメ風",
+"diff": [
+"g"
+],
+"A": {
+"g": "genre",
+"sub": "animation",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "format",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "annelitta",
+"type": "general",
+"zh": "安妮莉塔",
+"en": "Annelitta",
+"ja": "アネリッタ",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "original",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "ao_buta",
+"type": "general",
+"zh": "青春猪头少年系列",
+"en": "Rascal Does Not Dream",
+"ja": "青春ブタ野郎シリーズ",
+"diff": [
+"alias"
+],
+"A": {
+"g": "work",
+"sub": "anime_manga",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "work",
+"sub": "anime_manga",
+"p": null,
+"alias": "seishun_buta_yarou"
+}
+},
+{
+"id": "apple_pie",
+"type": "general",
+"zh": "苹果派",
+"en": "Apple Pie",
+"ja": "アップルパイ",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "music",
+"sub": "song",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "arcueid_brunestud",
+"type": "character",
+"zh": "爱尔奎特",
+"en": "Arcueid Brunestud",
+"ja": "アルクェイド",
+"diff": [
+"p"
+],
+"A": {
+"g": "character",
+"sub": "game",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": "melty_blood",
+"alias": null
+}
+},
+{
+"id": "arielle",
+"type": "general",
+"zh": "爱丽儿",
+"en": "Arielle",
+"ja": "アリエル",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "armpit_hair",
+"type": "general",
+"zh": "腋毛",
+"en": "Armpit Hair",
+"ja": "腋毛",
+"diff": [
+"alias"
+],
+"A": {
+"g": "appearance",
+"sub": "body",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "appearance",
+"sub": "body",
+"p": null,
+"alias": "hairy_armpits"
+}
+},
+{
+"id": "armpit_sex",
+"type": "general",
+"zh": "腋交",
+"en": "Armpit Sex",
+"ja": "腋交",
+"diff": [
+"sub"
+],
+"A": {
+"g": "act",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "act",
+"sub": "sex",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "armpits",
+"type": "general",
+"zh": "腋下",
+"en": "Armpits",
+"ja": "脇",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "body",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "appearance",
+"sub": "body",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "artemisia_bell_ashcroft",
+"type": "general",
+"zh": "艾特米西亚·贝尔·阿修罗夫特",
+"en": "Artemisia Bell Ashcroft",
+"ja": "アルテミシア・ベル・アシュクロフト",
+"diff": [
+"sub",
+"p"
+],
+"A": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "anime_manga",
+"p": "date_a_live",
+"alias": null
+}
+},
+{
+"id": "arusu_maria",
+"type": "general",
+"zh": "或守鞠亚",
+"en": "Maria Arusu",
+"ja": "或守鞠亜",
+"diff": [
+"sub"
+],
+"A": {
+"g": "character",
+"sub": "anime_manga",
+"p": "date_a_live",
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": "date_a_live",
+"alias": null
+}
+},
+{
+"id": "arusu_marina",
+"type": "general",
+"zh": "或守鞠奈",
+"en": "Marina Arusu",
+"ja": "或守鞠奈",
+"diff": [
+"sub"
+],
+"A": {
+"g": "character",
+"sub": "anime_manga",
+"p": "date_a_live",
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": "date_a_live",
+"alias": null
+}
+},
+{
+"id": "ashe",
+"type": "general",
+"zh": "艾希",
+"en": "Ashe",
+"ja": "アッシュ",
+"diff": [
+"p"
+],
+"A": {
+"g": "character",
+"sub": "game",
+"p": "overwatch",
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "asian",
+"type": "general",
+"zh": "亚洲人",
+"en": "Asian",
+"ja": "アジア人",
+"diff": [
+"sub"
+],
+"A": {
+"g": "appearance",
+"sub": "species",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "appearance",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "ass_focus",
+"type": "general",
+"zh": "聚焦屁股",
+"en": "Ass Focus",
+"ja": "尻フォーカス",
+"diff": [
+"g"
+],
+"A": {
+"g": "format",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "fetish",
+"sub": "body",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "ass_job",
+"type": "general",
+"zh": "臀交",
+"en": "Ass Job",
+"ja": "尻コキ",
+"diff": [
+"sub"
+],
+"A": {
+"g": "act",
+"sub": "other",
+"p": null,
+"alias": "buttjob"
+},
+"B": {
+"g": "act",
+"sub": "sex",
+"p": null,
+"alias": "buttjob"
+}
+},
+{
+"id": "ass_shake",
+"type": "general",
+"zh": "摇臀",
+"en": "Ass Shake",
+"ja": "尻揺れ",
+"diff": [
+"g"
+],
+"A": {
+"g": "genre",
+"sub": "dance",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "fetish",
+"sub": "body",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "ass_spread",
+"type": "general",
+"zh": "掰开屁股",
+"en": "Ass Spread",
+"ja": "尻開き",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "body",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "act",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "ass_view",
+"type": "general",
+"zh": "臀部视角",
+"en": "Ass View",
+"ja": "尻ビュー",
+"diff": [
+"alias"
+],
+"A": {
+"g": "format",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "format",
+"sub": "other",
+"p": null,
+"alias": "ass_cam"
+}
+},
+{
+"id": "astolfo",
+"type": "general",
+"zh": "阿斯托尔福",
+"en": "Astolfo",
+"ja": "アストルフォ",
+"diff": [
+"sub",
+"p"
+],
+"A": {
+"g": "character",
+"sub": "game",
+"p": "fate_grand_order",
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "anime_manga",
+"p": "fate",
+"alias": null
+}
+},
+{
+"id": "asukagawa_chise",
+"type": "general",
+"zh": "飞鸟川千濑",
+"en": "Chise Asukagawa",
+"ja": "飛鳥川ちせ",
+"diff": [
+"sub",
+"p"
+],
+"A": {
+"g": "character",
+"sub": "game",
+"p": "blue_archive",
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "anime_manga",
+"p": "ssss_dynazenon",
+"alias": null
+}
+},
+{
+"id": "atago",
+"type": "character",
+"zh": "爱宕",
+"en": "Atago",
+"ja": "愛宕",
+"diff": [
+"p"
+],
+"A": {
+"g": "character",
+"sub": "game",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": "azur_lane",
+"alias": null
+}
+},
+{
+"id": "audience",
+"type": "general",
+"zh": "观众",
+"en": "Audience",
+"ja": "観客",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+}
+},
+{
+"id": "audrey",
+"type": "general",
+"zh": "奥黛丽",
+"en": "Audrey",
+"ja": "オードリー",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "ayase_momo",
+"type": "general",
+"zh": "绫濑桃",
+"en": "Momo Ayase",
+"ja": "綾瀬桃",
+"diff": [
+"alias"
+],
+"A": {
+"g": "character",
+"sub": "anime_manga",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "anime_manga",
+"p": null,
+"alias": "momo_ayase"
+}
+},
+{
+"id": "ayato_haruno",
+"type": "general",
+"zh": "春野绫人",
+"en": "Ayato Haruno",
+"ja": "春野綾人",
+"diff": [
+"g"
+],
+"A": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+}
+},
+{
+"id": "baby_bump",
+"type": "general",
+"zh": "孕肚",
+"en": "Baby Bump",
+"ja": "妊婦腹",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "body",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "appearance",
+"sub": "body",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "baizhi",
+"type": "general",
+"zh": "白芷",
+"en": "Baizhi",
+"ja": "ビャクシ",
+"diff": [
+"p"
+],
+"A": {
+"g": "character",
+"sub": "game",
+"p": "genshin_impact",
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": "wuthering_waves",
+"alias": null
+}
+},
+{
+"id": "bakunyu",
+"type": "general",
+"zh": "爆乳",
+"en": "Bakunyu",
+"ja": "爆乳",
+"diff": [
+"alias"
+],
+"A": {
+"g": "appearance",
+"sub": "body",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "appearance",
+"sub": "body",
+"p": null,
+"alias": "huge_breasts"
+}
+},
+{
+"id": "bandages",
+"type": "general",
+"zh": "绷带",
+"en": "Bandages",
+"ja": "包帯",
+"diff": [
+"sub"
+],
+"A": {
+"g": "outfit",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "outfit",
+"sub": "accessory",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "bangdream",
+"type": "general",
+"zh": "BanG Dream!",
+"en": "BanG Dream!",
+"ja": "BanG Dream!",
+"diff": [
+"sub"
+],
+"A": {
+"g": "work",
+"sub": "anime_manga",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "work",
+"sub": "game",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "bare_feet",
+"type": "general",
+"zh": "赤脚",
+"en": "Bare Feet",
+"ja": "素足",
+"diff": [
+"g"
+],
+"A": {
+"g": "outfit",
+"sub": "exposure",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "appearance",
+"sub": "body",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "bare_legs",
+"type": "general",
+"zh": "裸腿",
+"en": "Bare Legs",
+"ja": "生足",
+"diff": [
+"g"
+],
+"A": {
+"g": "outfit",
+"sub": "exposure",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "appearance",
+"sub": "body",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "bbc",
+"type": "general",
+"zh": "黑人巨根",
+"en": "BBC",
+"ja": "黒人の巨根",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "other",
+"p": null,
+"alias": "big_black_cock"
+},
+"B": {
+"g": "appearance",
+"sub": "body",
+"p": null,
+"alias": "big_black_cock"
+}
+},
+{
+"id": "bbpere",
+"type": "general",
+"zh": "BBPere",
+"en": "BBPere",
+"ja": "BBPere",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "creator",
+"sub": null,
+"p": null,
+"alias": null
+}
+},
+{
+"id": "beep_block_fuckway",
+"type": "general",
+"zh": "Beep Block Fuckway",
+"en": "Beep Block Fuckway",
+"ja": "Beep Block Fuckway",
+"diff": [
+"g"
+],
+"A": {
+"g": "music",
+"sub": "song",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "genre",
+"sub": "parody",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "between_breasts",
+"type": "general",
+"zh": "乳沟交",
+"en": "Between Breasts",
+"ja": "パイズリ",
+"diff": [
+"sub"
+],
+"A": {
+"g": "act",
+"sub": "other",
+"p": null,
+"alias": "paizuri"
+},
+"B": {
+"g": "act",
+"sub": "sex",
+"p": null,
+"alias": "paizuri"
+}
+},
+{
+"id": "beyond_the_boundary",
+"type": "general",
+"zh": "境界的彼方",
+"en": "Beyond the Boundary",
+"ja": "境界の彼方",
+"diff": [
+"alias"
+],
+"A": {
+"g": "work",
+"sub": "anime_manga",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "work",
+"sub": "anime_manga",
+"p": null,
+"alias": "kyoukai_no_kanata"
+}
+},
+{
+"id": "big_black_cock",
+"type": "general",
+"zh": "黑人巨根",
+"en": "Big Black Cock",
+"ja": "黒人の巨根",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "appearance",
+"sub": "body",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "big_cock",
+"type": "general",
+"zh": "巨根",
+"en": "Big Cock",
+"ja": "巨根",
+"diff": [
+"alias"
+],
+"A": {
+"g": "appearance",
+"sub": "body",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "appearance",
+"sub": "body",
+"p": null,
+"alias": "big_penis"
+}
+},
+{
+"id": "big_dick",
+"type": "general",
+"zh": "巨根",
+"en": "Big Dick",
+"ja": "巨根",
+"diff": [
+"alias"
+],
+"A": {
+"g": "appearance",
+"sub": "body",
+"p": null,
+"alias": "big_cock"
+},
+"B": {
+"g": "appearance",
+"sub": "body",
+"p": null,
+"alias": "big_penis"
+}
+},
+{
+"id": "big_penis",
+"type": "general",
+"zh": "巨根",
+"en": "Big Penis",
+"ja": "巨根",
+"diff": [
+"alias"
+],
+"A": {
+"g": "appearance",
+"sub": "body",
+"p": null,
+"alias": "big_cock"
+},
+"B": {
+"g": "appearance",
+"sub": "body",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "bilibili",
+"type": "general",
+"zh": "哔哩哔哩",
+"en": "Bilibili",
+"ja": "ビリビリ動画",
+"diff": [
+"g"
+],
+"A": {
+"g": "work",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+}
+},
+{
+"id": "bimbo",
+"type": "general",
+"zh": "无脑辣妹",
+"en": "Bimbo",
+"ja": "ビッチ",
+"diff": [
+"g"
+],
+"A": {
+"g": "appearance",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "fetish",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "bismarck",
+"type": "general",
+"zh": "俾斯麦",
+"en": "Bismarck",
+"ja": "ビスマルク",
+"diff": [
+"p"
+],
+"A": {
+"g": "character",
+"sub": "game",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": "azur_lane",
+"alias": null
+}
+},
+{
+"id": "blanc",
+"type": "general",
+"zh": "布兰",
+"en": "Blanc",
+"ja": "ブラン",
+"diff": [
+"p"
+],
+"A": {
+"g": "character",
+"sub": "game",
+"p": "hyperdimension_neptunia",
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": "nikke",
+"alias": null
+}
+},
+{
+"id": "bleached",
+"type": "general",
+"zh": "漂白",
+"en": "Bleached",
+"ja": "漂白",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "fetish",
+"sub": "relationship",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "bo_peep",
+"type": "general",
+"zh": "牧羊女宝儿",
+"en": "Bo Peep",
+"ja": "ボー・ピープ",
+"diff": [
+"p"
+],
+"A": {
+"g": "character",
+"sub": "film_tv",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "film_tv",
+"p": "disney",
+"alias": null
+}
+},
+{
+"id": "body_invasion",
+"type": "general",
+"zh": "体内侵入",
+"en": "Body Invasion",
+"ja": "体内侵入",
+"diff": [
+"sub"
+],
+"A": {
+"g": "fetish",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "fetish",
+"sub": "monster",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "body_writing",
+"type": "general",
+"zh": "人体涂鸦",
+"en": "Body Writing",
+"ja": "体に落書き",
+"diff": [
+"sub"
+],
+"A": {
+"g": "fetish",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "fetish",
+"sub": "domination",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "boobjob",
+"type": "general",
+"zh": "乳交",
+"en": "Boobjob",
+"ja": "パイズリ",
+"diff": [
+"sub"
+],
+"A": {
+"g": "act",
+"sub": "other",
+"p": null,
+"alias": "paizuri"
+},
+"B": {
+"g": "act",
+"sub": "sex",
+"p": null,
+"alias": "paizuri"
+}
+},
+{
+"id": "boots",
+"type": "general",
+"zh": "靴子",
+"en": "Boots",
+"ja": "ブーツ",
+"diff": [
+"sub"
+],
+"A": {
+"g": "outfit",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "outfit",
+"sub": "accessory",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "bopeep",
+"type": "general",
+"zh": "牧羊女宝儿",
+"en": "Bo Peep",
+"ja": "ボー・ピープ",
+"diff": [
+"p"
+],
+"A": {
+"g": "character",
+"sub": "film_tv",
+"p": null,
+"alias": "bo_peep"
+},
+"B": {
+"g": "character",
+"sub": "film_tv",
+"p": "disney",
+"alias": "bo_peep"
+}
+},
+{
+"id": "boryeon",
+"type": "general",
+"zh": "宝莲",
+"en": "Boryeon",
+"ja": "ボリョン",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "bouncing_ass",
+"type": "general",
+"zh": "摇臀",
+"en": "Bouncing Ass",
+"ja": "尻揺れ",
+"diff": [
+"g"
+],
+"A": {
+"g": "appearance",
+"sub": "body",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "fetish",
+"sub": "body",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "bouncing_breasts",
+"type": "general",
+"zh": "乳摇",
+"en": "Bouncing Breasts",
+"ja": "乳揺れ",
+"diff": [
+"g"
+],
+"A": {
+"g": "appearance",
+"sub": "body",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "fetish",
+"sub": "body",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "bowsette",
+"type": "character",
+"zh": "库巴姬",
+"en": "Bowsette",
+"ja": "クッパ姫",
+"diff": [
+"p"
+],
+"A": {
+"g": "character",
+"sub": "game",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": "nintendo",
+"alias": null
+}
+},
+{
+"id": "brainfuck",
+"type": "general",
+"zh": "脑交",
+"en": "Brainfuck",
+"ja": "脳姦",
+"diff": [
+"sub"
+],
+"A": {
+"g": "fetish",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "fetish",
+"sub": "domination",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "breast_feeding",
+"type": "general",
+"zh": "哺乳",
+"en": "Breast Feeding",
+"ja": "授乳",
+"diff": [
+"sub"
+],
+"A": {
+"g": "fetish",
+"sub": "body",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "fetish",
+"sub": "fluid",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "breeding",
+"type": "general",
+"zh": "繁殖",
+"en": "Breeding",
+"ja": "種付け",
+"diff": [
+"sub"
+],
+"A": {
+"g": "fetish",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "fetish",
+"sub": "body",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "bunny_bot",
+"type": "general",
+"zh": "兔子机器人",
+"en": "Bunny Bot",
+"ja": "バニーボット",
+"diff": [
+"g"
+],
+"A": {
+"g": "music",
+"sub": "song",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "original",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "bunny_bot_dance",
+"type": "general",
+"zh": "兔子机器人舞",
+"en": "Bunny Bot Dance",
+"ja": "バニーボットダンス",
+"diff": [
+"g"
+],
+"A": {
+"g": "music",
+"sub": "song",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "genre",
+"sub": "dance",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "bunny_style",
+"type": "general",
+"zh": "兔女郎风格",
+"en": "Bunny Style",
+"ja": "バニースタイル",
+"diff": [
+"g"
+],
+"A": {
+"g": "outfit",
+"sub": "costume",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "music",
+"sub": "song",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "buttjob",
+"type": "general",
+"zh": "臀交",
+"en": "Buttjob",
+"ja": "尻コキ",
+"diff": [
+"sub"
+],
+"A": {
+"g": "act",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "act",
+"sub": "sex",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "cant_stop_me",
+"type": "general",
+"zh": "Can't Stop Me",
+"en": "Can't Stop Me",
+"ja": "Can't Stop Me",
+"diff": [
+"alias"
+],
+"A": {
+"g": "music",
+"sub": "song",
+"p": "twice",
+"alias": null
+},
+"B": {
+"g": "music",
+"sub": "song",
+"p": "twice",
+"alias": "i_cant_stop_me"
+}
+},
+{
+"id": "cast_off",
+"type": "general",
+"zh": "可脱",
+"en": "Cast Off",
+"ja": "キャストオフ",
+"diff": [
+"g"
+],
+"A": {
+"g": "format",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "outfit",
+"sub": "exposure",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "catch_catch",
+"type": "general",
+"zh": "Catch Catch",
+"en": "Catch Catch",
+"ja": "Catch Catch",
+"diff": [
+"g"
+],
+"A": {
+"g": "music",
+"sub": "song",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+}
+},
+{
+"id": "cd4",
+"type": "general",
+"zh": "CD4",
+"en": "CD4",
+"ja": "CD4",
+"diff": [
+"g",
+"alias"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "format",
+"sub": "tool",
+"p": null,
+"alias": "c4d"
+}
+},
+{
+"id": "celestia",
+"type": "general",
+"zh": "塞拉斯蒂亚",
+"en": "Celestia",
+"ja": "セレスティア",
+"diff": [
+"sub",
+"p"
+],
+"A": {
+"g": "character",
+"sub": "film_tv",
+"p": "my_little_pony",
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "cervix",
+"type": "general",
+"zh": "子宫颈",
+"en": "Cervix",
+"ja": "子宮頸",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "body",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "appearance",
+"sub": "body",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "charlotte",
+"type": "general",
+"zh": "夏洛蒂",
+"en": "Charlotte",
+"ja": "シャルロット",
+"diff": [
+"sub",
+"p"
+],
+"A": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": "genshin_impact",
+"alias": null
+}
+},
+{
+"id": "chastity_dildo",
+"type": "general",
+"zh": "贞操带假阳具",
+"en": "Chastity Dildo",
+"ja": "貞操帯ディルド",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "domination",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "act",
+"sub": "toy",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "chewy",
+"type": "general",
+"zh": "chewy",
+"en": "chewy",
+"ja": "chewy",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "creator",
+"sub": null,
+"p": null,
+"alias": null
+}
+},
+{
+"id": "chie_abasto",
+"type": "general",
+"zh": "Chie Abasto",
+"en": "Chie Abasto",
+"ja": "Chie Abasto",
+"diff": [
+"g"
+],
+"A": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+}
+},
+{
+"id": "christmas",
+"type": "general",
+"zh": "圣诞节",
+"en": "Christmas",
+"ja": "クリスマス",
+"diff": [
+"g"
+],
+"A": {
+"g": "genre",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+}
+},
+{
+"id": "chugoku_usagi",
+"type": "general",
+"zh": "中国兔",
+"en": "Chugoku Usagi",
+"ja": "中国うさぎ",
+"diff": [
+"g",
+"p"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "vocal_synth",
+"p": "voicevox",
+"alias": null
+}
+},
+{
+"id": "cinderella",
+"type": "general",
+"zh": "灰姑娘",
+"en": "Cinderella",
+"ja": "シンデレラ",
+"diff": [
+"g",
+"p"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": "nikke",
+"alias": null
+}
+},
+{
+"id": "clitoris_leash",
+"type": "general",
+"zh": "阴蒂拉绳",
+"en": "Clitoris Leash",
+"ja": "クリトリスリーシュ",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "domination",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "act",
+"sub": "toy",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "clothed_female_nude_female",
+"type": "general",
+"zh": "着衣女与裸女",
+"en": "Clothed Female Nude Female",
+"ja": "着衣女性と全裸女性",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "outfit",
+"sub": "exposure",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "clothed_female_nude_male",
+"type": "general",
+"zh": "着衣女与裸男",
+"en": "Clothed Female Nude Male",
+"ja": "着衣女性と全裸男性",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "outfit",
+"sub": "exposure",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "clothed_male_nude_female",
+"type": "general",
+"zh": "男穿女裸",
+"en": "Clothed Male Nude Female",
+"ja": "着衣男性と全裸女性",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "outfit",
+"sub": "exposure",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "cock_hero",
+"type": "general",
+"zh": "射精挑战",
+"en": "Cock Hero",
+"ja": "コックヒーロー",
+"diff": [
+"sub"
+],
+"A": {
+"g": "genre",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "genre",
+"sub": "music_video",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "cock_worship",
+"type": "general",
+"zh": "阴茎崇拜",
+"en": "Cock Worship",
+"ja": "チンポ崇拝",
+"diff": [
+"sub"
+],
+"A": {
+"g": "fetish",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "fetish",
+"sub": "domination",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "comic",
+"type": "general",
+"zh": "漫画",
+"en": "Comic",
+"ja": "漫画",
+"diff": [
+"sub"
+],
+"A": {
+"g": "genre",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "genre",
+"sub": "story",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "commission",
+"type": "general",
+"zh": "委托",
+"en": "Commission",
+"ja": "コミッション",
+"diff": [
+"g"
+],
+"A": {
+"g": "genre",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+}
+},
+{
+"id": "conqueror",
+"type": "general",
+"zh": "征服者",
+"en": "Conqueror",
+"ja": "コンカラー",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "music",
+"sub": "song",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "contest",
+"type": "general",
+"zh": "比赛",
+"en": "Contest",
+"ja": "コンテスト",
+"diff": [
+"g"
+],
+"A": {
+"g": "genre",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+}
+},
+{
+"id": "convenient_censoring",
+"type": "general",
+"zh": "便利遮挡",
+"en": "Convenient Censoring",
+"ja": "都合の良い隠し",
+"diff": [
+"g"
+],
+"A": {
+"g": "format",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "genre",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "coralie",
+"type": "general",
+"zh": "科拉莉",
+"en": "Coralie",
+"ja": "コラリー",
+"diff": [
+"g",
+"p"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": "honkai_impact_3",
+"alias": null
+}
+},
+{
+"id": "corruption",
+"type": "general",
+"zh": "恶堕",
+"en": "Corruption",
+"ja": "悪堕ち",
+"diff": [
+"sub"
+],
+"A": {
+"g": "fetish",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "fetish",
+"sub": "domination",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "cottontailva",
+"type": "general",
+"zh": "CottontailVA",
+"en": "CottontailVA",
+"ja": "CottontailVA",
+"diff": [
+"g"
+],
+"A": {
+"g": "creator",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "vtuber",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "countdown",
+"type": "general",
+"zh": "倒计时",
+"en": "Countdown",
+"ja": "カウントダウン",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "genre",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "cover",
+"type": "general",
+"zh": "翻唱",
+"en": "Cover",
+"ja": "カバー",
+"diff": [
+"g"
+],
+"A": {
+"g": "genre",
+"sub": "music_video",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "music",
+"sub": "song",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "covert_sex",
+"type": "general",
+"zh": "隐秘性交",
+"en": "Covert Sex",
+"ja": "隠密セックス",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "act",
+"sub": "sex",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "creampie",
+"type": "general",
+"zh": "内射",
+"en": "Creampie",
+"ja": "中出し",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "fluid",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "act",
+"sub": "sex",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "crelly",
+"type": "general",
+"zh": "Crelly",
+"en": "Crelly",
+"ja": "Crelly",
+"diff": [
+"g"
+],
+"A": {
+"g": "creator",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "vtuber",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "crime_miku",
+"type": "general",
+"zh": "犯罪初音",
+"en": "Crime Miku",
+"ja": "犯罪ミク",
+"diff": [
+"p"
+],
+"A": {
+"g": "character",
+"sub": "vocal_synth",
+"p": "hatsune_miku",
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "vocal_synth",
+"p": "vocaloid",
+"alias": null
+}
+},
+{
+"id": "cross_dressing",
+"type": "general",
+"zh": "异装",
+"en": "Cross Dressing",
+"ja": "女装・男装",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "other",
+"p": null,
+"alias": "crossdressing"
+},
+"B": {
+"g": "outfit",
+"sub": "other",
+"p": null,
+"alias": "crossdressing"
+}
+},
+{
+"id": "cross_section",
+"type": "general",
+"zh": "剖面图",
+"en": "Cross Section",
+"ja": "断面図",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "genre",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "crossdressing",
+"type": "general",
+"zh": "异装",
+"en": "Crossdressing",
+"ja": "女装・男装",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "outfit",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "crotch_tattoo",
+"type": "general",
+"zh": "裆部纹身",
+"en": "Crotch Tattoo",
+"ja": "股間タトゥー",
+"diff": [
+"sub"
+],
+"A": {
+"g": "appearance",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "appearance",
+"sub": "body",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "crotchless",
+"type": "general",
+"zh": "开裆",
+"en": "Crotchless",
+"ja": "股割れ",
+"diff": [
+"sub"
+],
+"A": {
+"g": "outfit",
+"sub": "exposure",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "outfit",
+"sub": "underwear",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "crying",
+"type": "general",
+"zh": "哭泣",
+"en": "Crying",
+"ja": "泣き",
+"diff": [
+"g"
+],
+"A": {
+"g": "appearance",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "fetish",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "cum_in_mouth",
+"type": "general",
+"zh": "口内射精",
+"en": "Cum in Mouth",
+"ja": "口内射精",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "fluid",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "act",
+"sub": "oral",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "cum_in_pussy",
+"type": "general",
+"zh": "阴道内射",
+"en": "Cum in Pussy",
+"ja": "膣内射精",
+"diff": [
+"g",
+"alias"
+],
+"A": {
+"g": "fetish",
+"sub": "fluid",
+"p": null,
+"alias": "creampie"
+},
+"B": {
+"g": "act",
+"sub": "sex",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "cum_inflation",
+"type": "general",
+"zh": "精液膨胀",
+"en": "Cum Inflation",
+"ja": "腹ボテ",
+"diff": [
+"sub"
+],
+"A": {
+"g": "fetish",
+"sub": "fluid",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "fetish",
+"sub": "body",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "cum_inside",
+"type": "general",
+"zh": "内射",
+"en": "Cum Inside",
+"ja": "中出し",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "fluid",
+"p": null,
+"alias": "creampie"
+},
+"B": {
+"g": "act",
+"sub": "sex",
+"p": null,
+"alias": "creampie"
+}
+},
+{
+"id": "cum_outside",
+"type": "general",
+"zh": "外射",
+"en": "Cum Outside",
+"ja": "外出し",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "fluid",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "act",
+"sub": "sex",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "cum_swallowing",
+"type": "general",
+"zh": "吞精",
+"en": "Cum Swallowing",
+"ja": "精飲",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "fluid",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "act",
+"sub": "oral",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "cum_swap",
+"type": "general",
+"zh": "精液交换",
+"en": "Cum Swap",
+"ja": "精液交換",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "fluid",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "act",
+"sub": "oral",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "cumflation",
+"type": "general",
+"zh": "精液膨胀",
+"en": "Cumflation",
+"ja": "腹ボテ",
+"diff": [
+"sub"
+],
+"A": {
+"g": "fetish",
+"sub": "fluid",
+"p": null,
+"alias": "cum_inflation"
+},
+"B": {
+"g": "fetish",
+"sub": "body",
+"p": null,
+"alias": "cum_inflation"
+}
+},
+{
+"id": "cunny",
+"type": "general",
+"zh": "幼女阴部",
+"en": "Cunny",
+"ja": "ロリ陰部",
+"diff": [
+"sub"
+],
+"A": {
+"g": "appearance",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "appearance",
+"sub": "body",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "cupitan",
+"type": "general",
+"zh": "库皮坦",
+"en": "Cupitan",
+"ja": "クピタン",
+"diff": [
+"g",
+"p"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "game",
+"p": "granblue_fantasy",
+"alias": null
+}
+},
+{
+"id": "cute",
+"type": "general",
+"zh": "可爱",
+"en": "Cute",
+"ja": "かわいい",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "appearance",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "cynical_night_plan",
+"type": "general",
+"zh": "冷笑夜计划",
+"en": "Cynical Night Plan",
+"ja": "シニカルナイトプラン",
+"diff": [
+"p"
+],
+"A": {
+"g": "music",
+"sub": "song",
+"p": "hatsune_miku",
+"alias": null
+},
+"B": {
+"g": "music",
+"sub": "song",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "danball_senki",
+"type": "general",
+"zh": "纸箱战机",
+"en": "Danball Senki",
+"ja": "ダンボール戦機",
+"diff": [
+"sub"
+],
+"A": {
+"g": "work",
+"sub": "game",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "work",
+"sub": "anime_manga",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "dancing_while_having_sex",
+"type": "general",
+"zh": "边舞边做",
+"en": "Dancing while having Sex",
+"ja": "踊りながらセックス",
+"diff": [
+"alias"
+],
+"A": {
+"g": "genre",
+"sub": "dance",
+"p": null,
+"alias": "dance_and_sex"
+},
+"B": {
+"g": "genre",
+"sub": "dance",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "danica",
+"type": "general",
+"zh": "达妮卡",
+"en": "Danica",
+"ja": "ダニカ",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "dark_magician_girl",
+"type": "general",
+"zh": "黑魔导女孩",
+"en": "Dark Magician Girl",
+"ja": "ブラック・マジシャン・ガール",
+"diff": [
+"sub"
+],
+"A": {
+"g": "character",
+"sub": "game",
+"p": "yugioh",
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "anime_manga",
+"p": "yu_gi_oh",
+"alias": null
+}
+},
+{
+"id": "darling_dance",
+"type": "general",
+"zh": "达令舞蹈",
+"en": "Darling Dance",
+"ja": "ダーリンダンス",
+"diff": [
+"p"
+],
+"A": {
+"g": "music",
+"sub": "song",
+"p": "hatsune_miku",
+"alias": null
+},
+"B": {
+"g": "music",
+"sub": "song",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "daten_route",
+"type": "general",
+"zh": "堕天路线",
+"en": "Daten Route",
+"ja": "堕天ルート",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "music",
+"sub": "song",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "deep_blue_town",
+"type": "general",
+"zh": "深蓝小镇",
+"en": "Deep Blue Town",
+"ja": "ディープブルータウン",
+"diff": [
+"p"
+],
+"A": {
+"g": "music",
+"sub": "song",
+"p": "hatsune_miku",
+"alias": null
+},
+"B": {
+"g": "music",
+"sub": "song",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "defloration",
+"type": "general",
+"zh": "破处",
+"en": "Defloration",
+"ja": "処女喪失",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "act",
+"sub": "sex",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "delilah",
+"type": "general",
+"zh": "黛利拉",
+"en": "Delilah",
+"ja": "デリラ",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "delta",
+"type": "general",
+"zh": "德尔塔",
+"en": "Delta",
+"ja": "デルタ",
+"diff": [
+"g",
+"p"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "anime_manga",
+"p": "the_eminence_in_shadow",
+"alias": null
+}
+},
+{
+"id": "demenishiki",
+"type": "general",
+"zh": "出目锦",
+"en": "Demenishiki",
+"ja": "出目錦",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "creator",
+"sub": null,
+"p": null,
+"alias": null
+}
+},
+{
+"id": "denia",
+"type": "general",
+"zh": "达妮娅",
+"en": "Denia",
+"ja": "ダーニャ",
+"diff": [
+"g"
+],
+"A": {
+"g": "other",
+"sub": null,
+"p": null,
+"alias": null
+},
+"B": {
+"g": "character",
+"sub": "other",
+"p": null,
+"alias": null
+}
+},
+{
+"id": "diaper",
+"type": "general",
+"zh": "尿布",
+"en": "Diaper",
+"ja": "おむつ",
+"diff": [
+"g"
+],
+"A": {
+"g": "fetish",
+"sub": "other",
+"p": null,
+"alias": null
+},
+"B": {
+"g": "outfit",
+"sub": "underwear",
+"p": null,
+"alias": null
+}
+}
+]

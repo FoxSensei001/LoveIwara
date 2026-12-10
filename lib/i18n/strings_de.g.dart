@@ -106,6 +106,7 @@ class TranslationsDe extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsTagsPromoDe tagsPromo = _TranslationsTagsPromoDe._(_root);
 	@override late final _TranslationsUserRoleDe userRole = _TranslationsUserRoleDe._(_root);
 	@override late final _TranslationsDonateDe donate = _TranslationsDonateDe._(_root);
+	@override late final _TranslationsTagPickerDe tagPicker = _TranslationsTagPickerDe._(_root);
 }
 
 // Path: personalProfile
@@ -1447,7 +1448,6 @@ class _TranslationsMarkdownDe extends TranslationsMarkdownEn {
 	@override String get iwaraSpecialMarkdownSyntax => 'Iwara-spezifische Markdown-Syntax';
 	@override String get internalLink => 'Interner Link';
 	@override String get supportAutoConvertLinkBelow => 'Automatische Umwandlung der folgenden Links wird unterstützt:';
-	@override String get convertLinkExample => '🎬 Videolink\n🖼️ Bildlink\n👤 Benutzerlink\n📌 Forum-Link\n🎵 Playlist-Link\n💬 Themenlink';
 	@override String get mentionUser => 'Benutzer erwähnen';
 	@override String get mentionUserDescription => 'Geben Sie @ gefolgt vom Benutzernamen ein; dies wird automatisch in einen Benutzerlink umgewandelt';
 	@override String get markdownBasicSyntax => 'Markdown-Grundsyntax';
@@ -3382,6 +3382,126 @@ class _TranslationsDonateDe extends TranslationsDonateEn {
 	@override String get programName => 'Creator-Programm';
 }
 
+// Path: tagPicker
+class _TranslationsTagPickerDe extends TranslationsTagPickerEn {
+	_TranslationsTagPickerDe._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Tags';
+	@override String get searchHint => 'Tags suchen';
+	@override String get clearSearch => 'Suche leeren';
+	@override String get translatedShort => 'Üb';
+	@override String get originalShort => 'ID';
+	@override String get showTranslated => 'Übersetzte Namen anzeigen';
+	@override String get showOriginal => 'Originalnamen anzeigen';
+	@override String get browseAll => 'Alle Tags durchsuchen';
+	@override String get browseByGroup => 'Nach Gruppen durchsuchen';
+	@override String get back => 'Zurück';
+	@override String get close => 'Schließen';
+	@override String get recommended => 'Empfohlen';
+	@override String get allGroups => 'Alle Gruppen';
+	@override String get searchTitle => 'Suche';
+	@override String get noMatch => 'Keine passenden Tags';
+	@override String get unknownTag => 'Nicht im Wörterbuch';
+	@override String get exclude => 'Ausschließen';
+	@override String get toInclude => 'Zu „einschließen“ ändern';
+	@override String get toExclude => 'Zu „ausschließen“ ändern';
+	@override String get select => 'Auswählen';
+	@override String get deselect => 'Auswahl aufheben';
+	@override String removeTag({required Object name}) => '${name} entfernen';
+	@override String get modeAll => 'Alle';
+	@override String get modeAny => 'Beliebig';
+	@override String get modeLabel => 'Wie mehrere Tags zutreffen';
+	@override String get clear => 'Leeren';
+	@override String get cancel => 'Abbrechen';
+	@override String get apply => 'Anwenden';
+	@override String get done => 'Fertig';
+	@override String selectedCount({required Object n}) => '${n} ausgewählt';
+	@override String limitUsed({required Object used, required Object limit}) => '${used} von ${limit} belegt';
+	@override String limitReached({required Object limit}) => 'Höchstens ${limit}';
+	@override String get alreadyListed => 'Steht bereits auf der Liste';
+	@override String sameAs({required Object name}) => 'wie ${name}';
+	@override String get otherBlock => 'Sonstige';
+	@override String drillInto({required Object n, required Object name}) => '${n} Tags unter ${name}';
+	@override String get toc => 'Auf dieser Seite';
+	@override String get needCategory => 'Kategorie wählen';
+	@override late final _TranslationsTagPickerHomeDe home = _TranslationsTagPickerHomeDe._(_root);
+	@override late final _TranslationsTagPickerWorkDe work = _TranslationsTagPickerWorkDe._(_root);
+	@override late final _TranslationsTagPickerDisplayDe display = _TranslationsTagPickerDisplayDe._(_root);
+	@override late final _TranslationsTagPickerManageDe manage = _TranslationsTagPickerManageDe._(_root);
+	@override Map<String, String> get groups => {
+		'work': 'Werke',
+		'character': 'Figuren',
+		'music': 'Musik',
+		'genre': 'Genres',
+		'appearance': 'Aussehen',
+		'outfit': 'Kleidung',
+		'adult': 'Erwachsene',
+		'creator': 'Ersteller',
+		'format': 'Format',
+		'category': 'Kategorien',
+		'other': 'Sonstige',
+	};
+	@override Map<String, String> get subs => {
+		'work_game': 'Spiele',
+		'work_anime_manga': 'Anime · Manga',
+		'work_vtuber': 'VTuber',
+		'work_vocal_synth': 'Virtuelle Sänger',
+		'work_film_tv': 'Film · TV',
+		'work_other': 'Sonstige',
+		'character_game': 'Spiele',
+		'character_anime_manga': 'Anime · Manga',
+		'character_vtuber': 'VTuber',
+		'character_vocal_synth': 'Virtuelle Sänger',
+		'character_film_tv': 'Film · TV',
+		'character_original': 'Eigene',
+		'character_other': 'Sonstige',
+		'music_song': 'Lieder',
+		'music_artist': 'Künstler · Gruppen',
+		'appearance_hair_eyes': 'Haare · Augen',
+		'appearance_body': 'Körper',
+		'appearance_species': 'Spezies · Tierohren',
+		'appearance_other': 'Sonstige',
+		'outfit_swimwear': 'Bademode',
+		'outfit_underwear': 'Unterwäsche',
+		'outfit_uniform': 'Uniformen',
+		'outfit_traditional': 'Traditionell',
+		'outfit_costume': 'Kostüme',
+		'outfit_accessory': 'Accessoires',
+		'outfit_exposure': 'Bekleidungszustand',
+		'outfit_other': 'Sonstige',
+		'act_sex': 'Sex',
+		'act_oral': 'Oral',
+		'act_anal': 'Anal',
+		'act_masturbation': 'Masturbation',
+		'act_toy': 'Spielzeug',
+		'act_group': 'Gruppe',
+		'act_position': 'Stellungen',
+		'act_other': 'Sonstige Handlungen',
+		'fetish_relationship': 'Beziehungen',
+		'fetish_domination': 'Dominanz',
+		'fetish_body': 'Körper',
+		'fetish_fluid': 'Flüssigkeiten',
+		'fetish_monster': 'Monster',
+		'fetish_other': 'Sonstige Fetische',
+		'genre_dance': 'Tanz',
+		'genre_story': 'Handlung',
+		'genre_music_video': 'MV · Covers',
+		'genre_animation': 'Stil · Animation',
+		'genre_parody': 'Parodie',
+		'genre_setting': 'Schauplätze · Feiertage',
+		'genre_other': 'Sonstige',
+		'format_quality': 'Qualität',
+		'format_orientation': 'Seitenverhältnis',
+		'format_camera': 'Kamera · Perspektive',
+		'format_vr': 'VR',
+		'format_tool': 'Werkzeuge',
+		'format_other': 'Sonstige',
+	};
+}
+
 // Path: common.pagination
 class _TranslationsCommonPaginationDe extends TranslationsCommonPaginationEn {
 	_TranslationsCommonPaginationDe._(TranslationsDe root) : this._root = root, super.internal(root);
@@ -5284,6 +5404,69 @@ class _TranslationsFrameInterpRemoteDe extends TranslationsFrameInterpRemoteEn {
 	@override String get remotePreparing => 'Computer bereitet vor…';
 	@override String processing({required Object percent, required Object speed}) => 'Wird auf Computer verarbeitet · ${percent}% · ${speed} fps';
 	@override String downloading({required Object percent}) => 'Ergebnis wird abgerufen · ${percent}%';
+}
+
+// Path: tagPicker.home
+class _TranslationsTagPickerHomeDe extends TranslationsTagPickerHomeEn {
+	_TranslationsTagPickerHomeDe._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get pool => 'Favoriten';
+	@override String get recent => 'Zuletzt';
+	@override String get used => 'Schon verwendet';
+	@override String get sens => 'Sensibel';
+	@override String get folderTop => 'Tags in diesem Ordner';
+	@override String get hot => 'Beliebt';
+	@override String get mine => 'Meine Favoriten';
+}
+
+// Path: tagPicker.work
+class _TranslationsTagPickerWorkDe extends TranslationsTagPickerWorkEn {
+	_TranslationsTagPickerWorkDe._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get characters => 'Figuren';
+	@override String get sequels => 'Teile · Fortsetzungen';
+	@override String get others => 'Sonstige';
+}
+
+// Path: tagPicker.display
+class _TranslationsTagPickerDisplayDe extends TranslationsTagPickerDisplayEn {
+	_TranslationsTagPickerDisplayDe._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get actions => 'Tag-Aktionen';
+	@override String get watch => 'Ansehen';
+	@override String get favorite => 'Favorit';
+	@override String get block => 'Sperren';
+	@override String get copy => 'Kopieren';
+	@override String watchTag({required Object name}) => 'Videos mit ${name} ansehen';
+	@override String get addFavorite => 'Zu Favoriten hinzufügen';
+	@override String get removeFavorite => 'Aus Favoriten entfernen';
+	@override String get blockTag => 'Diesen Tag sperren';
+	@override String get copyId => 'Originalnamen kopieren';
+	@override String copied({required Object id}) => '${id} kopiert';
+}
+
+// Path: tagPicker.manage
+class _TranslationsTagPickerManageDe extends TranslationsTagPickerManageEn {
+	_TranslationsTagPickerManageDe._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get blockTitle => 'Tags sperren';
+	@override String get add => 'Hinzufügen';
+	@override String get replaceTitle => 'Tag ersetzen';
+	@override String get replace => 'Ersetzen';
+	@override String get details => 'Details';
+	@override String get unblockTag => 'Diesen Tag entsperren';
 }
 
 // Path: settings.downloadSettings.pathTemplateEditor
@@ -7207,7 +7390,6 @@ extension on TranslationsDe {
 			'markdown.iwaraSpecialMarkdownSyntax' => 'Iwara-spezifische Markdown-Syntax',
 			'markdown.internalLink' => 'Interner Link',
 			'markdown.supportAutoConvertLinkBelow' => 'Automatische Umwandlung der folgenden Links wird unterstützt:',
-			'markdown.convertLinkExample' => '🎬 Videolink\n🖼️ Bildlink\n👤 Benutzerlink\n📌 Forum-Link\n🎵 Playlist-Link\n💬 Themenlink',
 			'markdown.mentionUser' => 'Benutzer erwähnen',
 			'markdown.mentionUserDescription' => 'Geben Sie @ gefolgt vom Benutzernamen ein; dies wird automatisch in einen Benutzerlink umgewandelt',
 			'markdown.markdownBasicSyntax' => 'Markdown-Grundsyntax',
@@ -7536,9 +7718,9 @@ extension on TranslationsDe {
 			'download.actions.redownload' => 'Download again',
 			'download.actions.relocate' => 'Move files to…',
 			'download.actions.categorize' => 'Categorize…',
+			'download.actions.viewOnline' => 'View online page',
 			_ => null,
 		} ?? switch (path) {
-			'download.actions.viewOnline' => 'View online page',
 			'download.actions.delete' => 'Delete…',
 			'download.actions.redownloadStarted' => ({required Object count}) => 'Started downloading ${count} items again',
 			'download.actions.redownloadNone' => 'Nothing to download again',
@@ -8050,9 +8232,9 @@ extension on TranslationsDe {
 			'translation.enableGoogleTranslation' => 'Google-Übersetzung aktivieren',
 			'translation.thinking' => 'Denkt nach...',
 			'translation.thoughtProcess' => 'Denkprozess',
+			'translation.modelCompatibility' => 'Modellkompatibilität',
 			_ => null,
 		} ?? switch (path) {
-			'translation.modelCompatibility' => 'Modellkompatibilität',
 			'translation.modelCompatibilityDescription' => 'Anfrageparameter für moderne Modelle wie Reasoning-Modelle (o1/o3, DeepSeek-R1, QwQ) anpassen',
 			'translation.reasoningModel' => 'Reasoning-Modell',
 			'translation.reasoningModelDescription' => 'Für o1/o3, DeepSeek-R1, QwQ usw. Faltet den Prompt in die Benutzernachricht, lässt temperature weg und verwendet max_completion_tokens',
@@ -8564,9 +8746,9 @@ extension on TranslationsDe {
 			'firstTimeSetup.common.nextStep' => 'Nächster Schritt',
 			'firstTimeSetup.common.finishSetup' => 'Einrichtung abschließen',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => 'Bitte stimmen Sie zuerst der Nutzungsvereinbarung und den Community-Regeln zu',
+			'proxyHelper.systemProxyDetected' => 'Systemproxy erkannt',
 			_ => null,
 		} ?? switch (path) {
-			'proxyHelper.systemProxyDetected' => 'Systemproxy erkannt',
 			'proxyHelper.copied' => 'Kopiert',
 			'proxyHelper.copy' => 'Kopieren',
 			'tagSelector.selectTags' => 'Tags auswählen',
@@ -9078,9 +9260,9 @@ extension on TranslationsDe {
 			'localMedia.webdav.displayName' => 'Name (optional)',
 			'localMedia.webdav.connect' => 'Connect',
 			'localMedia.webdav.invalidAddress' => 'Invalid address',
+			'localMedia.webdav.errorAuth' => 'Wrong username or password',
 			_ => null,
 		} ?? switch (path) {
-			'localMedia.webdav.errorAuth' => 'Wrong username or password',
 			'localMedia.webdav.errorUnreachable' => 'Can\'t reach the server. Check the address and port, and that this device is on the same network as the NAS',
 			'localMedia.webdav.errorNotWebdav' => 'This address is not a WebDAV service',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => 'Connection failed (${code})',
@@ -9511,6 +9693,138 @@ extension on TranslationsDe {
 			'donate.openWeb' => 'Auf der Website Trinkgeld geben',
 			'donate.whyOnlySome' => ({required Object program}) => 'Warum haben nur manche Creator diesen Button? Trinkgeld können nur Creator bekommen, die am ${program} von Iwara teilnehmen. Deshalb erscheint er nur bei ihren Videos, Galerien und Profilen.',
 			'donate.programName' => 'Creator-Programm',
+			'tagPicker.title' => 'Tags',
+			'tagPicker.searchHint' => 'Tags suchen',
+			'tagPicker.clearSearch' => 'Suche leeren',
+			'tagPicker.translatedShort' => 'Üb',
+			'tagPicker.originalShort' => 'ID',
+			'tagPicker.showTranslated' => 'Übersetzte Namen anzeigen',
+			'tagPicker.showOriginal' => 'Originalnamen anzeigen',
+			'tagPicker.browseAll' => 'Alle Tags durchsuchen',
+			'tagPicker.browseByGroup' => 'Nach Gruppen durchsuchen',
+			'tagPicker.back' => 'Zurück',
+			'tagPicker.close' => 'Schließen',
+			'tagPicker.recommended' => 'Empfohlen',
+			'tagPicker.allGroups' => 'Alle Gruppen',
+			'tagPicker.searchTitle' => 'Suche',
+			'tagPicker.noMatch' => 'Keine passenden Tags',
+			'tagPicker.unknownTag' => 'Nicht im Wörterbuch',
+			'tagPicker.exclude' => 'Ausschließen',
+			'tagPicker.toInclude' => 'Zu „einschließen“ ändern',
+			'tagPicker.toExclude' => 'Zu „ausschließen“ ändern',
+			'tagPicker.select' => 'Auswählen',
+			'tagPicker.deselect' => 'Auswahl aufheben',
+			'tagPicker.removeTag' => ({required Object name}) => '${name} entfernen',
+			'tagPicker.modeAll' => 'Alle',
+			'tagPicker.modeAny' => 'Beliebig',
+			'tagPicker.modeLabel' => 'Wie mehrere Tags zutreffen',
+			'tagPicker.clear' => 'Leeren',
+			'tagPicker.cancel' => 'Abbrechen',
+			'tagPicker.apply' => 'Anwenden',
+			'tagPicker.done' => 'Fertig',
+			'tagPicker.selectedCount' => ({required Object n}) => '${n} ausgewählt',
+			'tagPicker.limitUsed' => ({required Object used, required Object limit}) => '${used} von ${limit} belegt',
+			'tagPicker.limitReached' => ({required Object limit}) => 'Höchstens ${limit}',
+			'tagPicker.alreadyListed' => 'Steht bereits auf der Liste',
+			'tagPicker.sameAs' => ({required Object name}) => 'wie ${name}',
+			'tagPicker.otherBlock' => 'Sonstige',
+			'tagPicker.drillInto' => ({required Object n, required Object name}) => '${n} Tags unter ${name}',
+			'tagPicker.toc' => 'Auf dieser Seite',
+			'tagPicker.needCategory' => 'Kategorie wählen',
+			'tagPicker.home.pool' => 'Favoriten',
+			'tagPicker.home.recent' => 'Zuletzt',
+			'tagPicker.home.used' => 'Schon verwendet',
+			'tagPicker.home.sens' => 'Sensibel',
+			'tagPicker.home.folderTop' => 'Tags in diesem Ordner',
+			'tagPicker.home.hot' => 'Beliebt',
+			'tagPicker.home.mine' => 'Meine Favoriten',
+			'tagPicker.work.characters' => 'Figuren',
+			'tagPicker.work.sequels' => 'Teile · Fortsetzungen',
+			'tagPicker.work.others' => 'Sonstige',
+			'tagPicker.display.actions' => 'Tag-Aktionen',
+			'tagPicker.display.watch' => 'Ansehen',
+			'tagPicker.display.favorite' => 'Favorit',
+			'tagPicker.display.block' => 'Sperren',
+			'tagPicker.display.copy' => 'Kopieren',
+			'tagPicker.display.watchTag' => ({required Object name}) => 'Videos mit ${name} ansehen',
+			'tagPicker.display.addFavorite' => 'Zu Favoriten hinzufügen',
+			'tagPicker.display.removeFavorite' => 'Aus Favoriten entfernen',
+			'tagPicker.display.blockTag' => 'Diesen Tag sperren',
+			'tagPicker.display.copyId' => 'Originalnamen kopieren',
+			'tagPicker.display.copied' => ({required Object id}) => '${id} kopiert',
+			'tagPicker.manage.blockTitle' => 'Tags sperren',
+			'tagPicker.manage.add' => 'Hinzufügen',
+			'tagPicker.manage.replaceTitle' => 'Tag ersetzen',
+			'tagPicker.manage.replace' => 'Ersetzen',
+			'tagPicker.manage.details' => 'Details',
+			'tagPicker.manage.unblockTag' => 'Diesen Tag entsperren',
+			'tagPicker.groups.work' => 'Werke',
+			'tagPicker.groups.character' => 'Figuren',
+			'tagPicker.groups.music' => 'Musik',
+			'tagPicker.groups.genre' => 'Genres',
+			'tagPicker.groups.appearance' => 'Aussehen',
+			'tagPicker.groups.outfit' => 'Kleidung',
+			'tagPicker.groups.adult' => 'Erwachsene',
+			'tagPicker.groups.creator' => 'Ersteller',
+			'tagPicker.groups.format' => 'Format',
+			'tagPicker.groups.category' => 'Kategorien',
+			'tagPicker.groups.other' => 'Sonstige',
+			'tagPicker.subs.work_game' => 'Spiele',
+			'tagPicker.subs.work_anime_manga' => 'Anime · Manga',
+			'tagPicker.subs.work_vtuber' => 'VTuber',
+			'tagPicker.subs.work_vocal_synth' => 'Virtuelle Sänger',
+			'tagPicker.subs.work_film_tv' => 'Film · TV',
+			'tagPicker.subs.work_other' => 'Sonstige',
+			_ => null,
+		} ?? switch (path) {
+			'tagPicker.subs.character_game' => 'Spiele',
+			'tagPicker.subs.character_anime_manga' => 'Anime · Manga',
+			'tagPicker.subs.character_vtuber' => 'VTuber',
+			'tagPicker.subs.character_vocal_synth' => 'Virtuelle Sänger',
+			'tagPicker.subs.character_film_tv' => 'Film · TV',
+			'tagPicker.subs.character_original' => 'Eigene',
+			'tagPicker.subs.character_other' => 'Sonstige',
+			'tagPicker.subs.music_song' => 'Lieder',
+			'tagPicker.subs.music_artist' => 'Künstler · Gruppen',
+			'tagPicker.subs.appearance_hair_eyes' => 'Haare · Augen',
+			'tagPicker.subs.appearance_body' => 'Körper',
+			'tagPicker.subs.appearance_species' => 'Spezies · Tierohren',
+			'tagPicker.subs.appearance_other' => 'Sonstige',
+			'tagPicker.subs.outfit_swimwear' => 'Bademode',
+			'tagPicker.subs.outfit_underwear' => 'Unterwäsche',
+			'tagPicker.subs.outfit_uniform' => 'Uniformen',
+			'tagPicker.subs.outfit_traditional' => 'Traditionell',
+			'tagPicker.subs.outfit_costume' => 'Kostüme',
+			'tagPicker.subs.outfit_accessory' => 'Accessoires',
+			'tagPicker.subs.outfit_exposure' => 'Bekleidungszustand',
+			'tagPicker.subs.outfit_other' => 'Sonstige',
+			'tagPicker.subs.act_sex' => 'Sex',
+			'tagPicker.subs.act_oral' => 'Oral',
+			'tagPicker.subs.act_anal' => 'Anal',
+			'tagPicker.subs.act_masturbation' => 'Masturbation',
+			'tagPicker.subs.act_toy' => 'Spielzeug',
+			'tagPicker.subs.act_group' => 'Gruppe',
+			'tagPicker.subs.act_position' => 'Stellungen',
+			'tagPicker.subs.act_other' => 'Sonstige Handlungen',
+			'tagPicker.subs.fetish_relationship' => 'Beziehungen',
+			'tagPicker.subs.fetish_domination' => 'Dominanz',
+			'tagPicker.subs.fetish_body' => 'Körper',
+			'tagPicker.subs.fetish_fluid' => 'Flüssigkeiten',
+			'tagPicker.subs.fetish_monster' => 'Monster',
+			'tagPicker.subs.fetish_other' => 'Sonstige Fetische',
+			'tagPicker.subs.genre_dance' => 'Tanz',
+			'tagPicker.subs.genre_story' => 'Handlung',
+			'tagPicker.subs.genre_music_video' => 'MV · Covers',
+			'tagPicker.subs.genre_animation' => 'Stil · Animation',
+			'tagPicker.subs.genre_parody' => 'Parodie',
+			'tagPicker.subs.genre_setting' => 'Schauplätze · Feiertage',
+			'tagPicker.subs.genre_other' => 'Sonstige',
+			'tagPicker.subs.format_quality' => 'Qualität',
+			'tagPicker.subs.format_orientation' => 'Seitenverhältnis',
+			'tagPicker.subs.format_camera' => 'Kamera · Perspektive',
+			'tagPicker.subs.format_vr' => 'VR',
+			'tagPicker.subs.format_tool' => 'Werkzeuge',
+			'tagPicker.subs.format_other' => 'Sonstige',
 			_ => null,
 		};
 	}

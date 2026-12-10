@@ -4,78 +4,80 @@ import 'package:get/get.dart';
 import 'package:i_iwara/app/models/oreno3d_favorite.model.dart';
 import 'package:i_iwara/app/services/app_service.dart';
 import 'package:i_iwara/app/services/oreno3d_localization_service.dart';
-import 'package:i_iwara/app/services/tag_localization_service.dart';
 import 'package:i_iwara/app/services/user_preference_service.dart';
-import 'package:i_iwara/app/ui/pages/popular_media_list/widgets/add_search_tag_dialog.dart';
 import 'package:i_iwara/app/ui/widgets/empty_widget.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_header_overlay.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_adaptive_segmented_control.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_segmented_control.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_surface.dart';
-import 'package:i_iwara/app/ui/widgets/glass/glass_title_pill.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_tokens.dart';
 import 'package:i_iwara/app/ui/widgets/oreno3d_tag_picker_dialog.dart';
+import 'package:i_iwara/app/ui/widgets/tag_picker/tag_picker.dart';
 import 'package:i_iwara/app/utils/show_app_dialog.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 
-/// 收藏的 Iwara 标签管理页（复用 videoSearchTagHistory）。
-class FavoriteIwaraTagsPage extends StatelessWidget {
+/// 收藏的 Iwara 标签管理页（常用标签池，存储复用 videoSearchTagHistory）。
+///
+/// 整页是标签面板（`isPool`）：首页置顶「我的常用」，其余是全部标签，点一下
+/// 加入 / 移出常用，即点即存。
+class FavoriteIwaraTagsPage extends StatefulWidget {
   const FavoriteIwaraTagsPage({super.key});
+
+  @override
+  State<FavoriteIwaraTagsPage> createState() => _FavoriteIwaraTagsPageState();
+}
+
+class _FavoriteIwaraTagsPageState extends State<FavoriteIwaraTagsPage> {
+  static const TagPickerConfig _config = TagPickerConfig(
+    commit: TagPickerCommit.live,
+    isPool: true,
+  );
+
+  late final UserPreferenceService _pref;
+  late final TagPickerController _picker;
+
+  @override
+  void initState() {
+    super.initState();
+    _pref = Get.find<UserPreferenceService>();
+    _picker = TagPickerController(
+      config: _config,
+      include: _pref.videoSearchTagHistory.map((tag) => tag.id),
+    );
+    _picker.addListener(_save);
+  }
+
+  @override
+  void dispose() {
+    _picker.removeListener(_save);
+    _picker.dispose();
+    super.dispose();
+  }
+
+  /// 面板里的选择就是常用池：按差集写回存储（新加的走 add，取消的走 remove）。
+  void _save() {
+    final want = _picker.ids.toSet();
+    final have = _pref.videoSearchTagHistory.map((tag) => tag.id).toSet();
+    for (final id in have.difference(want)) {
+      _pref.removeVideoSearchTagById(id);
+    }
+    for (final id in want.difference(have)) {
+      _pref.addVideoSearchTag(tagModelOf(id, _picker.catalog));
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final t = slang.Translations.of(context);
-    final pref = Get.find<UserPreferenceService>();
-    final double statusBarHeight = MediaQuery.paddingOf(context).top;
-    final double headerExtent = statusBarHeight + GlassTokens.headerRowHeight;
-
+    final bg = Theme.of(context).scaffoldBackgroundColor;
     return Scaffold(
-      body: GlassHeaderOverlay(
-        headerExtent: headerExtent,
-        headerTop: statusBarHeight,
-        solidExtent: statusBarHeight,
-        liquid: true,
-        body: Obx(
-          () => _FavoriteTagWall(
-            paddingTop: headerExtent,
-            emptyMessage: t.favoriteTags.emptyIwara,
-            addLabel: t.favoriteTags.addIwaraTag,
-            onAdd: () => showAppDialog(const AddSearchTagDialog()),
-            chips: pref.videoSearchTagHistory
-                .map(
-                  (tag) => _FavoriteChipData(
-                    label: TagLocalizationService.displayName(tag.id),
-                    onDeleted: () => pref.removeVideoSearchTag(tag),
-                  ),
-                )
-                .toList(),
-          ),
-        ),
-        // header 行：左 返回圆钮 / 中 标题胶囊 / 右 动作胶囊
-        header: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Row(
-            children: [
-              GlassIconButton(
-                standalone: true,
-                icon: const Icon(Icons.arrow_back),
-                tooltip: t.common.back,
-                onPressed: () => AppService.tryPop(),
-              ),
-              const SizedBox(width: 8),
-              Expanded(child: GlassTitlePill(title: t.favoriteTags.iwaraTitle)),
-              const SizedBox(width: 8),
-              GlassButtonGroup(
-                children: [
-                  GlassIconButton(
-                    icon: const Icon(Icons.add),
-                    tooltip: t.favoriteTags.addIwaraTag,
-                    onPressed: () => showAppDialog(const AddSearchTagDialog()),
-                  ),
-                ],
-              ),
-            ],
-          ),
+      backgroundColor: bg,
+      body: SafeArea(
+        child: TagPickerPanel(
+          controller: _picker,
+          title: t.favoriteTags.iwaraTitle,
+          background: bg,
+          onBack: () => AppService.tryPop(),
         ),
       ),
     );

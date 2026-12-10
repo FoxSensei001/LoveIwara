@@ -106,6 +106,7 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsTagsPromoRu tagsPromo = _TranslationsTagsPromoRu._(_root);
 	@override late final _TranslationsUserRoleRu userRole = _TranslationsUserRoleRu._(_root);
 	@override late final _TranslationsDonateRu donate = _TranslationsDonateRu._(_root);
+	@override late final _TranslationsTagPickerRu tagPicker = _TranslationsTagPickerRu._(_root);
 }
 
 // Path: personalProfile
@@ -1447,7 +1448,6 @@ class _TranslationsMarkdownRu extends TranslationsMarkdownEn {
 	@override String get iwaraSpecialMarkdownSyntax => 'Особый синтаксис Markdown Iwara';
 	@override String get internalLink => 'Внутренняя ссылка';
 	@override String get supportAutoConvertLinkBelow => 'Поддерживается автоматическое преобразование следующих ссылок:';
-	@override String get convertLinkExample => '🎬 Ссылка на видео\n🖼️ Ссылка на изображение\n👤 Ссылка на пользователя\n📌 Ссылка на форум\n🎵 Ссылка на плейлист\n💬 Ссылка на тему';
 	@override String get mentionUser => 'Упоминание пользователя';
 	@override String get mentionUserDescription => 'Введите @, а затем имя пользователя — оно автоматически преобразуется в ссылку на пользователя';
 	@override String get markdownBasicSyntax => 'Основы синтаксиса Markdown';
@@ -3382,6 +3382,126 @@ class _TranslationsDonateRu extends TranslationsDonateEn {
 	@override String get programName => 'программы для авторов';
 }
 
+// Path: tagPicker
+class _TranslationsTagPickerRu extends TranslationsTagPickerEn {
+	_TranslationsTagPickerRu._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Теги';
+	@override String get searchHint => 'Поиск тегов';
+	@override String get clearSearch => 'Очистить поиск';
+	@override String get translatedShort => 'Пер';
+	@override String get originalShort => 'ID';
+	@override String get showTranslated => 'Показывать переводы';
+	@override String get showOriginal => 'Показывать оригинальные имена';
+	@override String get browseAll => 'Все теги';
+	@override String get browseByGroup => 'По группам';
+	@override String get back => 'Назад';
+	@override String get close => 'Закрыть';
+	@override String get recommended => 'Рекомендуемые';
+	@override String get allGroups => 'Все группы';
+	@override String get searchTitle => 'Поиск';
+	@override String get noMatch => 'Подходящих тегов нет';
+	@override String get unknownTag => 'Нет в словаре';
+	@override String get exclude => 'Исключить';
+	@override String get toInclude => 'Сделать включающим';
+	@override String get toExclude => 'Сделать исключающим';
+	@override String get select => 'Выбрать';
+	@override String get deselect => 'Снять выбор';
+	@override String removeTag({required Object name}) => 'Убрать ${name}';
+	@override String get modeAll => 'Все';
+	@override String get modeAny => 'Любой';
+	@override String get modeLabel => 'Как совпадают несколько тегов';
+	@override String get clear => 'Очистить';
+	@override String get cancel => 'Отмена';
+	@override String get apply => 'Применить';
+	@override String get done => 'Готово';
+	@override String selectedCount({required Object n}) => 'Выбрано: ${n}';
+	@override String limitUsed({required Object used, required Object limit}) => 'Занято ${used} из ${limit}';
+	@override String limitReached({required Object limit}) => 'Не больше ${limit}';
+	@override String get alreadyListed => 'Уже в списке';
+	@override String sameAs({required Object name}) => 'то же, что ${name}';
+	@override String get otherBlock => 'Прочее';
+	@override String drillInto({required Object name, required Object n}) => 'Теги в «${name}»: ${n}';
+	@override String get toc => 'На этой странице';
+	@override String get needCategory => 'Выберите категорию';
+	@override late final _TranslationsTagPickerHomeRu home = _TranslationsTagPickerHomeRu._(_root);
+	@override late final _TranslationsTagPickerWorkRu work = _TranslationsTagPickerWorkRu._(_root);
+	@override late final _TranslationsTagPickerDisplayRu display = _TranslationsTagPickerDisplayRu._(_root);
+	@override late final _TranslationsTagPickerManageRu manage = _TranslationsTagPickerManageRu._(_root);
+	@override Map<String, String> get groups => {
+		'work': 'Произведения',
+		'character': 'Персонажи',
+		'music': 'Музыка',
+		'genre': 'Жанры',
+		'appearance': 'Внешность',
+		'outfit': 'Одежда',
+		'adult': 'Для взрослых',
+		'creator': 'Авторы',
+		'format': 'Формат',
+		'category': 'Категории',
+		'other': 'Прочее',
+	};
+	@override Map<String, String> get subs => {
+		'work_game': 'Игры',
+		'work_anime_manga': 'Аниме · Манга',
+		'work_vtuber': 'VTuber',
+		'work_vocal_synth': 'Виртуальные певцы',
+		'work_film_tv': 'Кино · ТВ',
+		'work_other': 'Прочее',
+		'character_game': 'Игры',
+		'character_anime_manga': 'Аниме · Манга',
+		'character_vtuber': 'VTuber',
+		'character_vocal_synth': 'Виртуальные певцы',
+		'character_film_tv': 'Кино · ТВ',
+		'character_original': 'Оригинальные',
+		'character_other': 'Прочее',
+		'music_song': 'Песни',
+		'music_artist': 'Исполнители · Группы',
+		'appearance_hair_eyes': 'Волосы · Глаза',
+		'appearance_body': 'Телосложение',
+		'appearance_species': 'Расы · Звериные уши',
+		'appearance_other': 'Прочее',
+		'outfit_swimwear': 'Купальники',
+		'outfit_underwear': 'Бельё',
+		'outfit_uniform': 'Униформа',
+		'outfit_traditional': 'Традиционная одежда',
+		'outfit_costume': 'Костюмы',
+		'outfit_accessory': 'Аксессуары',
+		'outfit_exposure': 'Степень одетости',
+		'outfit_other': 'Прочее',
+		'act_sex': 'Секс',
+		'act_oral': 'Орал',
+		'act_anal': 'Анал',
+		'act_masturbation': 'Мастурбация',
+		'act_toy': 'Игрушки',
+		'act_group': 'Группой',
+		'act_position': 'Позы',
+		'act_other': 'Прочие действия',
+		'fetish_relationship': 'Отношения',
+		'fetish_domination': 'Доминирование',
+		'fetish_body': 'Тело',
+		'fetish_fluid': 'Жидкости',
+		'fetish_monster': 'Монстры',
+		'fetish_other': 'Прочие фетиши',
+		'genre_dance': 'Танцы',
+		'genre_story': 'Сюжет',
+		'genre_music_video': 'Клипы · Каверы',
+		'genre_animation': 'Стиль · Анимация',
+		'genre_parody': 'Пародия',
+		'genre_setting': 'Место действия · Праздники',
+		'genre_other': 'Прочее',
+		'format_quality': 'Качество',
+		'format_orientation': 'Соотношение сторон',
+		'format_camera': 'Камера · Ракурс',
+		'format_vr': 'VR',
+		'format_tool': 'Инструменты',
+		'format_other': 'Прочее',
+	};
+}
+
 // Path: common.pagination
 class _TranslationsCommonPaginationRu extends TranslationsCommonPaginationEn {
 	_TranslationsCommonPaginationRu._(TranslationsRu root) : this._root = root, super.internal(root);
@@ -5284,6 +5404,69 @@ class _TranslationsFrameInterpRemoteRu extends TranslationsFrameInterpRemoteEn {
 	@override String get remotePreparing => 'Компьютер готовится…';
 	@override String processing({required Object percent, required Object speed}) => 'Обработка на компьютере · ${percent}% · ${speed} к/с';
 	@override String downloading({required Object percent}) => 'Получение результата · ${percent}%';
+}
+
+// Path: tagPicker.home
+class _TranslationsTagPickerHomeRu extends TranslationsTagPickerHomeEn {
+	_TranslationsTagPickerHomeRu._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get pool => 'Избранные';
+	@override String get recent => 'Недавние';
+	@override String get used => 'Уже использованные';
+	@override String get sens => 'Чувствительные';
+	@override String get folderTop => 'Теги в этой папке';
+	@override String get hot => 'Популярные';
+	@override String get mine => 'Мои избранные';
+}
+
+// Path: tagPicker.work
+class _TranslationsTagPickerWorkRu extends TranslationsTagPickerWorkEn {
+	_TranslationsTagPickerWorkRu._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get characters => 'Персонажи';
+	@override String get sequels => 'Части · Продолжения';
+	@override String get others => 'Прочее';
+}
+
+// Path: tagPicker.display
+class _TranslationsTagPickerDisplayRu extends TranslationsTagPickerDisplayEn {
+	_TranslationsTagPickerDisplayRu._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get actions => 'Действия с тегами';
+	@override String get watch => 'Смотреть';
+	@override String get favorite => 'Избранное';
+	@override String get block => 'Блок';
+	@override String get copy => 'Копия';
+	@override String watchTag({required Object name}) => 'Смотреть видео с тегом ${name}';
+	@override String get addFavorite => 'Добавить в избранные';
+	@override String get removeFavorite => 'Убрать из избранных';
+	@override String get blockTag => 'Заблокировать этот тег';
+	@override String get copyId => 'Скопировать оригинальное имя';
+	@override String copied({required Object id}) => 'Скопировано: ${id}';
+}
+
+// Path: tagPicker.manage
+class _TranslationsTagPickerManageRu extends TranslationsTagPickerManageEn {
+	_TranslationsTagPickerManageRu._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get blockTitle => 'Блокировать теги';
+	@override String get add => 'Добавить';
+	@override String get replaceTitle => 'Заменить тег';
+	@override String get replace => 'Заменить';
+	@override String get details => 'Подробнее';
+	@override String get unblockTag => 'Разблокировать этот тег';
 }
 
 // Path: settings.downloadSettings.pathTemplateEditor
@@ -7207,7 +7390,6 @@ extension on TranslationsRu {
 			'markdown.iwaraSpecialMarkdownSyntax' => 'Особый синтаксис Markdown Iwara',
 			'markdown.internalLink' => 'Внутренняя ссылка',
 			'markdown.supportAutoConvertLinkBelow' => 'Поддерживается автоматическое преобразование следующих ссылок:',
-			'markdown.convertLinkExample' => '🎬 Ссылка на видео\n🖼️ Ссылка на изображение\n👤 Ссылка на пользователя\n📌 Ссылка на форум\n🎵 Ссылка на плейлист\n💬 Ссылка на тему',
 			'markdown.mentionUser' => 'Упоминание пользователя',
 			'markdown.mentionUserDescription' => 'Введите @, а затем имя пользователя — оно автоматически преобразуется в ссылку на пользователя',
 			'markdown.markdownBasicSyntax' => 'Основы синтаксиса Markdown',
@@ -7536,9 +7718,9 @@ extension on TranslationsRu {
 			'download.actions.redownload' => 'Download again',
 			'download.actions.relocate' => 'Move files to…',
 			'download.actions.categorize' => 'Categorize…',
+			'download.actions.viewOnline' => 'View online page',
 			_ => null,
 		} ?? switch (path) {
-			'download.actions.viewOnline' => 'View online page',
 			'download.actions.delete' => 'Delete…',
 			'download.actions.redownloadStarted' => ({required Object count}) => 'Started downloading ${count} items again',
 			'download.actions.redownloadNone' => 'Nothing to download again',
@@ -8050,9 +8232,9 @@ extension on TranslationsRu {
 			'translation.enableGoogleTranslation' => 'Включить перевод Google',
 			'translation.thinking' => 'Размышление...',
 			'translation.thoughtProcess' => 'Процесс рассуждения',
+			'translation.modelCompatibility' => 'Совместимость моделей',
 			_ => null,
 		} ?? switch (path) {
-			'translation.modelCompatibility' => 'Совместимость моделей',
 			'translation.modelCompatibilityDescription' => 'Адаптирует параметры запроса для современных моделей, таких как модели рассуждения (o1/o3, DeepSeek-R1, QwQ)',
 			'translation.reasoningModel' => 'Модель рассуждений',
 			'translation.reasoningModelDescription' => 'Для o1/o3, DeepSeek-R1, QwQ и др. Объединяет подсказку с сообщением пользователя, пропускает temperature и использует max_completion_tokens',
@@ -8564,9 +8746,9 @@ extension on TranslationsRu {
 			'firstTimeSetup.common.nextStep' => 'Далее',
 			'firstTimeSetup.common.finishSetup' => 'Завершить настройку',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => 'Сначала примите пользовательское соглашение и правила сообщества',
+			'proxyHelper.systemProxyDetected' => 'Обнаружен системный прокси',
 			_ => null,
 		} ?? switch (path) {
-			'proxyHelper.systemProxyDetected' => 'Обнаружен системный прокси',
 			'proxyHelper.copied' => 'Скопировано',
 			'proxyHelper.copy' => 'Копировать',
 			'tagSelector.selectTags' => 'Выбрать теги',
@@ -9078,9 +9260,9 @@ extension on TranslationsRu {
 			'localMedia.webdav.displayName' => 'Name (optional)',
 			'localMedia.webdav.connect' => 'Connect',
 			'localMedia.webdav.invalidAddress' => 'Invalid address',
+			'localMedia.webdav.errorAuth' => 'Wrong username or password',
 			_ => null,
 		} ?? switch (path) {
-			'localMedia.webdav.errorAuth' => 'Wrong username or password',
 			'localMedia.webdav.errorUnreachable' => 'Can\'t reach the server. Check the address and port, and that this device is on the same network as the NAS',
 			'localMedia.webdav.errorNotWebdav' => 'This address is not a WebDAV service',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => 'Connection failed (${code})',
@@ -9511,6 +9693,138 @@ extension on TranslationsRu {
 			'donate.openWeb' => 'Задонатить на сайте',
 			'donate.whyOnlySome' => ({required Object program}) => 'Почему эта кнопка есть не у всех авторов? Чаевые могут получать только авторы из ${program} Iwara, поэтому кнопка видна только у их видео, галерей и профилей.',
 			'donate.programName' => 'программы для авторов',
+			'tagPicker.title' => 'Теги',
+			'tagPicker.searchHint' => 'Поиск тегов',
+			'tagPicker.clearSearch' => 'Очистить поиск',
+			'tagPicker.translatedShort' => 'Пер',
+			'tagPicker.originalShort' => 'ID',
+			'tagPicker.showTranslated' => 'Показывать переводы',
+			'tagPicker.showOriginal' => 'Показывать оригинальные имена',
+			'tagPicker.browseAll' => 'Все теги',
+			'tagPicker.browseByGroup' => 'По группам',
+			'tagPicker.back' => 'Назад',
+			'tagPicker.close' => 'Закрыть',
+			'tagPicker.recommended' => 'Рекомендуемые',
+			'tagPicker.allGroups' => 'Все группы',
+			'tagPicker.searchTitle' => 'Поиск',
+			'tagPicker.noMatch' => 'Подходящих тегов нет',
+			'tagPicker.unknownTag' => 'Нет в словаре',
+			'tagPicker.exclude' => 'Исключить',
+			'tagPicker.toInclude' => 'Сделать включающим',
+			'tagPicker.toExclude' => 'Сделать исключающим',
+			'tagPicker.select' => 'Выбрать',
+			'tagPicker.deselect' => 'Снять выбор',
+			'tagPicker.removeTag' => ({required Object name}) => 'Убрать ${name}',
+			'tagPicker.modeAll' => 'Все',
+			'tagPicker.modeAny' => 'Любой',
+			'tagPicker.modeLabel' => 'Как совпадают несколько тегов',
+			'tagPicker.clear' => 'Очистить',
+			'tagPicker.cancel' => 'Отмена',
+			'tagPicker.apply' => 'Применить',
+			'tagPicker.done' => 'Готово',
+			'tagPicker.selectedCount' => ({required Object n}) => 'Выбрано: ${n}',
+			'tagPicker.limitUsed' => ({required Object used, required Object limit}) => 'Занято ${used} из ${limit}',
+			'tagPicker.limitReached' => ({required Object limit}) => 'Не больше ${limit}',
+			'tagPicker.alreadyListed' => 'Уже в списке',
+			'tagPicker.sameAs' => ({required Object name}) => 'то же, что ${name}',
+			'tagPicker.otherBlock' => 'Прочее',
+			'tagPicker.drillInto' => ({required Object name, required Object n}) => 'Теги в «${name}»: ${n}',
+			'tagPicker.toc' => 'На этой странице',
+			'tagPicker.needCategory' => 'Выберите категорию',
+			'tagPicker.home.pool' => 'Избранные',
+			'tagPicker.home.recent' => 'Недавние',
+			'tagPicker.home.used' => 'Уже использованные',
+			'tagPicker.home.sens' => 'Чувствительные',
+			'tagPicker.home.folderTop' => 'Теги в этой папке',
+			'tagPicker.home.hot' => 'Популярные',
+			'tagPicker.home.mine' => 'Мои избранные',
+			'tagPicker.work.characters' => 'Персонажи',
+			'tagPicker.work.sequels' => 'Части · Продолжения',
+			'tagPicker.work.others' => 'Прочее',
+			'tagPicker.display.actions' => 'Действия с тегами',
+			'tagPicker.display.watch' => 'Смотреть',
+			'tagPicker.display.favorite' => 'Избранное',
+			'tagPicker.display.block' => 'Блок',
+			'tagPicker.display.copy' => 'Копия',
+			'tagPicker.display.watchTag' => ({required Object name}) => 'Смотреть видео с тегом ${name}',
+			'tagPicker.display.addFavorite' => 'Добавить в избранные',
+			'tagPicker.display.removeFavorite' => 'Убрать из избранных',
+			'tagPicker.display.blockTag' => 'Заблокировать этот тег',
+			'tagPicker.display.copyId' => 'Скопировать оригинальное имя',
+			'tagPicker.display.copied' => ({required Object id}) => 'Скопировано: ${id}',
+			'tagPicker.manage.blockTitle' => 'Блокировать теги',
+			'tagPicker.manage.add' => 'Добавить',
+			'tagPicker.manage.replaceTitle' => 'Заменить тег',
+			'tagPicker.manage.replace' => 'Заменить',
+			'tagPicker.manage.details' => 'Подробнее',
+			'tagPicker.manage.unblockTag' => 'Разблокировать этот тег',
+			'tagPicker.groups.work' => 'Произведения',
+			'tagPicker.groups.character' => 'Персонажи',
+			'tagPicker.groups.music' => 'Музыка',
+			'tagPicker.groups.genre' => 'Жанры',
+			'tagPicker.groups.appearance' => 'Внешность',
+			'tagPicker.groups.outfit' => 'Одежда',
+			'tagPicker.groups.adult' => 'Для взрослых',
+			'tagPicker.groups.creator' => 'Авторы',
+			'tagPicker.groups.format' => 'Формат',
+			'tagPicker.groups.category' => 'Категории',
+			'tagPicker.groups.other' => 'Прочее',
+			'tagPicker.subs.work_game' => 'Игры',
+			'tagPicker.subs.work_anime_manga' => 'Аниме · Манга',
+			'tagPicker.subs.work_vtuber' => 'VTuber',
+			'tagPicker.subs.work_vocal_synth' => 'Виртуальные певцы',
+			'tagPicker.subs.work_film_tv' => 'Кино · ТВ',
+			'tagPicker.subs.work_other' => 'Прочее',
+			_ => null,
+		} ?? switch (path) {
+			'tagPicker.subs.character_game' => 'Игры',
+			'tagPicker.subs.character_anime_manga' => 'Аниме · Манга',
+			'tagPicker.subs.character_vtuber' => 'VTuber',
+			'tagPicker.subs.character_vocal_synth' => 'Виртуальные певцы',
+			'tagPicker.subs.character_film_tv' => 'Кино · ТВ',
+			'tagPicker.subs.character_original' => 'Оригинальные',
+			'tagPicker.subs.character_other' => 'Прочее',
+			'tagPicker.subs.music_song' => 'Песни',
+			'tagPicker.subs.music_artist' => 'Исполнители · Группы',
+			'tagPicker.subs.appearance_hair_eyes' => 'Волосы · Глаза',
+			'tagPicker.subs.appearance_body' => 'Телосложение',
+			'tagPicker.subs.appearance_species' => 'Расы · Звериные уши',
+			'tagPicker.subs.appearance_other' => 'Прочее',
+			'tagPicker.subs.outfit_swimwear' => 'Купальники',
+			'tagPicker.subs.outfit_underwear' => 'Бельё',
+			'tagPicker.subs.outfit_uniform' => 'Униформа',
+			'tagPicker.subs.outfit_traditional' => 'Традиционная одежда',
+			'tagPicker.subs.outfit_costume' => 'Костюмы',
+			'tagPicker.subs.outfit_accessory' => 'Аксессуары',
+			'tagPicker.subs.outfit_exposure' => 'Степень одетости',
+			'tagPicker.subs.outfit_other' => 'Прочее',
+			'tagPicker.subs.act_sex' => 'Секс',
+			'tagPicker.subs.act_oral' => 'Орал',
+			'tagPicker.subs.act_anal' => 'Анал',
+			'tagPicker.subs.act_masturbation' => 'Мастурбация',
+			'tagPicker.subs.act_toy' => 'Игрушки',
+			'tagPicker.subs.act_group' => 'Группой',
+			'tagPicker.subs.act_position' => 'Позы',
+			'tagPicker.subs.act_other' => 'Прочие действия',
+			'tagPicker.subs.fetish_relationship' => 'Отношения',
+			'tagPicker.subs.fetish_domination' => 'Доминирование',
+			'tagPicker.subs.fetish_body' => 'Тело',
+			'tagPicker.subs.fetish_fluid' => 'Жидкости',
+			'tagPicker.subs.fetish_monster' => 'Монстры',
+			'tagPicker.subs.fetish_other' => 'Прочие фетиши',
+			'tagPicker.subs.genre_dance' => 'Танцы',
+			'tagPicker.subs.genre_story' => 'Сюжет',
+			'tagPicker.subs.genre_music_video' => 'Клипы · Каверы',
+			'tagPicker.subs.genre_animation' => 'Стиль · Анимация',
+			'tagPicker.subs.genre_parody' => 'Пародия',
+			'tagPicker.subs.genre_setting' => 'Место действия · Праздники',
+			'tagPicker.subs.genre_other' => 'Прочее',
+			'tagPicker.subs.format_quality' => 'Качество',
+			'tagPicker.subs.format_orientation' => 'Соотношение сторон',
+			'tagPicker.subs.format_camera' => 'Камера · Ракурс',
+			'tagPicker.subs.format_vr' => 'VR',
+			'tagPicker.subs.format_tool' => 'Инструменты',
+			'tagPicker.subs.format_other' => 'Прочее',
 			_ => null,
 		};
 	}

@@ -1,0 +1,1388 @@
+[
+ {
+  "id": "russian_roulette",
+  "g": "music",
+  "sub": "song",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "Red Velvet 同名曲是常见 MMD 舞蹈，规则9"
+ },
+ {
+  "id": "rustic_girl",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "含义模糊，保守"
+ },
+ {
+  "id": "rybecia_sherringvaine",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "人名但出处不明，规则11"
+ },
+ {
+  "id": "ryuzaki_awai",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "人名但出处不明，规则11"
+ },
+ {
+  "id": "sabrina_franchi",
+  "g": "character",
+  "sub": "game",
+  "p": "girls_frontline",
+  "alias": null,
+  "pick": "new",
+  "why": "少前2 萨布丽娜(SPAS-12/Franchi)，无 gfl2 标签挂系列"
+ },
+ {
+  "id": "saikawa_riko",
+  "g": "character",
+  "sub": "anime_manga",
+  "p": "kobayashi-san_chi_no_maidragon",
+  "alias": null,
+  "pick": "B",
+  "why": "小林家的龙女仆中康娜的同学才川"
+ },
+ {
+  "id": "sakie_satou",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "人名但出处不确定，规则11"
+ },
+ {
+  "id": "sarah",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "常见人名，多作品，规则11"
+ },
+ {
+  "id": "saratoga",
+  "g": "character",
+  "sub": "game",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "碧蓝航线与舰C都有，规则11 不挂"
+ },
+ {
+  "id": "scathach",
+  "g": "character",
+  "sub": "game",
+  "p": "fate_grand_order",
+  "alias": null,
+  "pick": "B",
+  "why": "斯卡哈出自 FGO"
+ },
+ {
+  "id": "seed",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "普通词/高达SEED/绝区零多义，保守"
+ },
+ {
+  "id": "sekhmet",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "神名多作品出现，规则11"
+ },
+ {
+  "id": "selfcest",
+  "g": "fetish",
+  "sub": "relationship",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "与自己/克隆体性交，属关系类"
+ },
+ {
+  "id": "semen",
+  "g": "fetish",
+  "sub": "fluid",
+  "p": null,
+  "alias": "cum",
+  "pick": "B",
+  "why": "精液=cum 同一物，规则12"
+ },
+ {
+  "id": "semi_realistic_style",
+  "g": "genre",
+  "sub": "animation",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "画风，规则6"
+ },
+ {
+  "id": "serval",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "星铁与动物朋友都有，规则11"
+ },
+ {
+  "id": "sex_education",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "情境归 fetish/other，规则2"
+ },
+ {
+  "id": "sex_only",
+  "g": "genre",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "内容描述词，非具体做法，规则2"
+ },
+ {
+  "id": "sex_show",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "表演/露出情境，规则2"
+ },
+ {
+  "id": "sexonly",
+  "g": "genre",
+  "sub": "other",
+  "p": null,
+  "alias": "sex_only",
+  "pick": "A",
+  "why": "同 sex_only，拼写变体"
+ },
+ {
+  "id": "sexy_mi",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "含义不明，保守"
+ },
+ {
+  "id": "shemale",
+  "g": "appearance",
+  "sub": "body",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "静态身体特征，规则3"
+ },
+ {
+  "id": "shindou_ai",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "人名，出处不确定，规则11"
+ },
+ {
+  "id": "shishido_akari",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "人名，所属不确定，规则11"
+ },
+ {
+  "id": "shota",
+  "g": "appearance",
+  "sub": "body",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "年龄外观属体型类"
+ },
+ {
+  "id": "show",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "泛词，保守"
+ },
+ {
+  "id": "showering",
+  "g": "genre",
+  "sub": "setting",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "淋浴场景，规则7"
+ },
+ {
+  "id": "shuten_doji",
+  "g": "character",
+  "sub": "game",
+  "p": "fate_grand_order",
+  "alias": null,
+  "pick": "B",
+  "why": "酒吞童子(Fate)出自 FGO"
+ },
+ {
+  "id": "shuten_douj",
+  "g": "character",
+  "sub": "game",
+  "p": "fate_grand_order",
+  "alias": "shuten_doji",
+  "pick": "B",
+  "why": "FGO 酒吞，拼写变体"
+ },
+ {
+  "id": "silhouette",
+  "g": "genre",
+  "sub": "animation",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "剪影是画面风格，规则6"
+ },
+ {
+  "id": "silk_stockings",
+  "g": "outfit",
+  "sub": "accessory",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "腿部穿着归配饰，与 socks 一致"
+ },
+ {
+  "id": "silver_palace",
+  "g": "work",
+  "sub": "game",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "白银之城是二次元 RPG 游戏"
+ },
+ {
+  "id": "silvervale",
+  "g": "character",
+  "sub": "vtuber",
+  "p": "vshojo",
+  "alias": null,
+  "pick": "A",
+  "why": "Silvervale 是 VShojo 成员"
+ },
+ {
+  "id": "sin_bag",
+  "g": "character",
+  "sub": "game",
+  "p": "touhou",
+  "alias": null,
+  "pick": "A",
+  "why": "罪袋是东方同人梗角色"
+ },
+ {
+  "id": "singing",
+  "g": "genre",
+  "sub": "music_video",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "演唱形式词，规则9"
+ },
+ {
+  "id": "sinsack",
+  "g": "character",
+  "sub": "game",
+  "p": "touhou",
+  "alias": "sin_bag",
+  "pick": "A",
+  "why": "罪袋，东方，alias sin_bag"
+ },
+ {
+  "id": "sissy",
+  "g": "fetish",
+  "sub": "domination",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "sissy 调教/羞辱属支配类"
+ },
+ {
+  "id": "skinsuit",
+  "g": "outfit",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "紧身衣或人皮衣多义，保守"
+ },
+ {
+  "id": "sleeping",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "站上多指睡奸情境，规则2"
+ },
+ {
+  "id": "sloppy_seconds",
+  "g": "fetish",
+  "sub": "relationship",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "接盘别人用过的，属关系类"
+ },
+ {
+  "id": "sneaky",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "隐秘性交情境，规则2"
+ },
+ {
+  "id": "snowbreak",
+  "g": "work",
+  "sub": "game",
+  "p": null,
+  "alias": "snowbreak_containment_zone",
+  "pick": "B",
+  "why": "尘白禁区简称，规则12"
+ },
+ {
+  "id": "snowbreak_containment_zone",
+  "g": "work",
+  "sub": "game",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "规范名"
+ },
+ {
+  "id": "snuffy",
+  "g": "character",
+  "sub": "vtuber",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "Snuffy 是个人 VTuber"
+ },
+ {
+  "id": "soap_play",
+  "g": "act",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "泡泡浴服务，非性交方式"
+ },
+ {
+  "id": "socks",
+  "g": "outfit",
+  "sub": "accessory",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "腿部穿着归配饰"
+ },
+ {
+  "id": "solo",
+  "g": "appearance",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "人数构成，规则8"
+ },
+ {
+  "id": "somnophilia",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "睡奸是情境，规则2"
+ },
+ {
+  "id": "sophia_valentine",
+  "g": "character",
+  "sub": "vtuber",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "个人英语 VTuber，非彩虹社"
+ },
+ {
+  "id": "squirt",
+  "g": "fetish",
+  "sub": "fluid",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "潮吹体液规则1；squirt 为规范"
+ },
+ {
+  "id": "squirting",
+  "g": "fetish",
+  "sub": "fluid",
+  "p": null,
+  "alias": "squirt",
+  "pick": "A",
+  "why": "squirt 的变体，规则12"
+ },
+ {
+  "id": "ssss_dynazenon",
+  "g": "work",
+  "sub": "anime_manga",
+  "p": "ssss_gridman",
+  "alias": null,
+  "pick": "A",
+  "why": "Gridman Universe 同系列续作"
+ },
+ {
+  "id": "stockings",
+  "g": "outfit",
+  "sub": "accessory",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "腿部穿着归配饰"
+ },
+ {
+  "id": "strip",
+  "g": "genre",
+  "sub": "dance",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "脱衣舞，站上为舞蹈"
+ },
+ {
+  "id": "strip_club",
+  "g": "genre",
+  "sub": "setting",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "地点，规则7"
+ },
+ {
+  "id": "strippers",
+  "g": "genre",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "脱衣舞者，题材词"
+ },
+ {
+  "id": "stripping",
+  "g": "genre",
+  "sub": "dance",
+  "p": null,
+  "alias": "strip",
+  "pick": "A",
+  "why": "strip 变体，规则12"
+ },
+ {
+  "id": "student",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "身份词非服装，保守"
+ },
+ {
+  "id": "sunna",
+  "g": "character",
+  "sub": "game",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "绝区零归属不确定，不挂"
+ },
+ {
+  "id": "suntan",
+  "g": "appearance",
+  "sub": "body",
+  "p": null,
+  "alias": "tanned_skin",
+  "pick": "A",
+  "why": "日晒肤色同 tanned_skin"
+ },
+ {
+  "id": "suzuki_mirei",
+  "g": "character",
+  "sub": "anime_manga",
+  "p": "hibike_euphonium",
+  "alias": null,
+  "pick": "B",
+  "why": "吹响上低音号 低音提琴部铃木美玲"
+ },
+ {
+  "id": "suzuki_satsuki",
+  "g": "character",
+  "sub": "anime_manga",
+  "p": "hibike_euphonium",
+  "alias": null,
+  "pick": "B",
+  "why": "吹响上低音号 低音部铃木五月"
+ },
+ {
+  "id": "suzutuki_sui",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "出处不明，规则11"
+ },
+ {
+  "id": "sweet_devil",
+  "g": "music",
+  "sub": "song",
+  "p": "hatsune_miku",
+  "alias": null,
+  "pick": "B",
+  "why": "八王子P 的初音曲"
+ },
+ {
+  "id": "sweety",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "含义不明，保守"
+ },
+ {
+  "id": "t_elos",
+  "g": "character",
+  "sub": "game",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "T-elos 出自异度传说而非异度神剑"
+ },
+ {
+  "id": "tachy",
+  "g": "character",
+  "sub": "game",
+  "p": "stellar_blade",
+  "alias": null,
+  "pick": "B",
+  "why": "剑星角色 Tachy"
+ },
+ {
+  "id": "takagi_san",
+  "g": "character",
+  "sub": "anime_manga",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "站上指角色高木同学；无作品标签"
+ },
+ {
+  "id": "takao",
+  "g": "character",
+  "sub": "game",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "舰C与碧蓝都有，规则11"
+ },
+ {
+  "id": "tamaki_iroha",
+  "g": "character",
+  "sub": "game",
+  "p": "magia_record",
+  "alias": null,
+  "pick": "B",
+  "why": "魔纪原为手游"
+ },
+ {
+  "id": "tamamo_no_mae",
+  "g": "character",
+  "sub": "game",
+  "p": "fate",
+  "alias": null,
+  "pick": "A",
+  "why": "出自 Fate/EXTRA 系列，挂 fate"
+ },
+ {
+  "id": "tan_skin",
+  "g": "appearance",
+  "sub": "body",
+  "p": null,
+  "alias": "tanned_skin",
+  "pick": "A",
+  "why": "同 tanned_skin，规则12"
+ },
+ {
+  "id": "tan_skinned_female",
+  "g": "appearance",
+  "sub": "body",
+  "p": null,
+  "alias": "tanned_skin",
+  "pick": "A",
+  "why": "同 tanned_skin"
+ },
+ {
+  "id": "tanned_skin",
+  "g": "appearance",
+  "sub": "body",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "规范名"
+ },
+ {
+  "id": "tda_miku",
+  "g": "character",
+  "sub": "vocal_synth",
+  "p": "hatsune_miku",
+  "alias": null,
+  "pick": "A",
+  "why": "Tda 式是初音模型变体"
+ },
+ {
+  "id": "tda_rin",
+  "g": "character",
+  "sub": "vocal_synth",
+  "p": "kagamine_rin",
+  "alias": null,
+  "pick": "A",
+  "why": "Tda 式镜音铃模型"
+ },
+ {
+  "id": "teacher",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "身份词非服装，保守"
+ },
+ {
+  "id": "techno",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "音乐风格非歌曲，保守"
+ },
+ {
+  "id": "thelema",
+  "g": "character",
+  "sub": "game",
+  "p": "honkai_impact_3",
+  "alias": null,
+  "pick": "B",
+  "why": "崩坏3 瑟莉姆"
+ },
+ {
+  "id": "three_girls",
+  "g": "appearance",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "人数构成，规则8"
+ },
+ {
+  "id": "tickle",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "挠痒，SPEC 列于 fetish，非支配必然"
+ },
+ {
+  "id": "tickling",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": "tickle",
+  "pick": "B",
+  "why": "同 tickle"
+ },
+ {
+  "id": "tiktok",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "平台，规则10"
+ },
+ {
+  "id": "time_stop",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "时停是情境，规则2"
+ },
+ {
+  "id": "timestop",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": "time_stop",
+  "pick": "A",
+  "why": "time_stop 变体"
+ },
+ {
+  "id": "timido_cute",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "出处不确定，规则11"
+ },
+ {
+  "id": "ting_an",
+  "g": "character",
+  "sub": "game",
+  "p": "azur_lane",
+  "alias": null,
+  "pick": "B",
+  "why": "碧蓝航线东煌舰定安"
+ },
+ {
+  "id": "tirpitz",
+  "g": "character",
+  "sub": "game",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "舰C与碧蓝都有，规则11"
+ },
+ {
+  "id": "toca_toca_dance",
+  "g": "music",
+  "sub": "song",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "Fly Project 歌曲，规则9"
+ },
+ {
+  "id": "tomgirl",
+  "g": "appearance",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "与 trap 近义非同一标签，规则12"
+ },
+ {
+  "id": "training",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "调教/健身多义，保守"
+ },
+ {
+  "id": "transformation",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "变身多义(魔法少女/肉体)，保守"
+ },
+ {
+  "id": "trickywi",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "创作者/VTuber 不确定，保守"
+ },
+ {
+  "id": "trigger",
+  "g": "character",
+  "sub": "game",
+  "p": "zenless_zone_zero",
+  "alias": null,
+  "pick": "B",
+  "why": "站上主要指绝区零狙击手 Trigger"
+ },
+ {
+  "id": "tsumibukuro",
+  "g": "character",
+  "sub": "game",
+  "p": "touhou",
+  "alias": null,
+  "pick": "A",
+  "why": "罪袋，东方"
+ },
+ {
+  "id": "tsumidango",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "含义不明，保守"
+ },
+ {
+  "id": "twinkle_days",
+  "g": "music",
+  "sub": "song",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "演唱者不确定，不挂"
+ },
+ {
+  "id": "twins",
+  "g": "fetish",
+  "sub": "relationship",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "双胞胎姐妹关系题材"
+ },
+ {
+  "id": "two_girls",
+  "g": "appearance",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "人数构成，规则8"
+ },
+ {
+  "id": "ubel",
+  "g": "character",
+  "sub": "anime_manga",
+  "p": "sousou_no_frieren",
+  "alias": null,
+  "pick": "A",
+  "why": "frieren 是角色标签，作品为 sousou_no_frieren"
+ },
+ {
+  "id": "ugly_bastard",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "丑男是人物类型而非关系"
+ },
+ {
+  "id": "ugly_man",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": "ugly_bastard",
+  "pick": "B",
+  "why": "同 ugly_bastard"
+ },
+ {
+  "id": "unbirth",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "吞入题材，非怪物/身体特征，保守"
+ },
+ {
+  "id": "uncensored",
+  "g": "format",
+  "sub": "quality",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "无码属画面规格"
+ },
+ {
+  "id": "undressing",
+  "g": "outfit",
+  "sub": "exposure",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "着装状态变化，规则5"
+ },
+ {
+  "id": "up_down",
+  "g": "music",
+  "sub": "song",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "EXID《Up & Down》经典 MMD 舞曲"
+ },
+ {
+  "id": "urbosa",
+  "g": "character",
+  "sub": "game",
+  "p": "zelda",
+  "alias": null,
+  "pick": "A",
+  "why": "塞尔达旷野之息乌尔波扎"
+ },
+ {
+  "id": "uterus",
+  "g": "fetish",
+  "sub": "body",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "子宫展示多为剖面/特写，规则3"
+ },
+ {
+  "id": "v4mirai",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "含义不明，保守"
+ },
+ {
+  "id": "valentines_day",
+  "g": "genre",
+  "sub": "setting",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "节日，规则7"
+ },
+ {
+  "id": "varium",
+  "g": "work",
+  "sub": "vtuber",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "VARIUM 是日本 VTuber 事务所"
+ },
+ {
+  "id": "vesna",
+  "g": "character",
+  "sub": "game",
+  "p": "girls_frontline",
+  "alias": null,
+  "pick": "new",
+  "why": "少前2 薇斯纳(PP-19)"
+ },
+ {
+  "id": "victorious",
+  "g": "character",
+  "sub": "game",
+  "p": "azur_lane",
+  "alias": null,
+  "pick": "B",
+  "why": "站上指碧蓝航线胜利号"
+ },
+ {
+  "id": "vienna",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "含义不明，保守"
+ },
+ {
+  "id": "virgin",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "破处情境，规则2"
+ },
+ {
+  "id": "virgin_killer_sweater",
+  "g": "outfit",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "具体服装非 cosplay"
+ },
+ {
+  "id": "virtual_youtuber",
+  "g": "work",
+  "sub": "vtuber",
+  "p": null,
+  "alias": "vtuber",
+  "pick": "B",
+  "why": "vtuber 全称，规则12"
+ },
+ {
+  "id": "vita",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "崩坏3 与奈叶都有，规则11"
+ },
+ {
+  "id": "viva_happy",
+  "g": "music",
+  "sub": "song",
+  "p": "hatsune_miku",
+  "alias": null,
+  "pick": "B",
+  "why": "Mitchie M 的初音曲"
+ },
+ {
+  "id": "vodyanitsa",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "出处不明，规则11"
+ },
+ {
+  "id": "vore",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "吞食题材，非怪物专属，保守"
+ },
+ {
+  "id": "vrchat",
+  "g": "format",
+  "sub": "vr",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "社交 VR 平台"
+ },
+ {
+  "id": "vtuber",
+  "g": "work",
+  "sub": "vtuber",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "规范名"
+ },
+ {
+  "id": "vulgarity",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "泛词，保守"
+ },
+ {
+  "id": "wahoo",
+  "g": "genre",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "和风风格题材"
+ },
+ {
+  "id": "warspite",
+  "g": "character",
+  "sub": "game",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "舰C与碧蓝都有，规则11"
+ },
+ {
+  "id": "white_queen",
+  "g": "character",
+  "sub": "anime_manga",
+  "p": "date_a_live",
+  "alias": null,
+  "pick": "B",
+  "why": "约会大作战白之女王"
+ },
+ {
+  "id": "wii_fit_trainer",
+  "g": "character",
+  "sub": "game",
+  "p": "nintendo",
+  "alias": null,
+  "pick": "A",
+  "why": "任天堂角色，无 wii_fit 标签"
+ },
+ {
+  "id": "wip",
+  "g": "format",
+  "sub": "other",
+  "p": null,
+  "alias": "work_in_progress",
+  "pick": "A",
+  "why": "work_in_progress 缩写，规则12"
+ },
+ {
+  "id": "womanizer",
+  "g": "act",
+  "sub": "toy",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "Womanizer 是吸吮玩具品牌"
+ },
+ {
+  "id": "work_in_progress",
+  "g": "format",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "规范名"
+ },
+ {
+  "id": "workout",
+  "g": "genre",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "健身题材"
+ },
+ {
+  "id": "xani",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "含义不明，保守"
+ },
+ {
+  "id": "xiaohutu",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "身份不明，保守"
+ },
+ {
+  "id": "xishi",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "西施在多部游戏出现，规则11"
+ },
+ {
+  "id": "yamato",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "舰C/海贼王/碧蓝都有，规则11"
+ },
+ {
+  "id": "yandere",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "性格属性非关系"
+ },
+ {
+  "id": "yangire",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "性格属性非关系"
+ },
+ {
+  "id": "yoohee",
+  "g": "character",
+  "sub": "game",
+  "p": "girls_frontline",
+  "alias": null,
+  "pick": "B",
+  "why": "少前2 幼熙"
+ },
+ {
+  "id": "yorha_no_2_type_b",
+  "g": "character",
+  "sub": "game",
+  "p": "nier_automata",
+  "alias": "2b",
+  "pick": "B",
+  "why": "即 2B，规则12"
+ },
+ {
+  "id": "yugiri",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "僵尸乐园/舰C 等多作，规则11"
+ },
+ {
+  "id": "yui_kusano",
+  "g": "character",
+  "sub": "game",
+  "p": "princess_connect_redive",
+  "alias": null,
+  "pick": "A",
+  "why": "公主连结 Re:Dive 角色"
+ },
+ {
+  "id": "yukari_akimoto",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "少战是秋山优花里，名不符"
+ },
+ {
+  "id": "yukikaze",
+  "g": "character",
+  "sub": "game",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "舰C与碧蓝都有，规则11"
+ },
+ {
+  "id": "yukishiro_mahiro",
+  "g": "character",
+  "sub": "vtuber",
+  "p": "nijisanji",
+  "alias": null,
+  "pick": "B",
+  "why": "雪城眞尋是彩虹社成员"
+ },
+ {
+  "id": "yuugiri",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": "yugiri",
+  "pick": "A",
+  "why": "多作同名，规则11；拼写变体"
+ },
+ {
+  "id": "yvette",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "常见名，规则11"
+ },
+ {
+  "id": "yyb_miku",
+  "g": "character",
+  "sub": "vocal_synth",
+  "p": "hatsune_miku",
+  "alias": null,
+  "pick": "A",
+  "why": "YYB 式是初音模型变体"
+ },
+ {
+  "id": "yyb_rin",
+  "g": "character",
+  "sub": "vocal_synth",
+  "p": "kagamine_rin",
+  "alias": null,
+  "pick": "A",
+  "why": "YYB 式镜音铃模型"
+ },
+ {
+  "id": "z7def",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "含义不明，保守"
+ },
+ {
+  "id": "zara",
+  "g": "character",
+  "sub": "game",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "舰C与碧蓝都有，规则11"
+ },
+ {
+  "id": "zhao",
+  "g": "character",
+  "sub": "game",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "绝区零归属不确定，不挂"
+ },
+ {
+  "id": "zhu_xi",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "历史人物，含义不明"
+ },
+ {
+  "id": "zibai",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "归属不确定，规则11"
+ }
+]

@@ -1,0 +1,1415 @@
+[
+ {
+  "id": "leona",
+  "g": "character",
+  "sub": "game",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "LoL/KOF等多作同名，规则11不挂p"
+ },
+ {
+  "id": "leotard",
+  "g": "outfit",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "紧身体操服，不是角色扮演服"
+ },
+ {
+  "id": "liberalio",
+  "g": "character",
+  "sub": "game",
+  "p": "goddess_of_victory_nikke",
+  "alias": null,
+  "pick": "new",
+  "why": "NIKKE角色；p统一用规范id"
+ },
+ {
+  "id": "library",
+  "g": "genre",
+  "sub": "setting",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "规则7：地点→genre/setting"
+ },
+ {
+  "id": "licking_finger",
+  "g": "act",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "舔手指不是口交"
+ },
+ {
+  "id": "light_skin",
+  "g": "appearance",
+  "sub": "body",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "规则3：肤色→appearance/body"
+ },
+ {
+  "id": "like_a_cat",
+  "g": "music",
+  "sub": "song",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "AOA歌曲Like a Cat，常见MMD舞曲"
+ },
+ {
+  "id": "lila_decyrus",
+  "g": "character",
+  "sub": "game",
+  "p": "atelier",
+  "alias": null,
+  "pick": "B",
+  "why": "莱莎的炼金工房角色，挂atelier"
+ },
+ {
+  "id": "lilac",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "IU歌曲等多义，保守"
+ },
+ {
+  "id": "lilith",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "多作同名，规则11→character/other"
+ },
+ {
+  "id": "liliya_olenyeva",
+  "g": "character",
+  "sub": "game",
+  "p": "honkai_impact_3",
+  "alias": null,
+  "pick": "B",
+  "why": "崩坏3莉莉娅"
+ },
+ {
+  "id": "lipstick",
+  "g": "appearance",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "化妆属外貌，不是配饰"
+ },
+ {
+  "id": "liu_xiu",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "萌王EX出处无法确认，保守"
+ },
+ {
+  "id": "loli",
+  "g": "appearance",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "年龄外观不属静态体征，归other"
+ },
+ {
+  "id": "looking_pleasured",
+  "g": "appearance",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "表情属外貌"
+ },
+ {
+  "id": "lucia_elowen",
+  "g": "character",
+  "sub": "game",
+  "p": "zenless_zone_zero",
+  "alias": null,
+  "pick": "B",
+  "why": "绝区零2.x角色露西亚"
+ },
+ {
+  "id": "luciana_de_montefio",
+  "g": "character",
+  "sub": "game",
+  "p": "zenless_zone_zero",
+  "alias": null,
+  "pick": "B",
+  "why": "绝区零露西全名"
+ },
+ {
+  "id": "lupin",
+  "g": "work",
+  "sub": "anime_manga",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "鲁邦三世"
+ },
+ {
+  "id": "lyrics",
+  "g": "format",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "歌词字幕属制作形式"
+ },
+ {
+  "id": "maddelena",
+  "g": "character",
+  "sub": "game",
+  "p": "strinova",
+  "alias": null,
+  "pick": "B",
+  "why": "卡拉彼丘角色"
+ },
+ {
+  "id": "mai_natsume",
+  "g": "character",
+  "sub": "game",
+  "p": "blazblue",
+  "alias": null,
+  "pick": "B",
+  "why": "苍翼默示录角色"
+ },
+ {
+  "id": "maid",
+  "g": "outfit",
+  "sub": "uniform",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "女仆装是职业制服"
+ },
+ {
+  "id": "male_on_futanari",
+  "g": "appearance",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "规则8：性别构成→appearance/other"
+ },
+ {
+  "id": "male_on_male",
+  "g": "appearance",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "规则8：性别构成→appearance/other"
+ },
+ {
+  "id": "male_only",
+  "g": "appearance",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "规则8：性别构成"
+ },
+ {
+  "id": "manuka",
+  "g": "character",
+  "sub": "original",
+  "p": "vrchat",
+  "alias": null,
+  "pick": "B",
+  "why": "VRChat人气模型マヌカ"
+ },
+ {
+  "id": "mara",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "Persona/星战等多作同名，规则11"
+ },
+ {
+  "id": "marine_bloomin",
+  "g": "music",
+  "sub": "song",
+  "p": "houshou_marine",
+  "alias": null,
+  "pick": "A",
+  "why": "宝钟玛琳的歌，歌曲挂演唱者"
+ },
+ {
+  "id": "masturbation_dance",
+  "g": "act",
+  "sub": "masturbation",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "主体是自慰动作"
+ },
+ {
+  "id": "mature",
+  "g": "appearance",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "年龄外观归other"
+ },
+ {
+  "id": "megmiria_lanthorpe",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "出处不明，保守"
+ },
+ {
+  "id": "meika_hime",
+  "g": "character",
+  "sub": "vocal_synth",
+  "p": "vocaloid",
+  "alias": null,
+  "pick": "B",
+  "why": "鸣花姬是VOCALOID4声库"
+ },
+ {
+  "id": "meiko_shiraki",
+  "g": "character",
+  "sub": "anime_manga",
+  "p": "prison_school",
+  "alias": null,
+  "pick": "B",
+  "why": "监狱学园，用英文规范id"
+ },
+ {
+  "id": "mememe",
+  "g": "character",
+  "sub": "vtuber",
+  "p": "dot_live",
+  "alias": "mokota_mememe",
+  "pick": "B",
+  "why": "毛绒田咩咩咩属.LIVE"
+ },
+ {
+  "id": "meredith",
+  "g": "character",
+  "sub": "game",
+  "p": "strinova",
+  "alias": null,
+  "pick": "B",
+  "why": "卡拉彼丘角色"
+ },
+ {
+  "id": "mesugaki",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "雌小鬼是角色类型，非支配向"
+ },
+ {
+  "id": "metan",
+  "g": "character",
+  "sub": "vocal_synth",
+  "p": "voicevox",
+  "alias": "shikoku_metan",
+  "pick": "B",
+  "why": "规则12：玫碳即四国玫碳"
+ },
+ {
+  "id": "meumy",
+  "g": "work",
+  "sub": "vtuber",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "B站VTuber组合咩栗呜米"
+ },
+ {
+  "id": "mia_karnstein",
+  "g": "character",
+  "sub": "game",
+  "p": "code_vein",
+  "alias": null,
+  "pick": "B",
+  "why": "噬血代码角色"
+ },
+ {
+  "id": "michele",
+  "g": "character",
+  "sub": "game",
+  "p": "strinova",
+  "alias": null,
+  "pick": "B",
+  "why": "卡拉彼丘角色"
+ },
+ {
+  "id": "mihara",
+  "g": "character",
+  "sub": "game",
+  "p": "goddess_of_victory_nikke",
+  "alias": null,
+  "pick": "B",
+  "why": "NIKKE角色米哈拉"
+ },
+ {
+  "id": "mihoyo",
+  "g": "work",
+  "sub": "game",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "游戏厂商"
+ },
+ {
+  "id": "mika_misono",
+  "g": "character",
+  "sub": "game",
+  "p": "blue_archive",
+  "alias": "misono_mika",
+  "pick": "B",
+  "why": "站内碧蓝档案标签为姓前名后"
+ },
+ {
+  "id": "milf",
+  "g": "appearance",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "年龄外观归other"
+ },
+ {
+  "id": "milltina",
+  "g": "character",
+  "sub": "original",
+  "p": "vrchat",
+  "alias": null,
+  "pick": "B",
+  "why": "VRChat模型ミルティナ"
+ },
+ {
+  "id": "minami_yume",
+  "g": "character",
+  "sub": "anime_manga",
+  "p": "ssss_dynazenon",
+  "alias": null,
+  "pick": "B",
+  "why": "SSSS.电光机王南梦芽"
+ },
+ {
+  "id": "ming",
+  "g": "character",
+  "sub": "game",
+  "p": "strinova",
+  "alias": null,
+  "pick": "B",
+  "why": "卡拉彼丘角色明"
+ },
+ {
+  "id": "miraculous_ladybug",
+  "g": "work",
+  "sub": "film_tv",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "法国CG动画剧集，归film_tv"
+ },
+ {
+  "id": "mirai_suenaga",
+  "g": "character",
+  "sub": "original",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "末永未来是原创MMD角色"
+ },
+ {
+  "id": "mirrrrrors",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "含义不明，保守"
+ },
+ {
+  "id": "misono_mika",
+  "g": "character",
+  "sub": "game",
+  "p": "blue_archive",
+  "alias": null,
+  "pick": "B",
+  "why": "规范形式，不设alias"
+ },
+ {
+  "id": "miss_hina",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "出处不明确，保守"
+ },
+ {
+  "id": "misteln_schariac",
+  "g": "character",
+  "sub": "game",
+  "p": "honkai_impact_3",
+  "alias": null,
+  "pick": "B",
+  "why": "崩坏3第二部角色米丝忒琳"
+ },
+ {
+  "id": "mister",
+  "g": "music",
+  "sub": "song",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "KARA歌曲Mister"
+ },
+ {
+  "id": "miyoshi_takane",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "出处无法确认，保守"
+ },
+ {
+  "id": "mlp",
+  "g": "work",
+  "sub": "film_tv",
+  "p": null,
+  "alias": "my_little_pony",
+  "pick": "A",
+  "why": "美国动画剧集，归film_tv"
+ },
+ {
+  "id": "moeoh_ex",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "无法确认是什么作品，保守"
+ },
+ {
+  "id": "mokota_mememe",
+  "g": "character",
+  "sub": "vtuber",
+  "p": "dot_live",
+  "alias": null,
+  "pick": "B",
+  "why": ".LIVE成员"
+ },
+ {
+  "id": "mona",
+  "g": "character",
+  "sub": "game",
+  "p": "genshin_impact",
+  "alias": null,
+  "pick": "A",
+  "why": "原神标签用短名，mona为规范"
+ },
+ {
+  "id": "mona_megistus",
+  "g": "character",
+  "sub": "game",
+  "p": "genshin_impact",
+  "alias": "mona",
+  "pick": "A",
+  "why": "全名→alias mona"
+ },
+ {
+  "id": "monster_cock",
+  "g": "appearance",
+  "sub": "body",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "规则3：尺寸是静态体征"
+ },
+ {
+  "id": "mophira",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "无法确认是VRChat模型，保守"
+ },
+ {
+  "id": "mordred",
+  "g": "character",
+  "sub": "game",
+  "p": "fate",
+  "alias": null,
+  "pick": "A",
+  "why": "Apocrypha/FGO都有，挂fate"
+ },
+ {
+  "id": "mugen",
+  "g": "work",
+  "sub": "game",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "M.U.G.E.N是格斗游戏"
+ },
+ {
+  "id": "mujina",
+  "g": "character",
+  "sub": "anime_manga",
+  "p": "ssss_dynazenon",
+  "alias": null,
+  "pick": "B",
+  "why": "SSSS.电光机王角色"
+ },
+ {
+  "id": "multiple_girls",
+  "g": "appearance",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "规则8：人数构成"
+ },
+ {
+  "id": "multiple_insertions",
+  "g": "act",
+  "sub": "sex",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "插入方式，非多人构成"
+ },
+ {
+  "id": "murasame",
+  "g": "character",
+  "sub": "game",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "千恋万花/舰C同名，规则11"
+ },
+ {
+  "id": "mutilation",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "猎奇题材，非身体展示"
+ },
+ {
+  "id": "my_little_pony",
+  "g": "work",
+  "sub": "film_tv",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "美国动画剧集，归film_tv"
+ },
+ {
+  "id": "nachoneko",
+  "g": "character",
+  "sub": "vtuber",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "甘城猫猫是虚拟形象角色"
+ },
+ {
+  "id": "nagara",
+  "g": "character",
+  "sub": "game",
+  "p": "kancolle",
+  "alias": null,
+  "pick": "B",
+  "why": "舰C长良"
+ },
+ {
+  "id": "nagatoro",
+  "g": "character",
+  "sub": "anime_manga",
+  "p": null,
+  "alias": "hayase_nagatoro",
+  "pick": "B",
+  "why": "规则12：同一角色长瀞早濑"
+ },
+ {
+  "id": "nakadashi",
+  "g": "fetish",
+  "sub": "fluid",
+  "p": null,
+  "alias": "creampie",
+  "pick": "new",
+  "why": "规则1体液；罗马字vs英文同义"
+ },
+ {
+  "id": "nakahara_mizuki",
+  "g": "character",
+  "sub": "anime_manga",
+  "p": "lycoris_recoil",
+  "alias": null,
+  "pick": "B",
+  "why": "莉可丽丝中原瑞希"
+ },
+ {
+  "id": "nanally",
+  "g": "character",
+  "sub": "anime_manga",
+  "p": "code_geass",
+  "alias": null,
+  "pick": "A",
+  "why": "Code Geass娜娜莉"
+ },
+ {
+  "id": "nangong_yu",
+  "g": "character",
+  "sub": "game",
+  "p": "zenless_zone_zero",
+  "alias": null,
+  "pick": "B",
+  "why": "绝区零角色南宫羽"
+ },
+ {
+  "id": "nanoko",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "含义不明，保守"
+ },
+ {
+  "id": "nase_mitsuki",
+  "g": "character",
+  "sub": "anime_manga",
+  "p": "kyoukai_no_kanata",
+  "alias": null,
+  "pick": "B",
+  "why": "境界的彼方"
+ },
+ {
+  "id": "natori",
+  "g": "character",
+  "sub": "game",
+  "p": "kancolle",
+  "alias": null,
+  "pick": "B",
+  "why": "舰C名取"
+ },
+ {
+  "id": "nemesis",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "出包/生化等多作同名，规则11"
+ },
+ {
+  "id": "newchan",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "含义不明，保守"
+ },
+ {
+  "id": "newhalf",
+  "g": "appearance",
+  "sub": "other",
+  "p": null,
+  "alias": "shemale",
+  "pick": "new",
+  "why": "性别呈现非体征；日语词与英文同指"
+ },
+ {
+  "id": "nibelcole",
+  "g": "character",
+  "sub": "anime_manga",
+  "p": "date_a_live",
+  "alias": null,
+  "pick": "B",
+  "why": "约会大作战角色"
+ },
+ {
+  "id": "nicole_reeyn",
+  "g": "character",
+  "sub": "game",
+  "p": "genshin_impact",
+  "alias": null,
+  "pick": "B",
+  "why": "原神魔女会成员"
+ },
+ {
+  "id": "nikke",
+  "g": "work",
+  "sub": "game",
+  "p": null,
+  "alias": "goddess_of_victory_nikke",
+  "pick": "B",
+  "why": "缩写→全称"
+ },
+ {
+  "id": "niko",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "多作同名，规则11"
+ },
+ {
+  "id": "nipple_fuck",
+  "g": "act",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "规则2：性交方式归act"
+ },
+ {
+  "id": "nipple_penetration",
+  "g": "act",
+  "sub": "other",
+  "p": null,
+  "alias": "nipple_fuck",
+  "pick": "B",
+  "why": "与nipple_fuck同一行为"
+ },
+ {
+  "id": "nipple_shot",
+  "g": "format",
+  "sub": "camera",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "规则4：特写→format/camera"
+ },
+ {
+  "id": "nipple_stimulation",
+  "g": "act",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "规则12：近义不算alias"
+ },
+ {
+  "id": "nozaki",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "多作同名，规则11"
+ },
+ {
+  "id": "ntr",
+  "g": "fetish",
+  "sub": "relationship",
+  "p": null,
+  "alias": "netorare",
+  "pick": "B",
+  "why": "规则12：缩写"
+ },
+ {
+  "id": "octane",
+  "g": "format",
+  "sub": "tool",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "站内多指Octane渲染器"
+ },
+ {
+  "id": "old_man",
+  "g": "appearance",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "年龄外观归other"
+ },
+ {
+  "id": "olga_discordia",
+  "g": "character",
+  "sub": "anime_manga",
+  "p": "kuroinu",
+  "alias": null,
+  "pick": "B",
+  "why": "黑犬角色"
+ },
+ {
+  "id": "olivia_monroe",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "出处不明，保守"
+ },
+ {
+  "id": "only_female",
+  "g": "appearance",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "规则8：性别构成"
+ },
+ {
+  "id": "onsen",
+  "g": "genre",
+  "sub": "setting",
+  "p": null,
+  "alias": "hot_spring",
+  "pick": "new",
+  "why": "规则7场景；罗马字vs英文"
+ },
+ {
+  "id": "orchidea",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "出处不明，保守"
+ },
+ {
+  "id": "orgasm",
+  "g": "act",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "高潮不是性交方式"
+ },
+ {
+  "id": "otoko_mask",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "含义不明，保守"
+ },
+ {
+  "id": "otokonoko",
+  "g": "appearance",
+  "sub": "other",
+  "p": null,
+  "alias": "femboy",
+  "pick": "new",
+  "why": "性别呈现非体征；罗马字vs英文"
+ },
+ {
+  "id": "ouverzia",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "无法确认是作者，保守"
+ },
+ {
+  "id": "ovary",
+  "g": "fetish",
+  "sub": "body",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "内部器官透视题材"
+ },
+ {
+  "id": "owari",
+  "g": "character",
+  "sub": "game",
+  "p": "azur_lane",
+  "alias": null,
+  "pick": "B",
+  "why": "碧蓝航线尾张"
+ },
+ {
+  "id": "panties_around_one_leg",
+  "g": "outfit",
+  "sub": "exposure",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "规则5：着装状态"
+ },
+ {
+  "id": "panties_aside",
+  "g": "outfit",
+  "sub": "exposure",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "规则5：着装状态"
+ },
+ {
+  "id": "parasitic",
+  "g": "fetish",
+  "sub": "monster",
+  "p": null,
+  "alias": "parasite",
+  "pick": "A",
+  "why": "词形变体，同指寄生"
+ },
+ {
+  "id": "pasties",
+  "g": "outfit",
+  "sub": "underwear",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "乳贴属内衣"
+ },
+ {
+  "id": "pecorine",
+  "g": "character",
+  "sub": "game",
+  "p": "princess_connect_redive",
+  "alias": null,
+  "pick": "B",
+  "why": "佩可只在Re:Dive"
+ },
+ {
+  "id": "pegasus",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "含义不明，保守"
+ },
+ {
+  "id": "penis_awe",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "是反应题材，非身体展示"
+ },
+ {
+  "id": "pepper",
+  "g": "character",
+  "sub": "game",
+  "p": "goddess_of_victory_nikke",
+  "alias": null,
+  "pick": "B",
+  "why": "NIKKE角色佩珀"
+ },
+ {
+  "id": "peri",
+  "g": "character",
+  "sub": "game",
+  "p": "fire_emblem",
+  "alias": null,
+  "pick": "A",
+  "why": "火焰纹章if佩里"
+ },
+ {
+  "id": "personality_excrement",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": "personality_excretion",
+  "pick": "B",
+  "why": "人格排泄是同人癖好题材"
+ },
+ {
+  "id": "personality_excretion",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "人格排泄是同人癖好题材"
+ },
+ {
+  "id": "phaetusa",
+  "g": "character",
+  "sub": "game",
+  "p": "girls_frontline",
+  "alias": null,
+  "pick": "B",
+  "why": "少女前线2角色"
+ },
+ {
+  "id": "photorealistic",
+  "g": "genre",
+  "sub": "animation",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "规则6：画风→genre/animation"
+ },
+ {
+  "id": "physical_strip",
+  "g": "outfit",
+  "sub": "exposure",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "规则5：可脱类着装状态"
+ },
+ {
+  "id": "pixel",
+  "g": "genre",
+  "sub": "animation",
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "规则6：像素画风"
+ },
+ {
+  "id": "platinum",
+  "g": "character",
+  "sub": "game",
+  "p": "arknights",
+  "alias": null,
+  "pick": "B",
+  "why": "明日方舟白金"
+ },
+ {
+  "id": "pmm_download",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "规则10：下载→other"
+ },
+ {
+  "id": "pointless_clothing",
+  "g": "outfit",
+  "sub": "exposure",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "规则5：遮不住的着装状态"
+ },
+ {
+  "id": "poke_kid",
+  "g": "character",
+  "sub": "game",
+  "p": "pokemon",
+  "alias": null,
+  "pick": "B",
+  "why": "宝可梦训练家类型"
+ },
+ {
+  "id": "portal",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "站内多为传送门穴题材"
+ },
+ {
+  "id": "possession",
+  "g": "fetish",
+  "sub": "domination",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "附身夺控同催眠类支配"
+ },
+ {
+  "id": "prhythmatic",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "含义不明，保守"
+ },
+ {
+  "id": "princess_daisy",
+  "g": "character",
+  "sub": "game",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "nintendo是厂商非系列，不挂"
+ },
+ {
+  "id": "princess_peach",
+  "g": "character",
+  "sub": "game",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "nintendo是厂商非系列，不挂"
+ },
+ {
+  "id": "princess_rosalina",
+  "g": "character",
+  "sub": "game",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "nintendo是厂商非系列，不挂"
+ },
+ {
+  "id": "project_sekai",
+  "g": "work",
+  "sub": "game",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "不是vocaloid的分支"
+ },
+ {
+  "id": "projekt_melody",
+  "g": "character",
+  "sub": "vtuber",
+  "p": "vshojo",
+  "alias": null,
+  "pick": "B",
+  "why": "VShojo成员"
+ },
+ {
+  "id": "projekt_red",
+  "g": "character",
+  "sub": "game",
+  "p": "arknights",
+  "alias": null,
+  "pick": "B",
+  "why": "明日方舟红"
+ },
+ {
+  "id": "public_motion",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "规则10：公开配布类"
+ },
+ {
+  "id": "pussy_licking",
+  "g": "act",
+  "sub": "oral",
+  "p": null,
+  "alias": "cunnilingus",
+  "pick": "B",
+  "why": "同一行为的俗称与学名"
+ },
+ {
+  "id": "qipao",
+  "g": "outfit",
+  "sub": "traditional",
+  "p": null,
+  "alias": "cheongsam",
+  "pick": "B",
+  "why": "规则12：旗袍两种叫法"
+ },
+ {
+  "id": "qos",
+  "g": "fetish",
+  "sub": "relationship",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "黑桃女王属关系题材"
+ },
+ {
+  "id": "queens_gate",
+  "g": "work",
+  "sub": "other",
+  "p": "queens_blade",
+  "alias": null,
+  "pick": "A",
+  "why": "游戏书/多媒体企划"
+ },
+ {
+  "id": "r15",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "规则10：分级→other"
+ },
+ {
+  "id": "r18",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "规则10：分级→other"
+ },
+ {
+  "id": "r18g",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "new",
+  "why": "规则10：分级→other"
+ },
+ {
+  "id": "rabbit_girl",
+  "g": "appearance",
+  "sub": "species",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "字面为兔耳兽娘，不当兔女郎装"
+ },
+ {
+  "id": "raceplay",
+  "g": "fetish",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "种族羞辱题材，非关系"
+ },
+ {
+  "id": "ramiel",
+  "g": "character",
+  "sub": "anime_manga",
+  "p": "neon_genesis_evangelion",
+  "alias": null,
+  "pick": "B",
+  "why": "EVA第五使徒"
+ },
+ {
+  "id": "rapunzel",
+  "g": "character",
+  "sub": "film_tv",
+  "p": "disney",
+  "alias": null,
+  "pick": "A",
+  "why": "迪士尼长发公主"
+ },
+ {
+  "id": "raven",
+  "g": "character",
+  "sub": "film_tv",
+  "p": "teen_titans",
+  "alias": null,
+  "pick": "A",
+  "why": "少年泰坦渡鸦，3D站主流"
+ },
+ {
+  "id": "realistic_style",
+  "g": "genre",
+  "sub": "animation",
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "规则6：画风"
+ },
+ {
+  "id": "rina",
+  "g": "character",
+  "sub": "game",
+  "p": "zenless_zone_zero",
+  "alias": null,
+  "pick": "B",
+  "why": "绝区零丽娜，站内主流"
+ },
+ {
+  "id": "rio_kinezono",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "出处不明，保守"
+ },
+ {
+  "id": "rio_tsukatsuki",
+  "g": "character",
+  "sub": "game",
+  "p": "blue_archive",
+  "alias": "tsukatsuki_rio",
+  "pick": "A",
+  "why": "规范形式为姓前名后"
+ },
+ {
+  "id": "roach",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "含义不明，保守"
+ },
+ {
+  "id": "roll_n_rock",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "含义不明，保守"
+ },
+ {
+  "id": "rosanna",
+  "g": "character",
+  "sub": "game",
+  "p": "goddess_of_victory_nikke",
+  "alias": null,
+  "pick": "B",
+  "why": "NIKKE角色"
+ },
+ {
+  "id": "roslyn",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "pick": "B",
+  "why": "原神无此名，保守"
+ },
+ {
+  "id": "rossi_arknights_endfield",
+  "g": "character",
+  "sub": "game",
+  "p": "arknights_endfield",
+  "alias": "rossi",
+  "pick": "B",
+  "why": "同一角色加出处后缀"
+ },
+ {
+  "id": "rubbing",
+  "g": "act",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "pick": "A",
+  "why": "摩擦不是性交方式"
+ }
+]

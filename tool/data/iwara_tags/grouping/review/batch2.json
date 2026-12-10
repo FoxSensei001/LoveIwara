@@ -1,0 +1,12 @@
+[
+{"id":"kaga","g":"character","sub":"other","p":null,"alias":null,"rule":"11","why":"舰C/碧蓝航线都有加贺，无压倒性主流"},
+{"id":"musashi","g":"character","sub":"other","p":null,"alias":null,"rule":"11","why":"舰C/碧蓝/FGO宫本武藏均有"},
+{"id":"may","g":"character","sub":"other","p":null,"alias":null,"rule":"11","why":"宝可梦小遥与罪恶装备May同名"},
+{"id":"low_angle","g":"format","sub":"camera","p":null,"alias":null,"rule":"4","why":"镜头角度"},
+{"id":"multiple_views","g":"format","sub":"camera","p":null,"alias":null,"rule":"4","why":"多视角镜头"},
+{"id":"nature","g":"genre","sub":"setting","p":null,"alias":null,"rule":"7","why":"自然场景"},
+{"id":"model_dl","g":"other","sub":null,"p":null,"alias":"model_download","rule":"10","why":"下载"},
+{"id":"model_download","g":"other","sub":null,"p":null,"alias":null,"rule":"10","why":"下载"},
+{"id":"motion_download","g":"other","sub":null,"p":null,"alias":null,"rule":"10","why":"下载"},
+{"id":"multiple_boys","g":"appearance","sub":"other","p":null,"alias":null,"rule":"8","why":"人数与性别构成"}
+]

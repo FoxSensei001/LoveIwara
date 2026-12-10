@@ -30,6 +30,15 @@ class ExpandableSectionWidget extends StatefulWidget {
       _ExpandableSectionWidgetState();
 }
 
+/// 标题行里的图标钮：28 见方、不撑出 48 的点按区——否则标题行被撑到 48 高，
+/// 标题离下面内容的距离就比别的卡片大一截。
+final ButtonStyle _headerButtonStyle = IconButton.styleFrom(
+  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+  padding: EdgeInsets.zero,
+  minimumSize: const Size.square(28),
+  maximumSize: const Size.square(28),
+);
+
 class _ExpandableSectionWidgetState extends State<ExpandableSectionWidget>
     with SingleTickerProviderStateMixin {
   late AnimationController _animationController;
@@ -72,9 +81,7 @@ class _ExpandableSectionWidgetState extends State<ExpandableSectionWidget>
       color: colorScheme.surfaceContainerHighest.withValues(alpha: 0.55),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
-        side: BorderSide(
-          color: colorScheme.outline.withValues(alpha: 0.15),
-        ),
+        side: BorderSide(color: colorScheme.outline.withValues(alpha: 0.15)),
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -99,7 +106,11 @@ class _ExpandableSectionWidgetState extends State<ExpandableSectionWidget>
                       ),
                     ),
                   ),
-                  if (widget.headerAction != null) widget.headerAction!,
+                  if (widget.headerAction != null)
+                    IconButtonTheme(
+                      data: IconButtonThemeData(style: _headerButtonStyle),
+                      child: widget.headerAction!,
+                    ),
                   if (widget.showHelpButton)
                     Material(
                       color: Colors.transparent,
@@ -119,14 +130,13 @@ class _ExpandableSectionWidgetState extends State<ExpandableSectionWidget>
                     ),
                   if (widget.showToggleButton)
                     IconButton(
+                      style: _headerButtonStyle,
                       icon: AnimatedRotation(
                         turns: _isExpanded ? 0.5 : 0.0,
                         duration: const Duration(milliseconds: 400),
                         curve: Curves.easeOutCubic,
                         child: const Icon(Icons.keyboard_arrow_down, size: 20),
                       ),
-                      padding: EdgeInsets.zero,
-                      constraints: const BoxConstraints(),
                       onPressed: _handleToggle,
                     ),
                 ],
@@ -164,7 +174,11 @@ class _ExpandableSectionWidgetState extends State<ExpandableSectionWidget>
                         key: ValueKey('expanded_${widget.title}'),
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const SizedBox(height: UIConstants.listSpacing),
+                          // 标题行高 28、字高 20，上下各多出 4：这里补到与没有
+                          // 按钮的卡片（「操作」）同样的标题到内容距离。
+                          const SizedBox(
+                            height: UIConstants.interElementSpacing - 4,
+                          ),
                           widget.child,
                         ],
                       )

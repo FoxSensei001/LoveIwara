@@ -744,7 +744,6 @@ class _FilterRowWidgetState extends State<FilterRowWidget> {
         widget.onUpdate(filter.id, filter.copyWith(value: newTags));
       },
       labelText: t.searchFilter.tags,
-      hintText: t.searchFilter.select,
     );
   }
 

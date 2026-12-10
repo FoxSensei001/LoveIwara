@@ -4,7 +4,6 @@ import 'package:shimmer/shimmer.dart';
 import 'package:i_iwara/app/models/tag.model.dart';
 import 'package:i_iwara/app/services/app_service.dart';
 import 'package:i_iwara/app/services/tag_localization_service.dart';
-import 'package:i_iwara/app/ui/pages/tag_blacklist/widgets/black_list_search_tag_dialog.dart';
 import 'package:i_iwara/app/ui/pages/tag_blacklist/controllers/tag_blacklist_controller.dart';
 import 'package:i_iwara/app/ui/widgets/empty_widget.dart';
 import 'package:i_iwara/app/ui/widgets/hide_sensitive_switch_tile.dart';
@@ -12,8 +11,8 @@ import 'package:i_iwara/app/ui/widgets/glass/glass_header_overlay.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_surface.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_title_pill.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_tokens.dart';
+import 'package:i_iwara/app/ui/widgets/tag_picker/tag_picker.dart';
 import 'package:i_iwara/i18n/strings.g.dart';
-import 'package:i_iwara/app/utils/show_app_dialog.dart';
 
 class TagBlacklistPage extends StatefulWidget {
   const TagBlacklistPage({super.key});
@@ -37,20 +36,27 @@ class _TagBlacklistPageState extends State<TagBlacklistPage> {
     super.dispose();
   }
 
-  void _showAddTagDialog() {
-    showAppDialog(
-      BlackListTagSearchDialog(
-        onSave: (tags) async {
-          final currentTagIds = controller.blacklistTags
-              .map((tag) => tag.id)
-              .toList();
-          final newTags = tags
-              .where((tag) => !currentTagIds.contains(tag.id))
-              .toList();
-          return controller.addTags(newTags);
-        },
-      ),
+  /// 添加：标签面板（暂存，点「加入」才进名单）。已在名单里的上锁并占名额，
+  /// 上限沿用账号的 8 / 30；加入后仍要点右上角「保存」才写回账号。
+  Future<void> _showAddTagDialog() async {
+    final config = TagPickerConfig(
+      title: t.tagPicker.manage.blockTitle,
+      commit: TagPickerCommit.staged,
+      cta: t.tagPicker.manage.add,
+      limit: controller.tagLimit,
+      existing: {for (final tag in controller.blacklistTags) tag.id},
+      home: const [TagPickerHomeSection(TagPickerHomeKind.sens)],
+      defaultGroup: 'adult',
     );
+    // 一次性的控制器不手动 dispose：底部弹层的 future 在出场动画之前就返回，
+    // 面板在动画里还在读它；它不持有外部资源，交给 GC。
+    final picker = TagPickerController(config: config);
+    final ok = await showTagPickerPanel(context, config, picker);
+    if (ok != true || !mounted) return;
+    controller.addTags([
+      for (final id in picker.ids)
+        if (!config.existing.contains(id)) tagModelOf(id, picker.catalog),
+    ]);
   }
 
   /// 右侧动作胶囊：添加 · 保存（有未保存改动时挂红点，保存中换沙漏）· 刷新。

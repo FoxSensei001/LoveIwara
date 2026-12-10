@@ -9,6 +9,7 @@ import 'package:i_iwara/app/ui/widgets/glass/glass_menu.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_surface.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_tokens.dart';
 import 'package:i_iwara/app/ui/widgets/app_toast.dart';
+import 'package:i_iwara/app/ui/widgets/tag_picker/tag_picker_browse_host.dart';
 import 'package:i_iwara/common/enums/filter_enums.dart';
 import 'package:i_iwara/common/enums/media_enums.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
@@ -26,10 +27,13 @@ Future<void> showSearchFilterDrawer({
 }) {
   return showGlassSideDrawer<void>(
     context: context,
-    builder: (_) => SearchFilterDrawer(
-      segment: segment,
-      initialFilters: initialFilters,
-      onFiltersChanged: onFiltersChanged,
+    // 标签筛选项的「浏览全部标签」在抽屉里原地换成面板。
+    builder: (_) => TagPickerBrowseHost(
+      child: SearchFilterDrawer(
+        segment: segment,
+        initialFilters: initialFilters,
+        onFiltersChanged: onFiltersChanged,
+      ),
     ),
   );
 }

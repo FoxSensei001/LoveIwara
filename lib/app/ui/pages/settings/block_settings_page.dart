@@ -9,7 +9,6 @@ import 'package:i_iwara/app/services/app_service.dart';
 import 'package:i_iwara/app/services/content_block_service.dart';
 import 'package:i_iwara/app/services/conversation_service.dart';
 import 'package:i_iwara/app/services/tag_localization_service.dart';
-import 'package:i_iwara/app/ui/pages/tag_blacklist/widgets/black_list_search_tag_dialog.dart';
 import 'package:i_iwara/app/ui/pages/settings/widgets/glass_setting_tiles.dart';
 import 'package:i_iwara/app/ui/widgets/avatar_widget.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_composer.dart';
@@ -22,6 +21,7 @@ import 'package:i_iwara/app/ui/widgets/glass/glass_surface.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_tokens.dart';
 import 'package:i_iwara/app/ui/widgets/app_toast.dart';
 import 'package:i_iwara/app/ui/widgets/media_query_insets_fix.dart';
+import 'package:i_iwara/app/ui/widgets/tag_picker/tag_picker.dart';
 import 'package:i_iwara/app/ui/widgets/user_name_widget.dart';
 import 'package:i_iwara/app/utils/show_app_dialog.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
@@ -919,29 +919,42 @@ class _RuleEditorSheetState extends State<_RuleEditorSheet> {
 
   bool get _isEditingTag => widget.existing?.type == BlockRuleType.tag;
 
-  void _openTagSearch() {
-    showAppDialog(
-      BlackListTagSearchDialog(
-        onSave: (tags) async {
-          setState(() {
-            if (_isEditingTag) {
-              // 编辑单条规则：换成新选的第一个标签
-              _selectedTagIds
-                ..clear()
-                ..add(tags.first.id);
-            } else {
-              for (final tag in tags) {
-                if (!_selectedTagIds.contains(tag.id)) {
-                  _selectedTagIds.add(tag.id);
-                }
-              }
-            }
-            _error = null;
-          });
-          return true;
-        },
-      ),
+  /// 选标签：标签面板（暂存）。新建规则可多选、无上限，打开时带上表单里已选
+  /// 的，「加入」后整份换回表单；改一条已有规则是单选，「替换」这一条的标签。
+  /// 已经有屏蔽规则的标签上锁（不会重复加）。
+  Future<void> _openTagSearch() async {
+    final t = slang.t.tagPicker.manage;
+    final editing = _isEditingTag;
+    final editingKey = editing ? widget.existing!.value.toLowerCase() : null;
+    final config = TagPickerConfig(
+      title: editing ? t.replaceTitle : t.blockTitle,
+      commit: TagPickerCommit.staged,
+      cta: editing ? t.replace : t.add,
+      single: editing,
+      existing: {
+        for (final r in _service.rules)
+          if (r.type == BlockRuleType.tag &&
+              r.enabled &&
+              r.value.toLowerCase() != editingKey &&
+              !_selectedTagIds.contains(r.value))
+            r.value,
+      },
+      home: const [TagPickerHomeSection(TagPickerHomeKind.sens)],
     );
+    // 一次性的控制器不手动 dispose：底部弹层的 future 在出场动画之前就返回，
+    // 面板在动画里还在读它；它不持有外部资源，交给 GC。
+    final picker = TagPickerController(
+      config: config,
+      include: _selectedTagIds,
+    );
+    final ok = await showTagPickerPanel(context, config, picker);
+    if (ok != true || !mounted || picker.isEmpty) return;
+    setState(() {
+      _selectedTagIds
+        ..clear()
+        ..addAll(editing ? [picker.ids.first] : picker.ids);
+      _error = null;
+    });
   }
 
   /// tag 类型的取值区域：已选标签 chips + 搜索选择入口 + 校验错误提示。

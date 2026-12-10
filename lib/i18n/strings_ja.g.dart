@@ -106,6 +106,7 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsTagsPromoJa tagsPromo = _TranslationsTagsPromoJa._(_root);
 	@override late final _TranslationsUserRoleJa userRole = _TranslationsUserRoleJa._(_root);
 	@override late final _TranslationsDonateJa donate = _TranslationsDonateJa._(_root);
+	@override late final _TranslationsTagPickerJa tagPicker = _TranslationsTagPickerJa._(_root);
 }
 
 // Path: personalProfile
@@ -1447,7 +1448,6 @@ class _TranslationsMarkdownJa extends TranslationsMarkdownEn {
 	@override String get iwaraSpecialMarkdownSyntax => 'Iwara 専用構文';
 	@override String get internalLink => '站内鏈接';
 	@override String get supportAutoConvertLinkBelow => '以下のタイプのリンクを自動変換します：';
-	@override String get convertLinkExample => '🎬 ビデオリンク\n🖼️ 画像リンク\n👤 ユーザーリンク\n📌 フォーラムリンク\n🎵 プレイリストリンク\n💬 スレッドリンク';
 	@override String get mentionUser => 'ユーザーを言及';
 	@override String get mentionUserDescription => '@後にユーザー名を入力すると、ユーザーリンクに自動変換されます';
 	@override String get markdownBasicSyntax => 'Markdown 基本構文';
@@ -3382,6 +3382,126 @@ class _TranslationsDonateJa extends TranslationsDonateEn {
 	@override String get programName => 'クリエイタープログラム';
 }
 
+// Path: tagPicker
+class _TranslationsTagPickerJa extends TranslationsTagPickerEn {
+	_TranslationsTagPickerJa._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'タグ';
+	@override String get searchHint => 'タグを検索';
+	@override String get clearSearch => '検索をクリア';
+	@override String get translatedShort => '訳';
+	@override String get originalShort => '原';
+	@override String get showTranslated => '訳名で表示';
+	@override String get showOriginal => '原名で表示';
+	@override String get browseAll => 'すべてのタグを見る';
+	@override String get browseByGroup => 'グループ別に見る';
+	@override String get back => '戻る';
+	@override String get close => '閉じる';
+	@override String get recommended => 'おすすめ';
+	@override String get allGroups => 'すべてのグループ';
+	@override String get searchTitle => '検索';
+	@override String get noMatch => '一致するタグがありません';
+	@override String get unknownTag => '辞書にない';
+	@override String get exclude => '除外';
+	@override String get toInclude => '含めるに変更';
+	@override String get toExclude => '除外に変更';
+	@override String get select => '選択';
+	@override String get deselect => '選択を解除';
+	@override String removeTag({required Object name}) => '${name} を外す';
+	@override String get modeAll => 'すべて';
+	@override String get modeAny => 'いずれか';
+	@override String get modeLabel => '複数タグの一致条件';
+	@override String get clear => 'クリア';
+	@override String get cancel => 'キャンセル';
+	@override String get apply => '適用';
+	@override String get done => '完了';
+	@override String selectedCount({required Object n}) => '${n} 個選択中';
+	@override String limitUsed({required Object used, required Object limit}) => '${used} / ${limit} 使用中';
+	@override String limitReached({required Object limit}) => '最大 ${limit} 個';
+	@override String get alreadyListed => 'すでにリストにあります';
+	@override String sameAs({required Object name}) => '${name} と同じ';
+	@override String get otherBlock => 'その他';
+	@override String drillInto({required Object name, required Object n}) => '${name} の ${n} 個のタグ';
+	@override String get toc => 'このページの目次';
+	@override String get needCategory => 'カテゴリを選ぶ';
+	@override late final _TranslationsTagPickerHomeJa home = _TranslationsTagPickerHomeJa._(_root);
+	@override late final _TranslationsTagPickerWorkJa work = _TranslationsTagPickerWorkJa._(_root);
+	@override late final _TranslationsTagPickerDisplayJa display = _TranslationsTagPickerDisplayJa._(_root);
+	@override late final _TranslationsTagPickerManageJa manage = _TranslationsTagPickerManageJa._(_root);
+	@override Map<String, String> get groups => {
+		'work': '作品',
+		'character': 'キャラクター',
+		'music': '音楽',
+		'genre': 'ジャンル',
+		'appearance': '外見',
+		'outfit': '服装',
+		'adult': '成人向け',
+		'creator': '作者',
+		'format': '仕様',
+		'category': 'カテゴリ',
+		'other': 'その他',
+	};
+	@override Map<String, String> get subs => {
+		'work_game': 'ゲーム',
+		'work_anime_manga': 'アニメ · マンガ',
+		'work_vtuber': 'VTuber',
+		'work_vocal_synth': 'バーチャルシンガー',
+		'work_film_tv': '映画 · ドラマ',
+		'work_other': 'その他',
+		'character_game': 'ゲーム',
+		'character_anime_manga': 'アニメ · マンガ',
+		'character_vtuber': 'VTuber',
+		'character_vocal_synth': 'バーチャルシンガー',
+		'character_film_tv': '映画 · ドラマ',
+		'character_original': 'オリジナル',
+		'character_other': 'その他',
+		'music_song': '楽曲',
+		'music_artist': '歌手 · グループ',
+		'appearance_hair_eyes': '髪色 · 瞳の色',
+		'appearance_body': '体型',
+		'appearance_species': '種族 · ケモミミ',
+		'appearance_other': 'その他',
+		'outfit_swimwear': '水着',
+		'outfit_underwear': '下着',
+		'outfit_uniform': '制服',
+		'outfit_traditional': '伝統衣装',
+		'outfit_costume': 'コスチューム',
+		'outfit_accessory': 'アクセサリー',
+		'outfit_exposure': '着衣の状態',
+		'outfit_other': 'その他',
+		'act_sex': 'セックス',
+		'act_oral': 'オーラル',
+		'act_anal': 'アナル',
+		'act_masturbation': 'オナニー',
+		'act_toy': 'おもちゃ',
+		'act_group': '複数人',
+		'act_position': '体位',
+		'act_other': 'その他の行為',
+		'fetish_relationship': '関係性',
+		'fetish_domination': '支配',
+		'fetish_body': '身体',
+		'fetish_fluid': '体液',
+		'fetish_monster': '異種',
+		'fetish_other': 'その他の性癖',
+		'genre_dance': 'ダンス',
+		'genre_story': 'ストーリー',
+		'genre_music_video': 'MV · 踊ってみた',
+		'genre_animation': '画風 · アニメーション',
+		'genre_parody': 'パロディ',
+		'genre_setting': 'シチュエーション · 季節行事',
+		'genre_other': 'その他',
+		'format_quality': '画質',
+		'format_orientation': '画面比率',
+		'format_camera': 'カメラ · 視点',
+		'format_vr': 'VR',
+		'format_tool': 'ツール',
+		'format_other': 'その他',
+	};
+}
+
 // Path: common.pagination
 class _TranslationsCommonPaginationJa extends TranslationsCommonPaginationEn {
 	_TranslationsCommonPaginationJa._(TranslationsJa root) : this._root = root, super.internal(root);
@@ -5284,6 +5404,69 @@ class _TranslationsFrameInterpRemoteJa extends TranslationsFrameInterpRemoteEn {
 	@override String get remotePreparing => 'PC で準備中…';
 	@override String processing({required Object percent, required Object speed}) => 'PC で処理中 · ${percent}% · ${speed} fps';
 	@override String downloading({required Object percent}) => '受信中 · ${percent}%';
+}
+
+// Path: tagPicker.home
+class _TranslationsTagPickerHomeJa extends TranslationsTagPickerHomeEn {
+	_TranslationsTagPickerHomeJa._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get pool => 'よく使う';
+	@override String get recent => '最近';
+	@override String get used => '使ったことがある';
+	@override String get sens => 'センシティブ';
+	@override String get folderTop => 'フォルダ内のタグ';
+	@override String get hot => '人気';
+	@override String get mine => 'マイよく使う';
+}
+
+// Path: tagPicker.work
+class _TranslationsTagPickerWorkJa extends TranslationsTagPickerWorkEn {
+	_TranslationsTagPickerWorkJa._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get characters => 'キャラクター';
+	@override String get sequels => 'シリーズ · 続編';
+	@override String get others => 'その他';
+}
+
+// Path: tagPicker.display
+class _TranslationsTagPickerDisplayJa extends TranslationsTagPickerDisplayEn {
+	_TranslationsTagPickerDisplayJa._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get actions => 'タグの操作';
+	@override String get watch => '動画を見る';
+	@override String get favorite => 'よく使う';
+	@override String get block => 'ブロック';
+	@override String get copy => 'コピー';
+	@override String watchTag({required Object name}) => '「${name}」の動画を見る';
+	@override String get addFavorite => 'よく使うに追加';
+	@override String get removeFavorite => 'よく使うから外す';
+	@override String get blockTag => 'このタグをブロック';
+	@override String get copyId => '原名をコピー';
+	@override String copied({required Object id}) => '${id} をコピーしました';
+}
+
+// Path: tagPicker.manage
+class _TranslationsTagPickerManageJa extends TranslationsTagPickerManageEn {
+	_TranslationsTagPickerManageJa._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get blockTitle => 'タグをブロック';
+	@override String get add => '追加';
+	@override String get replaceTitle => 'タグを置き換え';
+	@override String get replace => '置き換え';
+	@override String get details => '詳細';
+	@override String get unblockTag => 'このタグのブロックを解除';
 }
 
 // Path: settings.downloadSettings.pathTemplateEditor
@@ -7207,7 +7390,6 @@ extension on TranslationsJa {
 			'markdown.iwaraSpecialMarkdownSyntax' => 'Iwara 専用構文',
 			'markdown.internalLink' => '站内鏈接',
 			'markdown.supportAutoConvertLinkBelow' => '以下のタイプのリンクを自動変換します：',
-			'markdown.convertLinkExample' => '🎬 ビデオリンク\n🖼️ 画像リンク\n👤 ユーザーリンク\n📌 フォーラムリンク\n🎵 プレイリストリンク\n💬 スレッドリンク',
 			'markdown.mentionUser' => 'ユーザーを言及',
 			'markdown.mentionUserDescription' => '@後にユーザー名を入力すると、ユーザーリンクに自動変換されます',
 			'markdown.markdownBasicSyntax' => 'Markdown 基本構文',
@@ -7536,9 +7718,9 @@ extension on TranslationsJa {
 			'download.actions.redownload' => '再ダウンロード',
 			'download.actions.relocate' => 'ファイルを移動…',
 			'download.actions.categorize' => '分類…',
+			'download.actions.viewOnline' => 'オンラインページを見る',
 			_ => null,
 		} ?? switch (path) {
-			'download.actions.viewOnline' => 'オンラインページを見る',
 			'download.actions.delete' => '削除…',
 			'download.actions.redownloadStarted' => ({required Object count}) => '${count} 件の再ダウンロードを開始しました',
 			'download.actions.redownloadNone' => '再ダウンロードできる項目がありません',
@@ -8050,9 +8232,9 @@ extension on TranslationsJa {
 			'translation.enableGoogleTranslation' => 'Google翻訳を有効にする',
 			'translation.thinking' => '思考中…',
 			'translation.thoughtProcess' => '思考過程',
+			'translation.modelCompatibility' => 'モデル互換性',
 			_ => null,
 		} ?? switch (path) {
-			'translation.modelCompatibility' => 'モデル互換性',
 			'translation.modelCompatibilityDescription' => '推論モデル(o1/o3、DeepSeek-R1、QwQ など)など最新モデルにリクエストパラメータを適合させます',
 			'translation.reasoningModel' => '推論モデル',
 			'translation.reasoningModelDescription' => 'o1/o3、DeepSeek-R1、QwQ など向け：プロンプトをユーザーメッセージに統合し、temperature を送らず、max_completion_tokens を使用します',
@@ -8564,9 +8746,9 @@ extension on TranslationsJa {
 			'firstTimeSetup.common.nextStep' => '次のステップ',
 			'firstTimeSetup.common.finishSetup' => '設定を完了',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => 'まず利用規約とコミュニティルールに同意してください',
+			'proxyHelper.systemProxyDetected' => 'システムプロキシを検出',
 			_ => null,
 		} ?? switch (path) {
-			'proxyHelper.systemProxyDetected' => 'システムプロキシを検出',
 			'proxyHelper.copied' => 'コピーしました',
 			'proxyHelper.copy' => 'コピー',
 			'tagSelector.selectTags' => 'タグを選択',
@@ -9078,9 +9260,9 @@ extension on TranslationsJa {
 			'localMedia.webdav.displayName' => '名前（任意）',
 			'localMedia.webdav.connect' => '接続',
 			'localMedia.webdav.invalidAddress' => 'アドレスの形式が正しくありません',
+			'localMedia.webdav.errorAuth' => 'ユーザー名またはパスワードが違います',
 			_ => null,
 		} ?? switch (path) {
-			'localMedia.webdav.errorAuth' => 'ユーザー名またはパスワードが違います',
 			'localMedia.webdav.errorUnreachable' => 'サーバーに接続できません。アドレスとポート、端末と NAS が同じネットワークにあるか確認してください',
 			'localMedia.webdav.errorNotWebdav' => 'このアドレスは WebDAV サービスではありません',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => '接続に失敗しました（${code}）',
@@ -9511,6 +9693,138 @@ extension on TranslationsJa {
 			'donate.openWeb' => 'ウェブ版で投げ銭する',
 			'donate.whyOnlySome' => ({required Object program}) => 'このボタンがある作者とない作者がいるのはなぜ？投げ銭を受け取れるのは Iwara の「${program}」に参加した作者だけなので、その作者の動画・ギャラリー・プロフィールにだけ表示されます。',
 			'donate.programName' => 'クリエイタープログラム',
+			'tagPicker.title' => 'タグ',
+			'tagPicker.searchHint' => 'タグを検索',
+			'tagPicker.clearSearch' => '検索をクリア',
+			'tagPicker.translatedShort' => '訳',
+			'tagPicker.originalShort' => '原',
+			'tagPicker.showTranslated' => '訳名で表示',
+			'tagPicker.showOriginal' => '原名で表示',
+			'tagPicker.browseAll' => 'すべてのタグを見る',
+			'tagPicker.browseByGroup' => 'グループ別に見る',
+			'tagPicker.back' => '戻る',
+			'tagPicker.close' => '閉じる',
+			'tagPicker.recommended' => 'おすすめ',
+			'tagPicker.allGroups' => 'すべてのグループ',
+			'tagPicker.searchTitle' => '検索',
+			'tagPicker.noMatch' => '一致するタグがありません',
+			'tagPicker.unknownTag' => '辞書にない',
+			'tagPicker.exclude' => '除外',
+			'tagPicker.toInclude' => '含めるに変更',
+			'tagPicker.toExclude' => '除外に変更',
+			'tagPicker.select' => '選択',
+			'tagPicker.deselect' => '選択を解除',
+			'tagPicker.removeTag' => ({required Object name}) => '${name} を外す',
+			'tagPicker.modeAll' => 'すべて',
+			'tagPicker.modeAny' => 'いずれか',
+			'tagPicker.modeLabel' => '複数タグの一致条件',
+			'tagPicker.clear' => 'クリア',
+			'tagPicker.cancel' => 'キャンセル',
+			'tagPicker.apply' => '適用',
+			'tagPicker.done' => '完了',
+			'tagPicker.selectedCount' => ({required Object n}) => '${n} 個選択中',
+			'tagPicker.limitUsed' => ({required Object used, required Object limit}) => '${used} / ${limit} 使用中',
+			'tagPicker.limitReached' => ({required Object limit}) => '最大 ${limit} 個',
+			'tagPicker.alreadyListed' => 'すでにリストにあります',
+			'tagPicker.sameAs' => ({required Object name}) => '${name} と同じ',
+			'tagPicker.otherBlock' => 'その他',
+			'tagPicker.drillInto' => ({required Object name, required Object n}) => '${name} の ${n} 個のタグ',
+			'tagPicker.toc' => 'このページの目次',
+			'tagPicker.needCategory' => 'カテゴリを選ぶ',
+			'tagPicker.home.pool' => 'よく使う',
+			'tagPicker.home.recent' => '最近',
+			'tagPicker.home.used' => '使ったことがある',
+			'tagPicker.home.sens' => 'センシティブ',
+			'tagPicker.home.folderTop' => 'フォルダ内のタグ',
+			'tagPicker.home.hot' => '人気',
+			'tagPicker.home.mine' => 'マイよく使う',
+			'tagPicker.work.characters' => 'キャラクター',
+			'tagPicker.work.sequels' => 'シリーズ · 続編',
+			'tagPicker.work.others' => 'その他',
+			'tagPicker.display.actions' => 'タグの操作',
+			'tagPicker.display.watch' => '動画を見る',
+			'tagPicker.display.favorite' => 'よく使う',
+			'tagPicker.display.block' => 'ブロック',
+			'tagPicker.display.copy' => 'コピー',
+			'tagPicker.display.watchTag' => ({required Object name}) => '「${name}」の動画を見る',
+			'tagPicker.display.addFavorite' => 'よく使うに追加',
+			'tagPicker.display.removeFavorite' => 'よく使うから外す',
+			'tagPicker.display.blockTag' => 'このタグをブロック',
+			'tagPicker.display.copyId' => '原名をコピー',
+			'tagPicker.display.copied' => ({required Object id}) => '${id} をコピーしました',
+			'tagPicker.manage.blockTitle' => 'タグをブロック',
+			'tagPicker.manage.add' => '追加',
+			'tagPicker.manage.replaceTitle' => 'タグを置き換え',
+			'tagPicker.manage.replace' => '置き換え',
+			'tagPicker.manage.details' => '詳細',
+			'tagPicker.manage.unblockTag' => 'このタグのブロックを解除',
+			'tagPicker.groups.work' => '作品',
+			'tagPicker.groups.character' => 'キャラクター',
+			'tagPicker.groups.music' => '音楽',
+			'tagPicker.groups.genre' => 'ジャンル',
+			'tagPicker.groups.appearance' => '外見',
+			'tagPicker.groups.outfit' => '服装',
+			'tagPicker.groups.adult' => '成人向け',
+			'tagPicker.groups.creator' => '作者',
+			'tagPicker.groups.format' => '仕様',
+			'tagPicker.groups.category' => 'カテゴリ',
+			'tagPicker.groups.other' => 'その他',
+			'tagPicker.subs.work_game' => 'ゲーム',
+			'tagPicker.subs.work_anime_manga' => 'アニメ · マンガ',
+			'tagPicker.subs.work_vtuber' => 'VTuber',
+			'tagPicker.subs.work_vocal_synth' => 'バーチャルシンガー',
+			'tagPicker.subs.work_film_tv' => '映画 · ドラマ',
+			'tagPicker.subs.work_other' => 'その他',
+			_ => null,
+		} ?? switch (path) {
+			'tagPicker.subs.character_game' => 'ゲーム',
+			'tagPicker.subs.character_anime_manga' => 'アニメ · マンガ',
+			'tagPicker.subs.character_vtuber' => 'VTuber',
+			'tagPicker.subs.character_vocal_synth' => 'バーチャルシンガー',
+			'tagPicker.subs.character_film_tv' => '映画 · ドラマ',
+			'tagPicker.subs.character_original' => 'オリジナル',
+			'tagPicker.subs.character_other' => 'その他',
+			'tagPicker.subs.music_song' => '楽曲',
+			'tagPicker.subs.music_artist' => '歌手 · グループ',
+			'tagPicker.subs.appearance_hair_eyes' => '髪色 · 瞳の色',
+			'tagPicker.subs.appearance_body' => '体型',
+			'tagPicker.subs.appearance_species' => '種族 · ケモミミ',
+			'tagPicker.subs.appearance_other' => 'その他',
+			'tagPicker.subs.outfit_swimwear' => '水着',
+			'tagPicker.subs.outfit_underwear' => '下着',
+			'tagPicker.subs.outfit_uniform' => '制服',
+			'tagPicker.subs.outfit_traditional' => '伝統衣装',
+			'tagPicker.subs.outfit_costume' => 'コスチューム',
+			'tagPicker.subs.outfit_accessory' => 'アクセサリー',
+			'tagPicker.subs.outfit_exposure' => '着衣の状態',
+			'tagPicker.subs.outfit_other' => 'その他',
+			'tagPicker.subs.act_sex' => 'セックス',
+			'tagPicker.subs.act_oral' => 'オーラル',
+			'tagPicker.subs.act_anal' => 'アナル',
+			'tagPicker.subs.act_masturbation' => 'オナニー',
+			'tagPicker.subs.act_toy' => 'おもちゃ',
+			'tagPicker.subs.act_group' => '複数人',
+			'tagPicker.subs.act_position' => '体位',
+			'tagPicker.subs.act_other' => 'その他の行為',
+			'tagPicker.subs.fetish_relationship' => '関係性',
+			'tagPicker.subs.fetish_domination' => '支配',
+			'tagPicker.subs.fetish_body' => '身体',
+			'tagPicker.subs.fetish_fluid' => '体液',
+			'tagPicker.subs.fetish_monster' => '異種',
+			'tagPicker.subs.fetish_other' => 'その他の性癖',
+			'tagPicker.subs.genre_dance' => 'ダンス',
+			'tagPicker.subs.genre_story' => 'ストーリー',
+			'tagPicker.subs.genre_music_video' => 'MV · 踊ってみた',
+			'tagPicker.subs.genre_animation' => '画風 · アニメーション',
+			'tagPicker.subs.genre_parody' => 'パロディ',
+			'tagPicker.subs.genre_setting' => 'シチュエーション · 季節行事',
+			'tagPicker.subs.genre_other' => 'その他',
+			'tagPicker.subs.format_quality' => '画質',
+			'tagPicker.subs.format_orientation' => '画面比率',
+			'tagPicker.subs.format_camera' => 'カメラ · 視点',
+			'tagPicker.subs.format_vr' => 'VR',
+			'tagPicker.subs.format_tool' => 'ツール',
+			'tagPicker.subs.format_other' => 'その他',
 			_ => null,
 		};
 	}

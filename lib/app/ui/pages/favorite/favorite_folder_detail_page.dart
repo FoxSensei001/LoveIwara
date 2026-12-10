@@ -24,6 +24,7 @@ import 'package:i_iwara/app/ui/widgets/glass/glass_title_pill.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_tokens.dart';
 import 'package:i_iwara/app/ui/widgets/media_query_insets_fix.dart';
 import 'package:i_iwara/app/ui/widgets/paged_search/paged_search_row.dart';
+import 'package:i_iwara/app/ui/widgets/tag_picker/tag_picker_browse_host.dart';
 import 'package:i_iwara/app/ui/widgets/app_toast.dart';
 import 'package:i_iwara/common/constants.dart';
 import 'package:i_iwara/utils/common_utils.dart';
@@ -712,63 +713,69 @@ class _FavoriteFilterDrawerState extends State<_FavoriteFilterDrawer> {
     final t = slang.Translations.of(context);
     final colorScheme = Theme.of(context).colorScheme;
 
-    return GlassFilterDrawerShell(
-      title: t.searchFilter.filterSettings,
-      subtitle: t.searchFilter.drawerSubtitle,
-      onReset: _current.isActive ? _reset : null,
-      children: [
-        GlassFilterSection(
-          title: t.common.selectDateRange,
-          child: _glassField(
-            context,
-            child: InkWell(
-              onTap: _pickDateRange,
-              borderRadius: BorderRadius.circular(22),
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 14, 8, 14),
-                child: Row(
-                  children: [
-                    Icon(Icons.date_range, color: colorScheme.onSurfaceVariant),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Text(
-                        _dateRange == null
-                            ? t.common.selectDateRange
-                            : '${CommonUtils.formatDate(_dateRange!.start)} - '
-                                  '${CommonUtils.formatDate(_dateRange!.end)}',
-                        style: TextStyle(
-                          color: _dateRange == null
-                              ? colorScheme.onSurfaceVariant
-                              : colorScheme.onSurface,
+    // 标签区的「按分组浏览」在抽屉里原地换成面板。
+    return TagPickerBrowseHost(
+      child: GlassFilterDrawerShell(
+        title: t.searchFilter.filterSettings,
+        subtitle: t.searchFilter.drawerSubtitle,
+        onReset: _current.isActive ? _reset : null,
+        children: [
+          GlassFilterSection(
+            title: t.common.selectDateRange,
+            child: _glassField(
+              context,
+              child: InkWell(
+                onTap: _pickDateRange,
+                borderRadius: BorderRadius.circular(22),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 14, 8, 14),
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.date_range,
+                        color: colorScheme.onSurfaceVariant,
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          _dateRange == null
+                              ? t.common.selectDateRange
+                              : '${CommonUtils.formatDate(_dateRange!.start)} - '
+                                    '${CommonUtils.formatDate(_dateRange!.end)}',
+                          style: TextStyle(
+                            color: _dateRange == null
+                                ? colorScheme.onSurfaceVariant
+                                : colorScheme.onSurface,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                         ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
                       ),
-                    ),
-                    if (_dateRange != null)
-                      IconButton(
-                        icon: const Icon(Icons.clear, size: 18),
-                        tooltip: t.common.clearDateRange,
-                        onPressed: () {
-                          setState(() => _dateRange = null);
-                          _emit();
-                        },
-                      ),
-                  ],
+                      if (_dateRange != null)
+                        IconButton(
+                          icon: const Icon(Icons.clear, size: 18),
+                          tooltip: t.common.clearDateRange,
+                          onPressed: () {
+                            setState(() => _dateRange = null);
+                            _emit();
+                          },
+                        ),
+                    ],
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-        FolderTagFilter(
-          folderId: widget.folderId,
-          selectedTags: _tags,
-          onChanged: (tags) {
-            setState(() => _tags = tags);
-            _emit();
-          },
-        ),
-      ],
+          FolderTagFilter(
+            folderId: widget.folderId,
+            selectedTags: _tags,
+            onChanged: (tags) {
+              setState(() => _tags = tags);
+              _emit();
+            },
+          ),
+        ],
+      ),
     );
   }
 }

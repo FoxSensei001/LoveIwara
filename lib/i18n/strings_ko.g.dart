@@ -106,6 +106,7 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsTagsPromoKo tagsPromo = _TranslationsTagsPromoKo._(_root);
 	@override late final _TranslationsUserRoleKo userRole = _TranslationsUserRoleKo._(_root);
 	@override late final _TranslationsDonateKo donate = _TranslationsDonateKo._(_root);
+	@override late final _TranslationsTagPickerKo tagPicker = _TranslationsTagPickerKo._(_root);
 }
 
 // Path: personalProfile
@@ -1447,7 +1448,6 @@ class _TranslationsMarkdownKo extends TranslationsMarkdownEn {
 	@override String get iwaraSpecialMarkdownSyntax => 'Iwara 전용 Markdown 문법';
 	@override String get internalLink => '내부 링크';
 	@override String get supportAutoConvertLinkBelow => '다음 링크의 자동 변환을 지원합니다:';
-	@override String get convertLinkExample => '🎬 동영상 링크\n🖼️ 이미지 링크\n👤 사용자 링크\n📌 포럼 링크\n🎵 재생목록 링크\n💬 스레드 링크';
 	@override String get mentionUser => '사용자 멘션';
 	@override String get mentionUserDescription => '@ 뒤에 사용자 이름을 입력하면 자동으로 사용자 링크로 변환됩니다';
 	@override String get markdownBasicSyntax => 'Markdown 기본 문법';
@@ -3382,6 +3382,126 @@ class _TranslationsDonateKo extends TranslationsDonateEn {
 	@override String get programName => '크리에이터 프로그램';
 }
 
+// Path: tagPicker
+class _TranslationsTagPickerKo extends TranslationsTagPickerEn {
+	_TranslationsTagPickerKo._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '태그';
+	@override String get searchHint => '태그 검색';
+	@override String get clearSearch => '검색 지우기';
+	@override String get translatedShort => '번역';
+	@override String get originalShort => '원문';
+	@override String get showTranslated => '번역 이름 표시';
+	@override String get showOriginal => '원래 이름 표시';
+	@override String get browseAll => '전체 태그 둘러보기';
+	@override String get browseByGroup => '그룹별로 둘러보기';
+	@override String get back => '뒤로';
+	@override String get close => '닫기';
+	@override String get recommended => '추천';
+	@override String get allGroups => '전체 그룹';
+	@override String get searchTitle => '검색';
+	@override String get noMatch => '일치하는 태그가 없습니다';
+	@override String get unknownTag => '사전에 없음';
+	@override String get exclude => '제외';
+	@override String get toInclude => '포함으로 변경';
+	@override String get toExclude => '제외로 변경';
+	@override String get select => '선택';
+	@override String get deselect => '선택 해제';
+	@override String removeTag({required Object name}) => '${name} 빼기';
+	@override String get modeAll => '모두';
+	@override String get modeAny => '하나라도';
+	@override String get modeLabel => '여러 태그 일치 방식';
+	@override String get clear => '비우기';
+	@override String get cancel => '취소';
+	@override String get apply => '적용';
+	@override String get done => '완료';
+	@override String selectedCount({required Object n}) => '${n}개 선택됨';
+	@override String limitUsed({required Object used, required Object limit}) => '${used} / ${limit} 사용 중';
+	@override String limitReached({required Object limit}) => '최대 ${limit}개';
+	@override String get alreadyListed => '이미 목록에 있습니다';
+	@override String sameAs({required Object name}) => '${name}와 같음';
+	@override String get otherBlock => '기타';
+	@override String drillInto({required Object name, required Object n}) => '${name} 아래 태그 ${n}개';
+	@override String get toc => '이 페이지 목차';
+	@override String get needCategory => '카테고리 선택';
+	@override late final _TranslationsTagPickerHomeKo home = _TranslationsTagPickerHomeKo._(_root);
+	@override late final _TranslationsTagPickerWorkKo work = _TranslationsTagPickerWorkKo._(_root);
+	@override late final _TranslationsTagPickerDisplayKo display = _TranslationsTagPickerDisplayKo._(_root);
+	@override late final _TranslationsTagPickerManageKo manage = _TranslationsTagPickerManageKo._(_root);
+	@override Map<String, String> get groups => {
+		'work': '작품',
+		'character': '캐릭터',
+		'music': '음악',
+		'genre': '장르',
+		'appearance': '외모',
+		'outfit': '의상',
+		'adult': '성인',
+		'creator': '제작자',
+		'format': '사양',
+		'category': '카테고리',
+		'other': '기타',
+	};
+	@override Map<String, String> get subs => {
+		'work_game': '게임',
+		'work_anime_manga': '애니 · 만화',
+		'work_vtuber': 'VTuber',
+		'work_vocal_synth': '버추얼 싱어',
+		'work_film_tv': '영화 · 드라마',
+		'work_other': '기타',
+		'character_game': '게임',
+		'character_anime_manga': '애니 · 만화',
+		'character_vtuber': 'VTuber',
+		'character_vocal_synth': '버추얼 싱어',
+		'character_film_tv': '영화 · 드라마',
+		'character_original': '오리지널',
+		'character_other': '기타',
+		'music_song': '곡',
+		'music_artist': '가수 · 그룹',
+		'appearance_hair_eyes': '머리색 · 눈동자색',
+		'appearance_body': '체형',
+		'appearance_species': '종족 · 동물 귀',
+		'appearance_other': '기타',
+		'outfit_swimwear': '수영복',
+		'outfit_underwear': '속옷',
+		'outfit_uniform': '제복',
+		'outfit_traditional': '전통 의상',
+		'outfit_costume': '코스튬',
+		'outfit_accessory': '액세서리',
+		'outfit_exposure': '착의 상태',
+		'outfit_other': '기타',
+		'act_sex': '섹스',
+		'act_oral': '오럴',
+		'act_anal': '애널',
+		'act_masturbation': '자위',
+		'act_toy': '도구',
+		'act_group': '다인',
+		'act_position': '체위',
+		'act_other': '기타 행위',
+		'fetish_relationship': '관계',
+		'fetish_domination': '지배',
+		'fetish_body': '신체',
+		'fetish_fluid': '체액',
+		'fetish_monster': '이종',
+		'fetish_other': '기타 페티시',
+		'genre_dance': '댄스',
+		'genre_story': '스토리',
+		'genre_music_video': 'MV · 커버 댄스',
+		'genre_animation': '그림체 · 애니메이션',
+		'genre_parody': '패러디',
+		'genre_setting': '배경 · 기념일',
+		'genre_other': '기타',
+		'format_quality': '화질',
+		'format_orientation': '화면비',
+		'format_camera': '카메라 · 시점',
+		'format_vr': 'VR',
+		'format_tool': '도구',
+		'format_other': '기타',
+	};
+}
+
 // Path: common.pagination
 class _TranslationsCommonPaginationKo extends TranslationsCommonPaginationEn {
 	_TranslationsCommonPaginationKo._(TranslationsKo root) : this._root = root, super.internal(root);
@@ -5284,6 +5404,69 @@ class _TranslationsFrameInterpRemoteKo extends TranslationsFrameInterpRemoteEn {
 	@override String get remotePreparing => 'PC에서 준비 중…';
 	@override String processing({required Object percent, required Object speed}) => 'PC에서 처리 중 · ${percent}% · ${speed} fps';
 	@override String downloading({required Object percent}) => '결과 받는 중 · ${percent}%';
+}
+
+// Path: tagPicker.home
+class _TranslationsTagPickerHomeKo extends TranslationsTagPickerHomeEn {
+	_TranslationsTagPickerHomeKo._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get pool => '자주 쓰는 태그';
+	@override String get recent => '최근';
+	@override String get used => '써 본 태그';
+	@override String get sens => '민감';
+	@override String get folderTop => '폴더 안 태그';
+	@override String get hot => '인기';
+	@override String get mine => '내 자주 쓰는 태그';
+}
+
+// Path: tagPicker.work
+class _TranslationsTagPickerWorkKo extends TranslationsTagPickerWorkEn {
+	_TranslationsTagPickerWorkKo._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get characters => '캐릭터';
+	@override String get sequels => '시리즈 · 후속작';
+	@override String get others => '기타';
+}
+
+// Path: tagPicker.display
+class _TranslationsTagPickerDisplayKo extends TranslationsTagPickerDisplayEn {
+	_TranslationsTagPickerDisplayKo._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get actions => '태그 작업';
+	@override String get watch => '영상 보기';
+	@override String get favorite => '자주 쓰는';
+	@override String get block => '차단';
+	@override String get copy => '복사';
+	@override String watchTag({required Object name}) => '「${name}」 영상 보기';
+	@override String get addFavorite => '자주 쓰는 태그에 추가';
+	@override String get removeFavorite => '자주 쓰는 태그에서 빼기';
+	@override String get blockTag => '이 태그 차단';
+	@override String get copyId => '원래 이름 복사';
+	@override String copied({required Object id}) => '${id} 복사됨';
+}
+
+// Path: tagPicker.manage
+class _TranslationsTagPickerManageKo extends TranslationsTagPickerManageEn {
+	_TranslationsTagPickerManageKo._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get blockTitle => '태그 차단';
+	@override String get add => '추가';
+	@override String get replaceTitle => '태그 바꾸기';
+	@override String get replace => '바꾸기';
+	@override String get details => '상세';
+	@override String get unblockTag => '이 태그 차단 해제';
 }
 
 // Path: settings.downloadSettings.pathTemplateEditor
@@ -7207,7 +7390,6 @@ extension on TranslationsKo {
 			'markdown.iwaraSpecialMarkdownSyntax' => 'Iwara 전용 Markdown 문법',
 			'markdown.internalLink' => '내부 링크',
 			'markdown.supportAutoConvertLinkBelow' => '다음 링크의 자동 변환을 지원합니다:',
-			'markdown.convertLinkExample' => '🎬 동영상 링크\n🖼️ 이미지 링크\n👤 사용자 링크\n📌 포럼 링크\n🎵 재생목록 링크\n💬 스레드 링크',
 			'markdown.mentionUser' => '사용자 멘션',
 			'markdown.mentionUserDescription' => '@ 뒤에 사용자 이름을 입력하면 자동으로 사용자 링크로 변환됩니다',
 			'markdown.markdownBasicSyntax' => 'Markdown 기본 문법',
@@ -7536,9 +7718,9 @@ extension on TranslationsKo {
 			'download.actions.redownload' => 'Download again',
 			'download.actions.relocate' => 'Move files to…',
 			'download.actions.categorize' => 'Categorize…',
+			'download.actions.viewOnline' => 'View online page',
 			_ => null,
 		} ?? switch (path) {
-			'download.actions.viewOnline' => 'View online page',
 			'download.actions.delete' => 'Delete…',
 			'download.actions.redownloadStarted' => ({required Object count}) => 'Started downloading ${count} items again',
 			'download.actions.redownloadNone' => 'Nothing to download again',
@@ -8050,9 +8232,9 @@ extension on TranslationsKo {
 			'translation.enableGoogleTranslation' => 'Google 번역 사용',
 			'translation.thinking' => '생각 중...',
 			'translation.thoughtProcess' => '사고 과정',
+			'translation.modelCompatibility' => '모델 호환성',
 			_ => null,
 		} ?? switch (path) {
-			'translation.modelCompatibility' => '모델 호환성',
 			'translation.modelCompatibilityDescription' => '추론 모델(o1/o3, DeepSeek-R1, QwQ) 등 최신 모델에 맞게 요청 매개변수를 조정합니다',
 			'translation.reasoningModel' => '추론 모델',
 			'translation.reasoningModelDescription' => 'o1/o3, DeepSeek-R1, QwQ 등에 사용합니다. 프롬프트를 사용자 메시지에 합치고, 온도를 생략하며, max_completion_tokens를 사용합니다',
@@ -8564,9 +8746,9 @@ extension on TranslationsKo {
 			'firstTimeSetup.common.nextStep' => '다음 단계',
 			'firstTimeSetup.common.finishSetup' => '설정 완료',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => '먼저 사용자 약관과 커뮤니티 규칙에 동의해 주세요',
+			'proxyHelper.systemProxyDetected' => '시스템 프록시 감지됨',
 			_ => null,
 		} ?? switch (path) {
-			'proxyHelper.systemProxyDetected' => '시스템 프록시 감지됨',
 			'proxyHelper.copied' => '복사됨',
 			'proxyHelper.copy' => '복사',
 			'tagSelector.selectTags' => '태그 선택',
@@ -9078,9 +9260,9 @@ extension on TranslationsKo {
 			'localMedia.webdav.displayName' => 'Name (optional)',
 			'localMedia.webdav.connect' => 'Connect',
 			'localMedia.webdav.invalidAddress' => 'Invalid address',
+			'localMedia.webdav.errorAuth' => 'Wrong username or password',
 			_ => null,
 		} ?? switch (path) {
-			'localMedia.webdav.errorAuth' => 'Wrong username or password',
 			'localMedia.webdav.errorUnreachable' => 'Can\'t reach the server. Check the address and port, and that this device is on the same network as the NAS',
 			'localMedia.webdav.errorNotWebdav' => 'This address is not a WebDAV service',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => 'Connection failed (${code})',
@@ -9511,6 +9693,138 @@ extension on TranslationsKo {
 			'donate.openWeb' => '웹사이트에서 후원하기',
 			'donate.whyOnlySome' => ({required Object program}) => '왜 어떤 작가에게만 이 버튼이 있나요? 후원은 Iwara \'${program}\'에 가입한 작가만 받을 수 있어서, 그 작가의 영상·갤러리·프로필에만 버튼이 보입니다.',
 			'donate.programName' => '크리에이터 프로그램',
+			'tagPicker.title' => '태그',
+			'tagPicker.searchHint' => '태그 검색',
+			'tagPicker.clearSearch' => '검색 지우기',
+			'tagPicker.translatedShort' => '번역',
+			'tagPicker.originalShort' => '원문',
+			'tagPicker.showTranslated' => '번역 이름 표시',
+			'tagPicker.showOriginal' => '원래 이름 표시',
+			'tagPicker.browseAll' => '전체 태그 둘러보기',
+			'tagPicker.browseByGroup' => '그룹별로 둘러보기',
+			'tagPicker.back' => '뒤로',
+			'tagPicker.close' => '닫기',
+			'tagPicker.recommended' => '추천',
+			'tagPicker.allGroups' => '전체 그룹',
+			'tagPicker.searchTitle' => '검색',
+			'tagPicker.noMatch' => '일치하는 태그가 없습니다',
+			'tagPicker.unknownTag' => '사전에 없음',
+			'tagPicker.exclude' => '제외',
+			'tagPicker.toInclude' => '포함으로 변경',
+			'tagPicker.toExclude' => '제외로 변경',
+			'tagPicker.select' => '선택',
+			'tagPicker.deselect' => '선택 해제',
+			'tagPicker.removeTag' => ({required Object name}) => '${name} 빼기',
+			'tagPicker.modeAll' => '모두',
+			'tagPicker.modeAny' => '하나라도',
+			'tagPicker.modeLabel' => '여러 태그 일치 방식',
+			'tagPicker.clear' => '비우기',
+			'tagPicker.cancel' => '취소',
+			'tagPicker.apply' => '적용',
+			'tagPicker.done' => '완료',
+			'tagPicker.selectedCount' => ({required Object n}) => '${n}개 선택됨',
+			'tagPicker.limitUsed' => ({required Object used, required Object limit}) => '${used} / ${limit} 사용 중',
+			'tagPicker.limitReached' => ({required Object limit}) => '최대 ${limit}개',
+			'tagPicker.alreadyListed' => '이미 목록에 있습니다',
+			'tagPicker.sameAs' => ({required Object name}) => '${name}와 같음',
+			'tagPicker.otherBlock' => '기타',
+			'tagPicker.drillInto' => ({required Object name, required Object n}) => '${name} 아래 태그 ${n}개',
+			'tagPicker.toc' => '이 페이지 목차',
+			'tagPicker.needCategory' => '카테고리 선택',
+			'tagPicker.home.pool' => '자주 쓰는 태그',
+			'tagPicker.home.recent' => '최근',
+			'tagPicker.home.used' => '써 본 태그',
+			'tagPicker.home.sens' => '민감',
+			'tagPicker.home.folderTop' => '폴더 안 태그',
+			'tagPicker.home.hot' => '인기',
+			'tagPicker.home.mine' => '내 자주 쓰는 태그',
+			'tagPicker.work.characters' => '캐릭터',
+			'tagPicker.work.sequels' => '시리즈 · 후속작',
+			'tagPicker.work.others' => '기타',
+			'tagPicker.display.actions' => '태그 작업',
+			'tagPicker.display.watch' => '영상 보기',
+			'tagPicker.display.favorite' => '자주 쓰는',
+			'tagPicker.display.block' => '차단',
+			'tagPicker.display.copy' => '복사',
+			'tagPicker.display.watchTag' => ({required Object name}) => '「${name}」 영상 보기',
+			'tagPicker.display.addFavorite' => '자주 쓰는 태그에 추가',
+			'tagPicker.display.removeFavorite' => '자주 쓰는 태그에서 빼기',
+			'tagPicker.display.blockTag' => '이 태그 차단',
+			'tagPicker.display.copyId' => '원래 이름 복사',
+			'tagPicker.display.copied' => ({required Object id}) => '${id} 복사됨',
+			'tagPicker.manage.blockTitle' => '태그 차단',
+			'tagPicker.manage.add' => '추가',
+			'tagPicker.manage.replaceTitle' => '태그 바꾸기',
+			'tagPicker.manage.replace' => '바꾸기',
+			'tagPicker.manage.details' => '상세',
+			'tagPicker.manage.unblockTag' => '이 태그 차단 해제',
+			'tagPicker.groups.work' => '작품',
+			'tagPicker.groups.character' => '캐릭터',
+			'tagPicker.groups.music' => '음악',
+			'tagPicker.groups.genre' => '장르',
+			'tagPicker.groups.appearance' => '외모',
+			'tagPicker.groups.outfit' => '의상',
+			'tagPicker.groups.adult' => '성인',
+			'tagPicker.groups.creator' => '제작자',
+			'tagPicker.groups.format' => '사양',
+			'tagPicker.groups.category' => '카테고리',
+			'tagPicker.groups.other' => '기타',
+			'tagPicker.subs.work_game' => '게임',
+			'tagPicker.subs.work_anime_manga' => '애니 · 만화',
+			'tagPicker.subs.work_vtuber' => 'VTuber',
+			'tagPicker.subs.work_vocal_synth' => '버추얼 싱어',
+			'tagPicker.subs.work_film_tv' => '영화 · 드라마',
+			'tagPicker.subs.work_other' => '기타',
+			_ => null,
+		} ?? switch (path) {
+			'tagPicker.subs.character_game' => '게임',
+			'tagPicker.subs.character_anime_manga' => '애니 · 만화',
+			'tagPicker.subs.character_vtuber' => 'VTuber',
+			'tagPicker.subs.character_vocal_synth' => '버추얼 싱어',
+			'tagPicker.subs.character_film_tv' => '영화 · 드라마',
+			'tagPicker.subs.character_original' => '오리지널',
+			'tagPicker.subs.character_other' => '기타',
+			'tagPicker.subs.music_song' => '곡',
+			'tagPicker.subs.music_artist' => '가수 · 그룹',
+			'tagPicker.subs.appearance_hair_eyes' => '머리색 · 눈동자색',
+			'tagPicker.subs.appearance_body' => '체형',
+			'tagPicker.subs.appearance_species' => '종족 · 동물 귀',
+			'tagPicker.subs.appearance_other' => '기타',
+			'tagPicker.subs.outfit_swimwear' => '수영복',
+			'tagPicker.subs.outfit_underwear' => '속옷',
+			'tagPicker.subs.outfit_uniform' => '제복',
+			'tagPicker.subs.outfit_traditional' => '전통 의상',
+			'tagPicker.subs.outfit_costume' => '코스튬',
+			'tagPicker.subs.outfit_accessory' => '액세서리',
+			'tagPicker.subs.outfit_exposure' => '착의 상태',
+			'tagPicker.subs.outfit_other' => '기타',
+			'tagPicker.subs.act_sex' => '섹스',
+			'tagPicker.subs.act_oral' => '오럴',
+			'tagPicker.subs.act_anal' => '애널',
+			'tagPicker.subs.act_masturbation' => '자위',
+			'tagPicker.subs.act_toy' => '도구',
+			'tagPicker.subs.act_group' => '다인',
+			'tagPicker.subs.act_position' => '체위',
+			'tagPicker.subs.act_other' => '기타 행위',
+			'tagPicker.subs.fetish_relationship' => '관계',
+			'tagPicker.subs.fetish_domination' => '지배',
+			'tagPicker.subs.fetish_body' => '신체',
+			'tagPicker.subs.fetish_fluid' => '체액',
+			'tagPicker.subs.fetish_monster' => '이종',
+			'tagPicker.subs.fetish_other' => '기타 페티시',
+			'tagPicker.subs.genre_dance' => '댄스',
+			'tagPicker.subs.genre_story' => '스토리',
+			'tagPicker.subs.genre_music_video' => 'MV · 커버 댄스',
+			'tagPicker.subs.genre_animation' => '그림체 · 애니메이션',
+			'tagPicker.subs.genre_parody' => '패러디',
+			'tagPicker.subs.genre_setting' => '배경 · 기념일',
+			'tagPicker.subs.genre_other' => '기타',
+			'tagPicker.subs.format_quality' => '화질',
+			'tagPicker.subs.format_orientation' => '화면비',
+			'tagPicker.subs.format_camera' => '카메라 · 시점',
+			'tagPicker.subs.format_vr' => 'VR',
+			'tagPicker.subs.format_tool' => '도구',
+			'tagPicker.subs.format_other' => '기타',
 			_ => null,
 		};
 	}

@@ -106,6 +106,7 @@ class TranslationsZhCn extends Translations with BaseTranslations<AppLocale, Tra
 	@override late final _TranslationsTagsPromoZhCn tagsPromo = _TranslationsTagsPromoZhCn._(_root);
 	@override late final _TranslationsUserRoleZhCn userRole = _TranslationsUserRoleZhCn._(_root);
 	@override late final _TranslationsDonateZhCn donate = _TranslationsDonateZhCn._(_root);
+	@override late final _TranslationsTagPickerZhCn tagPicker = _TranslationsTagPickerZhCn._(_root);
 }
 
 // Path: personalProfile
@@ -1447,7 +1448,6 @@ class _TranslationsMarkdownZhCn extends TranslationsMarkdownEn {
 	@override String get iwaraSpecialMarkdownSyntax => 'Iwara 专用语法';
 	@override String get internalLink => '站内链接';
 	@override String get supportAutoConvertLinkBelow => '支持自动转换以下类型的链接：';
-	@override String get convertLinkExample => '🎬 视频链接\n🖼️ 图片链接\n👤 用户链接\n📌 论坛链接\n🎵 播放列表链接\n💬 投稿链接';
 	@override String get mentionUser => '提及用户';
 	@override String get mentionUserDescription => '输入@后跟用户名，将自动转换为用户链接';
 	@override String get markdownBasicSyntax => 'Markdown 基本语法';
@@ -3382,6 +3382,126 @@ class _TranslationsDonateZhCn extends TranslationsDonateEn {
 	@override String get programName => '创作者计划';
 }
 
+// Path: tagPicker
+class _TranslationsTagPickerZhCn extends TranslationsTagPickerEn {
+	_TranslationsTagPickerZhCn._(TranslationsZhCn root) : this._root = root, super.internal(root);
+
+	final TranslationsZhCn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '标签';
+	@override String get searchHint => '搜索标签';
+	@override String get clearSearch => '清空搜索';
+	@override String get translatedShort => '译';
+	@override String get originalShort => '原';
+	@override String get showTranslated => '显示译名';
+	@override String get showOriginal => '显示原名';
+	@override String get browseAll => '浏览全部标签';
+	@override String get browseByGroup => '按分组浏览';
+	@override String get back => '返回';
+	@override String get close => '关闭';
+	@override String get recommended => '推荐';
+	@override String get allGroups => '全部分组';
+	@override String get searchTitle => '搜索';
+	@override String get noMatch => '没有匹配的标签';
+	@override String get unknownTag => '未收录';
+	@override String get exclude => '排除';
+	@override String get toInclude => '改为包含';
+	@override String get toExclude => '改为排除';
+	@override String get select => '选中';
+	@override String get deselect => '取消选中';
+	@override String removeTag({required Object name}) => '移除 ${name}';
+	@override String get modeAll => '全部';
+	@override String get modeAny => '任一';
+	@override String get modeLabel => '多个标签的匹配方式';
+	@override String get clear => '清空';
+	@override String get cancel => '取消';
+	@override String get apply => '应用';
+	@override String get done => '完成';
+	@override String selectedCount({required Object n}) => '已选 ${n} 个';
+	@override String limitUsed({required Object used, required Object limit}) => '已用 ${used} / ${limit}';
+	@override String limitReached({required Object limit}) => '最多 ${limit} 个';
+	@override String get alreadyListed => '已在名单里';
+	@override String sameAs({required Object name}) => '同 ${name}';
+	@override String get otherBlock => '其他';
+	@override String drillInto({required Object name, required Object n}) => '${name} 下的 ${n} 个标签';
+	@override String get toc => '本页目录';
+	@override String get needCategory => '选一个分类';
+	@override late final _TranslationsTagPickerHomeZhCn home = _TranslationsTagPickerHomeZhCn._(_root);
+	@override late final _TranslationsTagPickerWorkZhCn work = _TranslationsTagPickerWorkZhCn._(_root);
+	@override late final _TranslationsTagPickerDisplayZhCn display = _TranslationsTagPickerDisplayZhCn._(_root);
+	@override late final _TranslationsTagPickerManageZhCn manage = _TranslationsTagPickerManageZhCn._(_root);
+	@override Map<String, String> get groups => {
+		'work': '作品',
+		'character': '角色',
+		'music': '音乐',
+		'genre': '题材',
+		'appearance': '外观',
+		'outfit': '服装',
+		'adult': '成人',
+		'creator': '作者',
+		'format': '规格',
+		'category': '分类',
+		'other': '其他',
+	};
+	@override Map<String, String> get subs => {
+		'work_game': '游戏',
+		'work_anime_manga': '动漫',
+		'work_vtuber': 'VTuber',
+		'work_vocal_synth': '虚拟歌手',
+		'work_film_tv': '影视',
+		'work_other': '其他',
+		'character_game': '游戏',
+		'character_anime_manga': '动漫',
+		'character_vtuber': 'VTuber',
+		'character_vocal_synth': '虚拟歌手',
+		'character_film_tv': '影视',
+		'character_original': '原创',
+		'character_other': '其他',
+		'music_song': '歌曲',
+		'music_artist': '歌手 · 组合',
+		'appearance_hair_eyes': '发色 · 瞳色',
+		'appearance_body': '身材',
+		'appearance_species': '种族 · 兽耳',
+		'appearance_other': '其他',
+		'outfit_swimwear': '泳装',
+		'outfit_underwear': '内衣',
+		'outfit_uniform': '制服',
+		'outfit_traditional': '传统服饰',
+		'outfit_costume': '角色服',
+		'outfit_accessory': '配饰',
+		'outfit_exposure': '着装状态',
+		'outfit_other': '其他',
+		'act_sex': '性爱',
+		'act_oral': '口',
+		'act_anal': '后庭',
+		'act_masturbation': '自慰',
+		'act_toy': '道具',
+		'act_group': '多人',
+		'act_position': '体位',
+		'act_other': '其他行为',
+		'fetish_relationship': '关系',
+		'fetish_domination': '支配',
+		'fetish_body': '身体',
+		'fetish_fluid': '体液',
+		'fetish_monster': '异种',
+		'fetish_other': '其他癖好',
+		'genre_dance': '舞蹈',
+		'genre_story': '剧情',
+		'genre_music_video': 'MV · 翻跳',
+		'genre_animation': '画风 · 动画',
+		'genre_parody': '恶搞',
+		'genre_setting': '场景 · 节日',
+		'genre_other': '其他',
+		'format_quality': '画质',
+		'format_orientation': '画幅',
+		'format_camera': '镜头 · 视角',
+		'format_vr': 'VR',
+		'format_tool': '工具',
+		'format_other': '其他',
+	};
+}
+
 // Path: common.pagination
 class _TranslationsCommonPaginationZhCn extends TranslationsCommonPaginationEn {
 	_TranslationsCommonPaginationZhCn._(TranslationsZhCn root) : this._root = root, super.internal(root);
@@ -5284,6 +5404,69 @@ class _TranslationsFrameInterpRemoteZhCn extends TranslationsFrameInterpRemoteEn
 	@override String get remotePreparing => '电脑准备中…';
 	@override String processing({required Object percent, required Object speed}) => '电脑处理中 · ${percent}% · ${speed} 帧/秒';
 	@override String downloading({required Object percent}) => '正在取回 · ${percent}%';
+}
+
+// Path: tagPicker.home
+class _TranslationsTagPickerHomeZhCn extends TranslationsTagPickerHomeEn {
+	_TranslationsTagPickerHomeZhCn._(TranslationsZhCn root) : this._root = root, super.internal(root);
+
+	final TranslationsZhCn _root; // ignore: unused_field
+
+	// Translations
+	@override String get pool => '常用';
+	@override String get recent => '最近';
+	@override String get used => '用过';
+	@override String get sens => '敏感';
+	@override String get folderTop => '夹内标签';
+	@override String get hot => '热门';
+	@override String get mine => '我的常用';
+}
+
+// Path: tagPicker.work
+class _TranslationsTagPickerWorkZhCn extends TranslationsTagPickerWorkEn {
+	_TranslationsTagPickerWorkZhCn._(TranslationsZhCn root) : this._root = root, super.internal(root);
+
+	final TranslationsZhCn _root; // ignore: unused_field
+
+	// Translations
+	@override String get characters => '角色';
+	@override String get sequels => '分部 · 续作';
+	@override String get others => '其他';
+}
+
+// Path: tagPicker.display
+class _TranslationsTagPickerDisplayZhCn extends TranslationsTagPickerDisplayEn {
+	_TranslationsTagPickerDisplayZhCn._(TranslationsZhCn root) : this._root = root, super.internal(root);
+
+	final TranslationsZhCn _root; // ignore: unused_field
+
+	// Translations
+	@override String get actions => '标签操作';
+	@override String get watch => '看视频';
+	@override String get favorite => '常用';
+	@override String get block => '屏蔽';
+	@override String get copy => '复制';
+	@override String watchTag({required Object name}) => '看「${name}」的视频';
+	@override String get addFavorite => '加入常用';
+	@override String get removeFavorite => '移出常用';
+	@override String get blockTag => '屏蔽这个标签';
+	@override String get copyId => '复制原名';
+	@override String copied({required Object id}) => '已复制 ${id}';
+}
+
+// Path: tagPicker.manage
+class _TranslationsTagPickerManageZhCn extends TranslationsTagPickerManageEn {
+	_TranslationsTagPickerManageZhCn._(TranslationsZhCn root) : this._root = root, super.internal(root);
+
+	final TranslationsZhCn _root; // ignore: unused_field
+
+	// Translations
+	@override String get blockTitle => '屏蔽标签';
+	@override String get add => '加入';
+	@override String get replaceTitle => '换一个标签';
+	@override String get replace => '替换';
+	@override String get details => '详情';
+	@override String get unblockTag => '取消屏蔽这个标签';
 }
 
 // Path: settings.downloadSettings.pathTemplateEditor
@@ -7207,7 +7390,6 @@ extension on TranslationsZhCn {
 			'markdown.iwaraSpecialMarkdownSyntax' => 'Iwara 专用语法',
 			'markdown.internalLink' => '站内链接',
 			'markdown.supportAutoConvertLinkBelow' => '支持自动转换以下类型的链接：',
-			'markdown.convertLinkExample' => '🎬 视频链接\n🖼️ 图片链接\n👤 用户链接\n📌 论坛链接\n🎵 播放列表链接\n💬 投稿链接',
 			'markdown.mentionUser' => '提及用户',
 			'markdown.mentionUserDescription' => '输入@后跟用户名，将自动转换为用户链接',
 			'markdown.markdownBasicSyntax' => 'Markdown 基本语法',
@@ -7536,9 +7718,9 @@ extension on TranslationsZhCn {
 			'download.actions.relocate' => '移动文件到…',
 			'download.actions.categorize' => '归类到…',
 			'download.actions.viewOnline' => '查看在线页面',
+			'download.actions.delete' => '删除…',
 			_ => null,
 		} ?? switch (path) {
-			'download.actions.delete' => '删除…',
 			'download.actions.redownloadStarted' => ({required Object count}) => '已开始重新下载 ${count} 项',
 			'download.actions.redownloadNone' => '没有可重新下载的项目',
 			'download.actions.deleteTitle' => ({required Object count}) => '删除 ${count} 项下载？',
@@ -8050,9 +8232,9 @@ extension on TranslationsZhCn {
 			'translation.enableGoogleTranslation' => '启用 Google 翻译',
 			'translation.thinking' => '思考中…',
 			'translation.thoughtProcess' => '思考过程',
+			'translation.modelCompatibility' => '模型兼容性',
 			_ => null,
 		} ?? switch (path) {
-			'translation.modelCompatibility' => '模型兼容性',
 			'translation.modelCompatibilityDescription' => '为推理模型(o1/o3、DeepSeek-R1、QwQ 等)等当代模型适配请求参数',
 			'translation.reasoningModel' => '推理模型',
 			'translation.reasoningModelDescription' => '适用于 o1/o3、DeepSeek-R1、QwQ 等：将提示词并入用户消息、不下发 temperature、改用 max_completion_tokens',
@@ -8564,9 +8746,9 @@ extension on TranslationsZhCn {
 			'firstTimeSetup.common.nextStep' => '下一步',
 			'firstTimeSetup.common.finishSetup' => '完成设置',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => '请先同意用户协议和社区规则',
+			'proxyHelper.systemProxyDetected' => '检测到系统代理',
 			_ => null,
 		} ?? switch (path) {
-			'proxyHelper.systemProxyDetected' => '检测到系统代理',
 			'proxyHelper.copied' => '已复制',
 			'proxyHelper.copy' => '复制',
 			'tagSelector.selectTags' => '选择标签',
@@ -9078,9 +9260,9 @@ extension on TranslationsZhCn {
 			'localMedia.webdav.displayName' => '名称（可选）',
 			'localMedia.webdav.connect' => '连接',
 			'localMedia.webdav.invalidAddress' => '地址格式不对',
+			'localMedia.webdav.errorAuth' => '用户名或密码不对',
 			_ => null,
 		} ?? switch (path) {
-			'localMedia.webdav.errorAuth' => '用户名或密码不对',
 			'localMedia.webdav.errorUnreachable' => '连不上服务器：检查地址和端口，以及设备和 NAS 是否在同一网络',
 			'localMedia.webdav.errorNotWebdav' => '这个地址不是 WebDAV 服务',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => '连接失败（${code}）',
@@ -9511,6 +9693,138 @@ extension on TranslationsZhCn {
 			'donate.openWeb' => '去网页端打赏',
 			'donate.whyOnlySome' => ({required Object program}) => '为什么有的作者有这个按钮，有的没有？只有加入了 Iwara「${program}」的作者才能收打赏，所以按钮只出现在他们的视频、图库和主页上。',
 			'donate.programName' => '创作者计划',
+			'tagPicker.title' => '标签',
+			'tagPicker.searchHint' => '搜索标签',
+			'tagPicker.clearSearch' => '清空搜索',
+			'tagPicker.translatedShort' => '译',
+			'tagPicker.originalShort' => '原',
+			'tagPicker.showTranslated' => '显示译名',
+			'tagPicker.showOriginal' => '显示原名',
+			'tagPicker.browseAll' => '浏览全部标签',
+			'tagPicker.browseByGroup' => '按分组浏览',
+			'tagPicker.back' => '返回',
+			'tagPicker.close' => '关闭',
+			'tagPicker.recommended' => '推荐',
+			'tagPicker.allGroups' => '全部分组',
+			'tagPicker.searchTitle' => '搜索',
+			'tagPicker.noMatch' => '没有匹配的标签',
+			'tagPicker.unknownTag' => '未收录',
+			'tagPicker.exclude' => '排除',
+			'tagPicker.toInclude' => '改为包含',
+			'tagPicker.toExclude' => '改为排除',
+			'tagPicker.select' => '选中',
+			'tagPicker.deselect' => '取消选中',
+			'tagPicker.removeTag' => ({required Object name}) => '移除 ${name}',
+			'tagPicker.modeAll' => '全部',
+			'tagPicker.modeAny' => '任一',
+			'tagPicker.modeLabel' => '多个标签的匹配方式',
+			'tagPicker.clear' => '清空',
+			'tagPicker.cancel' => '取消',
+			'tagPicker.apply' => '应用',
+			'tagPicker.done' => '完成',
+			'tagPicker.selectedCount' => ({required Object n}) => '已选 ${n} 个',
+			'tagPicker.limitUsed' => ({required Object used, required Object limit}) => '已用 ${used} / ${limit}',
+			'tagPicker.limitReached' => ({required Object limit}) => '最多 ${limit} 个',
+			'tagPicker.alreadyListed' => '已在名单里',
+			'tagPicker.sameAs' => ({required Object name}) => '同 ${name}',
+			'tagPicker.otherBlock' => '其他',
+			'tagPicker.drillInto' => ({required Object name, required Object n}) => '${name} 下的 ${n} 个标签',
+			'tagPicker.toc' => '本页目录',
+			'tagPicker.needCategory' => '选一个分类',
+			'tagPicker.home.pool' => '常用',
+			'tagPicker.home.recent' => '最近',
+			'tagPicker.home.used' => '用过',
+			'tagPicker.home.sens' => '敏感',
+			'tagPicker.home.folderTop' => '夹内标签',
+			'tagPicker.home.hot' => '热门',
+			'tagPicker.home.mine' => '我的常用',
+			'tagPicker.work.characters' => '角色',
+			'tagPicker.work.sequels' => '分部 · 续作',
+			'tagPicker.work.others' => '其他',
+			'tagPicker.display.actions' => '标签操作',
+			'tagPicker.display.watch' => '看视频',
+			'tagPicker.display.favorite' => '常用',
+			'tagPicker.display.block' => '屏蔽',
+			'tagPicker.display.copy' => '复制',
+			'tagPicker.display.watchTag' => ({required Object name}) => '看「${name}」的视频',
+			'tagPicker.display.addFavorite' => '加入常用',
+			'tagPicker.display.removeFavorite' => '移出常用',
+			'tagPicker.display.blockTag' => '屏蔽这个标签',
+			'tagPicker.display.copyId' => '复制原名',
+			'tagPicker.display.copied' => ({required Object id}) => '已复制 ${id}',
+			'tagPicker.manage.blockTitle' => '屏蔽标签',
+			'tagPicker.manage.add' => '加入',
+			'tagPicker.manage.replaceTitle' => '换一个标签',
+			'tagPicker.manage.replace' => '替换',
+			'tagPicker.manage.details' => '详情',
+			'tagPicker.manage.unblockTag' => '取消屏蔽这个标签',
+			'tagPicker.groups.work' => '作品',
+			'tagPicker.groups.character' => '角色',
+			'tagPicker.groups.music' => '音乐',
+			'tagPicker.groups.genre' => '题材',
+			'tagPicker.groups.appearance' => '外观',
+			'tagPicker.groups.outfit' => '服装',
+			'tagPicker.groups.adult' => '成人',
+			'tagPicker.groups.creator' => '作者',
+			'tagPicker.groups.format' => '规格',
+			'tagPicker.groups.category' => '分类',
+			'tagPicker.groups.other' => '其他',
+			'tagPicker.subs.work_game' => '游戏',
+			'tagPicker.subs.work_anime_manga' => '动漫',
+			'tagPicker.subs.work_vtuber' => 'VTuber',
+			'tagPicker.subs.work_vocal_synth' => '虚拟歌手',
+			'tagPicker.subs.work_film_tv' => '影视',
+			'tagPicker.subs.work_other' => '其他',
+			_ => null,
+		} ?? switch (path) {
+			'tagPicker.subs.character_game' => '游戏',
+			'tagPicker.subs.character_anime_manga' => '动漫',
+			'tagPicker.subs.character_vtuber' => 'VTuber',
+			'tagPicker.subs.character_vocal_synth' => '虚拟歌手',
+			'tagPicker.subs.character_film_tv' => '影视',
+			'tagPicker.subs.character_original' => '原创',
+			'tagPicker.subs.character_other' => '其他',
+			'tagPicker.subs.music_song' => '歌曲',
+			'tagPicker.subs.music_artist' => '歌手 · 组合',
+			'tagPicker.subs.appearance_hair_eyes' => '发色 · 瞳色',
+			'tagPicker.subs.appearance_body' => '身材',
+			'tagPicker.subs.appearance_species' => '种族 · 兽耳',
+			'tagPicker.subs.appearance_other' => '其他',
+			'tagPicker.subs.outfit_swimwear' => '泳装',
+			'tagPicker.subs.outfit_underwear' => '内衣',
+			'tagPicker.subs.outfit_uniform' => '制服',
+			'tagPicker.subs.outfit_traditional' => '传统服饰',
+			'tagPicker.subs.outfit_costume' => '角色服',
+			'tagPicker.subs.outfit_accessory' => '配饰',
+			'tagPicker.subs.outfit_exposure' => '着装状态',
+			'tagPicker.subs.outfit_other' => '其他',
+			'tagPicker.subs.act_sex' => '性爱',
+			'tagPicker.subs.act_oral' => '口',
+			'tagPicker.subs.act_anal' => '后庭',
+			'tagPicker.subs.act_masturbation' => '自慰',
+			'tagPicker.subs.act_toy' => '道具',
+			'tagPicker.subs.act_group' => '多人',
+			'tagPicker.subs.act_position' => '体位',
+			'tagPicker.subs.act_other' => '其他行为',
+			'tagPicker.subs.fetish_relationship' => '关系',
+			'tagPicker.subs.fetish_domination' => '支配',
+			'tagPicker.subs.fetish_body' => '身体',
+			'tagPicker.subs.fetish_fluid' => '体液',
+			'tagPicker.subs.fetish_monster' => '异种',
+			'tagPicker.subs.fetish_other' => '其他癖好',
+			'tagPicker.subs.genre_dance' => '舞蹈',
+			'tagPicker.subs.genre_story' => '剧情',
+			'tagPicker.subs.genre_music_video' => 'MV · 翻跳',
+			'tagPicker.subs.genre_animation' => '画风 · 动画',
+			'tagPicker.subs.genre_parody' => '恶搞',
+			'tagPicker.subs.genre_setting' => '场景 · 节日',
+			'tagPicker.subs.genre_other' => '其他',
+			'tagPicker.subs.format_quality' => '画质',
+			'tagPicker.subs.format_orientation' => '画幅',
+			'tagPicker.subs.format_camera' => '镜头 · 视角',
+			'tagPicker.subs.format_vr' => 'VR',
+			'tagPicker.subs.format_tool' => '工具',
+			'tagPicker.subs.format_other' => '其他',
 			_ => null,
 		};
 	}

@@ -106,6 +106,7 @@ class TranslationsVi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsTagsPromoVi tagsPromo = _TranslationsTagsPromoVi._(_root);
 	@override late final _TranslationsUserRoleVi userRole = _TranslationsUserRoleVi._(_root);
 	@override late final _TranslationsDonateVi donate = _TranslationsDonateVi._(_root);
+	@override late final _TranslationsTagPickerVi tagPicker = _TranslationsTagPickerVi._(_root);
 }
 
 // Path: personalProfile
@@ -1447,7 +1448,6 @@ class _TranslationsMarkdownVi extends TranslationsMarkdownEn {
 	@override String get iwaraSpecialMarkdownSyntax => 'Cú pháp Markdown đặc biệt của Iwara';
 	@override String get internalLink => 'Liên kết nội bộ';
 	@override String get supportAutoConvertLinkBelow => 'Hỗ trợ tự động chuyển đổi liên kết dưới đây:';
-	@override String get convertLinkExample => '🎬 Liên kết video\n🖼️ Liên kết ảnh\n👤 Liên kết người dùng\n📌 Liên kết diễn đàn\n🎵 Liên kết danh sách phát\n💬 Liên kết chủ đề';
 	@override String get mentionUser => 'Nhắc tên người dùng';
 	@override String get mentionUserDescription => 'Nhập @ theo sau là tên người dùng, sẽ tự động chuyển thành liên kết người dùng';
 	@override String get markdownBasicSyntax => 'Cú pháp Markdown cơ bản';
@@ -3382,6 +3382,126 @@ class _TranslationsDonateVi extends TranslationsDonateEn {
 	@override String get programName => 'Chương trình Nhà sáng tạo';
 }
 
+// Path: tagPicker
+class _TranslationsTagPickerVi extends TranslationsTagPickerEn {
+	_TranslationsTagPickerVi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Thẻ';
+	@override String get searchHint => 'Tìm thẻ';
+	@override String get clearSearch => 'Xóa tìm kiếm';
+	@override String get translatedShort => 'Dịch';
+	@override String get originalShort => 'Gốc';
+	@override String get showTranslated => 'Hiện tên đã dịch';
+	@override String get showOriginal => 'Hiện tên gốc';
+	@override String get browseAll => 'Xem tất cả thẻ';
+	@override String get browseByGroup => 'Xem theo nhóm';
+	@override String get back => 'Quay lại';
+	@override String get close => 'Đóng';
+	@override String get recommended => 'Gợi ý';
+	@override String get allGroups => 'Tất cả nhóm';
+	@override String get searchTitle => 'Tìm kiếm';
+	@override String get noMatch => 'Không có thẻ phù hợp';
+	@override String get unknownTag => 'Không có trong từ điển';
+	@override String get exclude => 'Loại trừ';
+	@override String get toInclude => 'Đổi thành bao gồm';
+	@override String get toExclude => 'Đổi thành loại trừ';
+	@override String get select => 'Chọn';
+	@override String get deselect => 'Bỏ chọn';
+	@override String removeTag({required Object name}) => 'Bỏ ${name}';
+	@override String get modeAll => 'Tất cả';
+	@override String get modeAny => 'Bất kỳ';
+	@override String get modeLabel => 'Cách khớp nhiều thẻ';
+	@override String get clear => 'Xóa hết';
+	@override String get cancel => 'Hủy';
+	@override String get apply => 'Áp dụng';
+	@override String get done => 'Xong';
+	@override String selectedCount({required Object n}) => 'Đã chọn ${n}';
+	@override String limitUsed({required Object used, required Object limit}) => 'Đã dùng ${used} / ${limit}';
+	@override String limitReached({required Object limit}) => 'Tối đa ${limit}';
+	@override String get alreadyListed => 'Đã có trong danh sách';
+	@override String sameAs({required Object name}) => 'giống ${name}';
+	@override String get otherBlock => 'Khác';
+	@override String drillInto({required Object n, required Object name}) => '${n} thẻ thuộc ${name}';
+	@override String get toc => 'Mục lục trang này';
+	@override String get needCategory => 'Chọn một danh mục';
+	@override late final _TranslationsTagPickerHomeVi home = _TranslationsTagPickerHomeVi._(_root);
+	@override late final _TranslationsTagPickerWorkVi work = _TranslationsTagPickerWorkVi._(_root);
+	@override late final _TranslationsTagPickerDisplayVi display = _TranslationsTagPickerDisplayVi._(_root);
+	@override late final _TranslationsTagPickerManageVi manage = _TranslationsTagPickerManageVi._(_root);
+	@override Map<String, String> get groups => {
+		'work': 'Tác phẩm',
+		'character': 'Nhân vật',
+		'music': 'Âm nhạc',
+		'genre': 'Thể loại',
+		'appearance': 'Ngoại hình',
+		'outfit': 'Trang phục',
+		'adult': 'Người lớn',
+		'creator': 'Tác giả',
+		'format': 'Định dạng',
+		'category': 'Danh mục',
+		'other': 'Khác',
+	};
+	@override Map<String, String> get subs => {
+		'work_game': 'Trò chơi',
+		'work_anime_manga': 'Anime · Manga',
+		'work_vtuber': 'VTuber',
+		'work_vocal_synth': 'Ca sĩ ảo',
+		'work_film_tv': 'Phim · TV',
+		'work_other': 'Khác',
+		'character_game': 'Trò chơi',
+		'character_anime_manga': 'Anime · Manga',
+		'character_vtuber': 'VTuber',
+		'character_vocal_synth': 'Ca sĩ ảo',
+		'character_film_tv': 'Phim · TV',
+		'character_original': 'Nguyên tác',
+		'character_other': 'Khác',
+		'music_song': 'Bài hát',
+		'music_artist': 'Ca sĩ · Nhóm nhạc',
+		'appearance_hair_eyes': 'Màu tóc · Màu mắt',
+		'appearance_body': 'Vóc dáng',
+		'appearance_species': 'Chủng tộc · Tai thú',
+		'appearance_other': 'Khác',
+		'outfit_swimwear': 'Đồ bơi',
+		'outfit_underwear': 'Đồ lót',
+		'outfit_uniform': 'Đồng phục',
+		'outfit_traditional': 'Trang phục truyền thống',
+		'outfit_costume': 'Trang phục hóa trang',
+		'outfit_accessory': 'Phụ kiện',
+		'outfit_exposure': 'Mức độ ăn mặc',
+		'outfit_other': 'Khác',
+		'act_sex': 'Quan hệ',
+		'act_oral': 'Bằng miệng',
+		'act_anal': 'Hậu môn',
+		'act_masturbation': 'Thủ dâm',
+		'act_toy': 'Đồ chơi',
+		'act_group': 'Nhiều người',
+		'act_position': 'Tư thế',
+		'act_other': 'Hành vi khác',
+		'fetish_relationship': 'Quan hệ',
+		'fetish_domination': 'Thống trị',
+		'fetish_body': 'Cơ thể',
+		'fetish_fluid': 'Dịch thể',
+		'fetish_monster': 'Quái vật',
+		'fetish_other': 'Sở thích khác',
+		'genre_dance': 'Nhảy',
+		'genre_story': 'Cốt truyện',
+		'genre_music_video': 'MV · Cover',
+		'genre_animation': 'Nét vẽ · Hoạt hình',
+		'genre_parody': 'Nhại',
+		'genre_setting': 'Bối cảnh · Lễ hội',
+		'genre_other': 'Khác',
+		'format_quality': 'Chất lượng',
+		'format_orientation': 'Tỷ lệ khung hình',
+		'format_camera': 'Máy quay · Góc nhìn',
+		'format_vr': 'VR',
+		'format_tool': 'Công cụ',
+		'format_other': 'Khác',
+	};
+}
+
 // Path: common.pagination
 class _TranslationsCommonPaginationVi extends TranslationsCommonPaginationEn {
 	_TranslationsCommonPaginationVi._(TranslationsVi root) : this._root = root, super.internal(root);
@@ -5284,6 +5404,69 @@ class _TranslationsFrameInterpRemoteVi extends TranslationsFrameInterpRemoteEn {
 	@override String get remotePreparing => 'Máy tính đang chuẩn bị…';
 	@override String processing({required Object percent, required Object speed}) => 'Đang xử lý trên máy tính · ${percent}% · ${speed} fps';
 	@override String downloading({required Object percent}) => 'Đang nhận kết quả · ${percent}%';
+}
+
+// Path: tagPicker.home
+class _TranslationsTagPickerHomeVi extends TranslationsTagPickerHomeEn {
+	_TranslationsTagPickerHomeVi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get pool => 'Hay dùng';
+	@override String get recent => 'Gần đây';
+	@override String get used => 'Đã dùng';
+	@override String get sens => 'Nhạy cảm';
+	@override String get folderTop => 'Thẻ trong thư mục';
+	@override String get hot => 'Phổ biến';
+	@override String get mine => 'Thẻ hay dùng của tôi';
+}
+
+// Path: tagPicker.work
+class _TranslationsTagPickerWorkVi extends TranslationsTagPickerWorkEn {
+	_TranslationsTagPickerWorkVi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get characters => 'Nhân vật';
+	@override String get sequels => 'Phần · Phần tiếp theo';
+	@override String get others => 'Khác';
+}
+
+// Path: tagPicker.display
+class _TranslationsTagPickerDisplayVi extends TranslationsTagPickerDisplayEn {
+	_TranslationsTagPickerDisplayVi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get actions => 'Thao tác với thẻ';
+	@override String get watch => 'Xem video';
+	@override String get favorite => 'Hay dùng';
+	@override String get block => 'Chặn';
+	@override String get copy => 'Sao chép';
+	@override String watchTag({required Object name}) => 'Xem video có thẻ ${name}';
+	@override String get addFavorite => 'Thêm vào hay dùng';
+	@override String get removeFavorite => 'Bỏ khỏi hay dùng';
+	@override String get blockTag => 'Chặn thẻ này';
+	@override String get copyId => 'Sao chép tên gốc';
+	@override String copied({required Object id}) => 'Đã sao chép ${id}';
+}
+
+// Path: tagPicker.manage
+class _TranslationsTagPickerManageVi extends TranslationsTagPickerManageEn {
+	_TranslationsTagPickerManageVi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get blockTitle => 'Chặn thẻ';
+	@override String get add => 'Thêm';
+	@override String get replaceTitle => 'Đổi thẻ';
+	@override String get replace => 'Thay thế';
+	@override String get details => 'Chi tiết';
+	@override String get unblockTag => 'Bỏ chặn thẻ này';
 }
 
 // Path: settings.downloadSettings.pathTemplateEditor
@@ -7207,7 +7390,6 @@ extension on TranslationsVi {
 			'markdown.iwaraSpecialMarkdownSyntax' => 'Cú pháp Markdown đặc biệt của Iwara',
 			'markdown.internalLink' => 'Liên kết nội bộ',
 			'markdown.supportAutoConvertLinkBelow' => 'Hỗ trợ tự động chuyển đổi liên kết dưới đây:',
-			'markdown.convertLinkExample' => '🎬 Liên kết video\n🖼️ Liên kết ảnh\n👤 Liên kết người dùng\n📌 Liên kết diễn đàn\n🎵 Liên kết danh sách phát\n💬 Liên kết chủ đề',
 			'markdown.mentionUser' => 'Nhắc tên người dùng',
 			'markdown.mentionUserDescription' => 'Nhập @ theo sau là tên người dùng, sẽ tự động chuyển thành liên kết người dùng',
 			'markdown.markdownBasicSyntax' => 'Cú pháp Markdown cơ bản',
@@ -7536,9 +7718,9 @@ extension on TranslationsVi {
 			'download.actions.redownload' => 'Download again',
 			'download.actions.relocate' => 'Move files to…',
 			'download.actions.categorize' => 'Categorize…',
+			'download.actions.viewOnline' => 'View online page',
 			_ => null,
 		} ?? switch (path) {
-			'download.actions.viewOnline' => 'View online page',
 			'download.actions.delete' => 'Delete…',
 			'download.actions.redownloadStarted' => ({required Object count}) => 'Started downloading ${count} items again',
 			'download.actions.redownloadNone' => 'Nothing to download again',
@@ -8050,9 +8232,9 @@ extension on TranslationsVi {
 			'translation.enableGoogleTranslation' => 'Bật dịch Google',
 			'translation.thinking' => 'Đang suy nghĩ...',
 			'translation.thoughtProcess' => 'Quá trình suy nghĩ',
+			'translation.modelCompatibility' => 'Tương thích mô hình',
 			_ => null,
 		} ?? switch (path) {
-			'translation.modelCompatibility' => 'Tương thích mô hình',
 			'translation.modelCompatibilityDescription' => 'Điều chỉnh tham số yêu cầu cho các mô hình hiện đại như mô hình suy luận (o1/o3, DeepSeek-R1, QwQ)',
 			'translation.reasoningModel' => 'Mô hình suy luận',
 			'translation.reasoningModelDescription' => 'Cho o1/o3, DeepSeek-R1, QwQ, v.v. Gộp câu lệnh vào tin nhắn người dùng, bỏ temperature và dùng max_completion_tokens',
@@ -8564,9 +8746,9 @@ extension on TranslationsVi {
 			'firstTimeSetup.common.nextStep' => 'Bước tiếp theo',
 			'firstTimeSetup.common.finishSetup' => 'Hoàn tất thiết lập',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => 'Vui lòng đồng ý với thỏa thuận người dùng và quy tắc cộng đồng trước',
+			'proxyHelper.systemProxyDetected' => 'Đã phát hiện proxy hệ thống',
 			_ => null,
 		} ?? switch (path) {
-			'proxyHelper.systemProxyDetected' => 'Đã phát hiện proxy hệ thống',
 			'proxyHelper.copied' => 'Đã sao chép',
 			'proxyHelper.copy' => 'Sao chép',
 			'tagSelector.selectTags' => 'Chọn thẻ',
@@ -9078,9 +9260,9 @@ extension on TranslationsVi {
 			'localMedia.webdav.displayName' => 'Name (optional)',
 			'localMedia.webdav.connect' => 'Connect',
 			'localMedia.webdav.invalidAddress' => 'Invalid address',
+			'localMedia.webdav.errorAuth' => 'Wrong username or password',
 			_ => null,
 		} ?? switch (path) {
-			'localMedia.webdav.errorAuth' => 'Wrong username or password',
 			'localMedia.webdav.errorUnreachable' => 'Can\'t reach the server. Check the address and port, and that this device is on the same network as the NAS',
 			'localMedia.webdav.errorNotWebdav' => 'This address is not a WebDAV service',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => 'Connection failed (${code})',
@@ -9511,6 +9693,138 @@ extension on TranslationsVi {
 			'donate.openWeb' => 'Tặng quà trên trang web',
 			'donate.whyOnlySome' => ({required Object program}) => 'Vì sao chỉ một số tác giả có nút này? Chỉ tác giả tham gia ${program} của Iwara mới nhận được tiền tip, nên nút chỉ hiện ở video, thư viện ảnh và trang hồ sơ của họ.',
 			'donate.programName' => 'Chương trình Nhà sáng tạo',
+			'tagPicker.title' => 'Thẻ',
+			'tagPicker.searchHint' => 'Tìm thẻ',
+			'tagPicker.clearSearch' => 'Xóa tìm kiếm',
+			'tagPicker.translatedShort' => 'Dịch',
+			'tagPicker.originalShort' => 'Gốc',
+			'tagPicker.showTranslated' => 'Hiện tên đã dịch',
+			'tagPicker.showOriginal' => 'Hiện tên gốc',
+			'tagPicker.browseAll' => 'Xem tất cả thẻ',
+			'tagPicker.browseByGroup' => 'Xem theo nhóm',
+			'tagPicker.back' => 'Quay lại',
+			'tagPicker.close' => 'Đóng',
+			'tagPicker.recommended' => 'Gợi ý',
+			'tagPicker.allGroups' => 'Tất cả nhóm',
+			'tagPicker.searchTitle' => 'Tìm kiếm',
+			'tagPicker.noMatch' => 'Không có thẻ phù hợp',
+			'tagPicker.unknownTag' => 'Không có trong từ điển',
+			'tagPicker.exclude' => 'Loại trừ',
+			'tagPicker.toInclude' => 'Đổi thành bao gồm',
+			'tagPicker.toExclude' => 'Đổi thành loại trừ',
+			'tagPicker.select' => 'Chọn',
+			'tagPicker.deselect' => 'Bỏ chọn',
+			'tagPicker.removeTag' => ({required Object name}) => 'Bỏ ${name}',
+			'tagPicker.modeAll' => 'Tất cả',
+			'tagPicker.modeAny' => 'Bất kỳ',
+			'tagPicker.modeLabel' => 'Cách khớp nhiều thẻ',
+			'tagPicker.clear' => 'Xóa hết',
+			'tagPicker.cancel' => 'Hủy',
+			'tagPicker.apply' => 'Áp dụng',
+			'tagPicker.done' => 'Xong',
+			'tagPicker.selectedCount' => ({required Object n}) => 'Đã chọn ${n}',
+			'tagPicker.limitUsed' => ({required Object used, required Object limit}) => 'Đã dùng ${used} / ${limit}',
+			'tagPicker.limitReached' => ({required Object limit}) => 'Tối đa ${limit}',
+			'tagPicker.alreadyListed' => 'Đã có trong danh sách',
+			'tagPicker.sameAs' => ({required Object name}) => 'giống ${name}',
+			'tagPicker.otherBlock' => 'Khác',
+			'tagPicker.drillInto' => ({required Object n, required Object name}) => '${n} thẻ thuộc ${name}',
+			'tagPicker.toc' => 'Mục lục trang này',
+			'tagPicker.needCategory' => 'Chọn một danh mục',
+			'tagPicker.home.pool' => 'Hay dùng',
+			'tagPicker.home.recent' => 'Gần đây',
+			'tagPicker.home.used' => 'Đã dùng',
+			'tagPicker.home.sens' => 'Nhạy cảm',
+			'tagPicker.home.folderTop' => 'Thẻ trong thư mục',
+			'tagPicker.home.hot' => 'Phổ biến',
+			'tagPicker.home.mine' => 'Thẻ hay dùng của tôi',
+			'tagPicker.work.characters' => 'Nhân vật',
+			'tagPicker.work.sequels' => 'Phần · Phần tiếp theo',
+			'tagPicker.work.others' => 'Khác',
+			'tagPicker.display.actions' => 'Thao tác với thẻ',
+			'tagPicker.display.watch' => 'Xem video',
+			'tagPicker.display.favorite' => 'Hay dùng',
+			'tagPicker.display.block' => 'Chặn',
+			'tagPicker.display.copy' => 'Sao chép',
+			'tagPicker.display.watchTag' => ({required Object name}) => 'Xem video có thẻ ${name}',
+			'tagPicker.display.addFavorite' => 'Thêm vào hay dùng',
+			'tagPicker.display.removeFavorite' => 'Bỏ khỏi hay dùng',
+			'tagPicker.display.blockTag' => 'Chặn thẻ này',
+			'tagPicker.display.copyId' => 'Sao chép tên gốc',
+			'tagPicker.display.copied' => ({required Object id}) => 'Đã sao chép ${id}',
+			'tagPicker.manage.blockTitle' => 'Chặn thẻ',
+			'tagPicker.manage.add' => 'Thêm',
+			'tagPicker.manage.replaceTitle' => 'Đổi thẻ',
+			'tagPicker.manage.replace' => 'Thay thế',
+			'tagPicker.manage.details' => 'Chi tiết',
+			'tagPicker.manage.unblockTag' => 'Bỏ chặn thẻ này',
+			'tagPicker.groups.work' => 'Tác phẩm',
+			'tagPicker.groups.character' => 'Nhân vật',
+			'tagPicker.groups.music' => 'Âm nhạc',
+			'tagPicker.groups.genre' => 'Thể loại',
+			'tagPicker.groups.appearance' => 'Ngoại hình',
+			'tagPicker.groups.outfit' => 'Trang phục',
+			'tagPicker.groups.adult' => 'Người lớn',
+			'tagPicker.groups.creator' => 'Tác giả',
+			'tagPicker.groups.format' => 'Định dạng',
+			'tagPicker.groups.category' => 'Danh mục',
+			'tagPicker.groups.other' => 'Khác',
+			'tagPicker.subs.work_game' => 'Trò chơi',
+			'tagPicker.subs.work_anime_manga' => 'Anime · Manga',
+			'tagPicker.subs.work_vtuber' => 'VTuber',
+			'tagPicker.subs.work_vocal_synth' => 'Ca sĩ ảo',
+			'tagPicker.subs.work_film_tv' => 'Phim · TV',
+			'tagPicker.subs.work_other' => 'Khác',
+			_ => null,
+		} ?? switch (path) {
+			'tagPicker.subs.character_game' => 'Trò chơi',
+			'tagPicker.subs.character_anime_manga' => 'Anime · Manga',
+			'tagPicker.subs.character_vtuber' => 'VTuber',
+			'tagPicker.subs.character_vocal_synth' => 'Ca sĩ ảo',
+			'tagPicker.subs.character_film_tv' => 'Phim · TV',
+			'tagPicker.subs.character_original' => 'Nguyên tác',
+			'tagPicker.subs.character_other' => 'Khác',
+			'tagPicker.subs.music_song' => 'Bài hát',
+			'tagPicker.subs.music_artist' => 'Ca sĩ · Nhóm nhạc',
+			'tagPicker.subs.appearance_hair_eyes' => 'Màu tóc · Màu mắt',
+			'tagPicker.subs.appearance_body' => 'Vóc dáng',
+			'tagPicker.subs.appearance_species' => 'Chủng tộc · Tai thú',
+			'tagPicker.subs.appearance_other' => 'Khác',
+			'tagPicker.subs.outfit_swimwear' => 'Đồ bơi',
+			'tagPicker.subs.outfit_underwear' => 'Đồ lót',
+			'tagPicker.subs.outfit_uniform' => 'Đồng phục',
+			'tagPicker.subs.outfit_traditional' => 'Trang phục truyền thống',
+			'tagPicker.subs.outfit_costume' => 'Trang phục hóa trang',
+			'tagPicker.subs.outfit_accessory' => 'Phụ kiện',
+			'tagPicker.subs.outfit_exposure' => 'Mức độ ăn mặc',
+			'tagPicker.subs.outfit_other' => 'Khác',
+			'tagPicker.subs.act_sex' => 'Quan hệ',
+			'tagPicker.subs.act_oral' => 'Bằng miệng',
+			'tagPicker.subs.act_anal' => 'Hậu môn',
+			'tagPicker.subs.act_masturbation' => 'Thủ dâm',
+			'tagPicker.subs.act_toy' => 'Đồ chơi',
+			'tagPicker.subs.act_group' => 'Nhiều người',
+			'tagPicker.subs.act_position' => 'Tư thế',
+			'tagPicker.subs.act_other' => 'Hành vi khác',
+			'tagPicker.subs.fetish_relationship' => 'Quan hệ',
+			'tagPicker.subs.fetish_domination' => 'Thống trị',
+			'tagPicker.subs.fetish_body' => 'Cơ thể',
+			'tagPicker.subs.fetish_fluid' => 'Dịch thể',
+			'tagPicker.subs.fetish_monster' => 'Quái vật',
+			'tagPicker.subs.fetish_other' => 'Sở thích khác',
+			'tagPicker.subs.genre_dance' => 'Nhảy',
+			'tagPicker.subs.genre_story' => 'Cốt truyện',
+			'tagPicker.subs.genre_music_video' => 'MV · Cover',
+			'tagPicker.subs.genre_animation' => 'Nét vẽ · Hoạt hình',
+			'tagPicker.subs.genre_parody' => 'Nhại',
+			'tagPicker.subs.genre_setting' => 'Bối cảnh · Lễ hội',
+			'tagPicker.subs.genre_other' => 'Khác',
+			'tagPicker.subs.format_quality' => 'Chất lượng',
+			'tagPicker.subs.format_orientation' => 'Tỷ lệ khung hình',
+			'tagPicker.subs.format_camera' => 'Máy quay · Góc nhìn',
+			'tagPicker.subs.format_vr' => 'VR',
+			'tagPicker.subs.format_tool' => 'Công cụ',
+			'tagPicker.subs.format_other' => 'Khác',
 			_ => null,
 		};
 	}

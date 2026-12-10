@@ -106,6 +106,7 @@ class TranslationsTh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsTagsPromoTh tagsPromo = _TranslationsTagsPromoTh._(_root);
 	@override late final _TranslationsUserRoleTh userRole = _TranslationsUserRoleTh._(_root);
 	@override late final _TranslationsDonateTh donate = _TranslationsDonateTh._(_root);
+	@override late final _TranslationsTagPickerTh tagPicker = _TranslationsTagPickerTh._(_root);
 }
 
 // Path: personalProfile
@@ -1447,7 +1448,6 @@ class _TranslationsMarkdownTh extends TranslationsMarkdownEn {
 	@override String get iwaraSpecialMarkdownSyntax => 'ไวยากรณ์ Markdown พิเศษของ Iwara';
 	@override String get internalLink => 'ลิงก์ภายในเว็บไซต์';
 	@override String get supportAutoConvertLinkBelow => 'รองรับการแปลงลิงก์ต่อไปนี้โดยอัตโนมัติ:';
-	@override String get convertLinkExample => '🎬 ลิงก์วิดีโอ\n🖼️ ลิงก์รูปภาพ\n👤 ลิงก์ผู้ใช้\n📌 ลิงก์ฟอรัม\n🎵 ลิงก์เพลย์ลิสต์\n💬 ลิงก์กระทู้';
 	@override String get mentionUser => 'กล่าวถึงผู้ใช้';
 	@override String get mentionUserDescription => 'พิมพ์ @ ตามด้วยชื่อผู้ใช้ ระบบจะแปลงเป็นลิงก์ผู้ใช้โดยอัตโนมัติ';
 	@override String get markdownBasicSyntax => 'ไวยากรณ์พื้นฐานของ Markdown';
@@ -3382,6 +3382,126 @@ class _TranslationsDonateTh extends TranslationsDonateEn {
 	@override String get programName => 'โปรแกรมครีเอเตอร์';
 }
 
+// Path: tagPicker
+class _TranslationsTagPickerTh extends TranslationsTagPickerEn {
+	_TranslationsTagPickerTh._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'แท็ก';
+	@override String get searchHint => 'ค้นหาแท็ก';
+	@override String get clearSearch => 'ล้างการค้นหา';
+	@override String get translatedShort => 'แปล';
+	@override String get originalShort => 'ต้นฉบับ';
+	@override String get showTranslated => 'แสดงชื่อแปล';
+	@override String get showOriginal => 'แสดงชื่อต้นฉบับ';
+	@override String get browseAll => 'ดูแท็กทั้งหมด';
+	@override String get browseByGroup => 'ดูตามกลุ่ม';
+	@override String get back => 'ย้อนกลับ';
+	@override String get close => 'ปิด';
+	@override String get recommended => 'แนะนำ';
+	@override String get allGroups => 'ทุกกลุ่ม';
+	@override String get searchTitle => 'ค้นหา';
+	@override String get noMatch => 'ไม่มีแท็กที่ตรงกัน';
+	@override String get unknownTag => 'ไม่มีในพจนานุกรม';
+	@override String get exclude => 'ยกเว้น';
+	@override String get toInclude => 'เปลี่ยนเป็นรวม';
+	@override String get toExclude => 'เปลี่ยนเป็นยกเว้น';
+	@override String get select => 'เลือก';
+	@override String get deselect => 'ยกเลิกการเลือก';
+	@override String removeTag({required Object name}) => 'เอา ${name} ออก';
+	@override String get modeAll => 'ทั้งหมด';
+	@override String get modeAny => 'อย่างใดอย่างหนึ่ง';
+	@override String get modeLabel => 'วิธีจับคู่หลายแท็ก';
+	@override String get clear => 'ล้าง';
+	@override String get cancel => 'ยกเลิก';
+	@override String get apply => 'ใช้';
+	@override String get done => 'เสร็จ';
+	@override String selectedCount({required Object n}) => 'เลือกแล้ว ${n} รายการ';
+	@override String limitUsed({required Object used, required Object limit}) => 'ใช้ไป ${used} / ${limit}';
+	@override String limitReached({required Object limit}) => 'สูงสุด ${limit} รายการ';
+	@override String get alreadyListed => 'มีอยู่ในรายการแล้ว';
+	@override String sameAs({required Object name}) => 'เหมือนกับ ${name}';
+	@override String get otherBlock => 'อื่น ๆ';
+	@override String drillInto({required Object name, required Object n}) => 'แท็กภายใต้ ${name} ${n} รายการ';
+	@override String get toc => 'สารบัญหน้านี้';
+	@override String get needCategory => 'เลือกหมวดหมู่';
+	@override late final _TranslationsTagPickerHomeTh home = _TranslationsTagPickerHomeTh._(_root);
+	@override late final _TranslationsTagPickerWorkTh work = _TranslationsTagPickerWorkTh._(_root);
+	@override late final _TranslationsTagPickerDisplayTh display = _TranslationsTagPickerDisplayTh._(_root);
+	@override late final _TranslationsTagPickerManageTh manage = _TranslationsTagPickerManageTh._(_root);
+	@override Map<String, String> get groups => {
+		'work': 'ผลงาน',
+		'character': 'ตัวละคร',
+		'music': 'ดนตรี',
+		'genre': 'แนว',
+		'appearance': 'รูปลักษณ์',
+		'outfit': 'เครื่องแต่งกาย',
+		'adult': 'ผู้ใหญ่',
+		'creator': 'ผู้สร้าง',
+		'format': 'รูปแบบ',
+		'category': 'หมวดหมู่',
+		'other': 'อื่น ๆ',
+	};
+	@override Map<String, String> get subs => {
+		'work_game': 'เกม',
+		'work_anime_manga': 'อนิเมะ · มังงะ',
+		'work_vtuber': 'VTuber',
+		'work_vocal_synth': 'นักร้องเสมือน',
+		'work_film_tv': 'ภาพยนตร์ · ทีวี',
+		'work_other': 'อื่น ๆ',
+		'character_game': 'เกม',
+		'character_anime_manga': 'อนิเมะ · มังงะ',
+		'character_vtuber': 'VTuber',
+		'character_vocal_synth': 'นักร้องเสมือน',
+		'character_film_tv': 'ภาพยนตร์ · ทีวี',
+		'character_original': 'ออริจินัล',
+		'character_other': 'อื่น ๆ',
+		'music_song': 'เพลง',
+		'music_artist': 'ศิลปิน · วง',
+		'appearance_hair_eyes': 'สีผม · สีตา',
+		'appearance_body': 'รูปร่าง',
+		'appearance_species': 'เผ่าพันธุ์ · หูสัตว์',
+		'appearance_other': 'อื่น ๆ',
+		'outfit_swimwear': 'ชุดว่ายน้ำ',
+		'outfit_underwear': 'ชุดชั้นใน',
+		'outfit_uniform': 'เครื่องแบบ',
+		'outfit_traditional': 'ชุดดั้งเดิม',
+		'outfit_costume': 'ชุดคอสตูม',
+		'outfit_accessory': 'เครื่องประดับ',
+		'outfit_exposure': 'สภาพการแต่งกาย',
+		'outfit_other': 'อื่น ๆ',
+		'act_sex': 'เซ็กส์',
+		'act_oral': 'ออรัล',
+		'act_anal': 'ทวารหนัก',
+		'act_masturbation': 'ช่วยตัวเอง',
+		'act_toy': 'ของเล่น',
+		'act_group': 'หลายคน',
+		'act_position': 'ท่า',
+		'act_other': 'การกระทำอื่น ๆ',
+		'fetish_relationship': 'ความสัมพันธ์',
+		'fetish_domination': 'การครอบงำ',
+		'fetish_body': 'ร่างกาย',
+		'fetish_fluid': 'ของเหลว',
+		'fetish_monster': 'สัตว์ประหลาด',
+		'fetish_other': 'รสนิยมอื่น ๆ',
+		'genre_dance': 'เต้น',
+		'genre_story': 'เนื้อเรื่อง',
+		'genre_music_video': 'MV · คัฟเวอร์',
+		'genre_animation': 'ลายเส้น · แอนิเมชัน',
+		'genre_parody': 'ล้อเลียน',
+		'genre_setting': 'ฉาก · เทศกาล',
+		'genre_other': 'อื่น ๆ',
+		'format_quality': 'คุณภาพ',
+		'format_orientation': 'สัดส่วนภาพ',
+		'format_camera': 'กล้อง · มุมมอง',
+		'format_vr': 'VR',
+		'format_tool': 'เครื่องมือ',
+		'format_other': 'อื่น ๆ',
+	};
+}
+
 // Path: common.pagination
 class _TranslationsCommonPaginationTh extends TranslationsCommonPaginationEn {
 	_TranslationsCommonPaginationTh._(TranslationsTh root) : this._root = root, super.internal(root);
@@ -5284,6 +5404,69 @@ class _TranslationsFrameInterpRemoteTh extends TranslationsFrameInterpRemoteEn {
 	@override String get remotePreparing => 'คอมพิวเตอร์กำลังเตรียม…';
 	@override String processing({required Object percent, required Object speed}) => 'กำลังประมวลผลบนคอมพิวเตอร์ · ${percent}% · ${speed} fps';
 	@override String downloading({required Object percent}) => 'กำลังรับผลลัพธ์ · ${percent}%';
+}
+
+// Path: tagPicker.home
+class _TranslationsTagPickerHomeTh extends TranslationsTagPickerHomeEn {
+	_TranslationsTagPickerHomeTh._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get pool => 'ใช้บ่อย';
+	@override String get recent => 'ล่าสุด';
+	@override String get used => 'เคยใช้';
+	@override String get sens => 'ละเอียดอ่อน';
+	@override String get folderTop => 'แท็กในโฟลเดอร์นี้';
+	@override String get hot => 'ยอดนิยม';
+	@override String get mine => 'แท็กที่ฉันใช้บ่อย';
+}
+
+// Path: tagPicker.work
+class _TranslationsTagPickerWorkTh extends TranslationsTagPickerWorkEn {
+	_TranslationsTagPickerWorkTh._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get characters => 'ตัวละคร';
+	@override String get sequels => 'ภาค · ภาคต่อ';
+	@override String get others => 'อื่น ๆ';
+}
+
+// Path: tagPicker.display
+class _TranslationsTagPickerDisplayTh extends TranslationsTagPickerDisplayEn {
+	_TranslationsTagPickerDisplayTh._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get actions => 'การทำงานกับแท็ก';
+	@override String get watch => 'ดูวิดีโอ';
+	@override String get favorite => 'ใช้บ่อย';
+	@override String get block => 'บล็อก';
+	@override String get copy => 'คัดลอก';
+	@override String watchTag({required Object name}) => 'ดูวิดีโอแท็ก ${name}';
+	@override String get addFavorite => 'เพิ่มในใช้บ่อย';
+	@override String get removeFavorite => 'เอาออกจากใช้บ่อย';
+	@override String get blockTag => 'บล็อกแท็กนี้';
+	@override String get copyId => 'คัดลอกชื่อต้นฉบับ';
+	@override String copied({required Object id}) => 'คัดลอก ${id} แล้ว';
+}
+
+// Path: tagPicker.manage
+class _TranslationsTagPickerManageTh extends TranslationsTagPickerManageEn {
+	_TranslationsTagPickerManageTh._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get blockTitle => 'บล็อกแท็ก';
+	@override String get add => 'เพิ่ม';
+	@override String get replaceTitle => 'เปลี่ยนแท็ก';
+	@override String get replace => 'แทนที่';
+	@override String get details => 'รายละเอียด';
+	@override String get unblockTag => 'เลิกบล็อกแท็กนี้';
 }
 
 // Path: settings.downloadSettings.pathTemplateEditor
@@ -7207,7 +7390,6 @@ extension on TranslationsTh {
 			'markdown.iwaraSpecialMarkdownSyntax' => 'ไวยากรณ์ Markdown พิเศษของ Iwara',
 			'markdown.internalLink' => 'ลิงก์ภายในเว็บไซต์',
 			'markdown.supportAutoConvertLinkBelow' => 'รองรับการแปลงลิงก์ต่อไปนี้โดยอัตโนมัติ:',
-			'markdown.convertLinkExample' => '🎬 ลิงก์วิดีโอ\n🖼️ ลิงก์รูปภาพ\n👤 ลิงก์ผู้ใช้\n📌 ลิงก์ฟอรัม\n🎵 ลิงก์เพลย์ลิสต์\n💬 ลิงก์กระทู้',
 			'markdown.mentionUser' => 'กล่าวถึงผู้ใช้',
 			'markdown.mentionUserDescription' => 'พิมพ์ @ ตามด้วยชื่อผู้ใช้ ระบบจะแปลงเป็นลิงก์ผู้ใช้โดยอัตโนมัติ',
 			'markdown.markdownBasicSyntax' => 'ไวยากรณ์พื้นฐานของ Markdown',
@@ -7536,9 +7718,9 @@ extension on TranslationsTh {
 			'download.actions.redownload' => 'Download again',
 			'download.actions.relocate' => 'Move files to…',
 			'download.actions.categorize' => 'Categorize…',
+			'download.actions.viewOnline' => 'View online page',
 			_ => null,
 		} ?? switch (path) {
-			'download.actions.viewOnline' => 'View online page',
 			'download.actions.delete' => 'Delete…',
 			'download.actions.redownloadStarted' => ({required Object count}) => 'Started downloading ${count} items again',
 			'download.actions.redownloadNone' => 'Nothing to download again',
@@ -8050,9 +8232,9 @@ extension on TranslationsTh {
 			'translation.enableGoogleTranslation' => 'เปิดใช้งาน Google Translation',
 			'translation.thinking' => 'กำลังคิด…',
 			'translation.thoughtProcess' => 'กระบวนการคิด',
+			'translation.modelCompatibility' => 'ความเข้ากันได้ของโมเดล',
 			_ => null,
 		} ?? switch (path) {
-			'translation.modelCompatibility' => 'ความเข้ากันได้ของโมเดล',
 			'translation.modelCompatibilityDescription' => 'ปรับพารามิเตอร์คำขอสำหรับโมเดลสมัยใหม่ เช่น โมเดลการให้เหตุผล (o1/o3, DeepSeek-R1, QwQ)',
 			'translation.reasoningModel' => 'โมเดลการให้เหตุผล (Reasoning Model)',
 			'translation.reasoningModelDescription' => 'สำหรับ o1/o3, DeepSeek-R1, QwQ ฯลฯ รวมพรอมต์เข้ากับข้อความของผู้ใช้ ละเว้น temperature และใช้ max_completion_tokens แทน',
@@ -8564,9 +8746,9 @@ extension on TranslationsTh {
 			'firstTimeSetup.common.nextStep' => 'ขั้นตอนถัดไป',
 			'firstTimeSetup.common.finishSetup' => 'เสร็จสิ้นการตั้งค่า',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => 'โปรดยอมรับข้อตกลงผู้ใช้และกฎของชุมชนก่อน',
+			'proxyHelper.systemProxyDetected' => 'ตรวจพบพร็อกซีของระบบ',
 			_ => null,
 		} ?? switch (path) {
-			'proxyHelper.systemProxyDetected' => 'ตรวจพบพร็อกซีของระบบ',
 			'proxyHelper.copied' => 'คัดลอกแล้ว',
 			'proxyHelper.copy' => 'คัดลอก',
 			'tagSelector.selectTags' => 'เลือกแท็ก',
@@ -9078,9 +9260,9 @@ extension on TranslationsTh {
 			'localMedia.webdav.displayName' => 'Name (optional)',
 			'localMedia.webdav.connect' => 'Connect',
 			'localMedia.webdav.invalidAddress' => 'Invalid address',
+			'localMedia.webdav.errorAuth' => 'Wrong username or password',
 			_ => null,
 		} ?? switch (path) {
-			'localMedia.webdav.errorAuth' => 'Wrong username or password',
 			'localMedia.webdav.errorUnreachable' => 'Can\'t reach the server. Check the address and port, and that this device is on the same network as the NAS',
 			'localMedia.webdav.errorNotWebdav' => 'This address is not a WebDAV service',
 			'localMedia.webdav.errorGeneric' => ({required Object code}) => 'Connection failed (${code})',
@@ -9511,6 +9693,138 @@ extension on TranslationsTh {
 			'donate.openWeb' => 'ไปทิปบนเว็บไซต์',
 			'donate.whyOnlySome' => ({required Object program}) => 'ทำไมครีเอเตอร์บางคนถึงมีปุ่มนี้แต่บางคนไม่มี? ทิปส่งได้เฉพาะครีเอเตอร์ที่เข้าร่วม${program}ของ Iwara ปุ่มจึงแสดงเฉพาะที่วิดีโอ แกลเลอรี และโปรไฟล์ของพวกเขา',
 			'donate.programName' => 'โปรแกรมครีเอเตอร์',
+			'tagPicker.title' => 'แท็ก',
+			'tagPicker.searchHint' => 'ค้นหาแท็ก',
+			'tagPicker.clearSearch' => 'ล้างการค้นหา',
+			'tagPicker.translatedShort' => 'แปล',
+			'tagPicker.originalShort' => 'ต้นฉบับ',
+			'tagPicker.showTranslated' => 'แสดงชื่อแปล',
+			'tagPicker.showOriginal' => 'แสดงชื่อต้นฉบับ',
+			'tagPicker.browseAll' => 'ดูแท็กทั้งหมด',
+			'tagPicker.browseByGroup' => 'ดูตามกลุ่ม',
+			'tagPicker.back' => 'ย้อนกลับ',
+			'tagPicker.close' => 'ปิด',
+			'tagPicker.recommended' => 'แนะนำ',
+			'tagPicker.allGroups' => 'ทุกกลุ่ม',
+			'tagPicker.searchTitle' => 'ค้นหา',
+			'tagPicker.noMatch' => 'ไม่มีแท็กที่ตรงกัน',
+			'tagPicker.unknownTag' => 'ไม่มีในพจนานุกรม',
+			'tagPicker.exclude' => 'ยกเว้น',
+			'tagPicker.toInclude' => 'เปลี่ยนเป็นรวม',
+			'tagPicker.toExclude' => 'เปลี่ยนเป็นยกเว้น',
+			'tagPicker.select' => 'เลือก',
+			'tagPicker.deselect' => 'ยกเลิกการเลือก',
+			'tagPicker.removeTag' => ({required Object name}) => 'เอา ${name} ออก',
+			'tagPicker.modeAll' => 'ทั้งหมด',
+			'tagPicker.modeAny' => 'อย่างใดอย่างหนึ่ง',
+			'tagPicker.modeLabel' => 'วิธีจับคู่หลายแท็ก',
+			'tagPicker.clear' => 'ล้าง',
+			'tagPicker.cancel' => 'ยกเลิก',
+			'tagPicker.apply' => 'ใช้',
+			'tagPicker.done' => 'เสร็จ',
+			'tagPicker.selectedCount' => ({required Object n}) => 'เลือกแล้ว ${n} รายการ',
+			'tagPicker.limitUsed' => ({required Object used, required Object limit}) => 'ใช้ไป ${used} / ${limit}',
+			'tagPicker.limitReached' => ({required Object limit}) => 'สูงสุด ${limit} รายการ',
+			'tagPicker.alreadyListed' => 'มีอยู่ในรายการแล้ว',
+			'tagPicker.sameAs' => ({required Object name}) => 'เหมือนกับ ${name}',
+			'tagPicker.otherBlock' => 'อื่น ๆ',
+			'tagPicker.drillInto' => ({required Object name, required Object n}) => 'แท็กภายใต้ ${name} ${n} รายการ',
+			'tagPicker.toc' => 'สารบัญหน้านี้',
+			'tagPicker.needCategory' => 'เลือกหมวดหมู่',
+			'tagPicker.home.pool' => 'ใช้บ่อย',
+			'tagPicker.home.recent' => 'ล่าสุด',
+			'tagPicker.home.used' => 'เคยใช้',
+			'tagPicker.home.sens' => 'ละเอียดอ่อน',
+			'tagPicker.home.folderTop' => 'แท็กในโฟลเดอร์นี้',
+			'tagPicker.home.hot' => 'ยอดนิยม',
+			'tagPicker.home.mine' => 'แท็กที่ฉันใช้บ่อย',
+			'tagPicker.work.characters' => 'ตัวละคร',
+			'tagPicker.work.sequels' => 'ภาค · ภาคต่อ',
+			'tagPicker.work.others' => 'อื่น ๆ',
+			'tagPicker.display.actions' => 'การทำงานกับแท็ก',
+			'tagPicker.display.watch' => 'ดูวิดีโอ',
+			'tagPicker.display.favorite' => 'ใช้บ่อย',
+			'tagPicker.display.block' => 'บล็อก',
+			'tagPicker.display.copy' => 'คัดลอก',
+			'tagPicker.display.watchTag' => ({required Object name}) => 'ดูวิดีโอแท็ก ${name}',
+			'tagPicker.display.addFavorite' => 'เพิ่มในใช้บ่อย',
+			'tagPicker.display.removeFavorite' => 'เอาออกจากใช้บ่อย',
+			'tagPicker.display.blockTag' => 'บล็อกแท็กนี้',
+			'tagPicker.display.copyId' => 'คัดลอกชื่อต้นฉบับ',
+			'tagPicker.display.copied' => ({required Object id}) => 'คัดลอก ${id} แล้ว',
+			'tagPicker.manage.blockTitle' => 'บล็อกแท็ก',
+			'tagPicker.manage.add' => 'เพิ่ม',
+			'tagPicker.manage.replaceTitle' => 'เปลี่ยนแท็ก',
+			'tagPicker.manage.replace' => 'แทนที่',
+			'tagPicker.manage.details' => 'รายละเอียด',
+			'tagPicker.manage.unblockTag' => 'เลิกบล็อกแท็กนี้',
+			'tagPicker.groups.work' => 'ผลงาน',
+			'tagPicker.groups.character' => 'ตัวละคร',
+			'tagPicker.groups.music' => 'ดนตรี',
+			'tagPicker.groups.genre' => 'แนว',
+			'tagPicker.groups.appearance' => 'รูปลักษณ์',
+			'tagPicker.groups.outfit' => 'เครื่องแต่งกาย',
+			'tagPicker.groups.adult' => 'ผู้ใหญ่',
+			'tagPicker.groups.creator' => 'ผู้สร้าง',
+			'tagPicker.groups.format' => 'รูปแบบ',
+			'tagPicker.groups.category' => 'หมวดหมู่',
+			'tagPicker.groups.other' => 'อื่น ๆ',
+			'tagPicker.subs.work_game' => 'เกม',
+			'tagPicker.subs.work_anime_manga' => 'อนิเมะ · มังงะ',
+			'tagPicker.subs.work_vtuber' => 'VTuber',
+			'tagPicker.subs.work_vocal_synth' => 'นักร้องเสมือน',
+			'tagPicker.subs.work_film_tv' => 'ภาพยนตร์ · ทีวี',
+			'tagPicker.subs.work_other' => 'อื่น ๆ',
+			_ => null,
+		} ?? switch (path) {
+			'tagPicker.subs.character_game' => 'เกม',
+			'tagPicker.subs.character_anime_manga' => 'อนิเมะ · มังงะ',
+			'tagPicker.subs.character_vtuber' => 'VTuber',
+			'tagPicker.subs.character_vocal_synth' => 'นักร้องเสมือน',
+			'tagPicker.subs.character_film_tv' => 'ภาพยนตร์ · ทีวี',
+			'tagPicker.subs.character_original' => 'ออริจินัล',
+			'tagPicker.subs.character_other' => 'อื่น ๆ',
+			'tagPicker.subs.music_song' => 'เพลง',
+			'tagPicker.subs.music_artist' => 'ศิลปิน · วง',
+			'tagPicker.subs.appearance_hair_eyes' => 'สีผม · สีตา',
+			'tagPicker.subs.appearance_body' => 'รูปร่าง',
+			'tagPicker.subs.appearance_species' => 'เผ่าพันธุ์ · หูสัตว์',
+			'tagPicker.subs.appearance_other' => 'อื่น ๆ',
+			'tagPicker.subs.outfit_swimwear' => 'ชุดว่ายน้ำ',
+			'tagPicker.subs.outfit_underwear' => 'ชุดชั้นใน',
+			'tagPicker.subs.outfit_uniform' => 'เครื่องแบบ',
+			'tagPicker.subs.outfit_traditional' => 'ชุดดั้งเดิม',
+			'tagPicker.subs.outfit_costume' => 'ชุดคอสตูม',
+			'tagPicker.subs.outfit_accessory' => 'เครื่องประดับ',
+			'tagPicker.subs.outfit_exposure' => 'สภาพการแต่งกาย',
+			'tagPicker.subs.outfit_other' => 'อื่น ๆ',
+			'tagPicker.subs.act_sex' => 'เซ็กส์',
+			'tagPicker.subs.act_oral' => 'ออรัล',
+			'tagPicker.subs.act_anal' => 'ทวารหนัก',
+			'tagPicker.subs.act_masturbation' => 'ช่วยตัวเอง',
+			'tagPicker.subs.act_toy' => 'ของเล่น',
+			'tagPicker.subs.act_group' => 'หลายคน',
+			'tagPicker.subs.act_position' => 'ท่า',
+			'tagPicker.subs.act_other' => 'การกระทำอื่น ๆ',
+			'tagPicker.subs.fetish_relationship' => 'ความสัมพันธ์',
+			'tagPicker.subs.fetish_domination' => 'การครอบงำ',
+			'tagPicker.subs.fetish_body' => 'ร่างกาย',
+			'tagPicker.subs.fetish_fluid' => 'ของเหลว',
+			'tagPicker.subs.fetish_monster' => 'สัตว์ประหลาด',
+			'tagPicker.subs.fetish_other' => 'รสนิยมอื่น ๆ',
+			'tagPicker.subs.genre_dance' => 'เต้น',
+			'tagPicker.subs.genre_story' => 'เนื้อเรื่อง',
+			'tagPicker.subs.genre_music_video' => 'MV · คัฟเวอร์',
+			'tagPicker.subs.genre_animation' => 'ลายเส้น · แอนิเมชัน',
+			'tagPicker.subs.genre_parody' => 'ล้อเลียน',
+			'tagPicker.subs.genre_setting' => 'ฉาก · เทศกาล',
+			'tagPicker.subs.genre_other' => 'อื่น ๆ',
+			'tagPicker.subs.format_quality' => 'คุณภาพ',
+			'tagPicker.subs.format_orientation' => 'สัดส่วนภาพ',
+			'tagPicker.subs.format_camera' => 'กล้อง · มุมมอง',
+			'tagPicker.subs.format_vr' => 'VR',
+			'tagPicker.subs.format_tool' => 'เครื่องมือ',
+			'tagPicker.subs.format_other' => 'อื่น ๆ',
 			_ => null,
 		};
 	}

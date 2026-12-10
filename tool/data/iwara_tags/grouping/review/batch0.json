@@ -1,0 +1,146 @@
+[
+ {
+  "id": "accessory_download",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "rule": "10",
+  "why": "下载类"
+ },
+ {
+  "id": "camera_download",
+  "g": "other",
+  "sub": null,
+  "p": null,
+  "alias": null,
+  "rule": "10",
+  "why": "下载类"
+ },
+ {
+  "id": "ass_cam",
+  "g": "format",
+  "sub": "camera",
+  "p": null,
+  "alias": null,
+  "rule": "4",
+  "why": "xx_cam 镜头"
+ },
+ {
+  "id": "assisted_exposure",
+  "g": "fetish",
+  "sub": "domination",
+  "p": null,
+  "alias": null,
+  "rule": "12",
+  "why": "他人协助露出≠强迫露出"
+ },
+ {
+  "id": "bukkake",
+  "g": "fetish",
+  "sub": "fluid",
+  "p": null,
+  "alias": null,
+  "rule": "12",
+  "why": "多人颜射≠颜射"
+ },
+ {
+  "id": "ayanami",
+  "g": "character",
+  "sub": "other",
+  "p": null,
+  "alias": null,
+  "rule": "11",
+  "why": "碧蓝/舰C/EVA 绫波皆有"
+ },
+ {
+  "id": "asylum",
+  "g": "genre",
+  "sub": "setting",
+  "p": null,
+  "alias": null,
+  "rule": "7",
+  "why": "地点"
+ },
+ {
+  "id": "autobus",
+  "g": "genre",
+  "sub": "setting",
+  "p": null,
+  "alias": null,
+  "rule": "7",
+  "why": "场景：巴士"
+ },
+ {
+  "id": "car",
+  "g": "genre",
+  "sub": "setting",
+  "p": null,
+  "alias": null,
+  "rule": "7",
+  "why": "场景：车内"
+ },
+ {
+  "id": "basement",
+  "g": "genre",
+  "sub": "setting",
+  "p": null,
+  "alias": null,
+  "rule": "7",
+  "why": "地点"
+ },
+ {
+  "id": "bathing",
+  "g": "genre",
+  "sub": "setting",
+  "p": null,
+  "alias": null,
+  "rule": "7",
+  "why": "浴场场景"
+ },
+ {
+  "id": "bathroom",
+  "g": "genre",
+  "sub": "setting",
+  "p": null,
+  "alias": null,
+  "rule": "7",
+  "why": "地点"
+ },
+ {
+  "id": "beach",
+  "g": "genre",
+  "sub": "setting",
+  "p": null,
+  "alias": null,
+  "rule": "7",
+  "why": "地点"
+ },
+ {
+  "id": "bed",
+  "g": "genre",
+  "sub": "setting",
+  "p": null,
+  "alias": null,
+  "rule": "7",
+  "why": "场景"
+ },
+ {
+  "id": "classroom",
+  "g": "genre",
+  "sub": "setting",
+  "p": null,
+  "alias": null,
+  "rule": "7",
+  "why": "地点"
+ },
+ {
+  "id": "dark_room",
+  "g": "genre",
+  "sub": "setting",
+  "p": null,
+  "alias": null,
+  "rule": "7",
+  "why": "场景"
+ }
+]
