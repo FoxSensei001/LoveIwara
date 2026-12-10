@@ -46,6 +46,10 @@ public:
   // Starts the splash thread. Does nothing if already started.
   void Show();
 
+  // Makes the splash close itself (on its next animation tick) once |target|
+  // is visible. Safe to call from any thread.
+  void CloseWhenVisible(HWND target);
+
   // Tears the splash down and waits for its thread. Idempotent.
   void Close();
 

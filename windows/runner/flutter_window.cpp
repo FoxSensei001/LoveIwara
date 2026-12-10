@@ -108,6 +108,24 @@ LRESULT
 FlutterWindow::MessageHandler(HWND hwnd, UINT const message,
                               WPARAM const wparam,
                               LPARAM const lparam) noexcept {
+  // First time the window becomes visible: take the splash down. Checked
+  // before plugins get the message, so none of them can swallow it.
+  // WM_WINDOWPOSCHANGED with SWP_SHOWWINDOW accompanies every way a window
+  // can turn visible (ShowWindow, ShowWindowAsync, SetWindowPos); WM_SHOWWINDOW
+  // alone is not sent for some of them, which kept the splash up for the full
+  // 30s safety timeout (issue #145). The splash also watches the window on
+  // its own - see SplashWindow::CloseWhenVisible.
+  if (!window_shown_ &&
+      ((message == WM_SHOWWINDOW && wparam == TRUE) ||
+       (message == WM_WINDOWPOSCHANGED &&
+        (reinterpret_cast<const WINDOWPOS *>(lparam)->flags &
+         SWP_SHOWWINDOW)))) {
+    window_shown_ = true;
+    if (on_window_shown_) {
+      on_window_shown_();
+    }
+  }
+
   // Give Flutter, including plugins, an opportunity to handle window messages.
   if (flutter_controller_) {
     std::optional<LRESULT> result =
@@ -121,17 +139,6 @@ FlutterWindow::MessageHandler(HWND hwnd, UINT const message,
   switch (message) {
   case WM_FONTCHANGE:
     flutter_controller_->engine()->ReloadSystemFonts();
-    break;
-  case WM_SHOWWINDOW:
-    // Only the first time, and only for "becoming visible": the window is
-    // shown and hidden again over its life (tray, minimise), and the splash is
-    // long gone by then.
-    if (wparam == TRUE && !window_shown_) {
-      window_shown_ = true;
-      if (on_window_shown_) {
-        on_window_shown_();
-      }
-    }
     break;
   }
 

@@ -197,6 +197,10 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
     return EXIT_FAILURE;
   }
   window.SetQuitOnClose(true);
+  // Second, independent route: the splash watches the window itself. The
+  // window is only shown later, from the message loop (first frame / Dart's
+  // windowManager.show()), so registering it here is not too late.
+  splash.CloseWhenVisible(window.GetHandle());
 
   // Check if a file was passed as a command-line argument
   int argc;

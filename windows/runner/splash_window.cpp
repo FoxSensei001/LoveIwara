@@ -2,6 +2,8 @@
 
 #include <dwmapi.h>
 
+#include <atomic>
+
 #include "resource.h"
 
 namespace {
@@ -32,6 +34,18 @@ constexpr UINT kSafetyTimeoutMs = 30000;
 // instead of being threaded through the window's user data.
 int g_phase = 0;
 int g_scale_dpi = 96;
+
+// The app's main window, once it exists. The splash checks it on every
+// animation tick and takes itself down as soon as it is visible, however it
+// got there. Relying on the main window telling us (WM_SHOWWINDOW) alone left
+// the splash on screen until the 30s safety timeout on users' machines (issue
+// #145): a window can become visible without that message reaching us.
+std::atomic<HWND> g_watched_window{nullptr};
+
+// Set by Close(). Covers Close() landing before the splash thread has stored
+// its window: with nothing to post WM_CLOSE to, the join would otherwise wait
+// for the 30s safety timeout.
+std::atomic<bool> g_close_requested{false};
 
 int Scaled(int logical) { return ::MulDiv(logical, g_scale_dpi, 96); }
 
@@ -114,6 +128,11 @@ LRESULT CALLBACK SplashWndProc(HWND window, UINT message, WPARAM wparam,
     return 0;
   case WM_TIMER:
     if (wparam == kAnimationTimer) {
+      HWND watched = g_watched_window.load();
+      if (watched && ::IsWindowVisible(watched)) {
+        ::DestroyWindow(window);
+        return 0;
+      }
       ++g_phase;
       ::InvalidateRect(window, nullptr, FALSE);
       return 0;
@@ -150,7 +169,12 @@ void SplashWindow::Show() {
   thread_ = std::thread(&SplashWindow::ThreadMain, this);
 }
 
+void SplashWindow::CloseWhenVisible(HWND target) {
+  g_watched_window.store(target);
+}
+
 void SplashWindow::Close() {
+  g_close_requested.store(true);
   HWND window = window_.exchange(nullptr);
   if (window) {
     // PostMessage, not SendMessage: the caller is the platform thread and must
@@ -212,9 +236,15 @@ void SplashWindow::ThreadMain() {
   ::SetTimer(window, kSafetyTimer, kSafetyTimeoutMs, nullptr);
 
   window_.store(window);
-  ::ShowWindow(window, SW_SHOWNOACTIVATE);
-  ::UpdateWindow(window);
-
+  // Close() may already have run and found no window to post to. Checked
+  // after the store, so between the two of them one always takes it down
+  // (posting to a window that is already gone just fails).
+  if (g_close_requested.load()) {
+    ::DestroyWindow(window);
+  } else {
+    ::ShowWindow(window, SW_SHOWNOACTIVATE);
+    ::UpdateWindow(window);
+  }
   MSG message;
   while (::GetMessage(&message, nullptr, 0, 0)) {
     ::TranslateMessage(&message);

@@ -25,11 +25,12 @@ public:
   // screen. Used to take the native splash down at the exact moment there is
   // something real to replace it - see SplashWindow.
   //
-  // Hooked to WM_SHOWWINDOW rather than to the engine's next-frame callback on
-  // purpose: having a frame is not the same as being on screen here. The Dart
-  // side restores the stored window geometry and only then calls
-  // windowManager.show(), which lands ~400ms after the first frame. Closing
-  // the splash on the frame instead would uncover the desktop for that gap.
+  // Hooked to the window becoming visible (WM_SHOWWINDOW, or
+  // WM_WINDOWPOSCHANGED with SWP_SHOWWINDOW), whoever shows it. Normally that
+  // is OnCreate's next-frame callback (Show() once the first frame has
+  // rasterized); Dart's later windowManager.show() is then a no-op. Keying on
+  // visibility rather than on the frame keeps this right if that order ever
+  // changes.
   void set_on_window_shown(std::function<void()> callback) {
     on_window_shown_ = std::move(callback);
   }
