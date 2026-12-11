@@ -44,6 +44,11 @@ void main() {
       expect(result, contains('iwaraseek://5025'));
     });
 
+    test('画面比例 16:9、4:3 不是时间', () {
+      const input = '比例16:9 或 4:3';
+      expect(formatter.formatTimestamps(input), equals(input));
+    });
+
     test('非法时间 1:99 保持原样', () {
       final result = formatter.formatTimestamps('错误 1:99 时间');
       expect(result, '错误 1:99 时间');

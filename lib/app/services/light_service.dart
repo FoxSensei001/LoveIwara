@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart' show DioException;
 import 'package:get/get.dart';
 import 'package:i_iwara/app/models/api_result.model.dart';
 import 'package:i_iwara/app/services/config_service.dart';
@@ -54,8 +55,9 @@ class LightService extends GetxService {
       final response = await _apiService.get(ApiConstants.lightProfile(userId));
       return ApiResult.success(data: response.data);
     } catch (e) {
-      // LogUtils.e('获取用户资料失败', tag: 'LightService', error: e);
-      return ApiResult.fail(t.errors.failedToFetchData);
+      // 带上状态码：调用方要分清「查无此人」(404) 和「这次没查到」(网络)
+      final status = e is DioException ? e.response?.statusCode : null;
+      return ApiResult.fail(t.errors.failedToFetchData, code: status ?? 500);
     }
   }
 

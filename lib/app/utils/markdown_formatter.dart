@@ -3,6 +3,7 @@ import 'package:i_iwara/app/models/api_result.model.dart';
 import 'package:i_iwara/app/models/iwara_site.dart';
 import 'package:i_iwara/app/services/app_service.dart';
 import 'package:i_iwara/app/services/light_service.dart';
+import 'package:i_iwara/app/utils/comment_markup.dart';
 import 'package:i_iwara/app/utils/url_utils.dart';
 import 'package:i_iwara/i18n/strings.g.dart';
 import 'package:i_iwara/utils/common_utils.dart';
@@ -26,91 +27,165 @@ class MarkdownFormatter {
     return IwaraSite.main.baseUrl;
   }
 
-  /// 各类型链接的匹配正则。提为 static final，只在首次访问时编译一次，
-  /// 避免每次 formatLinks 调用（评论/简介/论坛正文高频复用）都重新编译 7 个复杂正则。
+  /// 网址里允许出现的字符：RFC 3986 的那一套 ASCII，去掉 markdown 自己要用的
+  /// `[]()`。
+  ///
+  /// ⛔ 不能写成「非空白」：中文正文里网址后面常常不带空格直接跟字
+  /// （`看https://…/abc。然后…`），「非空白」会把句号和后面整句话一起吞进链接，
+  /// 点开就是 404（2026-12-11 用户报障）。非 ASCII 字符一律视为网址结束——
+  /// 浏览器复制出来的网址里中文都是百分号编码过的。
+  static const String _urlChar =
+      r"(?:(?!(?<!/)https?://)[A-Za-z0-9\-._~:/?#@!$&'*+,;=%])";
+
+  /// 网址的一截：普通字符，或一对**成对**的括号（`…/wiki/Foo_(bar)`）。
+  /// 落单的右括号不算——`(见 https://a.com/x)` 里那个是句子的。
+  /// [_urlChar] 里的前瞻让网址在下一个 `http(s)://` 前停住：两个网址之间只隔
+  /// 一个逗号、甚至直接连写时，不会并成一个。前面是 `/` 的不算（网页存档那类
+  /// 地址本身就是 `…/https://…`）。
+  static const String _urlRun = '(?:$_urlChar|\\($_urlChar*\\))';
+
+  /// 写了协议的网址前面不能是这些：已在链接 / 自动链接 / HTML 属性里，或是
+  /// 另一个网址的中段（`…/https://…`）。
+  static const String _schemeLookbehind = r'''(?<![\[<"'=/])(?<!\]\()''';
+
+  /// 没写协议的（`www.…`、`iwara.tv/…`）要求更严：前面还不能是字母数字和
+  /// `. / - @`，否则会从别的词、别的网址中间认出一截来。
+  /// （不含 `_`：`_www.a.com_` 是斜体写法。）
+  static const String _bareLookbehind =
+      r'''(?<![\[<"'=A-Za-z0-9./\-@])(?<!\]\()''';
+
+  /// 类型链接里 id 之后那一截（`/slug`、`?query`、`#hash`）。
+  static const String _urlTail = '(?:[/?#]$_urlRun*)?';
+
+  /// id 必须在这里结束：后面还连着 id 字符说明这不是我们认的那种地址，
+  /// 交给普通网址那一趟。
+  static const String _idEnd = r'(?:(?=https?://)|(?![\w\-%~]|\.\w))';
+
+  /// 一段 id；同样在下一个 `http(s)://` 前停住（两个站内链接连写）。
+  static String _id(String charClass) => '((?:(?!https?://)$charClass)+)';
+
+  /// 协议可以不写（`iwara.tv/video/xxx`），补成 https。
+  static RegExp _typed(String path) => RegExp(
+    '(?:$_schemeLookbehind(?:@\\s*)?https?://|$_bareLookbehind(?:@\\s*)?)'
+    '(?:www\\.)?iwara\\.tv/$path$_idEnd$_urlTail',
+    caseSensitive: false,
+  );
+
+  /// 各类型链接的匹配正则。提为 static final，只在首次访问时编译一次。
   static final Map<IwaraUrlType, RegExp> _linkPatterns = {
-    IwaraUrlType.video: RegExp(
-      r'(?<![\]\(])(?:@\s*)?https?://(?:www\.)?iwara\.tv/video/([a-zA-Z0-9]+)(?:/[^\s]*)?',
-      caseSensitive: false,
+    IwaraUrlType.video: _typed('video/${_id('[a-zA-Z0-9]')}'),
+    IwaraUrlType.forum: _typed(
+      'forum/${_id(r'[\w\-]')}/${_id(r'[a-zA-Z0-9\-]')}',
     ),
-    IwaraUrlType.forum: RegExp(
-      r'(?<![\]\(])(?:@\s*)?https?://(?:www\.)?iwara\.tv/forum/([^/\s]+)/([a-zA-Z0-9-]+)(?:/[^\s]*)?',
-      caseSensitive: false,
-    ),
-    IwaraUrlType.image: RegExp(
-      r'(?<![\]\(])(?:@\s*)?https?://(?:www\.)?iwara\.tv/image/([a-zA-Z0-9]+)(?:/[^\s]*)?',
-      caseSensitive: false,
-    ),
-    IwaraUrlType.profile: RegExp(
-      r'(?<![\]\(])(?:@\s*)?https?://(?:www\.)?iwara\.tv/profile/([^/\s]+)(?:/[^\s]*)?',
-      caseSensitive: false,
-    ),
-    IwaraUrlType.playlist: RegExp(
-      r'(?<![\]\(])(?:@\s*)?https?://(?:www\.)?iwara\.tv/playlist/([a-zA-Z0-9-]+)(?:/[^\s]*)?',
-      caseSensitive: false,
-    ),
-    IwaraUrlType.post: RegExp(
-      r'(?<![\]\(])(?:@\s*)?https?://(?:www\.)?iwara\.tv/post/([a-zA-Z0-9-]+)(?:/[^\s]*)?',
-      caseSensitive: false,
-    ),
-    IwaraUrlType.rule: RegExp(
-      r'(?<![\]\(])(?:@\s*)?https?://(?:www\.)?iwara\.tv/rule/([a-zA-Z0-9-]+)(?:/[^\s]*)?',
-      caseSensitive: false,
-    ),
+    IwaraUrlType.image: _typed('image/${_id('[a-zA-Z0-9]')}'),
+    IwaraUrlType.profile: _typed(r'profile/([\w\-]+(?:\.[\w\-]+)*)'),
+    IwaraUrlType.playlist: _typed('playlist/${_id(r'[a-zA-Z0-9\-]')}'),
+    IwaraUrlType.post: _typed('post/${_id(r'[a-zA-Z0-9\-]')}'),
+    IwaraUrlType.rule: _typed('rule/${_id(r'[a-zA-Z0-9\-]')}'),
   };
 
-  /// 格式化链接
-  Future<String> formatLinks(String data) async {
-    String updatedData = data;
-    for (var entry in _linkPatterns.entries) {
-      updatedData = await formatLinkType(updatedData, entry.key, entry.value);
-    }
+  /// 网址末尾这些字符是句子的标点 / markdown 的强调记号，不属于网址
+  /// （`见 https://a.com/b.`、`**https://a.com**`）。
+  static const String _trailingPunctuation = '.,;:!?*_~\'"';
 
-    return updatedData;
+  /// 把匹配到的网址拆成「真正的网址」和「该还给正文的尾巴」。
+  static (String url, String rest) _splitUrlTail(String raw) {
+    var end = raw.length;
+    while (end > 0 && _trailingPunctuation.contains(raw[end - 1])) {
+      end--;
+    }
+    return (raw.substring(0, end), raw.substring(end));
   }
 
-  /// 格式化特定类型的链接
-  Future<String> formatLinkType(
-    String data,
-    IwaraUrlType type,
-    RegExp pattern,
-  ) async {
-    final matches = pattern.allMatches(data).toList();
-    if (matches.isEmpty) return data;
+  /// 不许动的片段：围栏代码、缩进代码（空行之后以 4 个空格 / Tab 开头的行）、
+  /// 行内代码、已经写成 markdown 的链接与图片（地址里允许一层成对括号）、
+  /// `<网址>` 自动链接。
+  static final RegExp _protectedPattern = RegExp(
+    r'(?:```|~~~)[\s\S]*?(?:```|~~~|$)'
+    r'|(?:^|\n[ \t]*\n)(?:(?: {4}|\t)[^\n]*(?:\n|$))+'
+    r'|`[^`\n]+`'
+    r'|!?\[[^\]\n]*\]\((?:[^()\n]|\([^()\n]*\))*\)'
+    r'|<https?://[^>\s]+>',
+  );
 
-    String updatedData = data;
-    final processedUrls = <String>{};
-
-    // 先收集去重，再**并发**取标题（原先逐个 await：一条评论里五个链接就是
-    // 五次串行请求，整段要等最慢那一串走完才从纯文本换成格式化后的样子）。
-    final jobs = <(String url, String id, String fallback)>[];
-    for (final match in matches) {
-      final originalUrl = match.group(0)!;
-      if (!processedUrls.add(originalUrl)) continue;
-      if (type == IwaraUrlType.forum && match.groupCount >= 2) {
-        jobs.add((originalUrl, match.group(2)!, match.group(2)!));
-      } else {
-        jobs.add((originalUrl, match.group(1)!, match.group(1)!));
+  /// 只对「普通正文」那几段套用 [transform]，受保护的片段原样留着。
+  ///
+  /// ⛔ 所有往正文里加链接的步骤都必须走这里。以前各步各写一套：有的按奇偶下标
+  /// 分代码块（正文以行内代码开头时整体错位，代码被改写、正文反而没处理），
+  /// 有的拿整串做 `replaceAll`（同一个网址既裸着出现、又已经写在链接里时，
+  /// 链接里的那个也被包一层，成了 `[标题]([标题](网址))`）。
+  static String _mapPlain(
+    String text,
+    String Function(String plain) transform,
+  ) {
+    final buffer = StringBuffer();
+    var last = 0;
+    for (final m in _protectedPattern.allMatches(text)) {
+      if (m.start > last) {
+        buffer.write(transform(text.substring(last, m.start)));
       }
+      buffer.write(m.group(0));
+      last = m.end;
     }
-    final infos = await Future.wait(jobs.map((j) => fetchInfo(type, j.$2)));
+    if (last < text.length) buffer.write(transform(text.substring(last)));
+    return buffer.toString();
+  }
 
-    for (var i = 0; i < jobs.length; i++) {
-      final (originalUrl, _, idForFallback) = jobs[i];
-      final info = infos[i];
-      final linkText = info.isSuccess
-          ? info.data?.replaceAll(RegExp(r'[\[\]\(\)]'), '') ?? ''
-          : '${type.name.capitalize} $idForFallback'.replaceAll(
-              RegExp(r'[\[\]\(\)]'),
-              '',
-            );
+  static String _idOf(IwaraUrlType type, Match match) =>
+      type == IwaraUrlType.forum ? match.group(2)! : match.group(1)!;
 
-      // 类型图标由渲染端按地址画（见 markdown_link_chip.dart），这里只换标题
-      final replacement = '[$linkText]($originalUrl)';
-      updatedData = updatedData.replaceAll(originalUrl, replacement);
+  static final RegExp _labelUnsafe = RegExp(r'[\[\]\(\)\r\n]');
+
+  /// 把站内链接换成「标题」链接（标题去查，查不到用「类型 + id」）。
+  Future<String> formatLinks(String data) async {
+    if (!data.contains('iwara.tv/')) return data;
+
+    // 先收集、去重，再**并发**取标题（逐个 await 的话一条评论五个链接就是
+    // 五次串行请求）。
+    final wanted = <String, (IwaraUrlType, String)>{};
+    _mapPlain(data, (plain) {
+      for (final entry in _linkPatterns.entries) {
+        for (final match in entry.value.allMatches(plain)) {
+          final id = _idOf(entry.key, match);
+          wanted['${entry.key.name}:$id'] = (entry.key, id);
+        }
+      }
+      return plain;
+    });
+    if (wanted.isEmpty) return data;
+
+    final keys = wanted.keys.toList(growable: false);
+    final infos = await Future.wait(
+      keys.map((k) => fetchInfo(wanted[k]!.$1, wanted[k]!.$2)),
+    );
+    final titles = <String, String>{};
+    for (var i = 0; i < keys.length; i++) {
+      final title = infos[i].isSuccess ? infos[i].data : null;
+      if (title != null && title.trim().isNotEmpty) titles[keys[i]] = title;
     }
 
-    return updatedData;
+    var out = data;
+    for (final entry in _linkPatterns.entries) {
+      final type = entry.key;
+      // 每换完一种类型，换出来的 `[标题](网址)` 就成了受保护片段，
+      // 下一种类型不会再碰它。
+      out = _mapPlain(
+        out,
+        (plain) => plain.replaceAllMapped(entry.value, (match) {
+          final (matched, rest) = _splitUrlTail(match.group(0)!);
+          // 前面那个 `@` 是用户手打的装饰，不是地址的一部分；没写协议的补上
+          var href = matched.replaceFirst(RegExp(r'^@\s*'), '');
+          if (!href.toLowerCase().startsWith('http')) href = 'https://$href';
+          final id = _idOf(type, match);
+          final label =
+              (titles['${type.name}:$id'] ?? '${type.name.capitalize} $id')
+                  .replaceAll(_labelUnsafe, '');
+          // 类型图标由渲染端按地址画（见 markdown_link_chip.dart）
+          return '[$label]($href)$rest';
+        }),
+      );
+    }
+    return out;
   }
 
   /// 获取信息
@@ -174,7 +249,7 @@ class MarkdownFormatter {
           if (result.isSuccess && result.data != null) {
             return ApiResult.success(data: result.data!['name'] as String);
           }
-          return ApiResult.fail(result.message);
+          return ApiResult.fail(result.message, code: result.code);
         case IwaraUrlType.playlist:
           final result = await lightService.fetchPlaylistInfo(id);
           if (result.isSuccess && result.data != null) {
@@ -230,7 +305,7 @@ class MarkdownFormatter {
   /// 图标前缀。纯字符串处理、不发请求，卡片自己去拉数据。
   String formatPollEmbeds(String data) {
     if (!data.contains('/poll/')) return data;
-    // 不用 splitByCodeBlocks 的奇偶约定：正文以行内代码开头时，它的第 0 段
+    // 不按奇偶下标分代码段：正文以行内代码开头时，第 0 段
     // 就是代码，奇偶会整体错位。这里直接按代码块的匹配位置切。
     final buffer = StringBuffer();
     int lastEnd = 0;
@@ -282,97 +357,122 @@ class MarkdownFormatter {
     );
   }
 
-  /// 行内代码块匹配（`code`）。提为 static final，避免每次 splitByCodeBlocks 重新编译。
+  /// 行内代码块匹配（`code`），投票卡片改写用。
   static final RegExp _codeBlockPattern = RegExp(r'`[^`]+`');
 
-  /// Markdown 链接匹配（`[label](url)`）。供 processNonCodeBlockLinks 与
-  /// _formatTimestampsInNonCodeBlock 共用，避免每次重新编译。
+  /// Markdown 链接匹配（`[label](url)`），投票卡片改写用。
   static final RegExp _markdownLinkPattern = RegExp(r'\[([^\]]+)\]\(([^)]+)\)');
 
-  /// 纯文本中的裸 URL 匹配（排除已在 Markdown 链接/括号内的情况）。
+  /// 正文中的裸网址（边界规则见 [_urlChar]）；`www.` 开头、没写协议的也认。
   static final RegExp _plainLinkPattern = RegExp(
-    r'(?<![\[\(])' // 确保前面不是 [ 或 (
-    r'(?<!\]\()' // 确保前面不是 ](
-    r'https?://[^\s\[\]\(\)]+' // 匹配URL，不包含markdown特殊字符
-    r'(?![\]\)])', // 确保后面不是 ] 或 )
+    '(?:${_schemeLookbehind}https?://$_urlRun+'
+    '|${_bareLookbehind}www\\.[A-Za-z0-9\\-]+(?:\\.[A-Za-z0-9\\-]+)+(?:[/?#]$_urlRun*)?)',
     caseSensitive: false,
   );
 
-  /// 格式化Markdown链接
+  /// 把裸网址包成 markdown 链接；代码和已经写成链接的不动。
   String formatMarkdownLinks(String data) {
-    // 将文本分割成代码块和非代码块部分
-    List<String> segments = splitByCodeBlocks(data);
-    List<String> processed = [];
-
-    // 处理每个片段
-    for (int i = 0; i < segments.length; i++) {
-      // 偶数索引为非代码块内容，需要处理链接
-      if (i % 2 == 0) {
-        processed.add(processNonCodeBlockLinks(segments[i]));
-      } else {
-        // 奇数索引为代码块内容，保持原样
-        processed.add(segments[i]);
-      }
-    }
-
-    return processed.join('');
+    if (!data.contains('://') && !data.contains('www.')) return data;
+    return _mapPlain(
+      data,
+      (plain) => plain.replaceAllMapped(_plainLinkPattern, (match) {
+        final (url, rest) = _splitUrlTail(match.group(0)!);
+        final href = url.toLowerCase().startsWith('http')
+            ? url
+            : 'https://$url';
+        // 图标由渲染端画
+        return '[$url]($href)$rest';
+      }),
+    );
   }
 
-  /// 将文本按代码块分割
-  List<String> splitByCodeBlocks(String text) {
-    List<String> segments = [];
-    int lastEnd = 0;
+  /// 只含 `=` 的一行（setext 一级标题的下划线）。
+  static final RegExp _setextH1Underline = RegExp(r'^ {0,3}=+[ \t]*$');
 
-    for (Match match in _codeBlockPattern.allMatches(text)) {
-      // 添加代码块前的文本
-      if (match.start > lastEnd) {
-        segments.add(text.substring(lastEnd, match.start));
+  static final RegExp _fenceLine = RegExp(r'^\s*(?:```|~~~)');
+
+  /// 让紧跟在文字后面的 `---` / `===` 不把上一行变成大标题。
+  ///
+  /// markdown 里「一行字 + 紧跟一行 `---`」是二级标题、`===` 是一级标题，那条线
+  /// 本身不出现。评论和简介里没有人是冲着这个语法写的：写 `---` 的意思是画条
+  /// 分隔线，写 `=====` 的是拿它当装饰。这里补一个空行，`---` 还原成分隔线，
+  /// `===` 保持原样的字。我们自己发出去的内容早就这么处理了
+  /// （[CommentMarkup.normalizeThematicBreaks]），这一道管的是别处来的内容。
+  String normalizeLooseBlocks(String data) {
+    if (!data.contains('\n')) return data;
+    final lines = CommentMarkup.normalizeThematicBreaks(data).split('\n');
+    final out = <String>[];
+    var inFence = false;
+    for (final line in lines) {
+      if (_fenceLine.hasMatch(line)) inFence = !inFence;
+      if (!inFence &&
+          _setextH1Underline.hasMatch(line) &&
+          out.isNotEmpty &&
+          out.last.trim().isNotEmpty) {
+        out.add('');
       }
-      // 添加代码块
-      segments.add(text.substring(match.start, match.end));
-      lastEnd = match.end;
+      out.add(line);
     }
-
-    // 添加最后一段文本
-    if (lastEnd < text.length) {
-      segments.add(text.substring(lastEnd));
-    }
-
-    return segments;
+    return out.join('\n');
   }
 
-  /// 处理非代码块中的链接
-  String processNonCodeBlockLinks(String text) {
-    // 匹配URL，但不包括已经是markdown格式的链接和代码块中的链接
-    final segments = <String>[];
-    int lastEnd = 0;
+  static final RegExp _codePattern = RegExp(
+    r'(?:```|~~~)[\s\S]*?(?:```|~~~|$)|`[^`\n]+`',
+  );
 
-    // 先找出所有markdown格式的链接
-    for (final match in _markdownLinkPattern.allMatches(text)) {
-      if (match.start > lastEnd) {
-        // 处理markdown链接之间的文本
-        segments.add(processPlainLinks(text.substring(lastEnd, match.start)));
-      }
+  /// 一对 `**…**` / `~~…~~`：里面两端不是空白，中间不换行。
+  static final RegExp _strongPattern = RegExp(
+    r'(\*\*|~~)(?![\s*~])([^\n]+?)(?<![\s*~])\1(?![*~])',
+  );
 
-      // 已经是 markdown 链接的原样留着：图标由渲染端按地址画成胶囊
-      segments.add(text.substring(match.start, match.end));
-      lastEnd = match.end;
-    }
+  /// markdown 眼里的标点（ASCII 标点 + 常见的全角 / 中日文标点）。
+  static final RegExp _punctuation = RegExp(
+    r'^[!-/:-@\[-`{-~\u00A1-\u00BF\u2010-\u2027\u2030-\u205E\u3001-\u3003'
+    r'\u3008-\u3011\u3014-\u301F\uFE10-\uFE6B\uFF01-\uFF0F\uFF1A-\uFF20'
+    r'\uFF3B-\uFF40\uFF5B-\uFF65]$',
+  );
 
-    // 处理最后一段文本
-    if (lastEnd < text.length) {
-      segments.add(processPlainLinks(text.substring(lastEnd)));
-    }
+  static bool _isSpaceOrPunctuation(String char) =>
+      char.trim().isEmpty || _punctuation.hasMatch(char);
 
-    return segments.join('');
-  }
+  /// 极窄空格：markdown 认它是空白，眼睛几乎看不出来。
+  static const String _hairSpace = '\u200A';
 
-  /// 处理纯文本中的链接
-  String processPlainLinks(String text) {
-    return text.replaceAllMapped(_plainLinkPattern, (match) {
-      final url = match.group(0)!;
-      // 裸网址包成 markdown 链接；图标由渲染端画
-      return '[$url]($url)';
+  /// 让紧挨着中文的加粗 / 删除线真的生效。
+  ///
+  /// ⛔ markdown 的规则是给带空格的西文定的：`**` 里侧挨着标点、外侧又直接挨着
+  /// 字（没有空格也没有标点）时，它不算强调记号，两个星号会原样露在正文里。
+  /// 中文不打空格，所以 `**「书名」**后面`、`**加粗。**后面` 全中招；我们把网址
+  /// 包成 `[…](…)` 之后，`**看 https://a.com/**后面` 也成了这种形状（里侧是右
+  /// 括号）——2026-12-11 用户报障的就是它。
+  ///
+  /// 修法：只在会失效的那一侧外面垫一个极窄空格。本来就能生效的写法一个字符
+  /// 都不动。必须排在所有加链接的步骤**之后**（链接是失效的成因之一）。
+  String repairEmphasis(String data) {
+    if (!data.contains('**') && !data.contains('~~')) return data;
+    // 代码里的不碰；但一对记号可以把行内代码包在里面（`**\`code\`**后面`），
+    // 所以是整段匹配、跳过「从代码里开始」的那些，而不是先按代码切段。
+    final code = _codePattern.allMatches(data).toList(growable: false);
+    bool inCode(int offset) =>
+        code.any((c) => offset >= c.start && offset < c.end);
+
+    return data.replaceAllMapped(_strongPattern, (match) {
+      if (inCode(match.start) || inCode(match.end - 1)) return match.group(0)!;
+      final inner = match.group(2)!;
+      final before = match.start > 0 ? data[match.start - 1] : null;
+      final after = match.end < data.length ? data[match.end] : null;
+      final left =
+          before != null &&
+          _punctuation.hasMatch(inner[0]) &&
+          !_isSpaceOrPunctuation(before);
+      final right =
+          after != null &&
+          _punctuation.hasMatch(inner[inner.length - 1]) &&
+          !_isSpaceOrPunctuation(after);
+      if (!left && !right) return match.group(0)!;
+      final mark = match.group(1)!;
+      return '${left ? _hairSpace : ''}$mark$inner$mark'
+          '${right ? _hairSpace : ''}';
     });
   }
 
@@ -385,48 +485,16 @@ class MarkdownFormatter {
   static const String timestampScheme = 'iwaraseek://';
 
   /// 匹配形如 `1:01`、`1：01`(中文冒号)、`1:23:45` 的时间节点。
+  /// 分、秒必须写满两位：`16:9`、`4:3` 是画面比例，不是时间。
   static final RegExp _timestampPattern = RegExp(
-    r'(?<![\d:：/])(\d{1,2})[:：](\d{1,2})(?:[:：](\d{1,2}))?(?![\d:：])',
+    r'(?<![\d:：/])(\d{1,2})[:：](\d{2})(?:[:：](\d{2}))?(?![\d:：])',
   );
 
   /// 将文本中的时间节点格式化为可点击的 Markdown 链接。
   ///
   /// 仅处理普通文本片段，跳过代码块与已存在的 Markdown 链接，避免破坏
   /// 链接文字/URL（例如 URL 路径里的 `12:30`）。
-  String formatTimestamps(String data) {
-    // 先按代码块切分，偶数索引为普通文本，奇数索引为代码块（保持原样）
-    final segments = splitByCodeBlocks(data);
-    final processed = <String>[];
-    for (int i = 0; i < segments.length; i++) {
-      if (i % 2 == 0) {
-        processed.add(_formatTimestampsInNonCodeBlock(segments[i]));
-      } else {
-        processed.add(segments[i]);
-      }
-    }
-    return processed.join('');
-  }
-
-  /// 在非代码块文本中处理时间节点，跳过已存在的 Markdown 链接片段。
-  String _formatTimestampsInNonCodeBlock(String text) {
-    final buffer = StringBuffer();
-    int lastEnd = 0;
-
-    for (final match in _markdownLinkPattern.allMatches(text)) {
-      if (match.start > lastEnd) {
-        buffer.write(_replaceTimestamps(text.substring(lastEnd, match.start)));
-      }
-      // Markdown 链接片段保持原样
-      buffer.write(text.substring(match.start, match.end));
-      lastEnd = match.end;
-    }
-
-    if (lastEnd < text.length) {
-      buffer.write(_replaceTimestamps(text.substring(lastEnd)));
-    }
-
-    return buffer.toString();
-  }
+  String formatTimestamps(String data) => _mapPlain(data, _replaceTimestamps);
 
   /// 在纯文本中执行时间节点替换。
   String _replaceTimestamps(String text) {
@@ -456,19 +524,73 @@ class MarkdownFormatter {
 
   /// @ 用户名匹配，提为 static final 避免每次 formatMentions 重新编译。
   /// 额外排除 `[`，避免在 Markdown 链接标题中重复包裹用户名。
+  ///
+  /// 名字后面还连着 `.x` / `-x` / `@x` 的整个不认（`@a.b`、`@bob-san`、`@me@site.com`）：
+  /// 被 @ 的不一定是站内用户，这种写法多半是别处的账号；只认前半截会连到一个
+  /// 不相干的人。句末的 `@bob.`、`@bob-` 不受影响。
   static final RegExp _mentionPattern = RegExp(
-    r'(?<![\/\w\[])@([\w\u4e00-\u9fa5]+)',
+    r'(?<![\/\w\[@])@([\w\u4e00-\u9fa5]+)'
+    r'(?![\w\u4e00-\u9fa5]|[.\-@][\w\u4e00-\u9fa5])',
   );
 
-  /// 将文本中的 @ 用户名格式化为 Markdown 链接
-  String formatMentions(String data) {
-    return data.replaceAllMapped(_mentionPattern, (match) {
-      final mention = match.group(0);
-      final username = match.group(1);
-      if (username == null) return mention ?? '';
-      // 作者图标由渲染端画（站内作者链接是一枚胶囊）
-      return '[$mention]($_currentBaseUrl/profile/$username)';
+  /// 查过、站内确实没有的用户名（只记 404；网络失败不记，下次再查）。
+  static final Set<String> _missingUsers = <String>{};
+  static const int _missingUsersCap = 600;
+
+  /// 站内有没有这个用户名。true 有、false 确定没有、null 这次没查出来。
+  ///
+  /// 查到的人和作者主页链接共用 [_infoCache]，同一个人在评论区反复被 @
+  /// 只请求一次。
+  Future<bool?> _userExists(String username) async {
+    if (_missingUsers.contains(username)) return false;
+    final result = await fetchInfo(IwaraUrlType.profile, username);
+    if (result.isSuccess) return true;
+    if (result.code != 404) return null;
+    _missingUsers.add(username);
+    if (_missingUsers.length > _missingUsersCap) {
+      _missingUsers.remove(_missingUsers.first);
+    }
+    return false;
+  }
+
+  /// 把 @用户名 包成站内作者链接——**只包查得到的人**。
+  ///
+  /// 被 @ 的不一定是站内用户（别处的账号、随口一写）；见到 `@` 就连过去，点开
+  /// 是个不存在的主页。所以先查，查无此人或这次没查出来的都保持原样的字。
+  /// [exists] 只给测试换掉查询用。
+  Future<String> formatMentions(
+    String data, {
+    Future<bool?> Function(String username)? exists,
+  }) async {
+    if (!data.contains('@')) return data;
+
+    final names = <String>{};
+    _mapPlain(data, (plain) {
+      for (final match in _mentionPattern.allMatches(plain)) {
+        names.add(match.group(1)!);
+      }
+      return plain;
     });
+    if (names.isEmpty) return data;
+
+    final list = names.toList(growable: false);
+    final found = await Future.wait(list.map(exists ?? _userExists));
+    final known = {
+      for (var i = 0; i < list.length; i++)
+        if (found[i] == true) list[i],
+    };
+    if (known.isEmpty) return data;
+
+    return _mapPlain(
+      data,
+      (plain) => plain.replaceAllMapped(_mentionPattern, (match) {
+        final mention = match.group(0)!;
+        final username = match.group(1)!;
+        if (!known.contains(username)) return mention;
+        // 作者图标由渲染端画（站内作者链接是一枚胶囊）
+        return '[$mention]($_currentBaseUrl/profile/$username)';
+      }),
+    );
   }
 
   /// 处理翻译后的文本格式化
@@ -479,8 +601,10 @@ class MarkdownFormatter {
     processed = formatPollEmbeds(processed);
     processed = await formatLinks(processed);
     processed = formatMarkdownLinks(processed);
-    processed = formatMentions(processed);
+    processed = await formatMentions(processed);
+    processed = normalizeLooseBlocks(processed);
     processed = replaceNewlines(processed);
+    processed = repairEmphasis(processed);
 
     return processed;
   }

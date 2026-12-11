@@ -391,7 +391,12 @@ class CommentFooterLine extends StatelessWidget {
               ),
               padding: const EdgeInsets.only(left: 9),
               child: CustomMarkdownBody(
-                data: text,
+                // 发出去之前小尾巴会过一道 normalizeThematicBreaks（见
+                // CommentMarkup.compose）；预览拿到的是还没过这一道的模板，
+                // 这里补上，两边才是同一个样子（`一句↵---↵另一句` 不补的话
+                // 那条线不出现，前一句还会被当成标题）。已经补过的再补一次
+                // 结果不变。
+                data: CommentMarkup.normalizeThematicBreaks(text),
                 baseTextStyle: TextStyle(
                   fontSize: 11,
                   height: 1.35,

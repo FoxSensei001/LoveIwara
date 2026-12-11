@@ -140,11 +140,6 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
   bool _showOriginal = false;
   bool _hasProcessedContent = false;
   late final ConfigService _configService;
-  final _markdownGenerator = MarkdownGenerator(
-    linesMargin: const EdgeInsets.symmetric(vertical: 4),
-    // 站内链接画成带类型色的胶囊（类型从地址认，文本里不拼前缀）
-    generators: [markdownLinkChipGenerator()],
-  );
   final _markdownFormatter = MarkdownFormatter();
 
   // Records the current markdown's *rendered* non-emoji images, in order.
@@ -298,7 +293,7 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
     }
 
     try {
-      final newProcessed = _markdownFormatter.formatMentions(processed);
+      final newProcessed = await _markdownFormatter.formatMentions(processed);
       if (newProcessed != processed) hasChanges = true;
       processed = newProcessed;
       if (!_isCurrentMarkdownTask(token)) return;
@@ -310,8 +305,11 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
       // 换行符 -> 硬换行（`  \n`）属于纯渲染层面的调整，原文与渲染结果
       // 视觉上基本一致，不应被视为“加工痕迹”，否则任何含换行的纯文本都会
       // 误触发“显示原始文本”按钮。因此这里不把它计入 hasChanges。
-      final newProcessed = _markdownFormatter.replaceNewlines(processed);
-      processed = newProcessed;
+      // 同理，把紧跟文字的 `---` / `===` 扶正（不让上一行变成大标题）也只是
+      // 让写的人的本意显示出来，不算加工。必须在补硬换行之前。
+      processed = _markdownFormatter.replaceNewlines(
+        _markdownFormatter.normalizeLooseBlocks(processed),
+      );
       if (!_isCurrentMarkdownTask(token)) return;
     } catch (e) {
       LogUtils.e('替换换行符时发生错误', error: e, tag: 'CustomMarkdownBody');
@@ -327,6 +325,13 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
       } catch (e) {
         LogUtils.e('格式化时间节点时发生错误', error: e, tag: 'CustomMarkdownBody');
       }
+    }
+
+    // 紧挨中文的 `**加粗**` 修正：排在所有加链接的步骤之后，同样不算加工。
+    try {
+      processed = _markdownFormatter.repairEmphasis(processed);
+    } catch (e) {
+      LogUtils.e('修正强调记号时发生错误', error: e, tag: 'CustomMarkdownBody');
     }
 
     // 只缓存走完全程的结果（中途被新任务顶掉的上面已经 return）
@@ -1211,7 +1216,29 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
             theme: baseConfig.pre.theme,
             language: baseConfig.pre.language,
           ),
-          const ListConfig(marginLeft: 22),
+          // 28：再窄的话有序列表的「1.」和复选框会顶到正文上
+          ListConfig(
+            marginLeft: 28,
+            // 包里的有序序号紧贴着正文（「1.」和字之间只留 1px），这里自己画，
+            // 留出间距；无序的圆点返回 null，仍用包里的。
+            marker: (isOrdered, depth, index) => isOrdered
+                ? Align(
+                    alignment: Alignment.topRight,
+                    child: Padding(
+                      padding: const EdgeInsets.only(right: 6),
+                      child: Text(
+                        '${index + 1}.',
+                        style: TextStyle(
+                          fontSize: 15,
+                          height: 1.6,
+                          color: cs.onSurface,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                    ),
+                  )
+                : null,
+          ),
         ],
         if (base != null) ...[
           PConfig(textStyle: base),
@@ -1297,10 +1324,20 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
       return _parsedWidgets!;
     }
     final images = <_MarkdownNormalImageRecord>[];
-    final widgets = _markdownGenerator.buildWidgets(
-      source,
-      config: configFor(images),
-    );
+    final theme = Theme.of(context);
+    final widgets = MarkdownGenerator(
+      linesMargin: const EdgeInsets.symmetric(vertical: 4),
+      // 链接画成带类型色的胶囊（类型从地址认，文本里不拼前缀）。生成器和
+      // richTextBuilder 是配套的：前者产出带记号的行内文字，后者在文字底下
+      // 逐行画圆角底，见 markdown_link_chip.dart。
+      generators: [
+        markdownLinkChipGenerator(
+          dark: theme.brightness == Brightness.dark,
+          primary: theme.colorScheme.primary,
+        ),
+      ],
+      richTextBuilder: MarkdownChipText.new,
+    ).buildWidgets(source, config: configFor(images));
     _parsedWidgets = widgets;
     _parsedImages = images;
     _parsedKey = key;
@@ -1469,6 +1506,13 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
                 selectable: widget.selectable,
                 onTap: widget.onTap,
                 onLongPress: widget.onLongPress,
+                // 译文只是换了字，原文有的行为和样式它都得有：少传一项，
+                // 翻译之后那一项就悄悄失效（时间点点了不跳、脚注字号变回正文）。
+                showHorizontalRules: widget.showHorizontalRules,
+                baseTextStyle: widget.baseTextStyle,
+                urlPreprocessor: widget.urlPreprocessor,
+                onTimestampSeek: widget.onTimestampSeek,
+                onBeforeInternalNavigation: widget.onBeforeInternalNavigation,
               ),
             );
       footer = showingOriginal && externalShowingOriginal != null
@@ -1489,32 +1533,53 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        // 原文 ↔ 译文高度往往差很多。以前旧内容也参与 Stack 定尺寸：交叉淡化
-        // 期间高度先跳到两者较大值，旧内容退场那一帧再猛地跳到新高度。
-        // 现在旧内容只贴顶叠放、不参与定尺寸，高度只跟新内容走，
-        // 由外层 AnimatedSize 平滑过渡（超出部分被它裁掉，随淡出消失）。
-        AnimatedSize(
-          duration: const Duration(milliseconds: 260),
-          curve: Curves.easeOutCubic,
-          alignment: Alignment.topCenter,
-          child: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 200),
-            // 默认的过渡是 FadeTransition，停在 1.0 也留一个合成层；正文绝大多数
-            // 时间都停在那里。key 的写法与默认实现一致。
-            transitionBuilder: (child, animation) => SettledFadeTransition(
-              key: ValueKey<Key?>(child.key),
-              opacity: animation,
-              child: child,
+        // 原文 ↔ 译文的高度、宽度都可能差很多（宽屏上一段英文占满一行，译成中文
+        // 只剩半行）。这里只让**高度**有过渡，三条规矩缺一不可：
+        //
+        // 1. 旧内容不参与定高（`heightFactor: 0`），高度只跟新内容走，由
+        //    AnimatedSize 平滑过渡——否则交叉期间高度先跳到两者较大值，旧内容
+        //    退场那一帧再猛地跳回去。
+        // 2. 旧内容**保持自己原来的宽度**（`widthFactor: 1`）。以前把它钉成新
+        //    内容的宽度（`Positioned(left: 0, right: 0)`），译文一窄，原文就在
+        //    淡出的 200ms 里被当场重排成一窄条。
+        // 3. 宽度不做动画、不裁剪，左上角锚定。以前 AnimatedSize 连宽度一起动
+        //    又按顶部**居中**对齐，宽屏上整段文字先横移几百像素再被裁掉
+        //    （2026-12-11 用户报障「宽屏上动画太夸张」）。
+        ClipRect(
+          clipper: const _VerticalOnlyClipper(),
+          child: AnimatedSize(
+            duration: const Duration(milliseconds: 260),
+            curve: Curves.easeOutCubic,
+            alignment: Alignment.topLeft,
+            clipBehavior: Clip.none,
+            child: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 220),
+              // 旧的先退、新的后进：两段不同的文字不会叠在一起成一团重影
+              switchInCurve: const Interval(0.35, 1, curve: Curves.easeOut),
+              switchOutCurve: const Interval(0.45, 1, curve: Curves.easeIn),
+              // 默认的过渡是 FadeTransition，停在 1.0 也留一个合成层；正文绝大
+              // 多数时间都停在那里。key 的写法与默认实现一致。
+              transitionBuilder: (child, animation) => SettledFadeTransition(
+                key: ValueKey<Key?>(child.key),
+                opacity: animation,
+                child: child,
+              ),
+              layoutBuilder: (current, previous) => Stack(
+                alignment: Alignment.topLeft,
+                clipBehavior: Clip.none,
+                children: [
+                  for (final p in previous)
+                    Align(
+                      alignment: Alignment.topLeft,
+                      widthFactor: 1,
+                      heightFactor: 0,
+                      child: IgnorePointer(child: p),
+                    ),
+                  ?current,
+                ],
+              ),
+              child: body,
             ),
-            layoutBuilder: (current, previous) => Stack(
-              alignment: Alignment.topLeft,
-              children: [
-                for (final p in previous)
-                  Positioned(left: 0, right: 0, top: 0, child: p),
-                ?current,
-              ],
-            ),
-            child: body,
           ),
         ),
         _animatedTranslationReveal(footer),
@@ -1663,6 +1728,19 @@ class _H3NoRule extends H3Config {
 
   @override
   HeadingDivider? get divider => null;
+}
+
+/// 只裁上下、不裁左右：译文切换时高度在过渡（多出来的部分要裁掉），
+/// 宽度不参与过渡，不能把还没淡出的那段文字从右边切掉。
+class _VerticalOnlyClipper extends CustomClipper<Rect> {
+  const _VerticalOnlyClipper();
+
+  @override
+  Rect getClip(Size size) =>
+      Rect.fromLTRB(-1e5, 0, size.width + 1e5, size.height);
+
+  @override
+  bool shouldReclip(_VerticalOnlyClipper oldClipper) => false;
 }
 
 class _MarkdownNormalImageRecord {
