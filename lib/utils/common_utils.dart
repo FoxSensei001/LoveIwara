@@ -500,6 +500,10 @@ class CommonUtils {
       }
     }
 
+    // 档位按四舍五入后的值判断：999999 显示出来是 1000.00k，应进位成 1M
+    bool roundsBelow(int base, int limit) =>
+        double.parse((num / base).toStringAsFixed(2)) < limit;
+
     // 东亚按「千 / 万 / 亿」四位一级分档，其余语言按三位一级的 k/M/B。
     // 日语和韩语原先落在 k/M/B 分支里，对当地用户是读不惯的。
     final eastAsianUnits =
@@ -508,10 +512,10 @@ class CommonUtils {
       final (thousand, tenThousand, hundredMillion) = eastAsianUnits;
       if (num < 1000) {
         return num.toString();
-      } else if (num < 10000) {
+      } else if (roundsBelow(1000, 10)) {
         double result = num / 1000;
         return '${formatNumber(result)}$thousand';
-      } else if (num < 100000000) {
+      } else if (roundsBelow(10000, 10000)) {
         double result = num / 10000;
         return '${formatNumber(result)}$tenThousand';
       } else {
@@ -521,10 +525,10 @@ class CommonUtils {
     } else {
       if (num < 1000) {
         return num.toString();
-      } else if (num < 1000000) {
+      } else if (roundsBelow(1000, 1000)) {
         double result = num / 1000;
         return '${formatNumber(result)}k';
-      } else if (num < 1000000000) {
+      } else if (roundsBelow(1000000, 1000)) {
         double result = num / 1000000;
         return '${formatNumber(result)}M';
       } else {
