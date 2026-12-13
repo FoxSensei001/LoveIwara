@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "rev": "7f7df7fd541bd2dc",
-  "builtAt": "2026-12-06T19:17:51.697529Z",
-  "count": 700,
+  "rev": "93e7ceee86022f53",
+  "builtAt": "2026-12-13T19:18:17.695625Z",
+  "count": 725,
   "upstream": {
     "source": "CherryHQ/cherry-studio @ packages/provider-registry (MIT)",
-    "providers": "838dd44dfad6e333",
-    "models": "1121b27f7dcbe7d2"
+    "providers": "62fc3b9b203e6d18",
+    "models": "783d10ac72902dd8"
   },
   "providers": {
     "silicon": {
@@ -63,11 +63,11 @@
         "glm-3-turbo",
         "glm-4",
         "glm-4-1v",
+        "glm-4-32b-0414-128k",
         "glm-4-5",
         "glm-4-5-air",
         "glm-4-5-flash",
-        "glm-4-5v",
-        "glm-4-6"
+        "glm-4-5v"
       ]
     },
     "deepseek": {
@@ -85,10 +85,10 @@
         "deepseek-chat-v3",
         "deepseek-chat-v3-1",
         "deepseek-flash",
+        "deepseek-flash-latest",
+        "deepseek-pro-latest",
         "deepseek-r1",
-        "deepseek-r1-distill-llama-70b",
-        "deepseek-r1-distill-llama-8b",
-        "deepseek-r1-distill-qwen-1-5b"
+        "deepseek-r1-distill-llama-70b"
       ]
     },
     "alayanew": {
@@ -217,7 +217,7 @@
       "k": "openai",
       "u": "https://developer.amd.com.cn/radeon/v1",
       "w": {
-        "k": "https://developer.amd.com.cn/radeon/tokenfactory",
+        "k": "https://developer.amd.com.cn/login?returnUrl=https%3A%2F%2Fdeveloper.amd.com.cn%2Fradeon%2Ftokenfactory",
         "d": "https://developer.amd.com.cn/radeon/",
         "h": "https://developer.amd.com.cn/radeon/"
       }
@@ -273,10 +273,10 @@
         "h": "https://anthropic.com/"
       },
       "s": [
-        "claude-3-haiku",
         "claude-fable-5",
         "claude-fable-5-1",
         "claude-fable-5-2",
+        "claude-fable-5-2-fast",
         "claude-fable-latest",
         "claude-haiku-4-5",
         "claude-haiku-5-5",
@@ -316,13 +316,13 @@
       },
       "s": [
         "gpt-3-5-turbo",
-        "gpt-3-5-turbo-16k",
-        "gpt-3-5-turbo-instruct",
         "gpt-4",
         "gpt-4-1",
         "gpt-4-1-mini",
         "gpt-4-1-nano",
-        "gpt-4-turbo"
+        "gpt-4o",
+        "gpt-4o-mini",
+        "gpt-4o-mini-transcribe"
       ]
     },
     "opencode": {
@@ -363,7 +363,7 @@
         "kimi-k2-7-code-highspeed",
         "kimi-k2-8-preview",
         "kimi-k2-instruct",
-        "kimi-k2-thinking-maas"
+        "kimi-k3"
       ]
     },
     "moonshot-global": {
@@ -416,12 +416,13 @@
         "h": "https://platform.stepfun.com/"
       },
       "s": [
-        "step-1-32k",
-        "step-2-16k",
+        "step-1o-turbo-vision",
         "step-3-5-flash",
         "step-3-7-flash",
+        "step-5",
         "step-5-preview",
-        "stepaudio-2-5-asr"
+        "stepaudio-2-5-asr",
+        "stepaudio-2-5-chat"
       ]
     },
     "doubao": {
@@ -444,14 +445,14 @@
         "h": "https://platform.minimaxi.com/"
       },
       "s": [
-        "minimax-01",
         "minimax-m1",
         "minimax-m2",
         "minimax-m2-1",
-        "minimax-m2-1-lightning",
         "minimax-m2-5",
         "minimax-m2-5-highspeed",
-        "minimax-m2-7"
+        "minimax-m2-7",
+        "minimax-m2-7-highspeed",
+        "minimax-m3"
       ]
     },
     "groq": {
@@ -496,12 +497,12 @@
       "s": [
         "active-speaker-detection",
         "bevformer",
-        "cosmos-reason2-8b",
-        "esm2-650m",
-        "esmfold",
-        "gliner-pii",
+        "ising-calibration-1-5-31b",
         "laguna-xs-2-1",
-        "llama-3-1-nemotron-70b-instruct"
+        "llama-3-1-nemotron-safety-guard-8b-v3",
+        "mixtral-8x22b-instruct",
+        "nemotron-3-5-bolt-e4b",
+        "nemotron-3-5-content-safety"
       ]
     },
     "grok": {
@@ -523,13 +524,13 @@
       },
       "s": [
         "codestral",
+        "codestral-2",
         "codestral-latest",
         "devstral",
-        "devstral-2",
         "devstral-2-123b",
-        "devstral-latest",
-        "devstral-medium",
-        "devstral-medium-latest"
+        "magistral-medium-latest",
+        "magistral-small",
+        "ministral-14b"
       ]
     },
     "perplexity": {
@@ -702,15 +703,49 @@
     "jamba-mini-1-7": {
       "n": "jamba-mini-1-7"
     },
-    "qvq-max": {
-      "n": "QVQ Max",
+    "macaron-v1-1-coding-venti": {
+      "n": "Macaron V1.1 Coding Venti",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1048576,
+      "o": 131072
+    },
+    "macaron-v1-1-venti": {
+      "n": "Macaron V1.1 Venti",
       "c": [
         "fc",
         "rs",
+        "so"
+      ],
+      "w": 1048576,
+      "o": 131072
+    },
+    "macaron-v1-1-venti-pro": {
+      "n": "Macaron V1.1 Venti Pro",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
         "vi"
       ],
-      "w": 131072,
-      "o": 8192
+      "w": 1048576,
+      "o": 131072
+    },
+    "macaron-v1-tall": {
+      "n": "Macaron V1 Tall",
+      "c": [
+        "fc",
+        "rs",
+        "so"
+      ],
+      "w": 262144,
+      "o": 65536
     },
     "qwen-2-5-72b-instruct": {
       "n": "Qwen2.5 72B Instruct",
@@ -720,16 +755,11 @@
       ],
       "w": 32768
     },
-    "qwen-2-5-7b-instruct": {
-      "n": "Qwen: Qwen2.5 7B Instruct",
-      "c": [
-        "fc",
-        "so"
-      ],
-      "w": 32768
-    },
     "qwen-2-5-coder-32b-instruct": {
       "n": "Qwen2.5 Coder 32B Instruct",
+      "c": [
+        "so"
+      ],
       "w": 32768
     },
     "qwen-3-14b": {
@@ -739,15 +769,6 @@
         "rs"
       ],
       "w": 40960,
-      "o": 16384
-    },
-    "qwen-3-235b": {
-      "n": "Qwen3 235B A22B Instruct 2507",
-      "c": [
-        "fc",
-        "rs"
-      ],
-      "w": 262144,
       "o": 16384
     },
     "qwen-3-30b": {
@@ -767,16 +788,6 @@
       ],
       "w": 128000,
       "o": 8192
-    },
-    "qwen-3-6-max-preview": {
-      "n": "Qwen 3.6 Max Preview",
-      "c": [
-        "fc",
-        "fi",
-        "rs"
-      ],
-      "w": 240000,
-      "o": 64000
     },
     "qwen-deep-research": {
       "n": "Qwen Deep Research",
@@ -798,26 +809,24 @@
       "n": "Qwen Flash",
       "c": [
         "fc",
-        "rs"
+        "rs",
+        "so"
       ],
       "w": 1000000,
+      "o": 32768
+    },
+    "qwen-flash-character": {
+      "n": "Qwen Flash Character",
+      "w": 32768,
       "o": 32768
     },
     "qwen-long": {
       "n": "Qwen Long",
       "c": [
-        "fc"
+        "so"
       ],
       "w": 10000000,
       "o": 8192
-    },
-    "qwen-math-plus": {
-      "n": "Qwen Math Plus",
-      "c": [
-        "fc"
-      ],
-      "w": 4096,
-      "o": 3072
     },
     "qwen-math-turbo": {
       "n": "Qwen Math Turbo",
@@ -830,18 +839,24 @@
     "qwen-max": {
       "n": "Qwen Max",
       "c": [
-        "fc"
+        "fc",
+        "so"
       ],
-      "w": 131072,
+      "w": 32768,
       "o": 8192
     },
-    "qwen-mt-plus": {
-      "n": "Qwen-MT Plus",
+    "qwen-mt-flash": {
+      "n": "Qwen-MT Flash",
       "w": 16384,
       "o": 8192
     },
-    "qwen-mt-turbo": {
-      "n": "Qwen-MT Turbo",
+    "qwen-mt-lite": {
+      "n": "Qwen-MT Lite",
+      "w": 16384,
+      "o": 8192
+    },
+    "qwen-mt-plus": {
+      "n": "Qwen MT Plus",
       "w": 16384,
       "o": 8192
     },
@@ -858,16 +873,13 @@
     "qwen-plus-character": {
       "n": "Qwen Plus Character",
       "c": [
-        "fc"
+        "so"
       ],
-      "w": 32768,
-      "o": 4096
+      "w": 131072,
+      "o": 32768
     },
     "qwen-plus-character-ja": {
       "n": "Qwen Plus Character (Japanese)",
-      "c": [
-        "fc"
-      ],
       "w": 8192,
       "o": 512
     },
@@ -892,32 +904,17 @@
     "qwen-vl-ocr": {
       "n": "Qwen-VL OCR",
       "c": [
+        "fi",
         "vi"
       ],
-      "w": 34096,
-      "o": 4096
+      "w": 38192,
+      "o": 8192
     },
     "qwen-vl-plus": {
       "n": "Qwen-VL Plus",
       "c": [
         "fc",
         "vi"
-      ],
-      "w": 131072,
-      "o": 8192
-    },
-    "qwen2-5-14b-instruct": {
-      "n": "Qwen2.5 14B Instruct",
-      "c": [
-        "fc"
-      ],
-      "w": 131072,
-      "o": 8192
-    },
-    "qwen2-5-32b-instruct": {
-      "n": "Qwen2.5 32B Instruct",
-      "c": [
-        "fc"
       ],
       "w": 131072,
       "o": 8192
@@ -947,88 +944,40 @@
       "w": 131072,
       "o": 8192
     },
-    "qwen2-5-coder-7b-instruct": {
-      "n": "Qwen2.5-Coder 7B Instruct",
-      "c": [
-        "fc"
-      ],
-      "w": 131072,
-      "o": 8192
-    },
-    "qwen2-5-math-72b-instruct": {
-      "n": "Qwen2.5-Math 72B Instruct",
-      "c": [
-        "fc"
-      ],
-      "w": 4096,
-      "o": 3072
-    },
-    "qwen2-5-math-7b-instruct": {
-      "n": "Qwen2.5-Math 7B Instruct",
-      "c": [
-        "fc"
-      ],
-      "w": 4096,
-      "o": 3072
-    },
     "qwen2-5-vl-72b-instruct": {
-      "n": "Qwen2.5-VL 72B Instruct",
+      "n": "Qwen: Qwen2.5 VL 72B Instruct",
       "c": [
-        "fc",
         "so",
         "vi"
       ],
-      "w": 131072,
-      "o": 8192
-    },
-    "qwen2-5-vl-7b-instruct": {
-      "n": "Qwen2.5-VL 7B Instruct",
-      "c": [
-        "fc",
-        "vi"
-      ],
-      "w": 131072,
-      "o": 8192
+      "w": 128000
     },
     "qwen3-14b": {
-      "n": "Qwen3 14B",
+      "n": "Qwen: Qwen3 14B",
       "c": [
         "fc",
         "rs",
         "so"
       ],
-      "w": 131072,
-      "o": 8192
+      "w": 40960
     },
     "qwen3-235b-a22b": {
-      "n": "Qwen3 235B-A22B",
+      "n": "Qwen3 235B-A22B Instruct 2507",
       "c": [
         "fc",
-        "fi",
-        "rs",
-        "so",
-        "vi"
+        "so"
       ],
       "w": 262144,
       "o": 131072
     },
-    "qwen3-235b-a22b-instruct-2507-maas": {
-      "n": "Qwen3 235B A22B Instruct",
-      "c": [
-        "fc",
-        "so"
-      ],
-      "w": 262144,
-      "o": 16384
-    },
     "qwen3-30b-a3b": {
-      "n": "Qwen: Qwen3 30B A3B Thinking 2507",
+      "n": "Qwen: Qwen3 30B A3B",
       "c": [
         "fc",
         "rs",
         "so"
       ],
-      "w": 131072
+      "w": 40960
     },
     "qwen3-30b-a3b-instruct": {
       "n": "Qwen: Qwen3 30B A3B Instruct 2507",
@@ -1117,7 +1066,7 @@
       "w": 262144
     },
     "qwen3-5-flash": {
-      "n": "Qwen3.5 Flash",
+      "n": "Qwen 3.5 Flash",
       "c": [
         "fc",
         "fi",
@@ -1139,7 +1088,7 @@
       "w": 1000000
     },
     "qwen3-5-plus": {
-      "n": "Qwen3.5 Plus",
+      "n": "Qwen 3.5 Plus",
       "c": [
         "fc",
         "fi",
@@ -1161,7 +1110,7 @@
       "w": 1000000
     },
     "qwen3-6-27b": {
-      "n": "Qwen3.6 27B",
+      "n": "Qwen 3.6 27B",
       "c": [
         "fc",
         "fi",
@@ -1170,10 +1119,10 @@
         "vi"
       ],
       "w": 262144,
-      "o": 256000
+      "o": 65536
     },
     "qwen3-6-35b-a3b": {
-      "n": "Qwen3.6 35B-A3B",
+      "n": "Qwen 3.6 35B A3B",
       "c": [
         "fc",
         "fi",
@@ -1207,7 +1156,7 @@
       "o": 65536
     },
     "qwen3-6-plus": {
-      "n": "Qwen3.6 Plus",
+      "n": "Qwen 3.6 Plus",
       "c": [
         "fc",
         "fi",
@@ -1219,7 +1168,7 @@
       "o": 65536
     },
     "qwen3-7-flash": {
-      "n": "Qwen3.7 Flash",
+      "n": "Qwen 3.7 Flash",
       "c": [
         "fc",
         "fi",
@@ -1228,21 +1177,20 @@
         "vi"
       ],
       "w": 1000000,
-      "o": 65536
+      "o": 131072
     },
     "qwen3-7-max": {
-      "n": "Qwen3.7 Max",
+      "n": "Qwen 3.7 Max",
       "c": [
         "fc",
-        "fi",
         "rs",
         "so"
       ],
       "w": 1000000,
-      "o": 65536
+      "o": 131072
     },
     "qwen3-7-plus": {
-      "n": "Qwen3.7 Plus",
+      "n": "Qwen 3.7 Plus",
       "c": [
         "fc",
         "fi",
@@ -1251,18 +1199,19 @@
         "vi"
       ],
       "w": 1000000,
-      "o": 65536
+      "o": 131072
     },
     "qwen3-8-2-4t-a95b": {
       "n": "Qwen3.8 2.4T A95B",
       "c": [
         "fc",
+        "fi",
         "rs",
         "so",
         "vi"
       ],
-      "w": 1048576,
-      "o": 128000
+      "w": 1000000,
+      "o": 131072
     },
     "qwen3-8-27b": {
       "n": "Qwen3.8 27B",
@@ -1273,7 +1222,7 @@
         "so",
         "vi"
       ],
-      "w": 1000000,
+      "w": 1024000,
       "o": 131072
     },
     "qwen3-8-flash": {
@@ -1295,9 +1244,7 @@
         "rs",
         "so",
         "vi"
-      ],
-      "w": 1048576,
-      "o": 1048576
+      ]
     },
     "qwen3-8-max": {
       "n": "Qwen3.8 Max",
@@ -1317,6 +1264,30 @@
       "w": 1000000,
       "o": 128000
     },
+    "qwen3-8-max-prime": {
+      "n": "Qwen 3.8 Max Prime",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1000000,
+      "o": 131072
+    },
+    "qwen3-8-omni-flash": {
+      "n": "Qwen 3.8 Omni Flash",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1000000,
+      "o": 131072
+    },
     "qwen3-8b": {
       "n": "Qwen3 8B",
       "c": [
@@ -1329,17 +1300,19 @@
     },
     "qwen3-asr-flash": {
       "n": "Qwen3-ASR Flash",
+      "c": [
+        "fi"
+      ],
       "w": 53248,
       "o": 4096
     },
     "qwen3-coder": {
-      "n": "Qwen3 Coder 480B A35B Instruct",
+      "n": "Qwen: Qwen3 Coder 480B A35B",
       "c": [
         "fc",
         "so"
       ],
-      "w": 262144,
-      "o": 65536
+      "w": 262144
     },
     "qwen3-coder-30b-a3b": {
       "n": "Qwen 3 Coder 30B A3B Instruct",
@@ -1351,16 +1324,15 @@
       "o": 131072
     },
     "qwen3-coder-30b-a3b-instruct": {
-      "n": "Qwen3-Coder 30B-A3B Instruct",
+      "n": "Qwen: Qwen3 Coder 30B A3B Instruct",
       "c": [
         "fc",
         "so"
       ],
-      "w": 262144,
-      "o": 65536
+      "w": 262144
     },
     "qwen3-coder-480b-a35b": {
-      "n": "Qwen3 Coder 480B A35B Instruct",
+      "n": "Qwen3-Coder 480B-A35B Instruct",
       "c": [
         "fc",
         "so"
@@ -1392,7 +1364,7 @@
         "so"
       ],
       "w": 262144,
-      "o": 256000
+      "o": 65536
     },
     "qwen3-coder-plus": {
       "n": "Qwen3 Coder Plus",
@@ -1422,17 +1394,16 @@
       "o": 32768
     },
     "qwen3-next-80b-a3b": {
-      "n": "Qwen3-Next 80B-A3B (Thinking)",
+      "n": "Qwen3-Next 80B-A3B Instruct",
       "c": [
         "fc",
-        "rs",
         "so"
       ],
       "w": 262144,
       "o": 262000
     },
     "qwen3-next-80b-a3b-instruct": {
-      "n": "Qwen3-Next 80B-A3B Instruct",
+      "n": "Qwen3 Next 80B A3B Instruct",
       "c": [
         "fc",
         "so"
@@ -1452,18 +1423,6 @@
       "o": 32768
     },
     "qwen3-vl-235b-a22b": {
-      "n": "Qwen3-VL 235B-A22B",
-      "c": [
-        "fc",
-        "fi",
-        "rs",
-        "so",
-        "vi"
-      ],
-      "w": 262000,
-      "o": 262000
-    },
-    "qwen3-vl-235b-a22b-instruct": {
       "n": "Qwen3 VL 235B A22B Instruct",
       "c": [
         "fc",
@@ -1472,17 +1431,26 @@
         "vi"
       ],
       "w": 262144,
-      "o": 129024
+      "o": 262000
+    },
+    "qwen3-vl-235b-a22b-instruct": {
+      "n": "Qwen: Qwen3 VL 235B A22B Instruct",
+      "c": [
+        "fc",
+        "so",
+        "vi"
+      ],
+      "w": 262144
     },
     "qwen3-vl-30b-a3b": {
       "n": "Qwen3-VL 30B-A3B",
       "c": [
         "fc",
+        "fi",
         "rs",
-        "so",
         "vi"
       ],
-      "w": 262144,
+      "w": 131072,
       "o": 32768
     },
     "qwen3-vl-30b-a3b-instruct": {
@@ -1529,18 +1497,43 @@
         "fi",
         "vi"
       ],
-      "w": 131072,
-      "o": 129024
+      "w": 262144,
+      "o": 262144
     },
     "qwen3-vl-plus": {
       "n": "Qwen3-VL Plus",
       "c": [
         "fc",
+        "fi",
         "rs",
+        "so",
         "vi"
       ],
       "w": 262144,
       "o": 32768
+    },
+    "qwen4-35b-a3b": {
+      "n": "Qwen 4 35B A3B",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1048576,
+      "o": 262144
+    },
+    "qwen4-max": {
+      "n": "Qwen4 Max",
+      "c": [
+        "fc",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1000000,
+      "o": 262144
     },
     "qwq-32b": {
       "n": "QwQ 32B",
@@ -1565,6 +1558,16 @@
       "w": 8192,
       "o": 1024
     },
+    "ergo-1-0": {
+      "n": "Ergo 1.0",
+      "c": [
+        "fc",
+        "rs",
+        "so"
+      ],
+      "w": 1048576,
+      "o": 131072
+    },
     "nova-2-lite": {
       "n": "Nova 2 Lite",
       "c": [
@@ -1574,7 +1577,7 @@
         "vi"
       ],
       "w": 1000000,
-      "o": 1000000
+      "o": 65535
     },
     "nova-2-lite-v1": {
       "n": "Amazon: Nova 2 Lite",
@@ -1591,10 +1594,11 @@
       "c": [
         "fc",
         "fi",
+        "so",
         "vi"
       ],
       "w": 300000,
-      "o": 8192
+      "o": 10000
     },
     "nova-lite-v1": {
       "n": "Amazon: Nova Lite 1.0",
@@ -1607,10 +1611,11 @@
     "nova-micro": {
       "n": "Nova Micro",
       "c": [
-        "fc"
+        "fc",
+        "so"
       ],
       "w": 128000,
-      "o": 8192
+      "o": 10000
     },
     "nova-micro-v1": {
       "n": "Amazon: Nova Micro 1.0",
@@ -1619,23 +1624,16 @@
       ],
       "w": 128000
     },
-    "nova-premier-v1": {
-      "n": "Amazon: Nova Premier 1.0",
-      "c": [
-        "fc",
-        "vi"
-      ],
-      "w": 1000000
-    },
     "nova-pro": {
       "n": "Nova Pro",
       "c": [
         "fc",
         "fi",
+        "so",
         "vi"
       ],
       "w": 300000,
-      "o": 8192
+      "o": 10000
     },
     "nova-pro-v1": {
       "n": "Amazon: Nova Pro 1.0",
@@ -1645,15 +1643,25 @@
       ],
       "w": 300000
     },
-    "claude-3-haiku": {
-      "n": "Claude Haiku 3",
+    "us-gov-openai-gpt-oss-120b": {
+      "n": "gpt-oss-120b (GovCloud)",
       "c": [
         "fc",
-        "fi",
-        "vi"
+        "rs",
+        "so"
       ],
-      "w": 200000,
-      "o": 4096
+      "w": 128000,
+      "o": 16384
+    },
+    "us-gov-openai-gpt-oss-20b": {
+      "n": "gpt-oss-20b (GovCloud)",
+      "c": [
+        "fc",
+        "rs",
+        "so"
+      ],
+      "w": 128000,
+      "o": 16384
     },
     "claude-fable-5": {
       "n": "Claude Fable 5",
@@ -1686,6 +1694,17 @@
         "fi",
         "rs",
         "so",
+        "vi"
+      ],
+      "w": 1000000,
+      "o": 128000
+    },
+    "claude-fable-5-2-fast": {
+      "n": "Claude Fable 5.2 (Fast)",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
         "vi"
       ],
       "w": 1000000,
@@ -1727,7 +1746,7 @@
       "o": 128000
     },
     "claude-haiku-latest": {
-      "n": "Anthropic Claude Haiku Latest",
+      "n": "Anthropic: Claude Haiku Latest",
       "c": [
         "fc",
         "fi",
@@ -1735,7 +1754,40 @@
         "so",
         "vi"
       ],
-      "w": 200000
+      "w": 1000000
+    },
+    "claude-mythos-5": {
+      "n": "Anthropic: Claude Mythos 5",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1000000
+    },
+    "claude-mythos-5-1": {
+      "n": "Anthropic: Claude Mythos 5.1",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1000000
+    },
+    "claude-mythos-5-2": {
+      "n": "Anthropic: Claude Mythos 5.2",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1000000
     },
     "claude-opus-4": {
       "n": "Claude Opus 4",
@@ -1749,7 +1801,7 @@
       "o": 32000
     },
     "claude-opus-4-1": {
-      "n": "Claude Opus 4.1",
+      "n": "Claude Opus 4.1 (US)",
       "c": [
         "fc",
         "fi",
@@ -1854,6 +1906,17 @@
       "w": 1000000,
       "o": 128000
     },
+    "claude-opus-5-5-fast": {
+      "n": "Claude Opus 5.5 (Fast)",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "vi"
+      ],
+      "w": 1000000,
+      "o": 128000
+    },
     "claude-opus-5-fast": {
       "n": "Claude Opus 5 (Fast)",
       "c": [
@@ -1884,7 +1947,7 @@
         "rs",
         "vi"
       ],
-      "w": 1000000,
+      "w": 200000,
       "o": 64000
     },
     "claude-sonnet-4-5": {
@@ -1936,7 +1999,7 @@
       "o": 128000
     },
     "claude-sonnet-latest": {
-      "n": "Anthropic Claude Sonnet Latest",
+      "n": "Anthropic: Claude Sonnet Latest",
       "c": [
         "fc",
         "fi",
@@ -1945,15 +2008,6 @@
         "vi"
       ],
       "w": 1000000
-    },
-    "trinity-large": {
-      "n": "Trinity Large Thinking",
-      "c": [
-        "fc",
-        "rs"
-      ],
-      "w": 262144,
-      "o": 80000
     },
     "ernie-3-5-128k": {
       "n": "ERNIE 3.5 128K",
@@ -2050,9 +2104,27 @@
       ],
       "w": 131072
     },
+    "ernie-5-5-flash-preview": {
+      "n": "Baidu: ERNIE-5.5-Flash-Preview",
+      "c": [
+        "fc",
+        "rs",
+        "so"
+      ],
+      "w": 1024000
+    },
     "ernie-character-8k": {
       "n": "ERNIE Character 8K",
       "w": 8192
+    },
+    "ernie-light-dt-1-0-intl": {
+      "n": "Baidu: ERNIE-Light-DT-1.0",
+      "c": [
+        "fc",
+        "rs",
+        "so"
+      ],
+      "w": 1024000
     },
     "ernie-lite-8k": {
       "n": "ERNIE Lite 8K",
@@ -2082,14 +2154,6 @@
       ],
       "w": 32768
     },
-    "ling-1t": {
-      "n": "Ling-1T",
-      "c": [
-        "fc"
-      ],
-      "w": 128000,
-      "o": 32000
-    },
     "ling-3-0-flash": {
       "n": "Ling 3.0 Flash",
       "c": [
@@ -2098,16 +2162,15 @@
         "so"
       ],
       "w": 262144,
-      "o": 32000
+      "o": 32768
     },
     "ling-3-0-flash-fin": {
       "n": "Ling 3.0 Flash Fin",
       "c": [
         "fc",
-        "rs",
-        "so"
+        "rs"
       ],
-      "w": 262144,
+      "w": 256000,
       "o": 32000
     },
     "ling-3-0-flash-sante": {
@@ -2116,16 +2179,63 @@
         "fc",
         "rs"
       ],
-      "w": 262144,
+      "w": 256000,
       "o": 32000
     },
-    "ring-1t": {
-      "n": "Ring-1T",
+    "ling-3-0-flash-vl": {
+      "n": "Ling 3.0 Flash VL",
       "c": [
-        "rs"
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
       ],
-      "w": 128000,
-      "o": 32000
+      "w": 262144,
+      "o": 32768
+    },
+    "ling-3-0-tiny": {
+      "n": "Ling 3.0 Tiny",
+      "c": [
+        "fc",
+        "rs",
+        "so"
+      ],
+      "w": 131072,
+      "o": 32768
+    },
+    "ling-3-1-flash": {
+      "n": "Ling 3.1 Flash",
+      "c": [
+        "fc",
+        "rs",
+        "so"
+      ],
+      "w": 1048576,
+      "o": 262144
+    },
+    "ling-3-2-air": {
+      "n": "Ling 3.2 Air",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "vi"
+      ],
+      "w": 1048576,
+      "o": 262144
+    },
+    "ling-3-2-flash": {
+      "n": "Ling 3.2 Flash",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1000000,
+      "o": 32768
     },
     "doubao-1-5-lite-32k": {
       "n": "Doubao 1.5 Lite 32k",
@@ -2366,26 +2476,17 @@
       "w": 4096,
       "o": 3072
     },
-    "seed-1-6": {
-      "n": "Seed 1.6",
+    "seed-2-1-turbo": {
+      "n": "Seed 2.1 Turbo",
       "c": [
         "fc",
+        "fi",
         "rs",
         "so",
         "vi"
       ],
       "w": 262144,
-      "o": 32000
-    },
-    "seed-1-8": {
-      "n": "Seed 1.8",
-      "c": [
-        "fc",
-        "rs",
-        "vi"
-      ],
-      "w": 256000,
-      "o": 64000
+      "o": 262144
     },
     "seed-oss-36b-instruct": {
       "n": "ByteDance-Seed/Seed-OSS-36B-Instruct",
@@ -2496,6 +2597,16 @@
       "w": 262144,
       "o": 8192
     },
+    "command-a-plus": {
+      "n": "Cohere: Command A+",
+      "c": [
+        "fc",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 192000
+    },
     "command-a-plus-05-2026": {
       "n": "Command A+",
       "c": [
@@ -2583,7 +2694,8 @@
     "command-r7b-arabic-02-2025": {
       "n": "Command R7B Arabic",
       "c": [
-        "fc"
+        "fc",
+        "so"
       ],
       "w": 128000,
       "o": 4000
@@ -2602,6 +2714,16 @@
       ],
       "w": 131072,
       "o": 64000
+    },
+    "north-small-translate-09-2026": {
+      "n": "North Small Translate",
+      "w": 32768,
+      "o": 16000
+    },
+    "north-small-translate-1-0": {
+      "n": "North Small Translate",
+      "w": 32768,
+      "o": 16000
     },
     "tiny-aya-earth": {
       "n": "Tiny Aya Earth",
@@ -2685,8 +2807,27 @@
       "w": 1048576,
       "o": 393216
     },
+    "deepseek-flash-latest": {
+      "n": "DeepSeek: DeepSeek Flash Latest",
+      "c": [
+        "fc",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1048576
+    },
+    "deepseek-pro-latest": {
+      "n": "DeepSeek: DeepSeek Pro Latest",
+      "c": [
+        "fc",
+        "rs",
+        "so"
+      ],
+      "w": 1048576
+    },
     "deepseek-r1": {
-      "n": "DeepSeek R1",
+      "n": "DeepSeek-R1",
       "c": [
         "fc",
         "rs",
@@ -2698,7 +2839,6 @@
     "deepseek-r1-distill-llama-70b": {
       "n": "DeepSeek R1 Distill Llama 70B",
       "c": [
-        "fc",
         "rs"
       ],
       "w": 32768,
@@ -2716,7 +2856,6 @@
     "deepseek-r1-distill-qwen-1-5b": {
       "n": "DeepSeek R1 Distill Qwen 1.5B",
       "c": [
-        "fc",
         "rs"
       ],
       "w": 32768,
@@ -2749,8 +2888,15 @@
       "w": 32768,
       "o": 16384
     },
+    "deepseek-r1t2-chimera": {
+      "n": "TNG: DeepSeek R1T2 Chimera",
+      "c": [
+        "rs"
+      ],
+      "w": 131072
+    },
     "deepseek-v3": {
-      "n": "DeepSeek V3",
+      "n": "siliconflow/deepseek-v3-0324",
       "c": [
         "fc",
         "so"
@@ -2759,23 +2905,13 @@
       "o": 163840
     },
     "deepseek-v3-1": {
-      "n": "DeepSeek V3.1",
+      "n": "DeepSeek-V3.1",
       "c": [
         "fc",
         "rs"
       ],
       "w": 163840,
       "o": 128000
-    },
-    "deepseek-v3-1-maas": {
-      "n": "DeepSeek V3.1",
-      "c": [
-        "fc",
-        "rs",
-        "so"
-      ],
-      "w": 163840,
-      "o": 32768
     },
     "deepseek-v3-1-terminus": {
       "n": "siliconflow/deepseek-v3.1-terminus",
@@ -2788,7 +2924,7 @@
       "o": 65536
     },
     "deepseek-v3-2": {
-      "n": "siliconflow/deepseek-v3.2",
+      "n": "DeepSeek V3.2",
       "c": [
         "fc",
         "rs",
@@ -2798,24 +2934,13 @@
       "o": 65536
     },
     "deepseek-v3-2-exp": {
-      "n": "DeepSeek V3.2 Exp",
+      "n": "DeepSeek: DeepSeek V3.2 Exp",
       "c": [
         "fc",
         "rs",
         "so"
       ],
-      "w": 163840,
-      "o": 65536
-    },
-    "deepseek-v3-2-maas": {
-      "n": "DeepSeek V3.2",
-      "c": [
-        "fc",
-        "rs",
-        "so"
-      ],
-      "w": 163840,
-      "o": 65536
+      "w": 163840
     },
     "deepseek-v4-1-flash": {
       "n": "DeepSeek V4.1 Flash",
@@ -2828,12 +2953,60 @@
       "w": 1048576,
       "o": 393216
     },
-    "deepseek-v4-1-flash-beta": {
-      "n": "DeepSeek V4.1 Flash Beta",
+    "deepseek-v4-1-flash-1017-fast": {
+      "n": "DeepSeek V4.1 Flash 1017 Fast",
       "c": [
         "fc",
         "fi",
         "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1048576,
+      "o": 262144
+    },
+    "deepseek-v4-1-flash-1017-maas": {
+      "n": "DeepSeek V4.1 Flash 1017",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1000000,
+      "o": 384000
+    },
+    "deepseek-v4-1-flash-1017-ultrafast": {
+      "n": "DeepSeek V4.1 Flash 1017 Ultrafast",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "vi"
+      ],
+      "w": 1048576,
+      "o": 1048576
+    },
+    "deepseek-v4-1-flash-fast": {
+      "n": "DeepSeek V4.1 Flash Fast",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1048576,
+      "o": 32768
+    },
+    "deepseek-v4-1-flash-maas": {
+      "n": "DeepSeek V4.1 Flash",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
         "vi"
       ],
       "w": 1000000,
@@ -2870,16 +3043,16 @@
       "w": 1048576,
       "o": 393216
     },
-    "gemini-2-5-computer-use-preview-10-2025": {
-      "n": "Gemini 2.5 Computer Use Preview 10-2025",
+    "diffusiongemma-26b-a4b-it": {
+      "n": "DiffusionGemma 26B A4B IT",
       "c": [
         "fc",
         "fi",
         "rs",
         "vi"
       ],
-      "w": 131072,
-      "o": 65536
+      "w": 250000,
+      "o": 32768
     },
     "gemini-2-5-flash": {
       "n": "Gemini 2.5 Flash",
@@ -2894,7 +3067,7 @@
       "o": 65536
     },
     "gemini-2-5-flash-lite": {
-      "n": "Gemini 2.5 Flash-Lite",
+      "n": "Gemini 2.5 Flash Lite",
       "c": [
         "fc",
         "fi",
@@ -2928,17 +3101,6 @@
       ],
       "w": 1048576
     },
-    "gemini-2-5-pro-preview-05-06": {
-      "n": "Google: Gemini 2.5 Pro Preview 05-06",
-      "c": [
-        "fc",
-        "fi",
-        "rs",
-        "so",
-        "vi"
-      ],
-      "w": 1048576
-    },
     "gemini-3-1-flash-lite": {
       "n": "Gemini 3.1 Flash Lite",
       "c": [
@@ -2952,7 +3114,7 @@
       "o": 65536
     },
     "gemini-3-1-flash-lite-preview": {
-      "n": "Gemini 3.1 Flash Lite Preview",
+      "n": "Google: Gemini 3.1 Flash Lite Preview",
       "c": [
         "fc",
         "fi",
@@ -2960,8 +3122,7 @@
         "so",
         "vi"
       ],
-      "w": 1048576,
-      "o": 65536
+      "w": 1048576
     },
     "gemini-3-1-pro-preview": {
       "n": "Gemini 3.1 Pro Preview",
@@ -3012,10 +3173,18 @@
       "o": 65536
     },
     "gemini-3-5-transcribe": {
-      "n": "Gemini 3.5 Transcribe"
+      "n": "Gemini 3.5 Transcribe",
+      "c": [
+        "fi"
+      ],
+      "w": 98304,
+      "o": 32768
     },
     "gemini-3-5-transcribe-live": {
-      "n": "Gemini 3.5 Transcribe Live"
+      "n": "Gemini 3.5 Transcribe Live",
+      "c": [
+        "fi"
+      ]
     },
     "gemini-3-6-flash": {
       "n": "Gemini 3.6 Flash",
@@ -3124,6 +3293,29 @@
       "w": 1048576,
       "o": 1048576
     },
+    "gemini-4-neon-fast": {
+      "n": "Gemini 4 Neon (Fast)",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1000000,
+      "o": 65536
+    },
+    "gemini-carbon-latest": {
+      "n": "Google: Gemini Carbon Latest",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1048576
+    },
     "gemini-flash-latest": {
       "n": "Gemini Flash Latest",
       "c": [
@@ -3148,8 +3340,8 @@
       "w": 1048576,
       "o": 65536
     },
-    "gemini-pro-latest": {
-      "n": "Google Gemini Pro Latest",
+    "gemini-hydrogen-latest": {
+      "n": "Google: Gemini Hydrogen Latest",
       "c": [
         "fc",
         "fi",
@@ -3159,21 +3351,35 @@
       ],
       "w": 1048576
     },
+    "gemini-neon-latest": {
+      "n": "Google: Gemini Neon Latest",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1048576
+    },
+    "gemini-pro-latest": {
+      "n": "Gemini Pro Latest",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1048576,
+      "o": 65536
+    },
     "gemma-2-27b-it": {
       "n": "Google: Gemma 2 27B",
       "c": [
         "so"
       ],
       "w": 8192
-    },
-    "gemma-2-2b-it": {
-      "n": "Gemma 2 2b It",
-      "c": [
-        "fc",
-        "so"
-      ],
-      "w": 128000,
-      "o": 4096
     },
     "gemma-3-12b-it": {
       "n": "Gemma 3 12B IT",
@@ -3184,21 +3390,10 @@
         "vi"
       ],
       "w": 131072,
-      "o": 16384
-    },
-    "gemma-3-27b-it": {
-      "n": "Google Gemma 3 27B Instruct",
-      "c": [
-        "fc",
-        "fi",
-        "so",
-        "vi"
-      ],
-      "w": 202752,
       "o": 8192
     },
-    "gemma-3-4b-it": {
-      "n": "Gemma 3 4B IT",
+    "gemma-3-27b-it": {
+      "n": "Gemma 3 27B IT",
       "c": [
         "fc",
         "fi",
@@ -3206,29 +3401,29 @@
         "vi"
       ],
       "w": 131072,
-      "o": 16384
+      "o": 8192
     },
-    "gemma-3n-e2b-it": {
-      "n": "Gemma 3n E2b It",
+    "gemma-3-4b-it": {
+      "n": "Gemma 3 4B IT",
       "c": [
-        "fc",
         "fi",
         "so",
         "vi"
       ],
-      "w": 128000,
+      "w": 131072,
       "o": 4096
     },
-    "gemma-3n-e4b-it": {
-      "n": "Gemma 3n E4b It",
+    "gemma-4-26b-a4b": {
+      "n": "Gemma 4 26B A4B IT",
       "c": [
         "fc",
         "fi",
+        "rs",
         "so",
         "vi"
       ],
-      "w": 128000,
-      "o": 4096
+      "w": 262144,
+      "o": 32768
     },
     "gemma-4-26b-a4b-it": {
       "n": "Gemma 4 26B A4B IT",
@@ -3242,8 +3437,32 @@
       "w": 262144,
       "o": 131072
     },
+    "gemma-4-26b-a4b-it-maas": {
+      "n": "Gemma 4 26B A4B IT",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 262144,
+      "o": 128000
+    },
+    "gemma-4-31b": {
+      "n": "Gemma 4 31B IT",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 262144,
+      "o": 32768
+    },
     "gemma-4-31b-it": {
-      "n": "Gemma-4-31B-IT",
+      "n": "Gemma 4 31B IT",
       "c": [
         "fc",
         "fi",
@@ -3254,6 +3473,18 @@
       "w": 262144,
       "o": 131072
     },
+    "gemma-4-e2b": {
+      "n": "Gemma 4 E2B IT",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 131072,
+      "o": 8192
+    },
     "mercury-2": {
       "n": "Mercury 2",
       "c": [
@@ -3262,7 +3493,7 @@
         "so"
       ],
       "w": 128000,
-      "o": 128000
+      "o": 50000
     },
     "mercury-2-5": {
       "n": "Mercury 2.5",
@@ -3274,30 +3505,47 @@
       "w": 260000,
       "o": 65536
     },
-    "mercury-coder-small": {
-      "n": "Mercury Coder Small Beta",
-      "c": [
-        "fc"
-      ],
-      "w": 32000,
-      "o": 16384
-    },
-    "mercury-edit-2": {
-      "n": "Mercury Edit 2",
-      "c": [
-        "rs"
-      ],
-      "w": 128000,
-      "o": 8192
-    },
-    "lfm-2-5-2-6b": {
-      "n": "LiquidAI: LFM2.5-2.6B (free)",
+    "mercury-3": {
+      "n": "Mercury 3",
       "c": [
         "fc",
         "rs",
         "so"
       ],
-      "w": 65536
+      "w": 1000000,
+      "o": 131072
+    },
+    "mercury-edit-2": {
+      "n": "Mercury Edit 2",
+      "w": 32000,
+      "o": 8192
+    },
+    "lfm-2-5-24b-a2b": {
+      "n": "LiquidAI: LFM2.5-24B-A2B",
+      "c": [
+        "fc",
+        "rs",
+        "so"
+      ],
+      "w": 128000
+    },
+    "lfm-3-1-7b": {
+      "n": "LiquidAI: LFM3-1.7B",
+      "c": [
+        "fc",
+        "rs",
+        "so"
+      ],
+      "w": 262144
+    },
+    "lfm2-5-24b-a2b": {
+      "n": "LFM2.5-24B-A2B",
+      "c": [
+        "fc",
+        "rs"
+      ],
+      "w": 128000,
+      "o": 8200
     },
     "longcat-2-0": {
       "n": "LongCat-2.0",
@@ -3321,20 +3569,17 @@
     "llama-3-1-70b": {
       "n": "Llama 3.1 70B Instruct",
       "c": [
-        "fc",
-        "so"
+        "fc"
       ],
-      "w": 131072,
+      "w": 128000,
       "o": 8192
     },
     "llama-3-1-70b-instruct": {
-      "n": "Llama 3.1 70b Instruct",
+      "n": "Meta: Llama 3.1 70B Instruct",
       "c": [
-        "fc",
-        "so"
+        "fc"
       ],
-      "w": 131072,
-      "o": 8192
+      "w": 131072
     },
     "llama-3-1-8b": {
       "n": "Llama 3.1 8B Instruct",
@@ -3345,13 +3590,12 @@
       "o": 8192
     },
     "llama-3-1-8b-instruct": {
-      "n": "Llama 3.1 8B Instruct",
+      "n": "Meta: Llama 3.1 8B Instruct",
       "c": [
         "fc",
         "so"
       ],
-      "w": 131072,
-      "o": 4096
+      "w": 131072
     },
     "llama-3-2-11b-vision-instruct": {
       "n": "Llama 3.2 11b Vision Instruct",
@@ -3364,77 +3608,28 @@
       "w": 128000,
       "o": 4096
     },
-    "llama-3-2-1b-instruct": {
-      "n": "Llama 3.2 1b Instruct",
-      "c": [
-        "fc",
-        "so"
-      ],
-      "w": 128000,
-      "o": 4096
-    },
     "llama-3-2-3b-instruct": {
-      "n": "Llama 3.2 3B Instruct",
+      "n": "Meta: Llama 3.2 3B Instruct",
       "c": [
         "so"
       ],
-      "w": 131072,
-      "o": 32000
-    },
-    "llama-3-2-90b-vision-instruct": {
-      "n": "Llama-3.2-90B-Vision-Instruct",
-      "c": [
-        "fc",
-        "fi",
-        "vi"
-      ],
-      "w": 128000,
-      "o": 8192
+      "w": 131072
     },
     "llama-3-3-70b": {
       "n": "Llama-3.3-70B-Instruct",
       "c": [
-        "fc",
-        "fi"
-      ],
-      "w": 128000,
-      "o": 4096
-    },
-    "llama-3-3-70b-instruct": {
-      "n": "Llama 3.3 70b Instruct",
-      "c": [
-        "fc",
-        "so"
-      ],
-      "w": 131072,
-      "o": 4096
-    },
-    "llama-3-3-70b-instruct-maas": {
-      "n": "Llama 3.3 70B Instruct",
-      "c": [
-        "fc",
-        "so"
+        "fc"
       ],
       "w": 128000,
       "o": 8192
     },
-    "llama-3-3-nemotron-super-49b-v1": {
-      "n": "Llama 3.3 Nemotron Super 49B v1",
+    "llama-3-3-70b-instruct": {
+      "n": "Meta: Llama 3.3 70B Instruct",
       "c": [
         "fc",
-        "rs"
+        "so"
       ],
-      "w": 131072,
-      "o": 65536
-    },
-    "llama-3-3-nemotron-super-49b-v1-5": {
-      "n": "Llama 3.3 Nemotron Super 49B v1.5",
-      "c": [
-        "fc",
-        "rs"
-      ],
-      "w": 131072,
-      "o": 65536
+      "w": 131072
     },
     "llama-4-maverick": {
       "n": "Llama-4-Maverick-17B-128E-Instruct-FP8",
@@ -3444,8 +3639,8 @@
         "so",
         "vi"
       ],
-      "w": 1048576,
-      "o": 4096
+      "w": 524288,
+      "o": 8192
     },
     "llama-4-maverick-17b-128e-instruct": {
       "n": "Llama 4 Maverick 17b 128e Instruct",
@@ -3478,17 +3673,27 @@
         "vi"
       ],
       "w": 1310720,
-      "o": 4096
+      "o": 8192
+    },
+    "llama-4-scout-17b-16e-instruct-maas": {
+      "n": "Llama 4 Scout 17B Instruct",
+      "c": [
+        "fc",
+        "fi",
+        "so",
+        "vi"
+      ],
+      "w": 1310720,
+      "o": 8192
     },
     "llama-guard-4-12b": {
       "n": "Llama Guard 4 12B",
       "c": [
         "fi",
-        "so",
         "vi"
       ],
       "w": 163840,
-      "o": 16384
+      "o": 163840
     },
     "llama3-1-70b-instruct": {
       "n": "Llama 3.1 70B Instruct (US)",
@@ -3507,7 +3712,7 @@
       "o": 4096
     },
     "llama3-3-70b-instruct": {
-      "n": "Llama 3.3 70B Instruct",
+      "n": "Llama 3.3 70B Instruct (US)",
       "c": [
         "fc"
       ],
@@ -3522,7 +3727,7 @@
         "vi"
       ],
       "w": 1000000,
-      "o": 16384
+      "o": 8192
     },
     "llama4-scout-17b-instruct": {
       "n": "Llama 4 Scout 17B Instruct (US)",
@@ -3531,8 +3736,8 @@
         "fi",
         "vi"
       ],
-      "w": 3500000,
-      "o": 16384
+      "w": 10000000,
+      "o": 8192
     },
     "muse-spark-1-3": {
       "n": "Muse Spark 1.3",
@@ -3544,7 +3749,7 @@
         "vi"
       ],
       "w": 1048576,
-      "o": 1048576
+      "o": 131072
     },
     "muse-spark-open-816b-a42b": {
       "n": "Muse Spark Open 816B A42B",
@@ -3566,32 +3771,24 @@
       ],
       "w": 1048576
     },
+    "mai-transcribe-2": {
+      "n": "MAI-Transcribe 2",
+      "c": [
+        "fi"
+      ]
+    },
+    "mai-transcribe-2-streaming": {
+      "n": "MAI-Transcribe-2-Streaming",
+      "c": [
+        "fi"
+      ]
+    },
     "phi-4": {
       "n": "Microsoft: Phi 4",
       "c": [
         "so"
       ],
       "w": 16384
-    },
-    "phi-4-mini-instruct": {
-      "n": "Phi-4-Mini",
-      "c": [
-        "fc"
-      ],
-      "w": 131072,
-      "o": 8192
-    },
-    "phi-4-multimodal-instruct": {
-      "n": "Phi 4 Multimodal",
-      "w": 128000,
-      "o": 16384
-    },
-    "minimax-01": {
-      "n": "MiniMax: MiniMax-01",
-      "c": [
-        "vi"
-      ],
-      "w": 1000192
     },
     "minimax-m1": {
       "n": "MiniMax: MiniMax M1",
@@ -3608,8 +3805,8 @@
         "rs",
         "so"
       ],
-      "w": 205000,
-      "o": 205000
+      "w": 204800,
+      "o": 131072
     },
     "minimax-m2-1": {
       "n": "MiniMax-M2.1",
@@ -3621,15 +3818,6 @@
       "w": 204800,
       "o": 131072
     },
-    "minimax-m2-1-lightning": {
-      "n": "MiniMax M2.1 Lightning",
-      "c": [
-        "fc",
-        "rs"
-      ],
-      "w": 204800,
-      "o": 131072
-    },
     "minimax-m2-5": {
       "n": "MiniMax-M2.5",
       "c": [
@@ -3637,7 +3825,7 @@
         "rs",
         "so"
       ],
-      "w": 204800,
+      "w": 1000000,
       "o": 131072
     },
     "minimax-m2-5-highspeed": {
@@ -3653,9 +3841,7 @@
       "n": "MiniMax-M2.7",
       "c": [
         "fc",
-        "fi",
-        "rs",
-        "so"
+        "rs"
       ],
       "w": 204800,
       "o": 131072
@@ -3664,15 +3850,10 @@
       "n": "MiniMax-M2.7-highspeed",
       "c": [
         "fc",
-        "fi",
         "rs"
       ],
       "w": 204800,
-      "o": 131100
-    },
-    "minimax-m2-her": {
-      "n": "MiniMax: MiniMax M2-her",
-      "w": 65536
+      "o": 131072
     },
     "minimax-m3": {
       "n": "MiniMax-M3",
@@ -3707,40 +3888,42 @@
       "o": 262144
     },
     "codestral": {
-      "n": "Codestral (latest)",
+      "n": "Codestral 25.08",
       "c": [
         "fc",
         "fi",
         "so"
       ],
       "w": 256000,
-      "o": 4096
+      "o": 8192
+    },
+    "codestral-2": {
+      "n": "Codestral 2",
+      "c": [
+        "fc",
+        "so"
+      ],
+      "w": 128000,
+      "o": 8192
     },
     "codestral-latest": {
       "n": "Codestral (latest)",
       "c": [
-        "fc"
+        "fc",
+        "fi",
+        "so"
       ],
       "w": 256000,
       "o": 4096
     },
     "devstral": {
-      "n": "Devstral 2",
+      "n": "Mistral: Devstral 2 2512",
       "c": [
         "fc",
         "fi",
         "so"
       ],
-      "w": 262144,
-      "o": 262144
-    },
-    "devstral-2": {
-      "n": "Devstral 2",
-      "c": [
-        "fc"
-      ],
-      "w": 256000,
-      "o": 256000
+      "w": 262144
     },
     "devstral-2-123b": {
       "n": "Devstral 2 123B",
@@ -3748,73 +3931,35 @@
         "fc",
         "so"
       ],
-      "w": 256000,
+      "w": 262144,
       "o": 8192
-    },
-    "devstral-latest": {
-      "n": "Devstral 2",
-      "c": [
-        "fc"
-      ],
-      "w": 262144,
-      "o": 262144
-    },
-    "devstral-medium": {
-      "n": "Devstral Medium",
-      "c": [
-        "fc"
-      ],
-      "w": 128000,
-      "o": 128000
-    },
-    "devstral-medium-latest": {
-      "n": "Devstral 2 (latest)",
-      "c": [
-        "fc"
-      ],
-      "w": 262144,
-      "o": 262144
-    },
-    "devstral-small": {
-      "n": "Devstral Small",
-      "c": [
-        "fc",
-        "vi"
-      ],
-      "w": 256000,
-      "o": 256000
-    },
-    "devstral-small-2": {
-      "n": "Devstral Small 2",
-      "c": [
-        "fc",
-        "vi"
-      ],
-      "w": 256000,
-      "o": 256000
     },
     "magistral-medium-latest": {
       "n": "Magistral Medium (latest)",
       "c": [
         "fc",
-        "rs"
+        "fi",
+        "rs",
+        "so",
+        "vi"
       ],
-      "w": 128000,
-      "o": 16384
+      "w": 262144,
+      "o": 262144
     },
     "magistral-small": {
-      "n": "Magistral Small 2506",
+      "n": "Magistral Small 1.2",
       "c": [
         "fc",
+        "fi",
         "rs",
         "so",
         "vi"
       ],
       "w": 128000,
-      "o": 128000
+      "o": 40000
     },
     "ministral-14b": {
-      "n": "Ministral 14B",
+      "n": "Ministral 3 14B",
       "c": [
         "fc",
         "fi",
@@ -3822,23 +3967,26 @@
         "vi"
       ],
       "w": 262144,
-      "o": 256000
+      "o": 262144
     },
-    "ministral-14b-instruct": {
-      "n": "Ministral 3 14B Instruct 2512",
+    "ministral-14b-latest": {
+      "n": "Ministral 3 14B (latest)",
       "c": [
         "fc",
         "fi",
+        "so",
         "vi"
       ],
       "w": 262144,
-      "o": 16384
+      "o": 262144
     },
     "ministral-3-14b-instruct": {
       "n": "Ministral 14B 3.0",
       "c": [
         "fc",
-        "so"
+        "fi",
+        "so",
+        "vi"
       ],
       "w": 128000,
       "o": 4096
@@ -3847,6 +3995,7 @@
       "n": "Ministral 3 3B",
       "c": [
         "fc",
+        "fi",
         "so",
         "vi"
       ],
@@ -3857,55 +4006,56 @@
       "n": "Ministral 3 8B",
       "c": [
         "fc",
-        "so"
+        "fi",
+        "so",
+        "vi"
       ],
       "w": 128000,
       "o": 4096
     },
     "ministral-3b": {
-      "n": "Ministral 3B (latest)",
+      "n": "Ministral 3 3B",
       "c": [
         "fc",
+        "fi",
         "so",
         "vi"
       ],
       "w": 131072,
-      "o": 128000
+      "o": 131072
     },
     "ministral-3b-latest": {
-      "n": "Ministral 3B (latest)",
-      "c": [
-        "fc"
-      ],
-      "w": 128000,
-      "o": 128000
-    },
-    "ministral-8b": {
-      "n": "Ministral 8B (latest)",
+      "n": "Ministral 3 3B (latest)",
       "c": [
         "fc",
+        "fi",
+        "so",
+        "vi"
+      ],
+      "w": 131072,
+      "o": 131072
+    },
+    "ministral-8b": {
+      "n": "Ministral 3 8B",
+      "c": [
+        "fc",
+        "fi",
         "so",
         "vi"
       ],
       "w": 262144,
-      "o": 128000
+      "o": 262144
     },
     "ministral-8b-latest": {
-      "n": "Ministral 8B (latest)",
-      "c": [
-        "fc"
-      ],
-      "w": 128000,
-      "o": 128000
-    },
-    "mistral-7b-instruct-v0-3": {
-      "n": "Mistral-7B-Instruct-v0.3",
+      "n": "Ministral 3 8B (latest)",
       "c": [
         "fc",
-        "so"
+        "fi",
+        "so",
+        "vi"
       ],
-      "w": 65536,
-      "o": 65536
+      "w": 262144,
+      "o": 262144
     },
     "mistral-large": {
       "n": "Mistral Large 3",
@@ -3921,14 +4071,15 @@
     "mistral-large-3": {
       "n": "Mistral Large 3",
       "c": [
+        "fc",
         "fi",
         "vi"
       ],
-      "w": 256000,
+      "w": 262144,
       "o": 256000
     },
     "mistral-large-3-675b-instruct": {
-      "n": "Mistral Large 3 675B Instruct 2512",
+      "n": "Mistral Large 3",
       "c": [
         "fc",
         "fi",
@@ -3936,6 +4087,18 @@
         "vi"
       ],
       "w": 262144,
+      "o": 8192
+    },
+    "mistral-large-4": {
+      "n": "Mistral Large 4",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1048576,
       "o": 262144
     },
     "mistral-large-4-0": {
@@ -3948,18 +4111,32 @@
       ],
       "w": 1048576
     },
-    "mistral-large-latest": {
-      "n": "Mistral Large (latest)",
+    "mistral-large-4-1t-a52b": {
+      "n": "Mistral Large 4",
       "c": [
         "fc",
         "fi",
+        "rs",
+        "so",
         "vi"
       ],
       "w": 262144,
       "o": 262144
     },
+    "mistral-large-latest": {
+      "n": "Mistral Large (latest)",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1048576,
+      "o": 262144
+    },
     "mistral-medium": {
-      "n": "Mistral Medium 3.1",
+      "n": "Mistral Medium 3.5",
       "c": [
         "fc",
         "fi",
@@ -3971,24 +4148,14 @@
       "o": 262144
     },
     "mistral-medium-3": {
-      "n": "Mistral: Mistral Medium 3",
+      "n": "Mistral Medium 3",
       "c": [
         "fc",
         "fi",
-        "so",
         "vi"
       ],
-      "w": 131072
-    },
-    "mistral-medium-3-1": {
-      "n": "Mistral: Mistral Medium 3.1",
-      "c": [
-        "fc",
-        "fi",
-        "so",
-        "vi"
-      ],
-      "w": 131072
+      "w": 131072,
+      "o": 131072
     },
     "mistral-medium-3-5": {
       "n": "Mistral Medium Latest",
@@ -4001,27 +4168,6 @@
       ],
       "w": 262144,
       "o": 256000
-    },
-    "mistral-medium-3-5-128b": {
-      "n": "Mistral Medium 3.5",
-      "c": [
-        "fc",
-        "fi",
-        "rs",
-        "so",
-        "vi"
-      ],
-      "w": 262144,
-      "o": 32768
-    },
-    "mistral-medium-3-instruct": {
-      "n": "Mistral Medium 3",
-      "c": [
-        "fi",
-        "vi"
-      ],
-      "w": 131072,
-      "o": 32768
     },
     "mistral-medium-latest": {
       "n": "Mistral Medium (latest)",
@@ -4039,31 +4185,13 @@
       "n": "Mistral Nemo",
       "c": [
         "fc",
-        "so",
-        "vi"
+        "so"
       ],
       "w": 131072,
       "o": 128000
     },
-    "mistral-nemotron": {
-      "n": "mistral-nemotron",
-      "c": [
-        "fc"
-      ],
-      "w": 128000,
-      "o": 8192
-    },
-    "mistral-saba": {
-      "n": "Mistral: Saba",
-      "c": [
-        "fc",
-        "fi",
-        "so"
-      ],
-      "w": 32768
-    },
     "mistral-small": {
-      "n": "Mistral Small (latest)",
+      "n": "Mistral Small 4",
       "c": [
         "fc",
         "fi",
@@ -4084,6 +4212,8 @@
     "mistral-small-3-1-24b-instruct": {
       "n": "Mistral: Mistral Small 3.1 24B",
       "c": [
+        "fc",
+        "so",
         "vi"
       ],
       "w": 128000
@@ -4115,44 +4245,11 @@
         "fc",
         "fi",
         "rs",
+        "so",
         "vi"
       ],
-      "w": 256000,
+      "w": 262144,
       "o": 256000
-    },
-    "open-mistral-7b": {
-      "n": "Mistral 7B",
-      "c": [
-        "fc"
-      ],
-      "w": 8000,
-      "o": 8000
-    },
-    "open-mixtral-8x22b": {
-      "n": "Mixtral 8x22B",
-      "c": [
-        "fc"
-      ],
-      "w": 64000,
-      "o": 64000
-    },
-    "open-mixtral-8x7b": {
-      "n": "Mixtral 8x7B",
-      "c": [
-        "fc"
-      ],
-      "w": 32000,
-      "o": 32000
-    },
-    "pixtral-12b": {
-      "n": "Pixtral 12B",
-      "c": [
-        "fc",
-        "fi",
-        "vi"
-      ],
-      "w": 128000,
-      "o": 128000
     },
     "pixtral-large": {
       "n": "Pixtral Large (25.02) (EU)",
@@ -4164,27 +4261,37 @@
       "w": 128000,
       "o": 8192
     },
-    "pixtral-large-latest": {
-      "n": "Pixtral Large (latest)",
-      "c": [
-        "fc",
-        "fi",
-        "vi"
-      ],
-      "w": 128000,
-      "o": 128000
-    },
     "voxtral-mini-3b": {
       "n": "Voxtral Mini 3B 2507",
       "c": [
         "fc",
+        "fi",
         "so"
       ],
-      "w": 128000,
+      "w": 32768,
       "o": 4096
     },
     "voxtral-mini-latest": {
-      "n": "Voxtral Mini (latest)"
+      "n": "Voxtral Mini (latest)",
+      "c": [
+        "fi"
+      ]
+    },
+    "voxtral-mini-transcribe-3": {
+      "n": "Voxtral Mini Transcribe 3",
+      "c": [
+        "fi"
+      ]
+    },
+    "voxtral-small": {
+      "n": "Voxtral Small",
+      "c": [
+        "fc",
+        "fi",
+        "so"
+      ],
+      "w": 32768,
+      "o": 32000
     },
     "voxtral-small-24b": {
       "n": "Voxtral Small 24B 2507",
@@ -4200,23 +4307,30 @@
       "n": "Voxtral Small (latest)",
       "c": [
         "fc",
-        "fi"
+        "fi",
+        "so"
       ],
-      "w": 32000,
+      "w": 32768,
       "o": 32000
     },
+    "voxtral-small-transcribe-3": {
+      "n": "Voxtral Small Transcribe 3",
+      "c": [
+        "fi"
+      ]
+    },
     "kimi-k2": {
-      "n": "Moonshot Kimi K2 Thinking",
+      "n": "Kimi K2 Instruct",
       "c": [
         "fc",
         "rs",
         "so"
       ],
       "w": 262144,
-      "o": 216144
+      "o": 98304
     },
     "kimi-k2-5": {
-      "n": "Moonshot Kimi K2.5",
+      "n": "Kimi K2.5",
       "c": [
         "fc",
         "fi",
@@ -4228,7 +4342,7 @@
       "o": 262144
     },
     "kimi-k2-6": {
-      "n": "Moonshot Kimi K2.6",
+      "n": "Kimi K2.6",
       "c": [
         "fc",
         "fi",
@@ -4282,16 +4396,6 @@
       "w": 262144,
       "o": 262144
     },
-    "kimi-k2-thinking-maas": {
-      "n": "Kimi K2 Thinking",
-      "c": [
-        "fc",
-        "rs",
-        "so"
-      ],
-      "w": 262144,
-      "o": 262144
-    },
     "kimi-k3": {
       "n": "Kimi K3",
       "c": [
@@ -4303,6 +4407,18 @@
       ],
       "w": 1048576,
       "o": 131072
+    },
+    "kimi-k3-1": {
+      "n": "Kimi K3.1 Pro Highspeed (US)",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1048576,
+      "o": 1048576
     },
     "kimi-k3-1-pro": {
       "n": "Kimi K3.1 Pro",
@@ -4326,6 +4442,18 @@
       "w": 1048576,
       "o": 1048576
     },
+    "kimi-k3-1-pro-prime": {
+      "n": "Kimi K3.1 Pro Prime",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1048576,
+      "o": 1048576
+    },
     "kimi-k3-fast": {
       "n": "Kimi K3 Fast",
       "c": [
@@ -4336,10 +4464,10 @@
         "vi"
       ],
       "w": 1000000,
-      "o": 131072
+      "o": 1000000
     },
     "kimi-latest": {
-      "n": "MoonshotAI Kimi Latest",
+      "n": "MoonshotAI: Kimi Latest",
       "c": [
         "fc",
         "rs",
@@ -4348,12 +4476,23 @@
       ],
       "w": 1048576
     },
-    "hermes-3-llama-3-1-405b": {
-      "n": "Nous: Hermes 3 405B Instruct",
+    "kimi-pro-latest": {
+      "n": "MoonshotAI: Kimi Pro Latest",
       "c": [
-        "so"
+        "fc",
+        "rs",
+        "so",
+        "vi"
       ],
-      "w": 131072
+      "w": 1048576
+    },
+    "moonshot-kimi-k2-instruct": {
+      "n": "Moonshot Kimi K2 Instruct",
+      "c": [
+        "fc"
+      ],
+      "w": 131072,
+      "o": 8192
     },
     "hermes-4-405b": {
       "n": "Nous: Hermes 4 405B",
@@ -4378,31 +4517,14 @@
       "w": 128000,
       "o": 8192
     },
-    "cosmos-reason2-8b": {
-      "n": "Cosmos Reason2 8B",
+    "ising-calibration-1-5-31b": {
+      "n": "Ising Calibration 1.5 31B",
       "c": [
-        "fc",
         "fi",
-        "rs",
         "vi"
       ],
-      "w": 131072,
-      "o": 16384
-    },
-    "esm2-650m": {
-      "n": "esm2-650m",
-      "w": 128000,
-      "o": 8192
-    },
-    "esmfold": {
-      "n": "esmfold",
-      "w": 128000,
-      "o": 8192
-    },
-    "gliner-pii": {
-      "n": "gliner-pii",
-      "w": 128000,
-      "o": 4096
+      "w": 262144,
+      "o": 32768
     },
     "laguna-xs-2-1": {
       "n": "Laguna XS 2.1",
@@ -4413,47 +4535,10 @@
       "w": 262144,
       "o": 16384
     },
-    "llama-3-1-nemotron-70b-instruct": {
-      "n": "Llama 3.1 Nemotron 70B Instruct",
-      "c": [
-        "fc"
-      ],
-      "w": 128000,
-      "o": 8192
-    },
-    "llama-3-1-nemotron-nano-8b-v1": {
-      "n": "Llama 3.1 Nemotron Nano 8B v1",
-      "c": [
-        "fc",
-        "rs"
-      ],
-      "w": 131072,
-      "o": 16384
-    },
-    "llama-3-1-nemotron-nano-vl-8b-v1": {
-      "n": "Llama 3.1 Nemotron Nano VL 8B v1",
-      "c": [
-        "fc",
-        "fi",
-        "rs",
-        "vi"
-      ],
-      "w": 32768,
-      "o": 16384
-    },
     "llama-3-1-nemotron-safety-guard-8b-v3": {
       "n": "llama-3.1-nemotron-safety-guard-8b-v3",
       "w": 128000,
       "o": 4096
-    },
-    "llama-3-1-nemotron-ultra-253b-v1": {
-      "n": "Llama 3.1 Nemotron Ultra 253B",
-      "c": [
-        "fc",
-        "rs"
-      ],
-      "w": 128000,
-      "o": 16384
     },
     "mixtral-8x22b-instruct": {
       "n": "Mistral: Mixtral 8x22B Instruct",
@@ -4465,34 +4550,25 @@
       "w": 65536,
       "o": 13108
     },
-    "mixtral-8x7b-instruct": {
-      "n": "Mistral: Mixtral 8x7B Instruct",
-      "c": [
-        "fc"
-      ],
-      "w": 32768,
-      "o": 16384
-    },
-    "muse-glimmer-30b": {
-      "n": "Muse Glimmer 30B",
+    "nemotron-3-5-bolt-e4b": {
+      "n": "Nemotron 3.5 Bolt E4B",
       "c": [
         "fc",
-        "fi",
         "rs",
-        "so",
-        "vi"
+        "so"
       ],
-      "w": 131072,
-      "o": 131072
+      "w": 65536,
+      "o": 65536
     },
     "nemotron-3-5-content-safety": {
-      "n": "NVIDIA: Nemotron 3.5 Content Safety",
+      "n": "Nemotron 3.5 Content Safety",
       "c": [
+        "fi",
         "rs",
-        "so",
         "vi"
       ],
-      "w": 131072
+      "w": 128000,
+      "o": 8192
     },
     "nemotron-3-5-lightning": {
       "n": "Nemotron 3.5 Lightning 30B",
@@ -4514,20 +4590,37 @@
       "w": 262144,
       "o": 262144
     },
-    "nemotron-3-content-safety": {
-      "n": "nemotron-3-content-safety",
-      "w": 128000,
-      "o": 4096
+    "nemotron-3-5-super-vl": {
+      "n": "NVIDIA Nemotron 3.5 Super VL",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1048576,
+      "o": 8192
+    },
+    "nemotron-3-5-super-vl-120b-a12b": {
+      "n": "Nemotron 3.5 Super VL 120B A12B",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "vi"
+      ],
+      "w": 1048576,
+      "o": 8192
     },
     "nemotron-3-nano-30b-a3b": {
-      "n": "nemotron-3-nano-30b-a3b",
+      "n": "NVIDIA: Nemotron 3 Nano 30B A3B",
       "c": [
         "fc",
         "rs",
         "so"
       ],
-      "w": 262144,
-      "o": 262144
+      "w": 262144
     },
     "nemotron-3-nano-omni-30b-a3b": {
       "n": "Nemotron 3 Nano Omni",
@@ -4542,17 +4635,17 @@
       "o": 65536
     },
     "nemotron-3-super-120b-a12b": {
-      "n": "Nemotron 3 Super",
+      "n": "NVIDIA Nemotron 3 Super 120B A12B",
       "c": [
         "fc",
         "rs",
         "so"
       ],
       "w": 262144,
-      "o": 262144
+      "o": 32000
     },
     "nemotron-3-ultra-550b-a55b": {
-      "n": "Nemotron 3 Ultra 550B A55B",
+      "n": "Nemotron 3 Ultra",
       "c": [
         "fc",
         "rs",
@@ -4561,34 +4654,19 @@
       "w": 1000000,
       "o": 65536
     },
-    "nemotron-content-safety-reasoning-4b": {
-      "n": "nemotron-content-safety-reasoning-4b",
-      "c": [
-        "rs"
-      ],
-      "w": 128000,
-      "o": 4096
-    },
-    "nemotron-mini-4b-instruct": {
-      "n": "nemotron-mini-4b-instruct",
-      "c": [
-        "fc"
-      ],
-      "w": 128000,
-      "o": 8192
-    },
     "nemotron-nano-12b-v2": {
       "n": "NVIDIA Nemotron Nano 12B v2 VL BF16",
       "c": [
         "fc",
+        "fi",
         "so",
         "vi"
       ],
-      "w": 128000,
-      "o": 4096
+      "w": 131072,
+      "o": 8192
     },
     "nemotron-nano-12b-v2-vl": {
-      "n": "Nemotron Nano 12B v2 VL",
+      "n": "Nvidia Nemotron Nano 12B V2 VL",
       "c": [
         "fc",
         "fi",
@@ -4596,7 +4674,7 @@
         "vi"
       ],
       "w": 131072,
-      "o": 131072
+      "o": 128000
     },
     "nemotron-nano-3-30b": {
       "n": "NVIDIA Nemotron Nano 3 30B",
@@ -4605,11 +4683,11 @@
         "rs",
         "so"
       ],
-      "w": 128000,
-      "o": 4096
+      "w": 262144,
+      "o": 8192
     },
     "nemotron-nano-9b-v2": {
-      "n": "nvidia-nemotron-nano-9b-v2",
+      "n": "Nvidia Nemotron Nano 9B V2",
       "c": [
         "fc",
         "rs",
@@ -4643,21 +4721,13 @@
         "fi",
         "vi"
       ],
-      "w": 128000,
+      "w": 8192,
       "o": 8192
     },
-    "riva-translate-4b-instruct-v1-1": {
-      "n": "riva-translate-4b-instruct-v1_1",
-      "w": 128000,
+    "riva-translate-4b-instruct-v2": {
+      "n": "Riva Translate 4B Instruct v2",
+      "w": 8192,
       "o": 4096
-    },
-    "sarvam-m": {
-      "n": "sarvam-m",
-      "c": [
-        "fc"
-      ],
-      "w": 128000,
-      "o": 8192
     },
     "sparsedrive": {
       "n": "sparsedrive",
@@ -4675,11 +4745,6 @@
       "w": 128000,
       "o": 8192
     },
-    "studiovoice": {
-      "n": "studiovoice",
-      "w": 128000,
-      "o": 8192
-    },
     "synthetic-video-detector": {
       "n": "synthetic-video-detector",
       "c": [
@@ -4687,52 +4752,29 @@
       ],
       "o": 4096
     },
-    "usdcode": {
-      "n": "usdcode",
-      "w": 128000,
-      "o": 4096
-    },
-    "usdvalidate": {
-      "n": "usdvalidate",
-      "o": 4096
-    },
     "whisper-large-v3": {
       "n": "Whisper Large v3",
-      "o": 4096
+      "c": [
+        "fi"
+      ],
+      "w": 448,
+      "o": 448
     },
     "gpt-3-5-turbo": {
-      "n": "GPT-3.5 Turbo",
+      "n": "OpenAI: GPT-3.5 Turbo (older v0613)",
       "c": [
         "fc",
-        "so"
-      ],
-      "w": 16385,
-      "o": 4096
-    },
-    "gpt-3-5-turbo-16k": {
-      "n": "OpenAI: GPT-3.5 Turbo 16k",
-      "c": [
-        "fc",
-        "so"
-      ],
-      "w": 16385
-    },
-    "gpt-3-5-turbo-instruct": {
-      "n": "OpenAI: GPT-3.5 Turbo Instruct",
-      "c": [
         "so"
       ],
       "w": 4095
     },
     "gpt-4": {
-      "n": "GPT-4",
+      "n": "OpenAI: GPT-4",
       "c": [
         "fc",
-        "fi",
         "so"
       ],
-      "w": 8192,
-      "o": 8192
+      "w": 8191
     },
     "gpt-4-1": {
       "n": "GPT-4.1",
@@ -4767,25 +4809,6 @@
       "w": 1047576,
       "o": 32768
     },
-    "gpt-4-turbo": {
-      "n": "GPT-4 Turbo",
-      "c": [
-        "fc",
-        "fi",
-        "so",
-        "vi"
-      ],
-      "w": 128000,
-      "o": 4096
-    },
-    "gpt-4-turbo-preview": {
-      "n": "OpenAI: GPT-4 Turbo Preview",
-      "c": [
-        "fc",
-        "so"
-      ],
-      "w": 128000
-    },
     "gpt-4o": {
       "n": "GPT-4o",
       "c": [
@@ -4809,10 +4832,20 @@
       "o": 16384
     },
     "gpt-4o-mini-transcribe": {
-      "n": "GPT-4o mini Transcribe"
+      "n": "GPT-4o mini Transcribe",
+      "c": [
+        "fi"
+      ],
+      "w": 16000,
+      "o": 2000
     },
     "gpt-4o-transcribe": {
-      "n": "GPT-4o Transcribe"
+      "n": "GPT-4o Transcribe",
+      "c": [
+        "fi"
+      ],
+      "w": 16000,
+      "o": 2000
     },
     "gpt-5": {
       "n": "GPT-5",
@@ -5051,6 +5084,16 @@
       "w": 1050000,
       "o": 128000
     },
+    "gpt-5-6-cyber": {
+      "n": "OpenAI: GPT-5.6 Cyber",
+      "c": [
+        "fc",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 400000
+    },
     "gpt-5-6-luna": {
       "n": "GPT 5.6 Luna",
       "c": [
@@ -5167,7 +5210,7 @@
       "o": 128000
     },
     "gpt-5-pro": {
-      "n": "GPT-5 pro",
+      "n": "GPT-5 Pro",
       "c": [
         "fc",
         "fi",
@@ -5189,6 +5232,29 @@
       "w": 1050000,
       "o": 128000
     },
+    "gpt-6-1-sol-healthcare": {
+      "n": "GPT-6.1 Sol Healthcare",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1050000,
+      "o": 128000
+    },
+    "gpt-6-1-sol-pro": {
+      "n": "OpenAI: GPT-6.1 Sol Pro",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1050000
+    },
     "gpt-6-1-terra": {
       "n": "GPT-6.1 Terra",
       "c": [
@@ -5199,6 +5265,29 @@
       ],
       "w": 1050000,
       "o": 128000
+    },
+    "gpt-6-1-terra-healthcare": {
+      "n": "GPT-6.1 Terra Healthcare",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1050000,
+      "o": 128000
+    },
+    "gpt-6-1-terra-pro": {
+      "n": "OpenAI: GPT-6.1 Terra Pro",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1050000
     },
     "gpt-6-2-astra": {
       "n": "GPT-6.2 Astra",
@@ -5211,6 +5300,29 @@
       "w": 1050000,
       "o": 128000
     },
+    "gpt-6-2-astra-healthcare": {
+      "n": "GPT-6.2 Astra Healthcare",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1050000,
+      "o": 128000
+    },
+    "gpt-6-2-astra-pro": {
+      "n": "OpenAI: GPT-6.2 Astra Pro",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1050000
+    },
     "gpt-6-2-sol": {
       "n": "GPT-6.2 Sol",
       "c": [
@@ -5222,10 +5334,68 @@
       "w": 1050000,
       "o": 128000
     },
+    "gpt-6-2-sol-healthcare": {
+      "n": "GPT-6.2 Sol Healthcare",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1050000,
+      "o": 128000
+    },
+    "gpt-6-2-sol-pro": {
+      "n": "OpenAI: GPT-6.2 Sol Pro",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1050000
+    },
+    "gpt-6-3-astra": {
+      "n": "GPT-6.3 Astra",
+      "c": [
+        "fc",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1050000,
+      "o": 128000
+    },
+    "gpt-6-3-astra-healthcare": {
+      "n": "GPT-6.3 Astra Healthcare",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1050000,
+      "o": 128000
+    },
     "gpt-6-astra": {
       "n": "GPT-6 Astra",
       "c": [
         "fc",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1050000,
+      "o": 128000
+    },
+    "gpt-6-astra-healthcare": {
+      "n": "GPT-6 Astra Healthcare",
+      "c": [
+        "fc",
+        "fi",
         "rs",
         "so",
         "vi"
@@ -5255,6 +5425,29 @@
       "w": 1050000,
       "o": 128000
     },
+    "gpt-6-luna-healthcare": {
+      "n": "GPT-6 Luna Healthcare",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1050000,
+      "o": 128000
+    },
+    "gpt-6-luna-pro": {
+      "n": "OpenAI: GPT-6 Luna Pro",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1050000
+    },
     "gpt-6-sol": {
       "n": "GPT-6 Sol",
       "c": [
@@ -5266,6 +5459,28 @@
       "w": 1050000,
       "o": 128000
     },
+    "gpt-6-sol-pro": {
+      "n": "OpenAI: GPT-6 Sol Pro",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1050000
+    },
+    "gpt-astra-latest": {
+      "n": "OpenAI: GPT Astra Latest",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1050000
+    },
     "gpt-chat-latest": {
       "n": "OpenAI: GPT Chat Latest",
       "c": [
@@ -5276,8 +5491,32 @@
       ],
       "w": 400000
     },
-    "gpt-latest": {
-      "n": "OpenAI GPT Latest",
+    "gpt-daybreak-blue-latest": {
+      "n": "Daybreak Blue",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1050000,
+      "o": 128000
+    },
+    "gpt-daybreak-red-latest": {
+      "n": "Daybreak Red",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 400000,
+      "o": 128000
+    },
+    "gpt-luna-latest": {
+      "n": "OpenAI: GPT Luna Latest",
       "c": [
         "fc",
         "fi",
@@ -5288,7 +5527,7 @@
       "w": 1050000
     },
     "gpt-mini-latest": {
-      "n": "OpenAI GPT Mini Latest",
+      "n": "OpenAI: GPT Mini Latest",
       "c": [
         "fc",
         "fi",
@@ -5299,7 +5538,7 @@
       "w": 400000
     },
     "gpt-oss-120b": {
-      "n": "GPT-OSS-120B",
+      "n": "GPT OSS 120B",
       "c": [
         "fc",
         "rs",
@@ -5312,10 +5551,11 @@
       "n": "GPT OSS 120B",
       "c": [
         "fc",
-        "rs"
+        "rs",
+        "so"
       ],
       "w": 131072,
-      "o": 32768
+      "o": 131072
     },
     "gpt-oss-20b": {
       "n": "GPT OSS 20B",
@@ -5325,16 +5565,7 @@
         "so"
       ],
       "w": 131072,
-      "o": 32768
-    },
-    "gpt-oss-20b-maas": {
-      "n": "GPT OSS 20B",
-      "c": [
-        "fc",
-        "rs"
-      ],
-      "w": 131072,
-      "o": 32768
+      "o": 131072
     },
     "gpt-oss-safeguard-120b": {
       "n": "GPT OSS Safeguard 120B",
@@ -5357,10 +5588,15 @@
       "o": 16384
     },
     "gpt-realtime-whisper": {
-      "n": "gpt-realtime-whisper"
+      "n": "gpt-realtime-whisper",
+      "c": [
+        "fi"
+      ],
+      "w": 16000,
+      "o": 2000
     },
-    "o1": {
-      "n": "o1",
+    "gpt-sol-latest": {
+      "n": "OpenAI: GPT Sol Latest",
       "c": [
         "fc",
         "fi",
@@ -5368,11 +5604,21 @@
         "so",
         "vi"
       ],
-      "w": 200000,
-      "o": 100000
+      "w": 1050000
     },
-    "o1-pro": {
-      "n": "o1-pro",
+    "gpt-terra-latest": {
+      "n": "OpenAI: GPT Terra Latest",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1050000
+    },
+    "o1": {
+      "n": "o1",
       "c": [
         "fc",
         "fi",
@@ -5399,7 +5645,6 @@
       "n": "o3-mini",
       "c": [
         "fc",
-        "fi",
         "rs",
         "so"
       ],
@@ -5407,7 +5652,7 @@
       "o": 100000
     },
     "o3-pro": {
-      "n": "o3 Pro",
+      "n": "o3-pro",
       "c": [
         "fc",
         "fi",
@@ -5435,6 +5680,7 @@
       "c": [
         "fc",
         "fi",
+        "rs",
         "vi"
       ],
       "w": 128000,
@@ -5451,7 +5697,6 @@
     "sonar-pro": {
       "n": "Sonar Pro",
       "c": [
-        "fc",
         "fi",
         "rs",
         "so",
@@ -5468,10 +5713,29 @@
         "vi"
       ],
       "w": 128000,
-      "o": 8000
+      "o": 4096
+    },
+    "flint-latest": {
+      "n": "Recursive: Flint Latest (free)",
+      "c": [
+        "fc",
+        "rs",
+        "so"
+      ],
+      "w": 262144
     },
     "flint-v1-0": {
       "n": "Flint",
+      "c": [
+        "fc",
+        "rs",
+        "so"
+      ],
+      "w": 262144,
+      "o": 262144
+    },
+    "flint-v1-1": {
+      "n": "Flint v1.1",
       "c": [
         "fc",
         "rs",
@@ -5486,6 +5750,24 @@
         "fc",
         "rs",
         "so"
+      ],
+      "w": 1048576,
+      "o": 131072
+    },
+    "beam-1-0-501b-a23b": {
+      "n": "Reflection: Beam 1.0 501B A23B",
+      "c": [
+        "fc",
+        "rs",
+        "so"
+      ],
+      "w": 1048576
+    },
+    "beam-contributor": {
+      "n": "Beam 1.0 Contributor",
+      "c": [
+        "fc",
+        "rs"
       ],
       "w": 1048576,
       "o": 131072
@@ -5568,31 +5850,25 @@
       "w": 1000000,
       "o": 1000
     },
-    "step-1-32k": {
-      "n": "Step 1 (32K)",
+    "step-1o-turbo-vision": {
+      "n": "Step-1o Turbo Vision",
       "c": [
-        "fc"
+        "fc",
+        "fi",
+        "vi"
       ],
       "w": 32768,
       "o": 32768
     },
-    "step-2-16k": {
-      "n": "Step 2 (16K)",
-      "c": [
-        "fc"
-      ],
-      "w": 16384,
-      "o": 8192
-    },
     "step-3-5-flash": {
-      "n": "Step 3.5 Flash 2603",
+      "n": "Step 3.5 Flash",
       "c": [
         "fc",
         "rs",
-        "vi"
+        "so"
       ],
-      "w": 262144,
-      "o": 262114
+      "w": 256000,
+      "o": 256000
     },
     "step-3-7-flash": {
       "n": "Step 3.7 Flash",
@@ -5604,7 +5880,17 @@
         "vi"
       ],
       "w": 262144,
-      "o": 256000
+      "o": 262144
+    },
+    "step-5": {
+      "n": "Step 5",
+      "c": [
+        "fc",
+        "rs",
+        "vi"
+      ],
+      "w": 1048576,
+      "o": 65536
     },
     "step-5-preview": {
       "n": "Step 5 Preview",
@@ -5617,46 +5903,16 @@
       "o": 1048576
     },
     "stepaudio-2-5-asr": {
-      "n": "StepAudio 2.5 ASR"
-    },
-    "kat-coder-air-v2-5": {
-      "n": "Kat Coder Air V2.5",
+      "n": "StepAudio 2.5 ASR",
       "c": [
-        "fc",
-        "rs",
-        "vi"
-      ],
-      "w": 256000,
-      "o": 80000
+        "fi"
+      ]
     },
-    "kat-coder-pro-v1": {
-      "n": "KAT-Coder-Pro V1",
+    "stepaudio-2-5-chat": {
+      "n": "StepAudio 2.5 Chat",
       "c": [
-        "rs"
-      ],
-      "w": 256000,
-      "o": 32000
-    },
-    "kat-coder-pro-v2": {
-      "n": "Kat Coder Pro V2",
-      "c": [
-        "fc",
-        "rs",
-        "so"
-      ],
-      "w": 262144,
-      "o": 256000
-    },
-    "kat-coder-pro-v2-5": {
-      "n": "Kat Coder Pro V2.5",
-      "c": [
-        "fc",
-        "rs",
-        "so",
-        "vi"
-      ],
-      "w": 262144,
-      "o": 80000
+        "fi"
+      ]
     },
     "hunyuan-2-0": {
       "n": "Hunyuan 2.0 Thinking",
@@ -5843,48 +6099,34 @@
       "w": 1048576,
       "o": 1000000
     },
-    "solar-10-7b-instruct": {
-      "n": "solar-10.7b-instruct",
-      "c": [
-        "fc"
-      ],
-      "w": 128000,
-      "o": 8192
-    },
-    "solar-mini": {
-      "n": "solar-mini",
-      "c": [
-        "fc"
-      ],
-      "w": 32768,
-      "o": 4096
-    },
-    "solar-pro-3": {
-      "n": "Upstage: Solar Pro 3",
+    "solar-mini-4-5": {
+      "n": "Solar Mini 4.5",
       "c": [
         "fc",
         "rs",
         "so"
       ],
-      "w": 131072
+      "w": 524288,
+      "o": 131072
     },
-    "solar-pro2": {
-      "n": "solar-pro2",
+    "solar-mini4": {
+      "n": "Solar Mini 4",
       "c": [
         "fc",
-        "rs"
+        "rs",
+        "so"
       ],
-      "w": 65536,
-      "o": 8192
+      "w": 524288,
+      "o": 131072
     },
-    "solar-pro3": {
-      "n": "solar-pro3",
+    "solar-pro-4-contributor": {
+      "n": "Upstage: Solar Pro 4 Contributor",
       "c": [
         "fc",
-        "rs"
+        "rs",
+        "so"
       ],
-      "w": 131072,
-      "o": 8192
+      "w": 524288
     },
     "solar-pro4": {
       "n": "Solar Pro 4",
@@ -5896,36 +6138,121 @@
       "w": 524288,
       "o": 131072
     },
+    "ampersand-v0-1": {
+      "n": "Ampersand v0.1",
+      "c": [
+        "fc",
+        "rs"
+      ],
+      "w": 1000000,
+      "o": 32768
+    },
+    "apex": {
+      "n": "Apex",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "vi"
+      ],
+      "w": 262144,
+      "o": 131072
+    },
+    "ember-1": {
+      "n": "Ember-1",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1048576,
+      "o": 131072
+    },
+    "glimpse": {
+      "n": "Glimpse",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 262144,
+      "o": 4096
+    },
+    "glyph-cluster": {
+      "n": "Glyph Cluster",
+      "c": [
+        "fc",
+        "rs"
+      ],
+      "w": 256000,
+      "o": 256000
+    },
     "interfaze-beta": {
       "n": "Interfaze Beta",
       "c": [
+        "fc",
+        "fi",
         "rs",
         "vi"
       ],
       "w": 1000000,
       "o": 32000
     },
-    "laguna-s-2-1": {
-      "n": "Laguna S 2.1 Free",
-      "c": [
-        "fc",
-        "rs"
-      ],
-      "w": 1048576,
-      "o": 131072
-    },
     "morph-v3-fast": {
-      "n": "Morph v3 Fast",
-      "w": 81920,
-      "o": 16000
-    },
-    "morph-v3-large": {
-      "n": "Morph v3 Large",
+      "n": "Morph V3 Fast",
       "c": [
         "so"
       ],
       "w": 262144,
-      "o": 32000
+      "o": 16384
+    },
+    "morph-v3-large": {
+      "n": "Morph V3 Large",
+      "c": [
+        "so"
+      ],
+      "w": 262144,
+      "o": 16384
+    },
+    "muse-ember": {
+      "n": "Muse Ember",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1048576,
+      "o": 524288
+    },
+    "muse-ember-1-1": {
+      "n": "Muse Ember 1.1",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1048576,
+      "o": 524288
+    },
+    "muse-glimmer-30b": {
+      "n": "Muse Glimmer 30B",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 131072,
+      "o": 131072
     },
     "muse-spark-1-1": {
       "n": "Muse Spark 1.1",
@@ -5937,7 +6264,7 @@
         "vi"
       ],
       "w": 1048576,
-      "o": 1048576
+      "o": 131072
     },
     "muse-spark-1-2": {
       "n": "Muse Spark 1.2",
@@ -5949,7 +6276,7 @@
         "vi"
       ],
       "w": 1048576,
-      "o": 1048576
+      "o": 131072
     },
     "muse-spark-1-2-contributor": {
       "n": "Muse Spark 1.2 Contributor",
@@ -5975,14 +6302,120 @@
       "w": 1048576,
       "o": 1048576
     },
+    "muse-spark-open": {
+      "n": "Muse Spark Open",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1048576,
+      "o": 131072
+    },
+    "muse-wonder-1-0": {
+      "n": "Muse Wonder",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1048576,
+      "o": 131072
+    },
+    "particle-1": {
+      "n": "Particle-1",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1048576,
+      "o": 1048576
+    },
+    "schematron-v2-small": {
+      "n": "Schematron V2 Small",
+      "c": [
+        "so"
+      ],
+      "w": 128000,
+      "o": 4096
+    },
+    "schematron-v2-turbo": {
+      "n": "Schematron V2 Turbo",
+      "c": [
+        "so"
+      ],
+      "w": 128000,
+      "o": 8192
+    },
+    "subq-savant-1-4": {
+      "n": "SubQ Savant 1.4",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 4194304,
+      "o": 4194304
+    },
+    "toast-1": {
+      "n": "Toast 1",
+      "c": [
+        "fc"
+      ],
+      "w": 131000,
+      "o": 4000
+    },
+    "toolcall": {
+      "n": "Toolcall",
+      "c": [
+        "fc"
+      ],
+      "w": 1000000
+    },
     "transcribe-1": {
-      "n": "Transcribe-1"
+      "n": "Transcribe-1",
+      "c": [
+        "fi"
+      ]
+    },
+    "ultramarine-1-flash": {
+      "n": "Ultramarine 1 Flash",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "vi"
+      ],
+      "w": 1048576,
+      "o": 131000
     },
     "whisper-1": {
-      "n": "Whisper"
+      "n": "Whisper",
+      "c": [
+        "fi"
+      ]
+    },
+    "palmyra-vision-7b": {
+      "n": "Palmyra Vision 7B",
+      "c": [
+        "fi",
+        "so",
+        "vi"
+      ],
+      "w": 4096,
+      "o": 4096
     },
     "palmyra-x4": {
-      "n": "Palmyra X4 (US)",
+      "n": "Palmyra X4",
       "c": [
         "fc",
         "rs"
@@ -5991,7 +6424,7 @@
       "o": 8192
     },
     "palmyra-x5": {
-      "n": "Palmyra X5 (US)",
+      "n": "Palmyra X5",
       "c": [
         "fc",
         "rs"
@@ -6062,28 +6495,30 @@
       "w": 256000
     },
     "grok-4-1-fast": {
-      "n": "Grok 4.1 Fast Reasoning",
+      "n": "Grok 4.1 Fast (Reasoning)",
       "c": [
         "fc",
         "fi",
         "rs",
+        "so",
         "vi"
       ],
-      "w": 1000000,
-      "o": 1000000
+      "w": 128000,
+      "o": 30000
     },
     "grok-4-1-fast-non-reasoning": {
-      "n": "Grok 4.1 Fast Non-Reasoning",
+      "n": "Grok 4.1 Fast",
       "c": [
         "fc",
         "fi",
+        "so",
         "vi"
       ],
-      "w": 1000000,
-      "o": 1000000
+      "w": 128000,
+      "o": 30000
     },
     "grok-4-20": {
-      "n": "Grok 4.20 Reasoning",
+      "n": "Grok 4.20 (Reasoning)",
       "c": [
         "fc",
         "fi",
@@ -6092,7 +6527,7 @@
         "vi"
       ],
       "w": 2000000,
-      "o": 2000000
+      "o": 30000
     },
     "grok-4-20-0309-non-reasoning": {
       "n": "Grok 4.20 (Non-Reasoning)",
@@ -6133,10 +6568,11 @@
       "c": [
         "fc",
         "fi",
+        "so",
         "vi"
       ],
       "w": 2000000,
-      "o": 2000000
+      "o": 30000
     },
     "grok-4-20-non-reasoning-beta": {
       "n": "Grok 4.20 Beta Non-Reasoning",
@@ -6169,7 +6605,7 @@
         "vi"
       ],
       "w": 1000000,
-      "o": 1000000
+      "o": 131072
     },
     "grok-4-5": {
       "n": "Grok 4.5",
@@ -6220,18 +6656,6 @@
       ],
       "w": 131072
     },
-    "grok-build-0-1": {
-      "n": "Grok Build 0.1",
-      "c": [
-        "fc",
-        "fi",
-        "rs",
-        "so",
-        "vi"
-      ],
-      "w": 256000,
-      "o": 256000
-    },
     "grok-code-fast-1": {
       "n": "Grok Code Fast 1",
       "c": [
@@ -6251,7 +6675,10 @@
       "w": 500000
     },
     "grok-stt": {
-      "n": "Grok STT"
+      "n": "Grok STT",
+      "c": [
+        "fi"
+      ]
     },
     "grok-vision-beta": {
       "n": "Grok Vision Beta",
@@ -6269,7 +6696,6 @@
         "so",
         "vi"
       ],
-      "w": 1050000,
       "o": 131072
     },
     "mimo-v2-5-pro": {
@@ -6302,6 +6728,15 @@
       ],
       "w": 1048576,
       "o": 131072
+    },
+    "mimo-v2-6-flash-mopd": {
+      "n": "Xiaomi: MiMo-V2.6-Flash-MOPD",
+      "c": [
+        "fc",
+        "rs",
+        "vi"
+      ],
+      "w": 1048576
     },
     "mimo-v2-6-pro": {
       "n": "MiMo-V2.6-Pro",
@@ -6378,8 +6813,17 @@
       ],
       "w": 65536
     },
+    "glm-4-32b-0414-128k": {
+      "n": "GLM-4-32B-0414-128K",
+      "c": [
+        "fc",
+        "so"
+      ],
+      "w": 128000,
+      "o": 16384
+    },
     "glm-4-5": {
-      "n": "GLM 4.5",
+      "n": "GLM-4.5",
       "c": [
         "fc",
         "rs",
@@ -6389,7 +6833,7 @@
       "o": 98304
     },
     "glm-4-5-air": {
-      "n": "GLM 4.5 Air",
+      "n": "GLM-4.5-Air",
       "c": [
         "fc",
         "rs"
@@ -6407,7 +6851,7 @@
       "o": 98304
     },
     "glm-4-5v": {
-      "n": "GLM 4.5V",
+      "n": "GLM-4.5V",
       "c": [
         "fc",
         "fi",
@@ -6419,13 +6863,13 @@
       "o": 16384
     },
     "glm-4-6": {
-      "n": "GLM 4.6",
+      "n": "GLM-4.6",
       "c": [
         "fc",
         "rs",
         "so"
       ],
-      "w": 204800,
+      "w": 202752,
       "o": 131072
     },
     "glm-4-6v": {
@@ -6434,24 +6878,34 @@
         "fc",
         "fi",
         "rs",
-        "so",
+        "vi"
+      ],
+      "w": 131072,
+      "o": 32768
+    },
+    "glm-4-6v-flash": {
+      "n": "GLM-4.6V-Flash",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
         "vi"
       ],
       "w": 131072,
       "o": 32768
     },
     "glm-4-7": {
-      "n": "GLM 4.7",
+      "n": "GLM-4.7",
       "c": [
         "fc",
         "rs",
         "so"
       ],
-      "w": 204800,
+      "w": 202752,
       "o": 131072
     },
     "glm-4-7-flash": {
-      "n": "GLM 4.7 Flash",
+      "n": "GLM-4.7-Flash",
       "c": [
         "fc",
         "rs",
@@ -6461,23 +6915,13 @@
       "o": 131072
     },
     "glm-4-7-flashx": {
-      "n": "GLM 4.7 FlashX",
+      "n": "GLM-4.7-FlashX",
       "c": [
         "fc",
         "rs"
       ],
-      "w": 200000,
+      "w": 202752,
       "o": 131072
-    },
-    "glm-4-7-maas": {
-      "n": "GLM-4.7",
-      "c": [
-        "fc",
-        "rs",
-        "so"
-      ],
-      "w": 200000,
-      "o": 128000
     },
     "glm-4-air": {
       "n": "GLM-4-Air",
@@ -6556,7 +7000,6 @@
       "n": "GLM-5.1",
       "c": [
         "fc",
-        "fi",
         "rs",
         "so"
       ],
@@ -6582,6 +7025,16 @@
       ],
       "w": 1000000,
       "o": 128000
+    },
+    "glm-5-2-maas": {
+      "n": "GLM-5.2",
+      "c": [
+        "fc",
+        "rs",
+        "so"
+      ],
+      "w": 1000000,
+      "o": 64000
     },
     "glm-5-3": {
       "n": "GLM 5.3",
@@ -6627,6 +7080,28 @@
       "w": 1000000,
       "o": 131072
     },
+    "glm-5-3-flashx-legal": {
+      "n": "GLM-5.3-FlashX-Legal",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1048576,
+      "o": 131072
+    },
+    "glm-5-3-prime": {
+      "n": "GLM-5.3 Prime",
+      "c": [
+        "fc",
+        "rs",
+        "so"
+      ],
+      "w": 1000000,
+      "o": 131072
+    },
     "glm-5-4": {
       "n": "GLM-5.4",
       "c": [
@@ -6639,15 +7114,6 @@
       "w": 1048576,
       "o": 131072
     },
-    "glm-5-maas": {
-      "n": "GLM-5",
-      "c": [
-        "fc",
-        "rs"
-      ],
-      "w": 202752,
-      "o": 131072
-    },
     "glm-5-turbo": {
       "n": "GLM 5 Turbo",
       "c": [
@@ -6656,10 +7122,10 @@
         "so"
       ],
       "w": 202800,
-      "o": 131100
+      "o": 131072
     },
     "glm-5v-turbo": {
-      "n": "GLM 5V Turbo",
+      "n": "GLM-5V-Turbo",
       "c": [
         "fc",
         "fi",
@@ -6678,16 +7144,17 @@
         "so",
         "vi"
       ],
-      "w": 1310720
+      "w": 1048576
     },
     "glm-latest": {
       "n": "Z.ai: GLM Latest",
       "c": [
         "fc",
         "rs",
-        "so"
+        "so",
+        "vi"
       ],
-      "w": 1310720
+      "w": 1048576
     },
     "glm-z1": {
       "n": "GLM-Z1",
