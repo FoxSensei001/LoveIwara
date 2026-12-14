@@ -78,6 +78,7 @@ class _FavoriteIwaraTagsPageState extends State<FavoriteIwaraTagsPage> {
           title: t.favoriteTags.iwaraTitle,
           background: bg,
           onBack: () => AppService.tryPop(),
+          backLeavesRoute: true,
         ),
       ),
     );

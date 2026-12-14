@@ -46,6 +46,7 @@ class TagPickerPanel extends StatefulWidget {
     this.title,
     this.onClose,
     this.onBack,
+    this.backLeavesRoute = false,
     this.onDone,
     this.onCommit,
     this.onCancel,
@@ -62,6 +63,11 @@ class TagPickerPanel extends StatefulWidget {
 
   /// 首页上的返回（抽屉里从面板回到表单）；为 null 时首页没有返回钮。
   final VoidCallback? onBack;
+
+  /// [onBack] 就是离开所在的页面（面板自己占一整页时），而不是在宿主里原地换回
+  /// 别的内容。这时退到顶以后不再拦系统返回：拦下来再由 [onBack] 去 pop 这一页，
+  /// 会被同一个 [PopScope] 又拦一次，页面永远退不出去。
+  final bool backLeavesRoute;
 
   /// live 模式底栏的「完成」；为 null 不出这个钮。
   final VoidCallback? onDone;
@@ -143,11 +149,13 @@ class _TagPickerPanelState extends State<TagPickerPanel> {
   /// 窄容器：分组是一层一层钻进去的。
   bool get _stackNav => !_wide;
 
-  bool get _canBack =>
+  /// 面板自己还有上一层可退（搜索 → 作品 → 分组 → 首页）。
+  bool get _hasInnerBack =>
       _searching ||
       _view.kind == _ViewKind.work ||
-      (_stackNav && _view.kind != _ViewKind.home) ||
-      widget.onBack != null;
+      (_stackNav && _view.kind != _ViewKind.home);
+
+  bool get _canBack => _hasInnerBack || widget.onBack != null;
 
   /// 换页（内容区看到新的页面键就回到顶部，见 [_TagPanelBodyState]）。
   void _setView(_PanelView v) {
@@ -249,9 +257,9 @@ class _TagPickerPanelState extends State<TagPickerPanel> {
               builder: (context, box) {
                 _wide = box.maxWidth >= TagPickerMetrics.wideBreakpoint;
                 // 系统返回 / 点遮罩：还能往回退就先退一层（搜索 → 作品 → 分组 →
-                // 首页），退到顶才轮到外面（关弹窗，或抽屉里换回表单）。
+                // 首页），退到顶才轮到外面（关弹窗、离开页面，或抽屉里换回表单）。
                 return PopScope(
-                  canPop: !_canBack,
+                  canPop: widget.backLeavesRoute ? !_hasInnerBack : !_canBack,
                   onPopInvokedWithResult: (didPop, _) {
                     if (!didPop) _back();
                   },
