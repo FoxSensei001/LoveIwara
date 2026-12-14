@@ -9,6 +9,7 @@ import 'package:i_iwara/app/ui/widgets/app_toast.dart';
 import 'package:i_iwara/app/ui/widgets/media_card_meta.dart';
 import 'package:i_iwara/app/services/oreno3d_localization_service.dart';
 import 'package:i_iwara/app/services/search_service.dart';
+import 'package:i_iwara/app/utils/show_app_dialog.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 import 'package:i_iwara/utils/common_utils.dart';
 
@@ -180,7 +181,7 @@ class _Oreno3dVideoCardState extends State<Oreno3dVideoCard> {
 
   void _showLoadingDialog() {
     _isLoadingDialogVisible = true;
-    showDialog(
+    showAppDialogBuilder(
       context: context,
       barrierDismissible: true,
       builder: (BuildContext dialogContext) {

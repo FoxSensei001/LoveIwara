@@ -599,7 +599,7 @@ class _KeybindingSettingsViewState extends State<KeybindingSettingsView> {
   // ---------------------------------------------------------------------------
 
   Future<void> _addChord(BuildContext context, ShortcutAction action) async {
-    final chord = await showDialog<KeyChord>(
+    final chord = await showAppDialogBuilder<KeyChord>(
       context: context,
       builder: (_) =>
           _KeybindingCaptureDialog(service: _service, scope: action.scope),
@@ -615,7 +615,7 @@ class _KeybindingSettingsViewState extends State<KeybindingSettingsView> {
     );
     if (conflicts.isNotEmpty) {
       final conflictName = _actionLabel(conflicts.first);
-      final ok = await showDialog<bool>(
+      final ok = await showAppDialogBuilder<bool>(
         context: context,
         builder: (ctx) => GlassAlertDialog(
           title: _t.conflictTitle,
@@ -656,7 +656,7 @@ class _KeybindingSettingsViewState extends State<KeybindingSettingsView> {
       }
       if (shadowMessage != null) {
         final message = shadowMessage;
-        final ok = await showDialog<bool>(
+        final ok = await showAppDialogBuilder<bool>(
           context: context,
           builder: (ctx) => GlassAlertDialog(
             title: _t.shadowWarningTitle,
@@ -681,7 +681,7 @@ class _KeybindingSettingsViewState extends State<KeybindingSettingsView> {
   }
 
   Future<void> _confirmResetAll(BuildContext context) async {
-    final ok = await showDialog<bool>(
+    final ok = await showAppDialogBuilder<bool>(
       context: context,
       builder: (ctx) => GlassAlertDialog(
         title: _t.resetAll,

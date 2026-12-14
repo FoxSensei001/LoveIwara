@@ -7,6 +7,7 @@ import 'package:i_iwara/app/models/video_source.model.dart';
 import 'package:i_iwara/app/services/config_service.dart';
 import 'package:i_iwara/app/services/download_path_service.dart';
 import 'package:i_iwara/app/services/download_service.dart';
+import 'package:i_iwara/app/ui/widgets/motion/stacked_bottom_sheet.dart';
 import 'package:i_iwara/app/utils/desktop_save_dialog.dart';
 import 'package:file_selector/file_selector.dart' show XTypeGroup;
 import 'package:i_iwara/app/ui/pages/download/widgets/download_category_picker.dart'
@@ -64,7 +65,7 @@ Future<DownloadPickerResult?> showDownloadPickerSheet(
 }) {
   if (sources.isEmpty) return Future.value(null);
 
-  return showModalBottomSheet<DownloadPickerResult>(
+  return showStackedBottomSheet<DownloadPickerResult>(
     context: context,
     backgroundColor: Colors.transparent,
     isScrollControlled: true,

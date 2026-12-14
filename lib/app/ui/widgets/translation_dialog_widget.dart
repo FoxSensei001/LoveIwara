@@ -7,6 +7,7 @@ import 'package:i_iwara/app/ui/widgets/glass/glass_surface.dart';
 import 'package:i_iwara/app/ui/widgets/markdown_translation_controller.dart';
 import 'package:i_iwara/app/ui/widgets/translation_pill.dart';
 import 'package:i_iwara/app/ui/widgets/translation_powered_by_widget.dart';
+import 'package:i_iwara/app/utils/show_app_dialog.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 import 'package:i_iwara/utils/vibrate_utils.dart';
 import 'package:material_ui/material_ui.dart';
@@ -18,7 +19,7 @@ Future<T?> showTranslationDialog<T>(
   bool barrierDismissible = true,
   bool useRootNavigator = false,
 }) {
-  return showDialog<T>(
+  return showAppDialogBuilder<T>(
     context: context,
     useRootNavigator: useRootNavigator,
     barrierDismissible: barrierDismissible,

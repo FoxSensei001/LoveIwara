@@ -1,3 +1,4 @@
+import 'package:i_iwara/app/ui/widgets/motion/swipe_dismiss.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:get/get.dart';
@@ -146,35 +147,37 @@ class _VolumeControlState extends State<VolumeControl>
                     showValueIndicator: ShowValueIndicator.onDrag,
                   ),
                   child:
-                      Slider(
-                            value: volume,
-                            min: 0.0,
-                            max: 1.0,
-                            focusNode: FocusNode(
-                              skipTraversal: true,
-                              canRequestFocus: false,
+                      HorizontalDragZone(
+                            child: Slider(
+                              value: volume,
+                              min: 0.0,
+                              max: 1.0,
+                              focusNode: FocusNode(
+                                skipTraversal: true,
+                                canRequestFocus: false,
+                              ),
+                              autofocus: false,
+                              onChanged: (double newVolume) {
+                                // 手动调节音量后，清除「点击静音」记录，避免下次点击恢复到过期音量。
+                                if (newVolume > 0) {
+                                  _volumeBeforeMute = null;
+                                }
+                                // 拖动途中只改内存和播放器：每个指针事件都落库的话，
+                                // 一次拖动就是几十上百条同步写（主 isolate）。
+                                // 松手时在 onChangeEnd 里落一次。
+                                widget.myVideoStateController.setVolume(
+                                  newVolume,
+                                  save: false,
+                                );
+                              },
+                              onChangeEnd: (double newVolume) {
+                                widget.myVideoStateController.setVolume(
+                                  newVolume,
+                                );
+                              },
+                              label:
+                                  '${slang.t.videoDetail.volume}: ${(volume * 100).toInt()}%',
                             ),
-                            autofocus: false,
-                            onChanged: (double newVolume) {
-                              // 手动调节音量后，清除「点击静音」记录，避免下次点击恢复到过期音量。
-                              if (newVolume > 0) {
-                                _volumeBeforeMute = null;
-                              }
-                              // 拖动途中只改内存和播放器：每个指针事件都落库的话，
-                              // 一次拖动就是几十上百条同步写（主 isolate）。
-                              // 松手时在 onChangeEnd 里落一次。
-                              widget.myVideoStateController.setVolume(
-                                newVolume,
-                                save: false,
-                              );
-                            },
-                            onChangeEnd: (double newVolume) {
-                              widget.myVideoStateController.setVolume(
-                                newVolume,
-                              );
-                            },
-                            label:
-                                '${slang.t.videoDetail.volume}: ${(volume * 100).toInt()}%',
                           )
                           .animate()
                           .fadeIn(duration: 300.ms)

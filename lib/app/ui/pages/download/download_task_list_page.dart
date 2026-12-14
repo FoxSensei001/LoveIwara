@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:i_iwara/app/ui/widgets/motion/stacked_bottom_sheet.dart';
 import 'package:i_iwara/app/ui/widgets/timeline_group.dart';
 import 'package:i_iwara/utils/rx_ever.dart';
 import 'package:i_iwara/app/models/download/download_task.model.dart';
@@ -291,7 +292,7 @@ class _DownloadTaskListPageState extends State<DownloadTaskListPage> {
 
   /// 入口：打开“按日期删除”弹窗，拿到用户选择的日期条件后进入确认与删除流程。
   Future<void> _showDeleteByDateDialog() async {
-    final selection = await showModalBottomSheet<_DateDeletionSelection>(
+    final selection = await showStackedBottomSheet<_DateDeletionSelection>(
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
@@ -328,7 +329,7 @@ class _DownloadTaskListPageState extends State<DownloadTaskListPage> {
     }
 
     // 2. 二次确认（明确告知数量与不可撤销）。
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showAppDialogBuilder<bool>(
       context: context,
       builder: (context) => GlassAlertDialog(
         title: t.download.deleteByDate.confirmTitle,
@@ -353,7 +354,7 @@ class _DownloadTaskListPageState extends State<DownloadTaskListPage> {
     if (confirmed != true || !mounted) return;
 
     // 3. 执行删除（耗时操作，弹出不可关闭的进度弹窗）。
-    final result = await showDialog<DeleteTasksResult>(
+    final result = await showAppDialogBuilder<DeleteTasksResult>(
       context: context,
       barrierDismissible: false,
       builder: (_) => _DeleteProgressDialog(tasks: tasks),
@@ -2465,7 +2466,8 @@ void showDownloadDetailDialog(BuildContext context, DownloadTask task) async {
                         emphasized: true,
                         onPressed: () async {
                           await Clipboard.setData(
-                              ClipboardData(text: prettyJson));
+                            ClipboardData(text: prettyJson),
+                          );
 
                           if (context.mounted) {
                             showAppToast(

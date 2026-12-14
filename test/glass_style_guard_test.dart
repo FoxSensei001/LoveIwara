@@ -632,22 +632,8 @@ const _rawMaterialButtonBaseline = <String, int>{
   'lib/app/ui/widgets/oreno3d_video_card.dart': 2,
 };
 
-/// 当前欠账快照（2026-08-24）。**只许降，不许升。**
-const _rawDialogRouteBaseline = <String, int>{
-  'lib/app/ui/pages/download/download_task_list_page.dart': 2,
-  'lib/app/ui/pages/download/widgets/download_category_picker.dart': 1,
-  'lib/app/ui/pages/favorite/favorite_folder_detail_page.dart': 1,
-  'lib/app/ui/pages/favorite/favorite_list_page.dart': 2,
-  'lib/app/ui/pages/follows/widgets/special_follows_list.dart': 1,
-  'lib/app/ui/pages/forum/forum_page.dart': 1,
-  'lib/app/ui/pages/settings/app_settings_page.dart': 4,
-  'lib/app/ui/pages/settings/keybinding_settings_page.dart': 4,
-  'lib/app/ui/pages/settings/widgets/download_test_widget.dart': 1,
-  'lib/app/ui/pages/settings/widgets/player_settings_widget.dart': 1,
-  'lib/app/ui/pages/video_detail/widgets/player/video_gesture_guide.dart': 1,
-  'lib/app/ui/widgets/oreno3d_video_card.dart': 1,
-  'lib/app/ui/widgets/translation_dialog_widget.dart': 1,
-};
+/// 2026-12-14 清零：裸弹窗没有横滑关闭，全部改走 showAppDialog / showAppDialogBuilder。
+const _rawDialogRouteBaseline = <String, int>{};
 
 void _expectRatchet({
   required RegExp pattern,

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
@@ -109,6 +110,25 @@ class DeviceFormFactorUtils {
 
   static bool get isMobilePlatform =>
       GetPlatform.isAndroid || GetPlatform.isIOS;
+
+  /// 当前界面是不是**手机形态**：手机系统（iOS / 安卓）+ 窗口短边不足 600dp。
+  ///
+  /// 「只给手机」的交互（整页横滑关闭等）一律问这里，不要各处自己拿宽度比。
+  /// 同步可读；平板、桌面、XR 头显一律 false。
+  ///
+  /// 看窗口短边而不是宽度：手机横屏时宽度早已过 600，但它还是手机。安卓折叠屏
+  /// 展开 / 合上会跟着变。iPad 分屏后的窄窗口短边也不足 600，靠启动时读到的
+  /// 设备类型排除；安卓不这么排，因为折叠屏的设备类型只在启动时读过一次。
+  static bool isPhoneForm(BuildContext context) {
+    final TargetPlatform platform = defaultTargetPlatform;
+    final bool isIOS = platform == TargetPlatform.iOS;
+    if (!isIOS && platform != TargetPlatform.android) return false;
+    if (kIsWeb || _cachedIsXrDevice) return false;
+    if (isIOS && _cachedMobileDeviceType == MobileDeviceType.tablet) {
+      return false;
+    }
+    return MediaQuery.sizeOf(context).shortestSide < 600;
+  }
 
   static Future<bool> isPhone({bool refresh = false}) async {
     final deviceType = await resolveMobileDeviceType(refresh: refresh);

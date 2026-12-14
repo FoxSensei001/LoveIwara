@@ -37,6 +37,12 @@ class PopCoordinator {
   /// 自己的 onPopInvoked 已经把遮罩关掉了。
   static bool _handlingBack = false;
 
+  /// 给返回手势用：等同按一次返回，让这条路由上的 PopScope 自己决定怎么办。
+  static void maybePop(NavigatorState navigator) {
+    if (_handlingBack || _isAppLocked()) return;
+    unawaited(navigator.maybePop());
+  }
+
   /// Whether the last Android system back event was consumed by [PopCoordinator]
   /// very recently.
   ///

@@ -7,6 +7,7 @@ import 'package:i_iwara/app/ui/pages/download/download_category_manage_page.dart
 import 'package:i_iwara/app/ui/pages/download/widgets/download_manager_shortcut_button.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_alert_dialog.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_dropdown_field.dart';
+import 'package:i_iwara/app/utils/show_app_dialog.dart';
 import 'package:i_iwara/i18n/strings.g.dart';
 
 /// 跳转到「管理分类」页面。下载分类选择器、下载清晰度弹窗、"更多"菜单里的
@@ -127,7 +128,7 @@ Future<({bool confirmed, String? categoryId})> showDownloadCategoryDialog(
   final last = configService[ConfigKey.LAST_DOWNLOAD_CATEGORY_ID] as String?;
   String? selected = (last == null || last.isEmpty) ? null : last;
 
-  final ok = await showDialog<bool>(
+  final ok = await showAppDialogBuilder<bool>(
     context: context,
     builder: (dialogContext) => StatefulBuilder(
       builder: (context, setState) => GlassAlertDialog(

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_tokens.dart';
+import 'package:i_iwara/app/ui/widgets/motion/swipe_dismiss.dart';
 
 /// `Slider` 的收口替代品。
 ///
@@ -38,15 +39,18 @@ class GlassSlider extends StatelessWidget {
         thumbColor: cs.primary,
         overlayColor: cs.primary.withValues(alpha: 0.12),
       ),
-      child: Slider(
-        value: value,
-        onChanged: onChanged,
-        min: min,
-        max: max,
-        divisions: divisions,
-        label: label,
-        onChangeStart: onChangeStart,
-        onChangeEnd: onChangeEnd,
+      // 整页横滑关闭认不出 Slider（识别器藏在 RenderObject 里），在这里标出来。
+      child: HorizontalDragZone(
+        child: Slider(
+          value: value,
+          onChanged: onChanged,
+          min: min,
+          max: max,
+          divisions: divisions,
+          label: label,
+          onChangeStart: onChangeStart,
+          onChangeEnd: onChangeEnd,
+        ),
       ),
     );
   }

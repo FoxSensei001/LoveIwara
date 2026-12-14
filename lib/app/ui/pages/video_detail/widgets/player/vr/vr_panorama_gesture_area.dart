@@ -1,6 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:i_iwara/app/ui/pages/video_detail/controllers/my_video_state_controller.dart';
+import 'package:i_iwara/app/ui/widgets/motion/swipe_dismiss.dart';
 import 'package:i_iwara/app/utils/vr_geometry.dart';
 
 /// 平面环视模式下的画面区手势：拖动＝转头，捏合／滚轮＝改视野角。
@@ -81,16 +82,18 @@ class _VrPanoramaGestureAreaState extends State<VrPanoramaGestureArea> {
         final size = Size(constraints.maxWidth, constraints.maxHeight);
         return Listener(
           onPointerSignal: _handlePointerSignal,
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: widget.onTap,
-            onDoubleTap: widget.onDoubleTap,
-            onScaleStart: _handleScaleStart,
-            onScaleUpdate: (details) => _handleScaleUpdate(details, size),
-            // 桌面端把光标换成「可抓」，否则没人知道这块画面是能拖的。
-            child: MouseRegion(
-              cursor: SystemMouseCursors.grab,
-              child: const SizedBox.expand(),
+          child: HorizontalDragZone(
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: widget.onTap,
+              onDoubleTap: widget.onDoubleTap,
+              onScaleStart: _handleScaleStart,
+              onScaleUpdate: (details) => _handleScaleUpdate(details, size),
+              // 桌面端把光标换成「可抓」，否则没人知道这块画面是能拖的。
+              child: MouseRegion(
+                cursor: SystemMouseCursors.grab,
+                child: const SizedBox.expand(),
+              ),
             ),
           ),
         );

@@ -197,23 +197,18 @@ void goHomeForMedia(MediaType type) {
 }
 
 /// 构建一个全站二级页的标准 `Page`：所有平台统一走框架默认的 [MaterialPage]，
-/// 转场与返回手势全部交给框架——iOS / macOS 由主题里的
-/// `CupertinoPageTransitionsBuilder` 接管（原生边缘侧滑手势 + 框架调校好的松手
-/// 收尾动画），Android 是 predictive back，桌面是 Zoom。
+/// 转场与返回手势都挂在主题的 pageTransitionsTheme 上——手机形态由
+/// `SwipeBackPageTransitionsBuilder` 在页面任意位置接右滑返回（见
+/// `swipe_dismiss.dart`），平板与 macOS 是框架的边缘侧滑，桌面是 Zoom。
 ///
-/// # 为什么不再用 `swipeable_page_route` 做「整页跟手侧滑」（2026-09 移除）
+/// # 别把 `swipeable_page_route` 装回来（2026-09 移除）
 ///
-/// 那套实现在 iOS 上把松手后的收尾动画做成了「瞬间完成」：包 0.4.8 复制的
-/// `_CupertinoBackGestureController.dragEnd` 是框架 2024-08（#153765）重调**之前**
-/// 的旧版，判定退出后用 `Curves.fastLinearToSlowEaseIn`（Cubic(0.18, 1.0, 0.04,
-/// 1.0)，初始斜率十几倍于原生）补完剩余距离——前两三帧就走完九成，之后几百毫秒
-/// 只是缓慢爬行，上下两页（下页视差跟随同一个 controller 值）一起「啪」地到位，
-/// 没有原生转场的衔接感。而 video_detail 这类走 `builder:` 默认 [MaterialPage] 的
-/// 页面用的是框架原生手势（固定 350ms + 实测拟合曲线），手感一直是正的。与其
-/// fork 包同步参数，不如退回框架默认；代价是手势区从全屏缩回最左边缘。
+/// 那个包的松手动画抄自框架重调之前的旧版：前两三帧就走完九成距离，之后几百毫秒
+/// 只是爬行，上下两页「啪」地到位，没有衔接感。现在的整页手势自己写，松手动画用的
+/// 是框架现行的时长与曲线。
 ///
-/// 页面上的 [PopScope] / PopCoordinator 返回拦截对原生边缘手势同样生效
-/// （`canPop: false` 时手势不响应），选择态、播放页全屏那层拦截不受影响。
+/// 页面上的 [PopScope] / PopCoordinator 返回拦截对整页手势同样生效：被拦着时页面只
+/// 给一小段阻尼位移，松手等同按一次返回，由那些拦截自己决定。
 Page<void> buildDefaultPage(GoRouterState state, Widget child) {
   return MaterialPage<void>(
     key: state.pageKey,

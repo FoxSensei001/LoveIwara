@@ -1128,7 +1128,7 @@ class ForumPageState extends State<ForumPage> {
   }
 
   void _showSitewideAnnouncementDialog({required String body}) {
-    showDialog<void>(
+    showAppDialogBuilder<void>(
       context: context,
       useRootNavigator: false,
       builder: (_) => _SitewideAnnouncementDialog(body: body),

@@ -6,6 +6,7 @@ import 'package:i_iwara/app/services/filename_template_service.dart';
 import 'package:i_iwara/app/services/config_service.dart';
 import 'package:i_iwara/app/models/user.model.dart';
 import 'package:i_iwara/app/models/video.model.dart';
+import 'package:i_iwara/app/utils/show_app_dialog.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 import 'dart:io';
 import 'package:i_iwara/app/ui/widgets/app_toast.dart';
@@ -18,7 +19,7 @@ class DownloadTestWidget extends StatefulWidget {
 
   /// 显示测试对话框
   static void showTestDialog(BuildContext context) {
-    showDialog(
+    showAppDialogBuilder(
       context: context,
       builder: (BuildContext context) {
         return Dialog(

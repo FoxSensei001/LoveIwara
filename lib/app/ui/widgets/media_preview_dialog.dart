@@ -151,6 +151,7 @@ import 'package:i_iwara/app/ui/widgets/glass/glass_tokens.dart';
 import 'package:i_iwara/app/ui/widgets/glass/liquid_glass_material.dart';
 import 'package:i_iwara/app/ui/widgets/media_action_menu.dart';
 import 'package:i_iwara/app/ui/widgets/media_card_meta.dart';
+import 'package:i_iwara/app/ui/widgets/motion/swipe_dismiss.dart';
 import 'package:i_iwara/app/ui/widgets/user_name_widget.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 import 'package:i_iwara/utils/common_utils.dart';
@@ -191,7 +192,9 @@ String mediaPreviewHeroTag({Video? video, ImageModel? gallery}) {
 }
 
 /// 预览弹窗的路由。见文件头「为什么不是 showAppDialog」。
-class MediaPreviewRoute<T> extends PageRoute<T> implements TransientPageRoute {
+class MediaPreviewRoute<T> extends PageRoute<T>
+    with SwipeDismissiblePopup<T>
+    implements TransientPageRoute {
   MediaPreviewRoute({
     required this.builder,
     required this.themes,
@@ -253,12 +256,21 @@ class MediaPreviewRoute<T> extends PageRoute<T> implements TransientPageRoute {
   ) {
     // 面板恒是一张带外边距的卡片（两种版式都不铺满），所以固定走 scale：
     // 窄屏那条 page 档是给整页承载的弹窗用的，这里用它会和 Hero 抢方向。
-    return GlassDialogTransition(
-      animation: animation,
-      motion: GlassDialogMotion.scale,
-      child: child,
+    return super.buildTransitions(
+      context,
+      animation,
+      secondaryAnimation,
+      GlassDialogTransition(
+        animation: animation,
+        motion: GlassDialogMotion.scale,
+        child: child,
+      ),
     );
   }
+
+  /// 横滑关闭时面板从手指松开的地方直接飞回卡片，不先滑出屏幕。
+  @override
+  bool get swipePopsInPlace => true;
 }
 
 /// 打开媒体预览弹窗。

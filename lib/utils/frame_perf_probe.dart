@@ -10,6 +10,7 @@ import 'package:get/get.dart';
 import 'package:i_iwara/app/routes/app_router.dart';
 import 'package:i_iwara/app/services/config_service.dart';
 import 'package:i_iwara/app/ui/widgets/glass/liquid_glass_material.dart';
+import 'package:i_iwara/utils/gesture_bench.dart';
 import 'package:i_iwara/utils/glass_perf_knobs.dart';
 
 /// 帧耗时探针：把 build / raster 的分位数打到日志，用来给「液态玻璃开 vs 关」
@@ -60,6 +61,7 @@ class FramePerfProbe {
     if (!enabled || _started) return;
     _started = true;
     _registerExtensions();
+    registerGestureBench();
     final double hz = SchedulerBinding.instance.platformDispatcher.views.isEmpty
         ? 60
         : SchedulerBinding

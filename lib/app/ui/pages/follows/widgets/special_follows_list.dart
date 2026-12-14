@@ -10,6 +10,7 @@ import 'package:i_iwara/app/ui/widgets/empty_widget.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_alert_dialog.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_surface.dart';
 import 'package:i_iwara/app/ui/widgets/user_card.dart';
+import 'package:i_iwara/app/utils/show_app_dialog.dart';
 import 'package:i_iwara/common/constants.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 
@@ -107,7 +108,7 @@ class SpecialFollowsList extends StatelessWidget {
   /// 移除是不可撤销的本地删除，走一次二次确认（原来的向左滑没有确认，误触即删）。
   Future<void> _confirmRemove(BuildContext context, UserDTO user) async {
     final t = slang.Translations.of(context);
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showAppDialogBuilder<bool>(
       context: context,
       builder: (dialogContext) => GlassAlertDialog(
         title: t.common.removeSpecialFollow,

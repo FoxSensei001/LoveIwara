@@ -26,6 +26,7 @@ import 'package:i_iwara/app/ui/widgets/media_query_insets_fix.dart';
 import 'package:i_iwara/app/ui/widgets/paged_search/paged_search_row.dart';
 import 'package:i_iwara/app/ui/widgets/tag_picker/tag_picker_browse_host.dart';
 import 'package:i_iwara/app/ui/widgets/app_toast.dart';
+import 'package:i_iwara/app/utils/show_app_dialog.dart';
 import 'package:i_iwara/common/constants.dart';
 import 'package:i_iwara/utils/common_utils.dart';
 import 'package:i_iwara/utils/logger_utils.dart';
@@ -592,7 +593,7 @@ class _FavoriteFolderDetailPageState extends State<FavoriteFolderDetailPage> {
 
   Future<void> _removeItem(FavoriteItem item) async {
     final t = slang.Translations.of(context);
-    final result = await showDialog<bool>(
+    final result = await showAppDialogBuilder<bool>(
       context: context,
       builder: (dialogContext) => GlassAlertDialog(
         title: t.favorite.removeItemTitle,

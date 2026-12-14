@@ -5,6 +5,7 @@ import 'package:flutter/material.dart' as legacy;
 import 'package:flutter_localizations/flutter_localizations.dart'
     as legacy_l10n;
 import 'package:material_ui/material_ui.dart';
+import 'package:i_iwara/app/ui/widgets/motion/swipe_dismiss.dart';
 import 'package:i_iwara/app/ui/widgets/system_bars.dart';
 
 /// 旧版 `package:flutter/material.dart` 的兼容桥，挂在 `MaterialApp.builder` 最外层。
@@ -150,10 +151,14 @@ legacy.ThemeData buildLegacyThemeData(ThemeData theme) {
     pageTransitionsTheme: const legacy.PageTransitionsTheme(
       builders: <TargetPlatform, legacy.PageTransitionsBuilder>{
         TargetPlatform.android: SystemBarsPageTransitionsBuilder(
-          legacy.PredictiveBackPageTransitionsBuilder(),
+          SwipeBackPageTransitionsBuilder(
+            legacy.PredictiveBackPageTransitionsBuilder(),
+          ),
         ),
         TargetPlatform.iOS: SystemBarsPageTransitionsBuilder(
-          legacy_cupertino.CupertinoPageTransitionsBuilder(),
+          SwipeBackPageTransitionsBuilder(
+            legacy_cupertino.CupertinoPageTransitionsBuilder(),
+          ),
         ),
         TargetPlatform.macOS:
             legacy_cupertino.CupertinoPageTransitionsBuilder(),

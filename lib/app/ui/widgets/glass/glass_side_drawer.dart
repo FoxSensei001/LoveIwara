@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:i_iwara/app/ui/widgets/motion/swipe_dismiss.dart';
 import 'package:i_iwara/app/ui/widgets/system_bars.dart';
 import 'package:flutter/services.dart';
 import 'package:i_iwara/app/routes/app_router.dart';
@@ -38,13 +39,13 @@ const double kGlassSideDrawerCornerRadius = 24;
 /// 侧边抽屉的宽度：
 /// - 宽屏固定 [kGlassSideDrawerWideWidth]，鼠标操作不需要更大靶子；
 /// - 窄屏取屏宽 88%（封顶 460），左边留一条能瞥见列表 + 点击关闭的余量。
-double glassSideDrawerWidth(BuildContext context) {
-  final double width = MediaQuery.sizeOf(context).width;
-  if (width >= GlassTokens.dialogWideBreakpoint) {
-    return kGlassSideDrawerWideWidth;
-  }
-  return math.min(width * 0.88, 460);
-}
+double glassSideDrawerWidth(BuildContext context) =>
+    _drawerWidthFor(MediaQuery.sizeOf(context).width);
+
+double _drawerWidthFor(double width) =>
+    width >= GlassTokens.dialogWideBreakpoint
+    ? kGlassSideDrawerWideWidth
+    : math.min(width * 0.88, 460);
 
 /// 全站**唯一**的右侧抽屉入口：筛选设置、已保存筛选、已保存搜索都走这里。
 ///
@@ -74,8 +75,8 @@ double glassSideDrawerWidth(BuildContext context) {
 /// 手势；而且这些页面右边有两只抽屉，边缘一划该开哪只本身就没有答案。打开
 /// 一律走 header 上那两枚钮。
 ///
-/// 内部的横向滚动区不会被甩出手势吃掉：手势竞技场里更深的识别器先进场，
-/// 滚动容器稳赢。
+/// 内部的横向滚动区不会被甩出手势吃掉：按下时会先看手指底下有没有还能横滚的
+/// 东西，见 `swipe_dismiss.dart`。
 Future<T?> showGlassSideDrawer<T>({
   BuildContext? context,
   required WidgetBuilder builder,
@@ -88,90 +89,63 @@ Future<T?> showGlassSideDrawer<T>({
     to: Navigator.of(targetContext, rootNavigator: true).context,
   );
 
-  return showGeneralDialog<T>(
-    context: targetContext,
-    barrierDismissible: true,
-    barrierLabel: MaterialLocalizations.of(
-      targetContext,
-    ).modalBarrierDismissLabel,
-    // 宽屏抽屉只占 380px，身后的列表大半还看得见——筛选是即时生效的，价值就在
-    // 「边看结果边调」，遮罩再压一层黑等于把这件事挡掉，所以宽屏用浅遮罩。
-    barrierColor:
-        MediaQuery.sizeOf(targetContext).width >=
-            GlassTokens.dialogWideBreakpoint
-        ? Colors.black26
-        : Colors.black54,
-    transitionDuration: const Duration(milliseconds: 260),
-    pageBuilder: (ctx, animation, secondaryAnimation) {
+  final bool isWide =
+      MediaQuery.sizeOf(targetContext).width >=
+      GlassTokens.dialogWideBreakpoint;
+  return Navigator.of(targetContext, rootNavigator: true).push<T>(
+    _GlassSideDrawerRoute<T>(
+      barrierLabel: MaterialLocalizations.of(
+        targetContext,
+      ).modalBarrierDismissLabel,
+      // 宽屏抽屉只占 380px，身后的列表大半还看得见——筛选是即时生效的，价值就在
+      // 「边看结果边调」，遮罩再压一层黑等于把这件事挡掉，所以宽屏用浅遮罩。
+      barrierColor: isWide ? Colors.black26 : Colors.black54,
       // 抽屉是不透明面：里面的液态键换用面板色调，见 [GlassOnOpaquePanel]。
-      return themes.wrap(
+      pageBuilder: (ctx, animation, secondaryAnimation) => themes.wrap(
         GlassOnOpaquePanel(child: _GlassSideDrawerHost(builder: builder)),
-      );
-    },
-    transitionBuilder: (ctx, animation, secondaryAnimation, child) {
-      return SlideTransition(
-        position: CurvedAnimation(
-          parent: animation,
-          curve: GlassTokens.motionCurve,
-          reverseCurve: Curves.easeInCubic,
-        ).drive(Tween(begin: const Offset(1, 0), end: Offset.zero)),
-        child: child,
-      );
-    },
+      ),
+    ),
   );
 }
 
-/// 抽屉的定位与手势层：贴右对齐 + Esc 关闭 + 按住横拖甩出。
-class _GlassSideDrawerHost extends StatefulWidget {
+/// 抽屉的路由：从右侧滑入，按住横拖甩出（[SwipeDismissiblePopup]）。
+///
+/// 甩出不限手机形态，平板和 PC 上按住拖也能关。里面有 PopScope 拦着时（标签面板
+/// 逐级返回）只给一小段阻尼位移，松手退一层，抽屉留在原位。
+class _GlassSideDrawerRoute<T> extends RawDialogRoute<T>
+    with SwipeDismissiblePopup<T> {
+  _GlassSideDrawerRoute({
+    required super.pageBuilder,
+    required super.barrierLabel,
+    required super.barrierColor,
+  }) : super(
+         transitionDuration: const Duration(milliseconds: 260),
+         transitionBuilder: (ctx, animation, secondaryAnimation, child) =>
+             SlideTransition(
+               position: CurvedAnimation(
+                 parent: animation,
+                 curve: GlassTokens.motionCurve,
+                 reverseCurve: Curves.easeInCubic,
+               ).drive(Tween(begin: const Offset(1, 0), end: Offset.zero)),
+               child: child,
+             ),
+       );
+
+  @override
+  bool get swipeEnabledEverywhere => true;
+
+  @override
+  double swipeExtent(Size size) => _drawerWidthFor(size.width);
+}
+
+/// 抽屉的定位层：贴右对齐 + Esc 关闭。
+class _GlassSideDrawerHost extends StatelessWidget {
   const _GlassSideDrawerHost({required this.builder});
 
   final WidgetBuilder builder;
 
   @override
-  State<_GlassSideDrawerHost> createState() => _GlassSideDrawerHostState();
-}
-
-class _GlassSideDrawerHostState extends State<_GlassSideDrawerHost>
-    with SingleTickerProviderStateMixin {
-  /// 松手后弹回原位的那一下。
-  late final AnimationController _settle = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 220),
-  );
-
-  /// 手指把抽屉往右推开的距离（0 = 完全展开）。
-  double _dragOffset = 0;
-  double _settleFrom = 0;
-
-  @override
-  void dispose() {
-    _settle.dispose();
-    super.dispose();
-  }
-
-  void _onDragUpdate(DragUpdateDetails details, double width) {
-    setState(() {
-      _dragOffset = (_dragOffset + details.delta.dx).clamp(0.0, width);
-    });
-  }
-
-  void _onDragEnd(DragEndDetails details, double width) {
-    final double velocity = details.velocity.pixelsPerSecond.dx;
-    // 甩得够快，或者已经推过三分之一，就当是要关
-    if (velocity > 700 || _dragOffset > width * 0.35) {
-      Navigator.of(context).maybePop();
-      return;
-    }
-    _settleFrom = _dragOffset;
-    _settle
-      ..reset()
-      ..forward();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final double width = glassSideDrawerWidth(context);
-
     return CallbackShortcuts(
       bindings: {
         const SingleActivator(LogicalKeyboardKey.escape): () =>
@@ -181,26 +155,14 @@ class _GlassSideDrawerHostState extends State<_GlassSideDrawerHost>
         autofocus: true,
         child: Align(
           alignment: Alignment.centerRight,
-          child: GestureDetector(
-            behavior: HitTestBehavior.deferToChild,
-            onHorizontalDragUpdate: (d) => _onDragUpdate(d, width),
-            onHorizontalDragEnd: (d) => _onDragEnd(d, width),
-            child: AnimatedBuilder(
-              animation: _settle,
-              builder: (context, child) {
-                final double dx = _settle.isAnimating
-                    ? _settleFrom *
-                          (1 - Curves.easeOutCubic.transform(_settle.value))
-                    : (_settle.isCompleted ? 0 : _dragOffset);
-                return Transform.translate(offset: Offset(dx, 0), child: child);
-              },
-              // 窄屏时抽屉占 88% 宽，盖住状态栏正中：状态栏要按抽屉的底色走，
-              // 不然在视频页上会沿用身后播放器的白字，压在浅色抽屉上看不见。
-              // 跟着抽屉一起平移，划过正中那一刻自然换色。
-              child: SystemBarsRegion(
-                background: Theme.of(context).colorScheme.surface,
-                child: SizedBox(width: width, child: widget.builder(context)),
-              ),
+          // 窄屏时抽屉占 88% 宽，盖住状态栏正中：状态栏要按抽屉的底色走，
+          // 不然在视频页上会沿用身后播放器的白字，压在浅色抽屉上看不见。
+          // 跟着抽屉一起平移，划过正中那一刻自然换色。
+          child: SystemBarsRegion(
+            background: Theme.of(context).colorScheme.surface,
+            child: SizedBox(
+              width: glassSideDrawerWidth(context),
+              child: builder(context),
             ),
           ),
         ),

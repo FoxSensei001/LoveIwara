@@ -22,6 +22,7 @@ import 'package:i_iwara/app/ui/widgets/glass/glass_composer.dart';
 import 'package:i_iwara/app/ui/pages/settings/widgets/glass_setting_tiles.dart';
 import 'package:i_iwara/app/ui/widgets/media_query_insets_fix.dart';
 
+import 'package:i_iwara/app/utils/show_app_dialog.dart';
 import 'package:i_iwara/utils/device_form_factor_utils.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 
@@ -336,7 +337,7 @@ class PlayerSettingsWidget extends StatelessWidget {
     Map<String, String>? optionLabels,
     Map<String, String>? optionDescriptions,
   }) async {
-    final result = await showDialog<String>(
+    final result = await showAppDialogBuilder<String>(
       context: context,
       builder: (context) => GlassAlertDialog(
         title: title,

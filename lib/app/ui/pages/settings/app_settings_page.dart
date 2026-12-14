@@ -59,7 +59,7 @@ class _AppSettingsPageState extends State<AppSettingsPage> {
     int currentDays,
   ) async {
     final controller = TextEditingController(text: currentDays.toString());
-    final result = await showDialog<int>(
+    final result = await showAppDialogBuilder<int>(
       context: context,
       builder: (dialogContext) {
         return GlassAlertDialog(
@@ -214,7 +214,7 @@ class _AppSettingsPageState extends State<AppSettingsPage> {
   // 导出配置：先询问是否包含敏感信息（API 密钥 / 代理等），默认不包含
   Future<void> _handleExportConfig() async {
     bool includeSensitive = false;
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showAppDialogBuilder<bool>(
       context: context,
       builder: (dialogContext) {
         return StatefulBuilder(
@@ -271,7 +271,7 @@ class _AppSettingsPageState extends State<AppSettingsPage> {
 
   // 导入配置：导入会覆盖现有设置与历史记录，先弹出二次确认
   Future<void> _handleImportConfig() async {
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showAppDialogBuilder<bool>(
       context: context,
       builder: (dialogContext) {
         return GlassAlertDialog(
@@ -309,7 +309,7 @@ class _AppSettingsPageState extends State<AppSettingsPage> {
   // 因此需用户完全关闭并重新打开应用，所有更改才会生效。
   Future<void> _showImportRestartDialog() async {
     if (!mounted) return;
-    await showDialog<void>(
+    await showAppDialogBuilder<void>(
       context: context,
       builder: (dialogContext) {
         return GlassAlertDialog(

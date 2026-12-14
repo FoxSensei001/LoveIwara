@@ -10,6 +10,7 @@ import 'package:i_iwara/app/ui/widgets/glass/glass_surface.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_tokens.dart';
 import 'package:i_iwara/app/ui/widgets/glass/liquid_glass_material.dart';
 import 'package:i_iwara/app/ui/widgets/media_query_insets_fix.dart';
+import 'package:i_iwara/app/ui/widgets/motion/stacked_bottom_sheet.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 
 /// `showModalBottomSheet` 正文的收口壳。
@@ -257,7 +258,7 @@ Future<T?> showGlassBottomSheet<T>({
   bool enableDrag = true,
   bool useRootNavigator = true,
 }) {
-  return showModalBottomSheet<T>(
+  return showStackedBottomSheet<T>(
     context: context,
     backgroundColor: Colors.transparent,
     isScrollControlled: true,
@@ -691,7 +692,7 @@ Future<T?> showGlassDraggableBottomSheet<T>({
   bool enableDrag = true,
   bool useRootNavigator = true,
 }) {
-  return showModalBottomSheet<T>(
+  return showStackedBottomSheet<T>(
     context: context,
     backgroundColor: Colors.transparent,
     isScrollControlled: true,

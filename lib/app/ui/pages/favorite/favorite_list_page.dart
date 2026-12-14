@@ -14,6 +14,7 @@ import 'package:i_iwara/app/ui/widgets/glass/glass_tokens.dart';
 import 'package:i_iwara/app/ui/widgets/app_toast.dart';
 import 'package:i_iwara/app/ui/widgets/paged_search/paged_search_controller.dart';
 import 'package:i_iwara/app/ui/widgets/paged_search/paged_search_row.dart';
+import 'package:i_iwara/app/utils/show_app_dialog.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 import 'package:i_iwara/app/ui/widgets/glass/scroll_to_top_fab.dart';
 
@@ -130,7 +131,7 @@ class _FavoriteListPageState extends State<FavoriteListPage> {
 
   Future<void> _deleteFolder(FavoriteFolder folder) async {
     final t = slang.Translations.of(context);
-    final result = await showDialog<bool>(
+    final result = await showAppDialogBuilder<bool>(
       context: context,
       builder: (context) => GlassAlertDialog(
         title: t.favorite.deleteFolderTitle,
@@ -203,7 +204,7 @@ class _FavoriteListPageState extends State<FavoriteListPage> {
     required String confirmLabel,
     String? initialValue,
   }) {
-    return showDialog<String>(
+    return showAppDialogBuilder<String>(
       context: context,
       builder: (dialogContext) => _FolderNameDialog(
         dialogTitle: dialogTitle,

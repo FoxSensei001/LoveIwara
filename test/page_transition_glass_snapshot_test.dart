@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:i_iwara/app/my_app.dart' show buildThemeData;
 import 'package:i_iwara/app/ui/widgets/glass/glass_header_overlay.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_surface.dart';
+import 'package:i_iwara/app/ui/widgets/motion/swipe_dismiss.dart';
 import 'package:i_iwara/app/ui/widgets/system_bars.dart';
 
 /// 桌面端推一页带液态玻璃的路由时，转场**不许**在 paint 里把渲染树标脏。
@@ -79,10 +80,12 @@ void main() {
     }
 
     // 缺项会被兜底成**带快照**的 Zoom，所以这三个平台必须写全、且维持原样。
-    // 手机两档外面包着一层状态栏的门（见 SystemBarsPageTransitionsBuilder），
-    // 转场本身看里面那一档。
+    // 手机两档外面包着一层状态栏的门（见 SystemBarsPageTransitionsBuilder）和一层
+    // 整页横滑返回（见 SwipeBackPageTransitionsBuilder），转场本身看最里面那一档。
     PageTransitionsBuilder? unwrap(PageTransitionsBuilder? builder) =>
-        builder is SystemBarsPageTransitionsBuilder ? builder.inner : builder;
+        ((builder! as SystemBarsPageTransitionsBuilder).inner
+                as SwipeBackPageTransitionsBuilder)
+            .inner;
 
     expect(
       builders[TargetPlatform.android],

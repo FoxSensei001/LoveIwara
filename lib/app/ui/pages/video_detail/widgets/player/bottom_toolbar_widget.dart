@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_alert_dialog.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_menu.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_surface.dart';
+import 'package:i_iwara/app/ui/widgets/motion/swipe_dismiss.dart';
 import 'package:i_iwara/app/utils/show_app_dialog.dart';
 import 'package:get/get.dart';
 import 'package:i_iwara/app/services/app_service.dart';
@@ -343,26 +344,28 @@ class BottomToolbar extends StatelessWidget {
                         children: [
                           Text(t.common.hour),
                           Expanded(
-                            child: Slider(
-                              value: selectedHours.toDouble(),
-                              min: 0,
-                              max: totalHours.toDouble(),
-                              divisions: totalHours > 0 ? totalHours : 1,
-                              label: '$selectedHours ${t.common.hour}',
-                              onChanged: (double value) {
-                                setState(() {
-                                  selectedHours = value.round();
-                                  // 确保总时长不被超过
-                                  if (selectedHours == totalHours &&
-                                      (selectedMinutes > totalMinutes ||
-                                          (selectedMinutes == totalMinutes &&
-                                              selectedSeconds >
-                                                  totalSeconds))) {
-                                    selectedMinutes = totalMinutes;
-                                    selectedSeconds = totalSeconds;
-                                  }
-                                });
-                              },
+                            child: HorizontalDragZone(
+                              child: Slider(
+                                value: selectedHours.toDouble(),
+                                min: 0,
+                                max: totalHours.toDouble(),
+                                divisions: totalHours > 0 ? totalHours : 1,
+                                label: '$selectedHours ${t.common.hour}',
+                                onChanged: (double value) {
+                                  setState(() {
+                                    selectedHours = value.round();
+                                    // 确保总时长不被超过
+                                    if (selectedHours == totalHours &&
+                                        (selectedMinutes > totalMinutes ||
+                                            (selectedMinutes == totalMinutes &&
+                                                selectedSeconds >
+                                                    totalSeconds))) {
+                                      selectedMinutes = totalMinutes;
+                                      selectedSeconds = totalSeconds;
+                                    }
+                                  });
+                                },
+                              ),
                             ),
                           ),
                           Text('$selectedHours'),
@@ -373,27 +376,29 @@ class BottomToolbar extends StatelessWidget {
                       children: [
                         Text(t.common.minute),
                         Expanded(
-                          child: Slider(
-                            value: selectedMinutes.toDouble(),
-                            min: 0,
-                            max: (selectedHours < totalHours)
-                                ? 59
-                                : totalMinutes.toDouble(),
-                            divisions: (selectedHours < totalHours)
-                                ? 59
-                                : (totalMinutes > 0 ? totalMinutes : 1),
-                            label: '$selectedMinutes ${t.common.minute}',
-                            onChanged: (double value) {
-                              setState(() {
-                                selectedMinutes = value.round();
-                                // 确保总时长不被超过
-                                if (selectedHours == totalHours &&
-                                    selectedMinutes == totalMinutes &&
-                                    selectedSeconds > totalSeconds) {
-                                  selectedSeconds = totalSeconds;
-                                }
-                              });
-                            },
+                          child: HorizontalDragZone(
+                            child: Slider(
+                              value: selectedMinutes.toDouble(),
+                              min: 0,
+                              max: (selectedHours < totalHours)
+                                  ? 59
+                                  : totalMinutes.toDouble(),
+                              divisions: (selectedHours < totalHours)
+                                  ? 59
+                                  : (totalMinutes > 0 ? totalMinutes : 1),
+                              label: '$selectedMinutes ${t.common.minute}',
+                              onChanged: (double value) {
+                                setState(() {
+                                  selectedMinutes = value.round();
+                                  // 确保总时长不被超过
+                                  if (selectedHours == totalHours &&
+                                      selectedMinutes == totalMinutes &&
+                                      selectedSeconds > totalSeconds) {
+                                    selectedSeconds = totalSeconds;
+                                  }
+                                });
+                              },
+                            ),
                           ),
                         ),
                         Text('$selectedMinutes'),
@@ -404,25 +409,27 @@ class BottomToolbar extends StatelessWidget {
                       children: [
                         Text(t.common.seconds),
                         Expanded(
-                          child: Slider(
-                            value: selectedSeconds.toDouble(),
-                            min: 0,
-                            max:
-                                (selectedHours < totalHours ||
-                                    selectedMinutes < totalMinutes)
-                                ? 59
-                                : totalSeconds.toDouble(),
-                            divisions:
-                                (selectedHours < totalHours ||
-                                    selectedMinutes < totalMinutes)
-                                ? 59
-                                : (totalSeconds > 0 ? totalSeconds : 1),
-                            label: '$selectedSeconds ${t.common.seconds}',
-                            onChanged: (double value) {
-                              setState(() {
-                                selectedSeconds = value.round();
-                              });
-                            },
+                          child: HorizontalDragZone(
+                            child: Slider(
+                              value: selectedSeconds.toDouble(),
+                              min: 0,
+                              max:
+                                  (selectedHours < totalHours ||
+                                      selectedMinutes < totalMinutes)
+                                  ? 59
+                                  : totalSeconds.toDouble(),
+                              divisions:
+                                  (selectedHours < totalHours ||
+                                      selectedMinutes < totalMinutes)
+                                  ? 59
+                                  : (totalSeconds > 0 ? totalSeconds : 1),
+                              label: '$selectedSeconds ${t.common.seconds}',
+                              onChanged: (double value) {
+                                setState(() {
+                                  selectedSeconds = value.round();
+                                });
+                              },
+                            ),
                           ),
                         ),
                         Text('$selectedSeconds'),

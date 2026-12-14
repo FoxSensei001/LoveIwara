@@ -6,6 +6,7 @@ import 'package:i_iwara/app/models/local_media/local_media_item.model.dart';
 import 'package:i_iwara/app/services/local_media_derivation_service.dart';
 import 'package:i_iwara/app/ui/widgets/app_toast.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_alert_dialog.dart';
+import 'package:i_iwara/app/ui/widgets/motion/swipe_dismiss.dart';
 import 'package:i_iwara/app/utils/show_app_dialog.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 import 'package:i_iwara/utils/common_utils.dart';
@@ -306,14 +307,16 @@ class _LocalCoverPickerDialogState extends State<_LocalCoverPickerDialog> {
             ),
           ),
           const SizedBox(height: 16),
-          Slider(
-            value: sliderValue,
-            min: 0.0,
-            max: durationMs > 0 ? durationMs : 1.0,
-            onChanged: (_saving || durationMs <= 0) ? null : _onSliderChanged,
-            onChangeEnd: (_saving || durationMs <= 0)
-                ? null
-                : _onSliderChangeEnd,
+          HorizontalDragZone(
+            child: Slider(
+              value: sliderValue,
+              min: 0.0,
+              max: durationMs > 0 ? durationMs : 1.0,
+              onChanged: (_saving || durationMs <= 0) ? null : _onSliderChanged,
+              onChangeEnd: (_saving || durationMs <= 0)
+                  ? null
+                  : _onSliderChangeEnd,
+            ),
           ),
           Text(
             positionText,

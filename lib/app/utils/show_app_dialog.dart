@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:i_iwara/app/routes/app_router.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_dialog_motion.dart';
+import 'package:i_iwara/app/ui/widgets/motion/stacked_bottom_sheet.dart';
 
 /// Get.dialog() 的直接替代实现。
 /// 使用全局 root navigator key 的 context 来展示对话框。
@@ -40,7 +41,8 @@ Future<T?> showAppDialog<T>(
   // 主题类 InheritedWidget 带过去，行为对齐 showDialog。
   final themes = InheritedTheme.capture(from: context, to: navigator.context);
   final dismissLabel =
-      barrierLabel ?? MaterialLocalizations.of(context).modalBarrierDismissLabel;
+      barrierLabel ??
+      MaterialLocalizations.of(context).modalBarrierDismissLabel;
 
   final route = GlassDialogRoute<T>(
     motion: motion,
@@ -62,6 +64,20 @@ Future<T?> showAppDialog<T>(
   return route.completed;
 }
 
+/// `showDialog` 的同参替代：内容要用到弹窗自己的 context 时用它，其余同
+/// [showAppDialog]。
+Future<T?> showAppDialogBuilder<T>({
+  required BuildContext context,
+  required WidgetBuilder builder,
+  bool barrierDismissible = true,
+  bool useRootNavigator = true,
+}) => showAppDialog<T>(
+  Builder(builder: builder),
+  dialogContext: context,
+  barrierDismissible: barrierDismissible,
+  useRootNavigator: useRootNavigator,
+);
+
 /// Get.bottomSheet() 的直接替代实现。
 /// 使用全局 root navigator key 的 context 来展示底部弹窗（BottomSheet）。
 Future<T?> showAppBottomSheet<T>(
@@ -78,7 +94,7 @@ Future<T?> showAppBottomSheet<T>(
   if (context == null) {
     return Future.value(null);
   }
-  return showModalBottomSheet<T>(
+  return showStackedBottomSheet<T>(
     context: context,
     backgroundColor: backgroundColor ?? Colors.transparent,
     elevation: elevation,

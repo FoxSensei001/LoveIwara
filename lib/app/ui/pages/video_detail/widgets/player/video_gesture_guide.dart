@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_alert_dialog.dart';
+import 'package:i_iwara/app/utils/show_app_dialog.dart';
 import 'package:get/get.dart';
 
 import '../../../../../../i18n/strings.g.dart' as slang;
@@ -11,7 +12,7 @@ class VideoGestureGuideDialog extends StatelessWidget {
   const VideoGestureGuideDialog({super.key});
 
   static Future<void> show(BuildContext context) {
-    return showDialog<void>(
+    return showAppDialogBuilder<void>(
       context: context,
       builder: (_) => const VideoGestureGuideDialog(),
     );

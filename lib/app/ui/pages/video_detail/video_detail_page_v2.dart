@@ -22,6 +22,7 @@ import 'package:i_iwara/app/ui/pages/video_detail/widgets/tabs/related_videos_ta
 import 'package:i_iwara/app/ui/widgets/error_widget.dart'
     show CommonErrorWidget;
 import 'package:i_iwara/app/ui/widgets/media_query_insets_fix.dart';
+import 'package:i_iwara/app/ui/widgets/motion/swipe_dismiss.dart';
 import 'package:i_iwara/app/ui/widgets/system_bars.dart';
 import 'package:i_iwara/utils/logger_utils.dart';
 import 'package:screen_brightness/screen_brightness.dart';
@@ -833,10 +834,13 @@ class MyVideoDetailPageState extends State<MyVideoDetailPage>
                 // 前顶栏正好收着（白底），露出来的就是黑字压黑屏。
                 child: SystemBarsRegion(
                   background: Colors.black,
-                  child: RestoreRawMediaQueryInsets(
-                    child: _buildPlayerScreen(
-                      isFullScreen: true,
-                      innerPlaylistContext: effectiveInnerPlaylistContext,
+                  // 全屏里横滑是调进度；锁定、关掉横滑调进度时也不能变成「退出全屏」。
+                  child: HorizontalDragZone(
+                    child: RestoreRawMediaQueryInsets(
+                      child: _buildPlayerScreen(
+                        isFullScreen: true,
+                        innerPlaylistContext: effectiveInnerPlaylistContext,
+                      ),
                     ),
                   ),
                 ),

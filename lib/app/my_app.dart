@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:i_iwara/app/routes/app_router.dart';
 import 'package:i_iwara/app/services/app_service.dart';
+import 'package:i_iwara/app/ui/widgets/motion/swipe_dismiss.dart';
 import 'package:i_iwara/utils/device_form_factor_utils.dart';
 import 'package:i_iwara/app/services/app_lock_service.dart';
 import 'package:i_iwara/app/services/xr_immersive_service.dart';
@@ -76,13 +77,18 @@ ThemeData buildThemeData({required ColorScheme colorScheme}) {
     //
     // 手机两档外面再包一层 [SystemBarsPageTransitionsBuilder]：每一页都只在露出
     // 过半后才接管状态栏图标颜色。转场本身不变。
+    //
+    // 里面那层 [SwipeBackPageTransitionsBuilder] 给手机形态加整页横滑返回；平板上
+    // 它原样转给里面的转场。
     pageTransitionsTheme: const PageTransitionsTheme(
       builders: <TargetPlatform, PageTransitionsBuilder>{
         TargetPlatform.android: SystemBarsPageTransitionsBuilder(
-          PredictiveBackPageTransitionsBuilder(allowSnapshotting: false),
+          SwipeBackPageTransitionsBuilder(
+            PredictiveBackPageTransitionsBuilder(allowSnapshotting: false),
+          ),
         ),
         TargetPlatform.iOS: SystemBarsPageTransitionsBuilder(
-          CupertinoPageTransitionsBuilder(),
+          SwipeBackPageTransitionsBuilder(CupertinoPageTransitionsBuilder()),
         ),
         TargetPlatform.macOS: CupertinoPageTransitionsBuilder(),
         TargetPlatform.windows: ZoomPageTransitionsBuilder(

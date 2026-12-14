@@ -5,6 +5,7 @@ import 'package:i_iwara/app/services/download_service.dart';
 import 'package:i_iwara/app/ui/pages/download/widgets/download_category_picker.dart'
     show openDownloadCategoryManagePage;
 import 'package:i_iwara/app/ui/widgets/app_toast.dart';
+import 'package:i_iwara/app/ui/widgets/motion/stacked_bottom_sheet.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 
 /// 打开「移至分类」底部弹窗。返回 true 表示发生了移动（调用方据此退出多选等）。
@@ -15,7 +16,7 @@ Future<bool?> showMoveToCategorySheet(
   List<String> taskIds,
 ) {
   if (taskIds.isEmpty) return Future.value(false);
-  return showModalBottomSheet<bool>(
+  return showStackedBottomSheet<bool>(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
@@ -82,10 +83,7 @@ class _MoveToCategorySheetState extends State<_MoveToCategorySheet> {
     } catch (e) {
       if (!mounted) return;
       setState(() => _isMoving = false);
-      showAppToast(
-        t.download.category.moveFailed,
-        type: AppToastType.error,
-      );
+      showAppToast(t.download.category.moveFailed, type: AppToastType.error);
     }
   }
 
@@ -98,10 +96,7 @@ class _MoveToCategorySheetState extends State<_MoveToCategorySheet> {
     if (!mounted) return;
     setState(() => _isCreating = false);
     if (cat == null) {
-      showAppToast(
-        t.download.category.createFailed,
-        type: AppToastType.error,
-      );
+      showAppToast(t.download.category.createFailed, type: AppToastType.error);
       return;
     }
     await _move(cat.id, cat.title);

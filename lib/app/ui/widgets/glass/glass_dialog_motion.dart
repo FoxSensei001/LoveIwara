@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_tokens.dart';
 import 'package:i_iwara/app/ui/widgets/glass/liquid_glass_material.dart';
+import 'package:i_iwara/app/ui/widgets/motion/swipe_dismiss.dart';
 
 /// 弹窗出入场的动画风格。
 ///
@@ -216,7 +217,8 @@ class GlassDialogMotionScope extends InheritedWidget {
 ///
 /// `RawDialogRoute` 只有一个 `transitionDuration`（进出同长），这里额外
 /// 覆写 [reverseTransitionDuration] 让出场比入场干脆。
-class GlassDialogRoute<T> extends RawDialogRoute<T> {
+class GlassDialogRoute<T> extends RawDialogRoute<T>
+    with SwipeDismissiblePopup<T> {
   GlassDialogRoute({
     required super.pageBuilder,
     GlassDialogMotion motion = GlassDialogMotion.auto,
