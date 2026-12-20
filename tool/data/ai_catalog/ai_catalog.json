@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "rev": "93e7ceee86022f53",
-  "builtAt": "2026-12-13T19:18:17.695625Z",
-  "count": 725,
+  "rev": "d38dfe034cfa23fe",
+  "builtAt": "2026-12-20T19:17:55.485569Z",
+  "count": 727,
   "upstream": {
     "source": "CherryHQ/cherry-studio @ packages/provider-registry (MIT)",
-    "providers": "62fc3b9b203e6d18",
-    "models": "783d10ac72902dd8"
+    "providers": "4a5c189a267b8c77",
+    "models": "c9103e6270ffe265"
   },
   "providers": {
     "silicon": {
@@ -220,6 +220,16 @@
         "k": "https://developer.amd.com.cn/login?returnUrl=https%3A%2F%2Fdeveloper.amd.com.cn%2Fradeon%2Ftokenfactory",
         "d": "https://developer.amd.com.cn/radeon/",
         "h": "https://developer.amd.com.cn/radeon/"
+      }
+    },
+    "amd-tokenlab": {
+      "n": "AMD GPU Cloud (Global)",
+      "k": "openai",
+      "u": "https://api.tokenlab.amd.com/v1",
+      "w": {
+        "k": "https://notebooks.amd.com/tokenlab",
+        "d": "https://notebooks.amd.com/tokenlab",
+        "h": "https://notebooks.amd.com/tokenlab"
       }
     },
     "tokendance": {
@@ -445,14 +455,14 @@
         "h": "https://platform.minimaxi.com/"
       },
       "s": [
+        "minimax-deepseek-flash",
         "minimax-m1",
         "minimax-m2",
         "minimax-m2-1",
         "minimax-m2-5",
         "minimax-m2-5-highspeed",
         "minimax-m2-7",
-        "minimax-m2-7-highspeed",
-        "minimax-m3"
+        "minimax-m2-7-highspeed"
       ]
     },
     "groq": {
@@ -3789,6 +3799,16 @@
         "so"
       ],
       "w": 16384
+    },
+    "minimax-deepseek-flash": {
+      "n": "DeepSeek-Flash",
+      "c": [
+        "fc",
+        "rs",
+        "vi"
+      ],
+      "w": 1000000,
+      "o": 393216
     },
     "minimax-m1": {
       "n": "MiniMax: MiniMax M1",
