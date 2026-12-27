@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "rev": "d38dfe034cfa23fe",
-  "builtAt": "2026-12-20T19:17:55.485569Z",
-  "count": 727,
+  "rev": "c0176d5d9062535e",
+  "builtAt": "2026-12-27T19:18:21.795132Z",
+  "count": 734,
   "upstream": {
     "source": "CherryHQ/cherry-studio @ packages/provider-registry (MIT)",
-    "providers": "4a5c189a267b8c77",
-    "models": "c9103e6270ffe265"
+    "providers": "7dc81364b9218131",
+    "models": "46c86ea26ec57129"
   },
   "providers": {
     "silicon": {
@@ -366,14 +366,14 @@
         "h": "https://www.moonshot.cn/"
       },
       "s": [
+        "k3-2-flash",
         "kimi-k2",
         "kimi-k2-5",
         "kimi-k2-6",
         "kimi-k2-7-code",
         "kimi-k2-7-code-highspeed",
         "kimi-k2-8-preview",
-        "kimi-k2-instruct",
-        "kimi-k3"
+        "kimi-k2-instruct"
       ]
     },
     "moonshot-global": {
@@ -414,6 +414,16 @@
         "k": "https://home.qwencloud.com/api-keys",
         "d": "https://docs.qwencloud.com/developer-guides/getting-started/introduction",
         "h": "https://www.qwencloud.com/"
+      }
+    },
+    "qwen-token-plan": {
+      "n": "Qwen Token Plan",
+      "k": "openai",
+      "u": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "w": {
+        "k": "https://bailian.console.aliyun.com/cn-beijing/subscription/token-plan",
+        "d": "https://help.aliyun.com/zh/model-studio/token-plan-overview",
+        "h": "https://www.qianwenai.com/benefits/tokenplan"
       }
     },
     "stepfun": {
@@ -642,7 +652,7 @@
     "gateway": {
       "n": "Vercel AI Gateway",
       "k": "openai",
-      "u": "https://ai-gateway.vercel.sh/v1/ai",
+      "u": "https://ai-gateway.vercel.sh/v3/ai",
       "w": {
         "k": "https://vercel.com/",
         "d": "https://vercel.com/docs/ai-gateway",
@@ -798,6 +808,9 @@
       ],
       "w": 128000,
       "o": 8192
+    },
+    "qwen-audio-3-0-asr-flash": {
+      "n": "Qwen Audio 3.0 ASR Flash"
     },
     "qwen-deep-research": {
       "n": "Qwen Deep Research",
@@ -1927,6 +1940,18 @@
       "w": 1000000,
       "o": 128000
     },
+    "claude-opus-5-6": {
+      "n": "Claude Opus 5.6",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1000000,
+      "o": 128000
+    },
     "claude-opus-5-fast": {
       "n": "Claude Opus 5 (Fast)",
       "c": [
@@ -1998,6 +2023,18 @@
     },
     "claude-sonnet-5-5": {
       "n": "Claude Sonnet 5.5",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1000000,
+      "o": 128000
+    },
+    "claude-sonnet-5-6": {
+      "n": "Claude Sonnet 5.6",
       "c": [
         "fc",
         "fi",
@@ -3350,6 +3387,18 @@
       "w": 1048576,
       "o": 65536
     },
+    "gemini-helium": {
+      "n": "Gemini Helium",
+      "c": [
+        "fc",
+        "fi",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1048576,
+      "o": 65536
+    },
     "gemini-hydrogen-latest": {
       "n": "Google: Gemini Hydrogen Latest",
       "c": [
@@ -4338,6 +4387,15 @@
       "c": [
         "fi"
       ]
+    },
+    "k3-2-flash": {
+      "n": "Kimi K3.2 Flash",
+      "c": [
+        "fc",
+        "rs",
+        "vi"
+      ],
+      "w": 1048576
     },
     "kimi-k2": {
       "n": "Kimi K2 Instruct",
@@ -6044,6 +6102,16 @@
       ],
       "w": 1048576,
       "o": 65536
+    },
+    "hy4-1-flash": {
+      "n": "Hunyuan 4.1 Flash",
+      "c": [
+        "fc",
+        "rs",
+        "so",
+        "vi"
+      ],
+      "w": 1048576
     },
     "hy4-flash": {
       "n": "Hunyuan 4 Flash",
