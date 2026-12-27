@@ -31,6 +31,9 @@ void main() {
         expect(CommonUtils.formatFriendlyNumber(12345678), '12.35M', reason: tag);
         expect(CommonUtils.formatFriendlyNumber(123456789), '123.46M', reason: tag);
         expect(CommonUtils.formatFriendlyNumber(1000000000), '1B', reason: tag);
+        // 四舍五入进位到下一档时要换单位：999999 是 1M，不是 1000k
+        expect(CommonUtils.formatFriendlyNumber(999999), '1M', reason: tag);
+        expect(CommonUtils.formatFriendlyNumber(999999999), '1B', reason: tag);
       } else {
         // 四位一级：千 / 万 / 亿
         final (thousand, tenThousand, hundredMillion) = units;
@@ -48,6 +51,17 @@ void main() {
           reason: tag,
         );
         expect(CommonUtils.formatFriendlyNumber(1000000000), '10$hundredMillion', reason: tag);
+        // 四舍五入进位到下一档时要换单位：9999 是 1 万，不是 10 千
+        expect(
+          CommonUtils.formatFriendlyNumber(9999),
+          '1$tenThousand',
+          reason: tag,
+        );
+        expect(
+          CommonUtils.formatFriendlyNumber(99999999),
+          '1$hundredMillion',
+          reason: tag,
+        );
       }
     }
   });
