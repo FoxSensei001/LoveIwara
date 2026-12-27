@@ -50,7 +50,7 @@
   "Made for desktop too": "Удобно и на компьютере",
   "Responsive layouts, shortcuts, drop a file to play it.": "Адаптивная вёрстка, горячие клавиши, перетащите файл — и он воспроизведётся.",
   "Is it free? Is it official?": "Это бесплатно? Это официальное приложение?",
-  "Free and open source (MIT). It’s an unofficial community client, not affiliated with Iwara, and it hosts no content.": "Бесплатно, с открытым исходным кодом (MIT). Это неофициальный клиент от сообщества: он не связан с Iwara и не хранит никакого контента.",
+  "Free to use, with source available under MITNC-1.1. It’s an unofficial community client, not affiliated with Iwara, and it hosts no content.": "Бесплатно, исходный код доступен по лицензии MITNC-1.1. Это неофициальный клиент от сообщества: он не связан с Iwara и не хранит никакого контента.",
   "Does it collect my data?": "Собирает ли оно мои данные?",
   "No. There’s no analytics or crash reporting in the app. It only goes online to load Iwara’s content and for features you use: update checks (GitHub), the tag dictionary (jsDelivr), translation (the service you pick), Oreno3d tags and so on. History, favorites and downloads stay on your device.": "Нет. В приложении нет ни аналитики, ни отправки отчётов о сбоях. Оно выходит в сеть только для загрузки контента Iwara и для функций, которыми вы пользуетесь: проверка обновлений (GitHub), словарь тегов (jsDelivr), перевод (выбранный вами сервис), теги Oreno3d и т. д. История, избранное и загрузки хранятся только на вашем устройстве.",
   "How do I update?": "Как обновиться?",

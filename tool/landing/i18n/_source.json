@@ -250,9 +250,9 @@
     "ja": "無料ですか？公式ですか？"
   },
   {
-    "en": "Free and open source (MIT). It’s an unofficial community client, not affiliated with Iwara, and it hosts no content.",
-    "zh": "免费、开源（MIT）。这是社区做的非官方客户端，与 Iwara 没有关联，也不托管任何内容。",
-    "ja": "無料・オープンソース（MIT）です。コミュニティによる非公式クライアントで、Iwara とは無関係、コンテンツも一切ホストしません。"
+    "en": "Free to use, with source available under MITNC-1.1. It’s an unofficial community client, not affiliated with Iwara, and it hosts no content.",
+    "zh": "免费使用，源码按 MITNC-1.1 许可公开。这是社区做的非官方客户端，与 Iwara 没有关联，也不托管任何内容。",
+    "ja": "無料で利用でき、ソースコードは MITNC-1.1 で公開されています。コミュニティによる非公式クライアントで、Iwara とは無関係、コンテンツも一切ホストしません。"
   },
   {
     "en": "Does it collect my data?",

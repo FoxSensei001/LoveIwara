@@ -50,7 +50,7 @@
   "Made for desktop too": "데스크톱에서도 편하게",
   "Responsive layouts, shortcuts, drop a file to play it.": "반응형 레이아웃, 단축키, 파일을 끌어다 놓으면 바로 재생.",
   "Is it free? Is it official?": "무료인가요? 공식 앱인가요?",
-  "Free and open source (MIT). It’s an unofficial community client, not affiliated with Iwara, and it hosts no content.": "무료 오픈 소스(MIT)입니다. 커뮤니티가 만든 비공식 클라이언트이며 Iwara와 관련이 없고, 콘텐츠를 직접 호스팅하지도 않습니다.",
+  "Free to use, with source available under MITNC-1.1. It’s an unofficial community client, not affiliated with Iwara, and it hosts no content.": "무료로 사용할 수 있으며 소스 코드는 MITNC-1.1 라이선스로 공개됩니다. 커뮤니티가 만든 비공식 클라이언트이며 Iwara와 관련이 없고, 콘텐츠를 직접 호스팅하지도 않습니다.",
   "Does it collect my data?": "내 데이터를 수집하나요?",
   "No. There’s no analytics or crash reporting in the app. It only goes online to load Iwara’s content and for features you use: update checks (GitHub), the tag dictionary (jsDelivr), translation (the service you pick), Oreno3d tags and so on. History, favorites and downloads stay on your device.": "아니요. 앱에는 분석 도구도 충돌 보고도 없습니다. Iwara 콘텐츠를 불러올 때와 사용하는 기능(업데이트 확인은 GitHub, 태그 사전은 jsDelivr, 번역은 선택한 서비스, Oreno3d 태그 등)에서만 인터넷에 접속합니다. 기록, 즐겨찾기, 다운로드는 기기에만 저장됩니다.",
   "How do I update?": "업데이트는 어떻게 하나요?",

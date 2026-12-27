@@ -50,7 +50,7 @@
   "Made for desktop too": "Pensada también para el escritorio",
   "Responsive layouts, shortcuts, drop a file to play it.": "Diseños adaptables, atajos, suelta un archivo para reproducirlo.",
   "Is it free? Is it official?": "¿Es gratis? ¿Es oficial?",
-  "Free and open source (MIT). It’s an unofficial community client, not affiliated with Iwara, and it hosts no content.": "Gratis y de código abierto (MIT). Es un cliente comunitario no oficial, sin relación con Iwara, y no aloja ningún contenido.",
+  "Free to use, with source available under MITNC-1.1. It’s an unofficial community client, not affiliated with Iwara, and it hosts no content.": "Gratis, con el código fuente disponible bajo MITNC-1.1. Es un cliente comunitario no oficial, sin relación con Iwara, y no aloja ningún contenido.",
   "Does it collect my data?": "¿Recopila mis datos?",
   "No. There’s no analytics or crash reporting in the app. It only goes online to load Iwara’s content and for features you use: update checks (GitHub), the tag dictionary (jsDelivr), translation (the service you pick), Oreno3d tags and so on. History, favorites and downloads stay on your device.": "No. La app no incluye analíticas ni informes de fallos. Solo se conecta para cargar el contenido de Iwara y para las funciones que uses: comprobación de actualizaciones (GitHub), diccionario de etiquetas (jsDelivr), traducción (el servicio que elijas), etiquetas de Oreno3d, etc. El historial, los favoritos y las descargas se quedan en tu dispositivo.",
   "How do I update?": "¿Cómo actualizo?",

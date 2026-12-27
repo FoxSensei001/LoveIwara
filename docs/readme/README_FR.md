@@ -17,7 +17,7 @@ Une seule base de code → Android · Meta Quest · Windows · macOS · Linux ·
 [![Latest release](https://img.shields.io/github/v/release/FoxSensei001/LoveIwara?label=release&labelColor=27303D&color=0D1117&logo=github&logoColor=FFFFFF&style=flat)](https://github.com/FoxSensei001/LoveIwara/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/FoxSensei001/LoveIwara/total?label=downloads&labelColor=27303D&color=0D1117&logo=github&logoColor=FFFFFF&style=flat)](https://github.com/FoxSensei001/LoveIwara/releases)
 [![GitHub stars](https://img.shields.io/github/stars/FoxSensei001/LoveIwara?label=stars&labelColor=27303D&color=0D1117&logo=github&logoColor=FFFFFF&style=flat)](https://github.com/FoxSensei001/LoveIwara)
-[![License: MIT](https://img.shields.io/github/license/FoxSensei001/LoveIwara?labelColor=27303D&color=0877d2)](../../LICENSE)
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-0877d2?labelColor=27303D)](../../LICENSE)
 ![Flutter](https://img.shields.io/badge/Flutter-3.47-02569B?style=flat&logo=flutter&logoColor=white)
 
 [English](../../README.md) · [日本語](README_JA.md) · [简体中文](README_ZH.md) · [繁體中文](README_ZH_TW.md) · [한국어](README_KO.md) · [ภาษาไทย](README_TH.md) · [Bahasa Indonesia](README_ID.md) · [Tiếng Việt](README_VI.md) · [Español](README_ES.md) · [Русский](README_RU.md) · **Français** · [Deutsch](README_DE.md)
@@ -223,7 +223,7 @@ Parcourir, regarder, discuter et collectionner : tout ce que vous faites sur Iwa
 <details>
 <summary><b>Est-ce gratuit ? Est-ce officiel ?</b></summary>
 
-Gratuit et open source (MIT). C’est un client communautaire non officiel, sans lien avec Iwara, qui n’héberge aucun contenu.
+Gratuit, avec le code source disponible sous MITNC-1.1. C’est un client communautaire non officiel, sans lien avec Iwara, qui n’héberge aucun contenu.
 
 </details>
 

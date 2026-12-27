@@ -50,7 +50,7 @@
   "Made for desktop too": "桌面版也好用",
   "Responsive layouts, shortcuts, drop a file to play it.": "響應式版面、快捷鍵，拖入檔案即可播放。",
   "Is it free? Is it official?": "免費嗎？是官方的嗎？",
-  "Free and open source (MIT). It’s an unofficial community client, not affiliated with Iwara, and it hosts no content.": "免費且開放原始碼（MIT）。這是社群製作的非官方用戶端，與 Iwara 沒有關聯，也不託管任何內容。",
+  "Free to use, with source available under MITNC-1.1. It’s an unofficial community client, not affiliated with Iwara, and it hosts no content.": "免費使用，原始碼依 MITNC-1.1 授權公開。這是社群製作的非官方用戶端，與 Iwara 沒有關聯，也不託管任何內容。",
   "Does it collect my data?": "會收集我的資料嗎？",
   "No. There’s no analytics or crash reporting in the app. It only goes online to load Iwara’s content and for features you use: update checks (GitHub), the tag dictionary (jsDelivr), translation (the service you pick), Oreno3d tags and so on. History, favorites and downloads stay on your device.": "不會。應用程式內沒有統計或當機回報。連網只為載入 Iwara 的內容以及您使用的功能：檢查更新（GitHub）、標籤詞庫（jsDelivr）、翻譯（您選的翻譯服務）、Oreno3d 標籤等。歷史、收藏、下載都只存在您的裝置上。",
   "How do I update?": "怎麼更新？",

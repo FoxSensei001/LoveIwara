@@ -50,7 +50,7 @@
   "Made for desktop too": "ใช้บนเดสก์ท็อปก็ดี",
   "Responsive layouts, shortcuts, drop a file to play it.": "เลย์เอาต์ปรับตามหน้าจอ มีคีย์ลัด ลากไฟล์มาวางเพื่อเล่นได้เลย",
   "Is it free? Is it official?": "ใช้ฟรีไหม? เป็นแอปทางการหรือเปล่า?",
-  "Free and open source (MIT). It’s an unofficial community client, not affiliated with Iwara, and it hosts no content.": "ฟรีและเป็นโอเพนซอร์ส (MIT) เป็นไคลเอนต์ของชุมชนที่ไม่เป็นทางการ ไม่เกี่ยวข้องกับ Iwara และไม่ได้โฮสต์เนื้อหาใด ๆ",
+  "Free to use, with source available under MITNC-1.1. It’s an unofficial community client, not affiliated with Iwara, and it hosts no content.": "ใช้งานฟรีและเผยแพร่ซอร์สโค้ดภายใต้สัญญาอนุญาต MITNC-1.1 เป็นไคลเอนต์ของชุมชนที่ไม่เป็นทางการ ไม่เกี่ยวข้องกับ Iwara และไม่ได้โฮสต์เนื้อหาใด ๆ",
   "Does it collect my data?": "แอปเก็บข้อมูลของฉันไหม?",
   "No. There’s no analytics or crash reporting in the app. It only goes online to load Iwara’s content and for features you use: update checks (GitHub), the tag dictionary (jsDelivr), translation (the service you pick), Oreno3d tags and so on. History, favorites and downloads stay on your device.": "ไม่ แอปไม่มีระบบวิเคราะห์การใช้งานหรือรายงานข้อขัดข้อง แอปออนไลน์เฉพาะเพื่อโหลดเนื้อหาจาก Iwara และฟีเจอร์ที่คุณใช้ เช่น ตรวจสอบอัปเดต (GitHub) พจนานุกรมแท็ก (jsDelivr) การแปล (บริการที่คุณเลือก) แท็กจาก Oreno3d เป็นต้น ประวัติ รายการโปรด และการดาวน์โหลดอยู่บนอุปกรณ์ของคุณ",
   "How do I update?": "อัปเดตอย่างไร?",

@@ -224,9 +224,9 @@ const MORE = [
 
 const FAQ = [
   [L('要钱吗？是官方的吗？', 'Is it free? Is it official?', '無料ですか？公式ですか？'),
-    L('免费、开源（MIT）。这是社区做的非官方客户端，与 Iwara 没有关联，也不托管任何内容。',
-      'Free and open source (MIT). It’s an unofficial community client, not affiliated with Iwara, and it hosts no content.',
-      '無料・オープンソース（MIT）です。コミュニティによる非公式クライアントで、Iwara とは無関係、コンテンツも一切ホストしません。')],
+    L('免费使用，源码按 MITNC-1.1 许可公开。这是社区做的非官方客户端，与 Iwara 没有关联，也不托管任何内容。',
+      'Free to use, with source available under MITNC-1.1. It’s an unofficial community client, not affiliated with Iwara, and it hosts no content.',
+      '無料で利用でき、ソースコードは MITNC-1.1 で公開されています。コミュニティによる非公式クライアントで、Iwara とは無関係、コンテンツも一切ホストしません。')],
   [L('会收集我的数据吗？', 'Does it collect my data?', 'データを収集しますか？'),
     L('不会。应用里没有统计或崩溃上报。联网只为加载 Iwara 的内容，以及你用到的功能：检查更新（GitHub）、标签词库（jsDelivr）、翻译（你选的翻译服务）、Oreno3d 标签等。历史、收藏、下载都只存在你的设备上。',
       'No. There’s no analytics or crash reporting in the app. It only goes online to load Iwara’s content and for features you use: update checks (GitHub), the tag dictionary (jsDelivr), translation (the service you pick), Oreno3d tags and so on. History, favorites and downloads stay on your device.',
